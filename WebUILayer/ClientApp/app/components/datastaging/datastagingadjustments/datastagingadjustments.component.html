@@ -1,0 +1,95 @@
+﻿<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Data Staging Adjustments</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <section class="top-result-ctrl view-panel" #topResultCtrl>
+                        <div class="row">
+                            <div class="col-xs-4 col-sm-3 col-md-2">
+                                <div class=" form-group">
+                                    <strong class="vp-title">Menu:</strong>
+                                    <p class="vp-value prs-prim-text">BatchUpload</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-4 col-sm-3 col-md-2">
+                                <div class="form-group">
+                                    <button class="k-button k-primary" (click)="onRefreshClick()"> Refresh </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)"></gridview>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel  kendo-panel-default" *ngIf="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Adjustment File Upload Detail <span class="prs-prim-text"></span></b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+
+                    <span class=" pull-right mode-label" *ngIf="togglePanel.showPanelUpdate"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="inline-control ">
+                            <div class="inline-group form-group">
+                                <label class="control control-radio pad0">
+                                    Source Type:
+                                </label>
+                            </div>
+                            <div class="inline-group form-group">
+                                <div class="mask-text">
+                                    <label class="control control-radio">
+                                        Rev/Exp
+                                        <input type="radio" name="sourceIndicator" [(ngModel)]="entity.sourceIndex" (click)="onRevExpClick()" [value]="'R'" />
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="inline-group form-group">
+                                <div class="mask-text">
+                                    <label class="control control-radio">
+                                        Home Video
+                                        <input type="radio" name="sourceIndicator" [(ngModel)]="entity.sourceIndex" (click)="onHomeVideoClick()" [value]="'H'" disabled="disabled" />
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <div class="form-group">
+                                    <strong class="vp-title float-none">Adjustment File: <span class="k-required"> *</span></strong>
+                                    <div class="mask-text">
+                                        <fileupload [fileExtRestrictions]="fileextrestriction" (onSelectFile)="onFileSelect($event)" (onRemoveFile)="onFileRemove($event)"></fileupload>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cust-kendo-dialog-buttons text-right">
+                            <div class="inline-control">
+                                <div class="inline-group">
+                                    <savecancelbuttonpanel [disableSaveButton]="(!entity.userFileName || disableSaveButton)" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

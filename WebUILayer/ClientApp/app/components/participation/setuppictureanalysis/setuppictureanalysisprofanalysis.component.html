@@ -1,0 +1,141 @@
+﻿<div #naturalSource>
+    <setup-pictureanalysis [selectedMenuValue]="selectedMenuValue"></setup-pictureanalysis>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <b> Profitability Analysis Setup </b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdateRecord()" (onClickDelete)="onClickDeleteRecord()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="inline-control form-group">
+                            <div class="inline-group"><button (click)="onClickResequence()" kendoButton [primary]="true" [disabled]="((!gridData?.total>0) || disableButtonAction)">Resequence</button></div>
+                            <div class="inline-group"><button (click)="onClickAssignItem()" kendoButton [primary]="true" [disabled]="((!gridData?.total>0) || disableButtonAction)">Assign Item</button></div>
+                            <div class="inline-group"><button (click)="onClickPreview()" kendoButton [primary]="true" [disabled]="'true'">Preview</button></div>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridviewdraggable *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows" [IsDraggable]="'true'"></gridviewdraggable>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel  kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b> Profitability Analysis Add Row</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+                <div class="kendo-panel-body view-panel ctrl-align-nrml">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <h5 class="h5"> <span> Row detail</span></h5>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Description  :   </strong>
+                                    <p class="vp-value">{{entity.rowDescription}}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="Description" type="text" #Description="ngModel" [(ngModel)]="entity.rowDescription" inputfocus maxlength="40" required />
+                                        <label class="control-label" for="Description"> Description  <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" [hidden]="togglePanel.showPanelUpdate">
+                    <auditdetail [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate | date" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate | date"></auditdetail>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                    <auditdetail *ngIf="mode!='Add'" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate | date" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate | date"></auditdetail>
+                    <savecancelbuttonpanel (onSaveClick)="onClickSave()" (onCancelClick)="close()" [disableSaveButton]="!entity.rowDescription || disableSaveButton"></savecancelbuttonpanel>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+
+<kendo-dialog title="Profitability Analysis Assign Items" *ngIf="isOpenAssignRemove" (close)="closeDlg()" class="cust-kendo-dialog edit-dialog lg-dialog " [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <div class="cust-kendo-content minHeight">
+        <section class="top-result-ctrl" #topResultCtrlDlg>
+            <div class="row">
+                <div class="natural-source">
+                    <div class="text-center center-block ns-all-controls">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input type="text" name="ItemCode" [(ngModel)]="entity.itemCodeLike" inputfocus />
+                                        <label class="control-label">Item Code Contains</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input type="text" name="ItemDescription" [(ngModel)]="entity.itemDescLike" inputfocus />
+                                        <label class="control-label">Description contains</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-lg-3">
+                                <div class="form-group">
+                                    <searchresetbuttonpanel (onSearchClick)="onClickSearch()" (onResetClick)="onClickReset()"></searchresetbuttonpanel>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="row">
+            <div class="col-xs-6 view-panel">
+                <h5 class="h5"> <span> UnAssigned Items </span></h5>
+                <gridviewcomplexdraggable [name]="'Unassigned'" [data]="gridUnAssignDataResult" [excelExportData]="gridUnAssignData" [selectAll]="'true'" [(mySelection)]="gridAssignArray" [config]="gridUnAssignConfig" [columns]="AssignUnAssignColumns" [state]="gridUnAssignState" (onMultiSelect)="onMultiselectUnAssign($event)" (onselectAllChange)="onSelectAllUnassign($event)" (dataStateChange)="dataStateChangeUnAssign($event)" (resetFilter)="resetFilterUnAssign()"></gridviewcomplexdraggable>
+            </div>
+            <div class="col-xs-6 view-panel">
+                <h5 class="h5"> <span> Assigned Items</span> </h5>
+                <gridviewcomplexdraggable [name]="'Assigned'" [data]="gridAssignDataResult" [excelExportData]="gridAssignData" [selectAll]="'true'" [(mySelection)]="gridUnAssignArray" [config]="gridAssignConfig" [columns]="AssignUnAssignColumns" [state]="gridAssignState" (onMultiSelect)="onMultiselectAssign($event)" (onselectAllChange)="onSelectAllAssign($event)" (dataStateChange)="dataStateChangeAssign($event)" (resetFilter)="resetFilterAssign()"></gridviewcomplexdraggable>
+            </div>
+        </div>
+    </div>
+    <div class="cust-kendo-dialog-buttons ">
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="text-left">
+                    <button class="k-button  k-primary" (click)="onClickAssign()" [disabled]="!gridAssignArray.length">Assign</button>
+                    <button class="k-button" (click)="onClickRemove()" [disabled]="!gridUnAssignArray.length">Remove</button>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="text-right">
+                    <button class="k-button k-primary" (click)="onOKAssignUnassign()">OK</button>
+                    <button class="k-button" (click)="closeDlg()">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

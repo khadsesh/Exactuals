@@ -1,0 +1,115 @@
+﻿<div class="cust-kendo-content minHeight">
+    <section class="top-result-ctrl" #topResultCtrl>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                <div class="form-group">
+                    <div class="mask-text ">
+                        <input type="text" name="stkFirstName" [(ngModel)]="entity.firstName" class="input-text" inputfocus />
+                        <label class="control-label" for="stkFirstName"> First Name</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                <div class="form-group">
+                    <div class="mask-text ">
+                        <input type="text" name="stkMiddleName" [(ngModel)]="entity.middleName" class="input-text" inputfocus />
+                        <label class="control-label" for="stkMiddleName"> Middle Name</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                <div class="form-group">
+                    <div class="mask-text ">
+                        <input type="text" name="stkLastName" [(ngModel)]="entity.lastName" class="input-text" inputfocus />
+                        <label class="control-label" for="stkLastName"> Last Name</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                <div class="form-group">
+                    <div class="mask-text ">
+                        <input type="text" name="stkCorporateName" [(ngModel)]="entity.corporateName" class="input-text" inputfocus />
+                        <label class="control-label" for="stkCorporateName"> Corporate Name</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                <div class="form-group">
+                    <div class="mask-text ">
+                        <autocompletelist [(AutodataSource)]="taxTypeIdData" [placeholderText]="'Tax Type'" (onValueChange)="onTaxTypeChange($event)" [selectedValue]="localvariables.selectedTaxIndicator" [istoggle]="'true'" class="cust-widget "></autocompletelist>
+                        <label class="control-label" for="TaxId">TaxId Type</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                <div class="form-group">
+                    <div class="mask-text  ">
+                        <input type="text" name="stkTaxId" [(ngModel)]="entity.taxId" class="input-text" inputfocus />
+                        <label class="control-label" for="stkTaxId"> Tax Id</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                <div class="form-group">
+                    <div class="mask-text ">
+                        <input type="text" name="stkEmployeeId" [(ngModel)]="entity.emplClassId" class="input-text" inputfocus />
+                        <label class="control-label" for="stkEmployeeId"> Employee Id</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                <div class="form-group">
+                    <div class="mask-text ">
+                        <input type="text" name="stkSapId" [(ngModel)]="entity.sapVendorId" class="input-text" inputfocus />
+                        <label class="control-label" for="stkSapId"> SAP Id</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                <div class="form-group control-inline-row">
+                    <label class="control control-radio radio-inline">
+                        MasterName
+                        <input type="radio" [disabled]="RoleCode" name="role" (click)="onMasterRadioClick($event)" [(ngModel)]="entity.indicator" value="1" />
+                        <div class="control-indicator"></div>
+                    </label>
+                    <label class="control control-radio radio-inline">
+                        Role
+                        <input type="radio" name="role" [(ngModel)]="entity.indicator" (click)="onMasterRadioClick($event)" value="2" />
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="stakeholderRolesData" (onValueChange)="onStakeholderRoleChange($event)" [selectedValue]="localvariables.selectedStakeHolderRole" [Disabled]="localvariables.isHolderDisabled" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label"> Stakeholder Role <span class="k-required" *ngIf="entity.indicator =='2'"> * </span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6 text-right">
+                <button class="k-button k-primary" (click)="onClickSearch()" [disabled]="entity.indicator =='2' && !localvariables.selectedStakeHolderRole">Search</button>
+                <button class="k-button" (click)="onClickClear()">Reset</button>
+            </div>
+        </div>
+    </section>
+    <div class="row">
+        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+            <gridview [data]="gridData" [config]="gridConfig" [columns]="columns" [state]="state" (dataStateChange)="dataStateChange($event)" (onSelectrow)="onSelectrow($event)" (ondblClickrow)="ondblClickrow($event)" tooltipRequired="'true'"></gridview>
+        </div>
+    </div>
+</div>
+<loader *ngIf="isLoading"></loader>

@@ -1,0 +1,334 @@
+﻿<contract-search [isSearchRequired]="'false'" (getNaturalSourceHeight)="getNaturalSourceHeight($event)"> </contract-search>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize">
+        <split-area [size]="50" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <div class="row">
+                        <div class="col-xs-4"><b>Advance / Bonus List</b></div>
+                        <div class="col-xs-4">
+                            <multistate-progressbar [listItems]="listItems"> </multistate-progressbar>
+                        </div>
+                    </div>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdateRecord()" (onClickDelete)="onClickDeleteRecord()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body ">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="inline-control form-group">
+                            <div class="inline-group"><button (click)="onClickCancel()" kendoButton class="k-button">Cancel</button></div>
+                            <div class="inline-group"><button (click)="onClickBack()" kendoButton [primary]="true" class="k-button">Back </button></div>
+                            <div class="inline-group"><button (click)="onClickNext()" kendoButton [primary]="true" class="k-button">Next</button></div>
+                        </div>
+                    </section>
+                    <div class="clearfix"></div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (resetFilter)="resetFilter()" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows" [amtFieldsIds]="amtFieldsIds"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel  kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b> Advance/Bonus Detail </b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <h5 class="h5"><span> Bonus/Advance Amount</span></h5>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <label class="control control-radio">
+                                        Bonus
+                                        <input type="radio" name="Bonus" [(ngModel)]="entity.paymentTypeInd" [disabled]="true" [value]="true" />
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-xs-6  col-md-3">
+                                <div class="form-group">
+                                    <label class="control control-radio">
+                                        Advance
+                                        <input type="radio" name="Bonus" [(ngModel)]="entity.paymentTypeInd" [disabled]="true" [value]="false" />
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">{{localVariables.caption}} of:</strong>
+                                    <p class="vp-value">{{entity.bonusAmount}}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <h5 class="h5"><span> Bonus/Advance Detail </span></h5>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Bonus Type :</strong>
+                                    <p class="vp-value">{{localVariables.selectedBonusType}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <label class="control control-checkbox">
+                                    Previously Paid
+                                    <input type="checkbox" name="PaidInd" [(ngModel)]="entity.paidInd" [checked]="entity.paidInd" [disabled]="true">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <strong class="vp-title">Advance Type :</strong>
+                                <p class="vp-value">{{localVariables.selectedAdvanceType}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <strong class="vp-title">Paid When :  </strong>
+                                <p class="vp-value">{{localVariables.selectedPaidWhen}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <strong class="vp-title">Equals :</strong>
+                                <p class="vp-value">{{entity.grossProceedsAmount}}</p>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-xs-2 col-md-3">
+                                <div class="only-or-operator center-block">
+                                    <strong>OR</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-5 col-md-3">
+                                <strong class="vp-title">Event : </strong>
+                                <p class="vp-value">{{entity.EventCode}} <strong class="vp-title float-none">Occurs  </strong></p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-md-3">
+                                <strong class="vp-title">Check Date : </strong>
+                                <p class="vp-value">{{entity.checkDate}}
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Mail Within :</strong>
+                                <p class="vp-value">{{entity.numberOfMailDays}} <strong class="vp-title float-none">Days</strong></p>
+                            </div>
+                            <div class="col-xs-4 col-md-3">
+                                <label class="control control-checkbox">
+                                    Charge Net Participants
+                                    <input type="checkbox" name="chargeNetPart" [checked]="entity.chargeNetPartInd" [disabled]="true">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <strong class="vp-title">Label: </strong>
+                                <p class="vp-value">{{entity.bonusLabel1}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <p class="vp-value">{{entity.bonusLabel2}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <p class="vp-value">{{entity.bonusLabel3}}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <strong class="vp-title">Participant :</strong>
+                                <p class="vp-value">{{localVariables.selectedParticipantType}}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <form>
+                            <h5 class="h5"><span> Bonus/Advance Amount</span></h5>
+                            <div class="row">
+                                <div class="col-xs-6 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text ">
+                                            <label class="control control-radio">
+                                                Bonus
+                                                <input type="radio" name="amountType" [(ngModel)]="entity.paymentTypeInd" [value]="true" (click)="onBonusClick()" />
+                                                <div class="control-indicator"></div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-6  col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text ">
+                                            <label class="control control-radio">
+                                                Advance
+                                                <input type="radio" name="amountType" [(ngModel)]="entity.paymentTypeInd" [value]="false" (click)="onAdvanceClick()" />
+                                                <div class="control-indicator"></div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text cust-widget cust-text-focus">
+                                            <kendo-numerictextbox name="bonusAmountTxt" [value]="entity.bonusAmount" [format]="'n2'" [autoCorrect]="true" [min]="0.00" [max]="999999999999.99" [step]="0.01" [(ngModel)]="entity.bonusAmount" #Description="ngModel"> </kendo-numerictextbox>
+                                            <label class="control-label" for="Description"> Of <span class="k-required">*</span> </label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <h5 class="h5"><span> Bonus/Advance Detail </span></h5>
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <autocompletelist [(AutodataSource)]="autoDataSource.bonusTypeData" [Disabled]="localVariables.disableBonus" (onValueChange)="onBonusTypeDataChange($event)" [(selectedValue)]="localVariables.selectedBonusType" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                            <label class="control-label"> Bonus Type <span class="k-required" *ngIf="entity.paymentTypeInd">*</span></label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3 form-group">
+                                    <label class="control control-checkbox">
+                                        Previously Paid
+                                        <input type="checkbox" name="previouslyPaidCheckbox" [disabled]="localVariables.disablePreviouslyPaid" [checked]="entity.paidInd" [(ngModel)]="entity.paidInd">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <autocompletelist [(AutodataSource)]="autoDataSource.advanceTypeData" [Disabled]="localVariables.disableAdvance" (onValueChange)="onAdvanceTypeDataChange($event)" [(selectedValue)]="localVariables.selectedAdvanceType" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                            <label class="control-label"> Advance Type <span class="k-required" *ngIf="!entity.paymentTypeInd">*</span></label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <autocompletelist name="paidWhen" [(AutodataSource)]="autoDataSource.paidWhenTypeData" (onValueChange)="onPaidWhenDataChange($event)" [(selectedValue)]="localVariables.selectedPaidWhen" [istoggle]="'true'" class="cust-widget" [Disabled]="localVariables.disablePaidWhen"></autocompletelist>
+                                            <label class="control-label"> Paid When </label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text cust-widget cust-text-focus">
+                                            <kendo-numerictextbox name="grossProceedsAmount" [disabled]="localVariables.disableEquals" [value]="entity.grossProceedsAmount" [format]="'n2'" [autoCorrect]="true" [min]="0.00" [max]="999999999999.99" [step]="0.01" [(ngModel)]="entity.grossProceedsAmount" #Description="ngModel"> </kendo-numerictextbox>
+                                            <label class="control-label" for="Description"> Equals</label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-xs-2 col-md-3">
+                                    <div class="only-or-operator center-block">
+                                        <strong>OR</strong>
+                                    </div>
+                                </div>
+                                <div class="col-xs-5 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <autocompletelist name="event" [(AutodataSource)]="autoDataSource.eventTypeData" [istoggle]="'true'" class="cust-widget" [(selectedValue)]="localVariables.selectedEvent" (onValueChange)="onEventTypeDataChange($event)" [Disabled]="localVariables.disableEvent"></autocompletelist>
+                                            <label class="control-label"> Event </label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-5 col-md-3">
+                                    <strong class="vp-title">Occurs  </strong>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-12 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text cust-text-focus">
+                                            <datepicker id="checkDate" [(datepickerValue)]="localVariables.checkDate" (onChange)="onChangeCheckDate($event)" (onClear)="onCheckDateClear($event)" [(ngModel)]="entity.checkDate" ngDefaultControl name="checkDate" class=" cust-widget"></datepicker>
+                                            <label class="control-label"> Check Date </label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-6 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text cust-widget cust-text-focus">
+                                            <kendo-numerictextbox name="numberOfMailDays" [value]="entity.numberOfMailDays" [format]="'#'" [decimals]="0" [autoCorrect]="true" [min]="0" [max]="999" [step]="1" [(ngModel)]="entity.numberOfMailDays" #Description="ngModel"> </kendo-numerictextbox>
+                                            <label class="control-label" for="Description"> Mail Within </label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-2 col-md-3">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Days</strong>
+                                    </div>
+                                </div>
+                                <div class="col-xs-4 col-md-3">
+                                    <label class="control control-checkbox">
+                                        Charge Net Participants
+                                        <input type="checkbox" name="marketDefault" [disabled]="localVariables.disableCharge" [checked]="entity.chargeNetPartInd" [(ngModel)]="entity.chargeNetPartInd">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <input name="BonusLabel1" type="text" #Description="ngModel" [(ngModel)]="entity.bonusLabel1" inputfocus maxlength="200" />
+                                            <label class="control-label" for="BonusLabel2"> Label1  </label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <input name="BonusLabel2" type="text" #Description="ngModel" [(ngModel)]="entity.bonusLabel2" inputfocus maxlength="200" />
+                                            <label class="control-label" for="BonusLabel2"> Label2  </label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <input name="BonusLabel3" type="text" #Description="ngModel" [(ngModel)]="entity.bonusLabel3" inputfocus maxlength="200" />
+                                            <label class="control-label" for="BonusLabel3"> Label3  </label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <autocompletelist [(AutodataSource)]="autoDataSource.participantTypeData" (onValueChange)="onParticipantTypeDataChange($event)" [(selectedValue)]="localVariables.selectedParticipantType" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                                            <label class="control-label"> Participant <span class="k-required">*</span></label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="kendo-panel-footer text-right">
+                        <savecancelbuttonpanel [disableSaveButton]="(entity.paymentTypeInd && !localVariables.selectedBonusType) || (!entity.paymentTypeInd && !localVariables.selectedAdvanceType) || !entity.bonusAmount || !localVariables.selectedParticipantType || disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

@@ -1,0 +1,156 @@
+﻿<div class="row">
+    <div class="natural-source" #naturalSource>
+        <div class="text-center center-block ns-all-controls two-lvl-ctrl">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text data-clear-button">
+                            <input type="text" name="contractgroup" [ngModel]="entity.contractGroupName" (ngModelChange)="onContractGroupChange($event)" inputfocus />
+                            <label class="control-label" for="contractgroup"> Contract Group  </label>
+                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'contractgroup')">
+                            </span>
+                            <span class="cust-side-btn" (click)="openFlyoffSearch('contractgroup')" title="Flyoff Search">
+                                <span class="k-icon k-i-find-and-replace"></span>
+                            </span>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker id="period" [(datepickerValue)]="entity.periodEndingDate" (onClear)="onClearPeriod()" (onChange)="onChangePeriod($event)" [(ngModel)]="entity.periodEnding" ngDefaultControl class=" cust-widget" required></datepicker>
+                            <label class="control-label"> Period <span class="k-required">*</span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text data-clear-button">
+                            <input type="text" name="product" [(ngModel)]="entity.productName" inputfocus readonly />
+                            <label class="control-label" for="product"> Product </label>
+                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event, 'product')">
+                            </span>
+                            <span class="cust-side-btn" (click)="openFlyoffSearch('product')" title="Flyoff Search">
+                                <span class="k-icon k-i-find-and-replace"></span>
+                            </span>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="guildList" [(selectedValue)]="entity.guildData" (onValueChange)="onGuildChange($event)" [AutoReset]="'true'" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                            <label class="control-label">Guild <span class="k-required">*</span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row text-left">
+                <div class="col-xs-6 col-md-3 col-md-offset-2">
+                    <div class="form-group">
+                        <label class="control control-checkbox checkbox-inline">
+                            All Products
+                            <input type="checkbox" name="AllProducts" [checked]="entity.allProductIndicator" [(ngModel)]="entity.allProductIndicator">
+                            <div class="control-indicator"></div>
+                        </label>
+
+                    </div>
+                </div>
+                <div class="col-xs-6 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <label class="control control-checkbox checkbox-inline">
+                            Summarize by Product
+                            <input type="checkbox" name="SummarizeByProduct" [checked]="entity.summarizeByProduct" [(ngModel)]="entity.summarizeByProduct">
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-xs-offset-4 col-sm-offset-4 col-md-3 col-md-offset-0">
+                    <searchresetbuttonpanel [AllowSearch]="!(entity.periodEnding)" (onSearchClick)="onClickSearch()" (onResetClick)="onClickReset()"></searchresetbuttonpanel>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b> Picture Analysis Residuals List</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdateRecord()" (onClickDelete)="onClickDeleteRecord()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="form-group">
+                            <button (click)="onClickReport()" kendoButton [primary]="true" [disabled]="(GridResult == null) || (GridResult.length == 0)">Report</button>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows" [amtFieldsIds]="amtFieldsIds"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<kendo-dialog title={{dialogTitle}} *ngIf="flyOffMode =='contractgroup'" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <contractgroupsearch *ngIf="flyOffMode =='contractgroup'" (ondblClickContractGroupRow)="ondblClickflyoff($event)" [ContractGroup]="entity.contractGroupName" (onselContractGroupRow)="onClickflyoff($event)"></contractgroupsearch>
+    <div class="cust-kendo-dialog-buttons text-right">
+        <button class="k-button k-primary" (click)="onFlyOffOk()">OK</button>
+        <button class="k-button" (click)="closeSearch()">Cancel</button>
+    </div>
+</kendo-dialog>
+<kendo-pdf-export #pdf paperSize="legal" landscape="true" [scale]="0.8"
+                  [margin]="{ top: '0.5cm', left: '0.1cm', right: '0.1cm', bottom: '0.5cm' }" [repeatHeaders]="true">
+    <div class="export-pdf-wrapper">
+        <ng-template kendoPDFTemplate>
+            <div class="text-center pdf-heading">
+                <p> <strong>P.A.R.I.S.</strong></p>
+                <p> <strong>Participation / Residuals Calculation Status</strong></p>
+                <p> <strong>Period Ending : {{entity.periodEnding}}</strong></p>
+            </div>
+            <div class="row">
+                <div class="col-xs-12">
+                    <table class="table table-condensed table-no-border">
+                        <tbody>
+                            <tr class="rpt-header">
+                            <tr>
+                                <td style="font-size: 9px; color: black; font-family: Arial; border-bottom: black 1px solid; text-align: left;" valign=bottom>Product Title</td>
+                                <td style="font-size: 9px; color: black; font-family: Arial; border-bottom: black 1px solid; text-align: center;" valign=bottom>Guild</td>
+                                <td style="font-size: 9px; color: black; font-family: Arial; border-bottom: black 1px solid; text-align:center;" valign=bottom>Residuals Calculation Period</td>
+                                <td style="font-size: 9px; color: black; font-family: Arial; border-bottom: black 1px solid; text-align: center;" valign=bottom>Residuals Obligation Amount</td>
+                                <td style="font-size: 9px; color: black; font-family: Arial; border-bottom: black 1px solid; text-align: center;" valign=bottom>Residuals Pension Amount</td>
+                                <td style="font-size: 9px; color: black; font-family: Arial; border-bottom: black 1px solid; text-align: center;" valign=bottom>Residuals Status</td>
+                                <td style="font-size: 9px; color: black; font-family: Arial; border-bottom: black 1px solid; text-align:center;" valign=bottom>Participation Obligation Amount</td>
+                                <td style="font-size: 9px; color: black; font-family: Arial; border-bottom: black 1px solid; text-align: center;" valign=bottom>Participation Pension Amount</td>
+                                <td style="font-size: 9px; color: black; font-family: Arial; border-bottom: black 1px solid; text-align: center;" valign=bottom>Participation-Residuals</td>
+                            </tr>
+                            <tr *ngFor="let record of GridResult">
+                                <td style="font-size: 9px; color: black; font-family: Arial; text-align:left;">{{record["productTitle"]}}</td>
+                                <td style="font-size: 9px; color: black; font-family: Arial; text-align:center;">{{record["sName"]}}</td>
+                                <td style="font-size: 9px; color: black; font-family: Arial; text-align:center;">{{record["noColumnName1"]}}</td>
+                                <td style="font-size: 9px; color: black; font-family: Arial; text-align:center;">{{record["residualsObligation"]}}</td>
+                                <td style="font-size: 9px; color: black; font-family: Arial; text-align:center;">{{record["residualsPension"]}}</td>
+                                <td style="font-size: 9px; color: black; font-family: Arial; text-align:center;">{{record["residualsStatus"]}}</td>
+                                <td style="font-size: 9px; color: black; font-family: Arial; text-align:center;">{{record["participationObligation"]}}</td>
+                                <td style="font-size: 9px; color: black; font-family: Arial; text-align:center;">{{record["participationPension"]}}</td>
+                                <td style="font-size: 9px; color: black; font-family: Arial; text-align:center;">{{record["difference"]}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </ng-template>
+    </div>
+</kendo-pdf-export>
+<loader *ngIf="isLoading"></loader>

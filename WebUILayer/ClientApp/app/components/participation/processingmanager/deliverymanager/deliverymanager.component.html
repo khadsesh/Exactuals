@@ -1,0 +1,298 @@
+﻿<div class="row">
+    <div class="natural-source" #naturalSource>
+        <div class="text-center center-block ns-all-controls lg-ns-ctrl two-lvl-ctrl">
+            <div class="row">
+                <div class="col-xs-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text data-clear-button">
+                            <input type="text" name="contractgroupSearch" [ngModel]="searchModel.contractGroupName" (ngModelChange)="onContractGroupSearchChange($event)" inputfocus />
+                            <label class="control-label" for="contractgroup"> Contract Group</label>
+                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'contractgroupSearch')">
+                            </span>
+                            <span class="cust-side-btn" (click)="openFlyoffSearch('contractgroupSearch')" title="Flyoff Search">
+                                <span class="k-icon k-i-find-and-replace"></span>
+                            </span>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text data-clear-button">
+                            <input type="text" name="payee" [ngModel]="searchModel.payeeName" (ngModelChange)="onPayeeSearchChange($event)" inputfocus />
+                            <label class="control-label" for="payee"> Payee</label>
+                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'payee')">
+                            </span>
+                            <span class="cust-side-btn" (click)="openFlyoffSearch('payee')" title="Flyoff Search">
+                                <span class="k-icon k-i-find-and-replace"></span>
+                            </span>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="autoDataSource.contractTypeList" [(selectedValue)]="searchModel.selectedContactTypeData" (onValueChange)="onContractTypeChange($event)" [AutoReset]="'true'" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label">Contact Type </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="autoDataSource.deliveryMethodList" [(selectedValue)]="searchModel.selectedStmtDeliveryTypeData" (onValueChange)="onDeliveryMethodChange($event)" [AutoReset]="'true'" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label">Delivery Method </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-2">
+                    <div class="form-group">
+                        <searchresetbuttonpanel [AllowSearch]="false" (onSearchClick)="onClickSearch()" (onResetClick)="onClickReset()"></searchresetbuttonpanel>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-sm-offset-3 col-md-2 col-md-offset-0">
+                    <div class="form-group">
+                        <span class="ad-search"> Advance Search </span>
+                        <kendo-switch [(ngModel)]="togglePanel.showAdvancedSearch" (click)="toggleAdvanceSearch()"></kendo-switch>
+                    </div>
+                </div>
+                <div class="clearfix"> </div>
+                <div class="row">
+                    <div class="col-xs-6 col-sm-2">
+                        <div class="form-group">
+                            <div class="mask-text">
+                                <autocompletelist [(AutodataSource)]="autoDataSource.emailStatusList" [(selectedValue)]="searchModel.selectedEmailStatusData" (onValueChange)="onEmailStatusChange($event)" [AutoReset]="'true'" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                <label class="control-label">Delivery Status</label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+    </div>
+</div>
+<div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showAdvancedSearch" #advanceSearchElm>
+    <div class="kendo-panel-heading" data-panel="data-panel">
+        <b> Advance Search</b>
+    </div>
+    <div class="kendo-panel-body">
+        <div class="row">
+            
+            <div class="col-xs-6 col-md-2">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.paymentStatusList" [(selectedValue)]="searchModel.selectedPaymentStatusData" (onValueChange)="onPaymentStatusChange($event)" [AutoReset]="'true'" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label">Payment Status</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-6 col-md-2">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker id="periodStartDate" [(datepickerValue)]="searchModel.formattedPeriodStartDate" (onClear)="onClearPeriodStartDate()" (onChange)="onChangePeriodStartDate($event)" [(ngModel)]="searchModel.periodStartDate" ngDefaultControl class=" cust-widget"></datepicker>
+                        <label class="control-label"> Period Start Date</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-6 col-md-2">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker id="periodEndDate" [(datepickerValue)]="searchModel.formattedPeriodEndDate" (onClear)="onClearPeriodEndDate()" (onChange)="onChangePeriodEndDate($event)" [(ngModel)]="searchModel.periodEndDate" ngDefaultControl class=" cust-widget"></datepicker>
+                        <label class="control-label"> Period End Date </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-6 col-md-2">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker id="dueDateStart" [(datepickerValue)]="searchModel.formattedDueDateStart" (onClear)="onClearDueDateStart()" (onChange)="onChangeDueDateStart($event)" [(ngModel)]="searchModel.dueDateStart" ngDefaultControl class=" cust-widget"></datepicker>
+                        <label class="control-label"> Due Start Date </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-6 col-md-2">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker id="dueDateEnd" [(datepickerValue)]="searchModel.formattedDueDateEnd" (onClear)="onClearDueDateEnd()" (onChange)="onChangeDueDateEnd($event)" [(ngModel)]="searchModel.dueDateEnd" ngDefaultControl class=" cust-widget"></datepicker>
+                        <label class="control-label"> Due End Date </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-6 col-md-2">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker id="stmtDateStart" [(datepickerValue)]="searchModel.formattedStmtDateStart" (onClear)="onClearStmtDateStart()" (onChange)="onChangeStmtDateStart($event)" [(ngModel)]="searchModel.stmtDateStart" ngDefaultControl class=" cust-widget"></datepicker>
+                        <label class="control-label"> Delivery Start Date </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-6 col-md-2">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker id="stmtDateEnd" [(datepickerValue)]="searchModel.formattedStmtDateEnd" (onClear)="onClearStmtDateEnd()" (onChange)="onChangeStmtDateEnd($event)" [(ngModel)]="searchModel.stmtDateEnd" ngDefaultControl class=" cust-widget"></datepicker>
+                        <label class="control-label"> Delivery End Date </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-6 col-md-2">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker id="paymentDateStart" [(datepickerValue)]="searchModel.formattedPaymentDateStart" (onClear)="onClearPaymentDateStart()" (onChange)="onChangePaymentDateStart($event)" [(ngModel)]="searchModel.paymentDateStart" ngDefaultControl class=" cust-widget"></datepicker>
+                        <label class="control-label"> Payment Start Date </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-6 col-md-2">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker id="paymentDateEnd" [(datepickerValue)]="searchModel.formattedPaymentDateEnd" (onClear)="onClearPaymentDateEnd()" (onChange)="onChangePaymentDateEnd($event)" [(ngModel)]="searchModel.paymentDateEnd" ngDefaultControl class=" cust-widget"></datepicker>
+                        <label class="control-label"> Payment End Date </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-2">
+                <div class="form-group">
+                    <div class="mask-text focused cust-widget">
+                        <kendo-numerictextbox name="amountGreat" #daysBeforePenalty="ngModel" [format]="'n2'" [value]="searchModel.amountGreat" [(ngModel)]="searchModel.amountGreat">
+                        </kendo-numerictextbox>
+                        <label class="control-label">Amount Range From </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-2">
+                <div class="form-group">
+                    <div class="mask-text focused cust-widget">
+                        <kendo-numerictextbox name="amountSmall" #daysBeforePenalty="ngModel" [format]="'n2'" [value]="searchModel.amountSmall" [(ngModel)]="searchModel.amountSmall">
+                        </kendo-numerictextbox>
+                        <label class="control-label">Amount Range To </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Delivery Manager</b>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <section class="top-result-ctrl" #topResultCtrl>
+
+                        <div class="inline-control">
+                            <div class="inline-group form-group"><button (click)="onClickHoldStmt()" kendoButton [primary]="true" [disabled]="((!gridData?.total>0) || !(enableButtonAccess))">Hold Statement</button></div>
+                            <div class="inline-group form-group"><button (click)="onClickReleaseStmt()" kendoButton [primary]="true" [disabled]="((!gridData?.total>0) || !(enableButtonAccess))">Release Statement</button></div>
+                            <div class="inline-group form-group"><button (click)="onClickCancelStmt()" kendoButton [primary]="true" [disabled]="((!gridData?.total>0) || !(enableButtonAccess))">Cancel Statement</button></div>
+                            <div class="inline-group form-group"><button (click)="onClickHoldPayment()" kendoButton [primary]="true" [disabled]="((!gridData?.total>0) || !(enableButtonAccess))">Hold Payment</button></div>
+                            <div class="inline-group form-group"><button (click)="onClickReleasePayment()" kendoButton [primary]="true" [disabled]="((!gridData?.total>0) || !(enableButtonAccess))">Release Payment</button></div>
+                            <div class="inline-group form-group"><button (click)="onClickCancelPayment()" kendoButton [primary]="true" [disabled]="((!gridData?.total>0) || !(enableButtonAccess))">Cancel Payment</button></div>
+                            <div class="inline-group vertical-divider hidden-xs hidden-sm">
+                                <i class="k-icon k-i-more-vertical"></i>
+                                <i class="k-icon k-i-more-vertical"></i>
+                            </div>
+                            <div class="clearfix visible-sm-inline"> </div>
+                            <div class="inline-group col-xs-6 col-md-2 float-none row ">
+                                <div class="form-group resetMarg">
+                                    <div class="mask-text">
+                                        <datepicker id="deliveryDate" [(datepickerValue)]="searchModel.formattedDeliveryDate" (onClear)="onClearDeliveryDate()" (onChange)="onChangeDeliveryDate($event)" [(ngModel)]="searchModel.deliveryDate" ngDefaultControl class=" cust-widget" [isDisabled]="((!gridData?.total>0) || !enableButtonAccess)"></datepicker>
+                                        <label class="control-label"> Delivery Date </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="inline-group col-xs-6 col-md-2 float-none row form-group ">
+                                <button (click)="onClickUpdateDate()" kendoButton [primary]="true" [disabled]="((!gridData?.total>0) || (!searchModel.deliveryDate) || (!enableButtonAccess))">Update Date</button>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridviewcomplex *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" [selectAll]="true" [(mySelection)]="mySelection" (onMultiSelect)="onMultiselectContract($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" (onLinkClick)="onLinkClicked($event)"></gridviewcomplex>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<kendo-dialog title={{flyOffTitle}} *ngIf="flyOffMode !=''" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <div class="cust-kendo-content minHeight">
+        <contractgroupsearch *ngIf="flyOffMode =='contractgroupSearch'" (ondblClickContractGroupRow)="ondblClickflyoff($event)" [ContractGroup]="searchModel.contractGroupName" (onselContractGroupRow)="onClickflyoff($event)"></contractgroupsearch>
+        <payeesearch *ngIf="flyOffMode =='payee'" (ondblClickPayeeRow)="ondblClickflyoff($event)" [selectedPayee]="searchModel.payeeName" (onselPayeeRow)="onClickflyoff($event)"></payeesearch>
+    </div>
+    <div class="cust-kendo-dialog-buttons text-right">
+        <button class="k-button k-primary" (click)="onFlyOffOk()">OK</button>
+        <button class="k-button" (click)="closeSearch()">Cancel</button>
+    </div>
+</kendo-dialog>
+<kendo-dialog title="Information / Warning" *ngIf="commentWindowMode !=''" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <div class="cust-kendo-content">
+        <div class="row">
+            <div class="col-xs-12 form-group" *ngIf="commentWindowMode =='CancelStmt'">
+                <div class="alert  alert-info allow-wrap">
+                    <strong>Note!</strong> Cancellation of these statements cannot be undone. Do you want to proceed?
+                </div>
+            </div>
+            <div class="col-xs-12">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <textarea rows="2" id="comment" [(ngModel)]="entity.comments" name="comment" inputfocus></textarea>
+                        <label class="control-label">Comment <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="cust-kendo-dialog-buttons text-right">
+        <button class="k-button k-primary" (click)="onClickSubmit()" [disabled]="(!entity.comments)">Submit</button>
+        <button class="k-button" (click)="closeSearch()">Cancel</button>
+    </div>
+</kendo-dialog>
+<kendo-dialog title="Delivery Manager Detail" *ngIf="searchModel?.detail" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <div class="cust-kendo-content minHeight">
+        <section class="top-result-ctrl" #topResultDlgCtrl>
+            <div class="row">
+                <div class="col-xs-6 col-md-3 view-panel">
+                    <div class="form-group">
+                        <strong class="vp-title">Contract Number :</strong>
+                        <p class="vp-value">{{searchModel?.obligationHeader}}</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="clearfix"></div>
+        <div class="row">
+            <div class="col-xs-12">
+                <gridview *ngIf="customGridData" [data]="customGridData" [config]="customGridConfig" [columns]="customGridModel" [state]="customGridState" (resetFilter)="resetFilterCustom()" (dataStateChange)="dataStateChangeCustom($event)" [(highlightedRow)]="customHighlightedRows"></gridview>
+            </div>
+        </div>
+    </div>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

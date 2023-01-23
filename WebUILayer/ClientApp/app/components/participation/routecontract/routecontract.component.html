@@ -1,0 +1,177 @@
+﻿<div class="row">
+    <div class="natural-source" #naturalSource>
+        <div class="center-block ns-all-controls two-lvl-ctrl">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text center-block ">
+                            <autocompletelist name="contractgroup" [(AutodataSource)]="autoDataSource.contractGroupList" [showsuggestion]="false" [isfilterable]="'true'" [(selectedValue)]="searchModel.contractGroupName" (onValueChange)="onChangeContractGroup($event)" (onFilter)="onFilterContractGroup($event)" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label"> Contract Group </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker name="periodEndDate" id="periodDatePicker" [(datepickerValue)]="searchModel.selectedPeriodEnd" (onClear)="onPeriodEndDateClear()" (onChange)="onPeriodEndDateChange($event)" [(ngModel)]="searchModel.periodEndDate" ngDefaultControl class=" cust-widget"></datepicker>
+                            <label class="control-label">Period End Date </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist name="RespDept" [(AutodataSource)]="autoDataSource.respDeptList" [(selectedValue)]="searchModel.selectedRespDeptData" (onValueChange)="onrespDeptChange($event)" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label">Responsible Dept.</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="autoDataSource.groupTypeList" [(selectedValue)]="searchModel.groupTypeData" (onValueChange)="onGroupTypeChange($event)" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label">Group Type </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="autoDataSource.financialStatusList" [(selectedValue)]="searchModel.selectedFinancialStatusData" (onValueChange)="onFinancialStatusChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label">Financial Status</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="autoDataSource.routeList" [(selectedValue)]="searchModel.selectedRouteData" (onValueChange)="onRouteChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label">Route</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="autoDataSource.jobCategoryList" [(selectedValue)]="searchModel.selectedJobData" (onValueChange)="onJobCategoryChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label">Job Category</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="autoDataSource.statusList" [(selectedValue)]="searchModel.selectedStatusData" (onValueChange)="onStatusChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label">Status</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text data-clear-button">
+                            <input type="text" name="assignedUser" inputfocus [(ngModel)]="searchModel.assignedUser" readonly />
+                            <label class="control-label" for="assignedUser">Assigned User</label>
+                            <span class="cust-side-btn" (click)="openFlyoffSearch('assignedUser')" title="Flyoff Search">
+                                <span class="k-icon k-i-find-and-replace"></span>
+                            </span>
+                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'assignedUser')">
+                            </span>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-6">
+                    <div class="form-group control-inline-row">
+                        <label class="control control-checkbox checkbox-inline">
+                            Priority
+                            <input type="checkbox" name="Priority" [(ngModel)]="searchModel.priority">
+                            <div class="control-indicator"></div>
+                        </label>
+                        <label class="control control-checkbox checkbox-inline">
+                            Audit
+                            <input type="checkbox" name="Audit" [(ngModel)]="searchModel.audit">
+                            <div class="control-indicator"></div>
+                        </label>
+                        <label class="control control-checkbox checkbox-inline">
+                            Litigation
+                            <input type="checkbox" name="Litigation" [(ngModel)]="searchModel.litigation">
+                            <div class="control-indicator"></div>
+                        </label>
+                        <label class="control control-checkbox checkbox-inline">
+                            Show OTS Groups
+                            <input type="checkbox" name="otsIndicator" [(ngModel)]="searchModel.otsIndicator">
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3 col-md-offset-4">
+                    <div class="form-group">
+                        <searchresetbuttonpanel (onSearchClick)="onClickSearch()" (onResetClick)="onClickReset()"></searchresetbuttonpanel>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Contract Route List</b>
+                    <buttonpanel [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)"
+                                      (onSelectrow)="onSelectGridRow($event)" [isContextMenu]="true" [menuItems]="menuItems" (onClickContextMenu)="onMenuItemClicked($event)"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<kendo-dialog title="Select Item" *ngIf="flyOffMode !=''" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <contractgroupsearch *ngIf="flyOffMode=='contractgroup'" (ondblClickContractGroupRow)="ondblClickflyoff($event)" [ContractGroup]="searchModel.groupName" (onselContractGroupRow)="onClickFlyoffRow($event)"></contractgroupsearch>
+    <supervisorsearch *ngIf="flyOffMode=='assignedUser'" (ondblClickSupervisorRow)="ondblClickflyoff($event)" (onSelSupervisorItemRow)="onClickFlyoffRow($event)"></supervisorsearch>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="onFlyOffOk()">OK</button>
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+<kendo-dialog title="Statement Routing" *ngIf="isOpenReassign" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <routecontract-reassign [contractGroupDesc]="entity.groupDesc" [routeControlId]="entity.routeControlId" [mode]="'e'" [enableAll]="actualButtonPanelMatrix.AllowAdd" *ngIf="isOpenReassign" (onclickCancel)="closeDlg()" (onSaveSuccess)="onclickSaveSuccess($event)"></routecontract-reassign>
+</kendo-dialog>
+
+<kendo-dialog title="Contract Route" *ngIf="isOpenRoute" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <routecontract-route [contractGroupDesc]="entity.groupDesc" [routeControlId]="entity.routeControlId" [enableAll]="actualButtonPanelMatrix.AllowAdd" *ngIf="isOpenRoute" (onclickCancel)="closeDlg()" (onSaveSuccess)="onclickSaveSuccess($event)"></routecontract-route>
+</kendo-dialog>
+
+<kendo-dialog title="Assign OTS Group" *ngIf="isOpenAssignOTS" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <routecontract-asssignots [contractGroupDesc]="entity.groupDesc" [routeControlId]="entity.routeControlId" [jobTitleCode]="entity.jobTitleCode" [departmentCode]="entity.departmentCode" *ngIf="isOpenAssignOTS" (onclickCancel)="closeDlg()" (onSaveSuccess)="onclickSaveSuccess($event)"></routecontract-asssignots>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

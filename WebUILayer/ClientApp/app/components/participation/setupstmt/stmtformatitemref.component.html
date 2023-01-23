@@ -1,0 +1,57 @@
+﻿<div class="cust-kendo-content minHeight">
+    <section class="top-result-ctrl" #topResultCtrl>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text data-clear-button">
+                        <input type="text" name="contract" [ngModel]="entity.obligationNumber" readonly inputfocus />
+                        <label class="control-label" for="contract"> Obligation Nbr  <span class="k-required">*</span></label>
+                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'contractgroup')">
+                        </span>
+                        <span class="cust-side-btn" (click)="openFlyoffSearch()" title="Flyoff Search">
+                            <span class="k-icon k-i-find-and-replace"></span>
+                        </span>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <button (click)="onClickSearch()" [disabled]="!entity.obligationNumber" class="k-button" [primary]="true" kendoButton>Search</button>
+            </div>
+        </div>
+    </section>
+    <div class="clearfix">
+        <div class="row">
+            <div class="col-xs-12">
+                <gridviewdraggable *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onSelectGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [selectOnlyCell]="true" preserveWHiteSpace="true"></gridviewdraggable>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="cust-kendo-dialog-buttons" *ngIf="gridData">
+    <div class="inline-control text-right">
+        <div class="inline-group">
+            <button (click)="onClickApply()" kendoButton [primary]="true" class="k-button" [disabled]="(GridResult == null) || (GridResult.length == 0)">Apply</button>
+        </div>
+        <div class="inline-group">
+            <button (click)="onClickRemove()" kendoButton [primary]="true" class="k-button" [disabled]="(GridResult == null) || (GridResult.length == 0)">Remove</button>
+        </div>
+        <div class="inline-group">
+            <button (click)="onClickCancel()" class="k-button" kendoButton>Cancel</button>
+        </div>
+    </div>
+</div>
+
+<kendo-dialog title="Statement Search" *ngIf="isOpenedSearch" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <statementsearch (ondblClickRow)="ondblClickStmt($event)" (onselRow)="selectStmt($event)"></statementsearch>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="onclickOk()">OK</button>
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+
+<loader *ngIf="isLoading"></loader>

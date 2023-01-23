@@ -1,0 +1,6 @@
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\Infrastructure\bin\Debug\Infrastructure.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\Infrastructure\bin\Debug\Infrastructure.pdb
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\Infrastructure\obj\Debug\Infrastructure.csprojAssemblyReference.cache
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\Infrastructure\obj\Debug\Infrastructure.csproj.CoreCompileInputs.cache
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\Infrastructure\obj\Debug\Infrastructure.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\Infrastructure\obj\Debug\Infrastructure.pdb

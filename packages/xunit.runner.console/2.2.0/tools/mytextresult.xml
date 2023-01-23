@@ -1,0 +1,140 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<assemblies timestamp="08/29/2017 12:40:34">
+  <assembly name="C:\Paris_Main\branches\PARIS_Upgrade\Sources\PARIS\WebUILayer.UnitTest\bin\Debug\net461\WebUILayer.UnitTest.DLL" environment="32-bit .NET 4.0.30319.42000 [collection-per-class, parallel (4 threads)]" test-framework="xUnit.net 2.2.0.3545" run-date="2017-08-29" run-time="12:40:34" config-file="C:\Paris_Main\branches\PARIS_Upgrade\Sources\PARIS\WebUILayer.UnitTest\bin\Debug\net461\WebUILayer.UnitTest.dll.config" total="26" passed="26" failed="0" skipped="0" time="0.555" errors="0">
+    <errors />
+    <collection total="9" passed="9" failed="0" skipped="0" name="Test collection for WebUILayer.UnitTest.SecurityUserTest" time="0.430">
+      <test name="WebUILayer.UnitTest.SecurityUserTest.testexception_LoadSecurityUserAssign_method" type="WebUILayer.UnitTest.SecurityUserTest" method="testexception_LoadSecurityUserAssign_method" time="0.3451696" result="Pass">
+        <traits>
+          <trait name="Category" value="SecurityUserController" />
+        </traits>
+      </test>
+      <test name="WebUILayer.UnitTest.SecurityUserTest.testexception_SaveSecurityUserAssign_method" type="WebUILayer.UnitTest.SecurityUserTest" method="testexception_SaveSecurityUserAssign_method" time="0.0082535" result="Pass">
+        <traits>
+          <trait name="Category" value="SecurityUserController" />
+        </traits>
+      </test>
+      <test name="WebUILayer.UnitTest.SecurityUserTest.testexception_UpdateSecurityUserContract_method" type="WebUILayer.UnitTest.SecurityUserTest" method="testexception_UpdateSecurityUserContract_method" time="0.0029265" result="Pass">
+        <traits>
+          <trait name="Category" value="SecurityUserController" />
+        </traits>
+      </test>
+      <test name="WebUILayer.UnitTest.SecurityUserTest.test_UpdateSecurityUserResidualContract_method" type="WebUILayer.UnitTest.SecurityUserTest" method="test_UpdateSecurityUserResidualContract_method" time="0.0027767" result="Pass">
+        <traits>
+          <trait name="Category" value="SecurityUserController" />
+        </traits>
+      </test>
+      <test name="WebUILayer.UnitTest.SecurityUserTest.test_SaveSecurityUserAssign_method" type="WebUILayer.UnitTest.SecurityUserTest" method="test_SaveSecurityUserAssign_method" time="0.0019372" result="Pass">
+        <traits>
+          <trait name="Category" value="SecurityUserController" />
+        </traits>
+      </test>
+      <test name="WebUILayer.UnitTest.SecurityUserTest.test_UpdateSecurityUserContract_method" type="WebUILayer.UnitTest.SecurityUserTest" method="test_UpdateSecurityUserContract_method" time="0.0020831" result="Pass">
+        <traits>
+          <trait name="Category" value="SecurityUserController" />
+        </traits>
+      </test>
+      <test name="WebUILayer.UnitTest.SecurityUserTest.testexception_UpdateSecurityUserResidualContract_method" type="WebUILayer.UnitTest.SecurityUserTest" method="testexception_UpdateSecurityUserResidualContract_method" time="0.002552" result="Pass">
+        <traits>
+          <trait name="Category" value="SecurityUserController" />
+        </traits>
+      </test>
+      <test name="WebUILayer.UnitTest.SecurityUserTest.test_LoadSecurityUserAssign_method" type="WebUILayer.UnitTest.SecurityUserTest" method="test_LoadSecurityUserAssign_method" time="0.0067816" result="Pass">
+        <traits>
+          <trait name="Category" value="SecurityUserController" />
+        </traits>
+      </test>
+      <test name="WebUILayer.UnitTest.SecurityUserTest.test_SecurityUserController_index_method" type="WebUILayer.UnitTest.SecurityUserTest" method="test_SecurityUserController_index_method" time="0.0573321" result="Pass">
+        <traits>
+          <trait name="Category" value="SecurityUserController" />
+        </traits>
+      </test>
+    </collection>
+    <collection total="17" passed="17" failed="0" skipped="0" name="Test collection for WebUILayer.UnitTest.SecurityApplicationControllerTest" time="0.446">
+      <test name="WebUILayer.UnitTest.SecurityApplicationControllerTest.test_security_application_controller_index_method" type="WebUILayer.UnitTest.SecurityApplicationControllerTest" method="test_security_application_controller_index_method" time="0.4396239" result="Pass">
+        <traits>
+          <trait name="Category" value="SecurityApplicationController" />
+        </traits>
+      </test>
+      <test name="WebUILayer.UnitTest.SecurityApplicationControllerTest.test_gridsearch_called" type="WebUILayer.UnitTest.SecurityApplicationControllerTest" method="test_gridsearch_called" time="0.0041251" result="Pass">
+        <traits>
+          <trait name="Category" value="SecurityApplicationController" />
+        </traits>
+      </test>
+      <test name="WebUILayer.UnitTest.SecurityApplicationControllerTest.test_internal_update_new_details_method_theory(test: TestDataGenerator { id = 0, message = ExceptionMessage { LastMessage = \&quot;No Message\&quot;, LastUserMessage = \&quot;No User Messages Set\&quot;, Messages = [...], Status = True, UserMessages = [...] }, security = SecurityApplicationEntity { ApplicationDesc = null, ApplicationId = 0, Createdby = null, CreatedDate = null, Flag = 0, ... } })" type="WebUILayer.UnitTest.SecurityApplicationControllerTest" method="test_internal_update_new_details_method_theory" time="0.0004685" result="Pass">
+        <traits>
+          <trait name="Category" value="SecurityApplicationController" />
+        </traits>
+      </test>
+      <test name="WebUILayer.UnitTest.SecurityApplicationControllerTest.test_internal_update_new_details_method_theory(test: TestDataGenerator { id = 0, message = null, security = SecurityApplicationEntity { ApplicationDesc = null, ApplicationId = 0, Createdby = null, CreatedDate = null, Flag = 0, ... } })" type="WebUILayer.UnitTest.SecurityApplicationControllerTest" method="test_internal_update_new_details_method_theory" time="0.0000349" result="Pass">
+        <traits>
+          <trait name="Category" value="SecurityApplicationController" />
+        </traits>
+      </test>
+      <test name="WebUILayer.UnitTest.SecurityApplicationControllerTest.test_internal_update_new_details_method_theory(test: TestDataGenerator { id = 0, message = null, security = null })" type="WebUILayer.UnitTest.SecurityApplicationControllerTest" method="test_internal_update_new_details_method_theory" time="0.0000197" result="Pass">
+        <traits>
+          <trait name="Category" value="SecurityApplicationController" />
+        </traits>
+      </test>
+      <test name="WebUILayer.UnitTest.SecurityApplicationControllerTest.test_internal_update_new_details_method_theory(test: TestDataGenerator { id = 0, message = ExceptionMessage { LastMessage = \&quot;No Message\&quot;, LastUserMessage = \&quot;No User Messages Set\&quot;, Messages = [...], Status = True, UserMessages = [...] }, security = null })" type="WebUILayer.UnitTest.SecurityApplicationControllerTest" method="test_internal_update_new_details_method_theory" time="0.0000187" result="Pass">
+        <traits>
+          <trait name="Category" value="SecurityApplicationController" />
+        </traits>
+      </test>
+      <test name="WebUILayer.UnitTest.SecurityApplicationControllerTest.test_internal_update_existing_details_method_theory(test: TestDataGenerator { id = 0, message = ExceptionMessage { LastMessage = \&quot;No Message\&quot;, LastUserMessage = \&quot;No User Messages Set\&quot;, Messages = [...], Status = True, UserMessages = [...] }, security = SecurityApplicationEntity { ApplicationDesc = null, ApplicationId = 0, Createdby = null, CreatedDate = null, Flag = 0, ... } })" type="WebUILayer.UnitTest.SecurityApplicationControllerTest" method="test_internal_update_existing_details_method_theory" time="0.0004812" result="Pass">
+        <traits>
+          <trait name="Category" value="SecurityApplicationController" />
+        </traits>
+      </test>
+      <test name="WebUILayer.UnitTest.SecurityApplicationControllerTest.test_internal_update_existing_details_method_theory(test: TestDataGenerator { id = 0, message = null, security = SecurityApplicationEntity { ApplicationDesc = null, ApplicationId = 0, Createdby = null, CreatedDate = null, Flag = 0, ... } })" type="WebUILayer.UnitTest.SecurityApplicationControllerTest" method="test_internal_update_existing_details_method_theory" time="0.0000335" result="Pass">
+        <traits>
+          <trait name="Category" value="SecurityApplicationController" />
+        </traits>
+      </test>
+      <test name="WebUILayer.UnitTest.SecurityApplicationControllerTest.test_internal_update_existing_details_method_theory(test: TestDataGenerator { id = 0, message = null, security = null })" type="WebUILayer.UnitTest.SecurityApplicationControllerTest" method="test_internal_update_existing_details_method_theory" time="0.0000236" result="Pass">
+        <traits>
+          <trait name="Category" value="SecurityApplicationController" />
+        </traits>
+      </test>
+      <test name="WebUILayer.UnitTest.SecurityApplicationControllerTest.test_internal_update_existing_details_method_theory(test: TestDataGenerator { id = 0, message = ExceptionMessage { LastMessage = \&quot;No Message\&quot;, LastUserMessage = \&quot;No User Messages Set\&quot;, Messages = [...], Status = True, UserMessages = [...] }, security = null })" type="WebUILayer.UnitTest.SecurityApplicationControllerTest" method="test_internal_update_existing_details_method_theory" time="0.0000212" result="Pass">
+        <traits>
+          <trait name="Category" value="SecurityApplicationController" />
+        </traits>
+      </test>
+      <test name="WebUILayer.UnitTest.SecurityApplicationControllerTest.test_internal_delete_details_by_id(test: TestDataGenerator { id = -1, message = ExceptionMessage { LastMessage = \&quot;No Message\&quot;, LastUserMessage = \&quot;No User Messages Set\&quot;, Messages = [...], Status = True, UserMessages = [...] }, security = null })" type="WebUILayer.UnitTest.SecurityApplicationControllerTest" method="test_internal_delete_details_by_id" time="0.0004229" result="Pass">
+        <traits>
+          <trait name="Category" value="SecurityApplicationController" />
+        </traits>
+      </test>
+      <test name="WebUILayer.UnitTest.SecurityApplicationControllerTest.test_internal_delete_details_by_id(test: TestDataGenerator { id = 0, message = ExceptionMessage { LastMessage = \&quot;No Message\&quot;, LastUserMessage = \&quot;No User Messages Set\&quot;, Messages = [...], Status = True, UserMessages = [...] }, security = null })" type="WebUILayer.UnitTest.SecurityApplicationControllerTest" method="test_internal_delete_details_by_id" time="0.0000338" result="Pass">
+        <traits>
+          <trait name="Category" value="SecurityApplicationController" />
+        </traits>
+      </test>
+      <test name="WebUILayer.UnitTest.SecurityApplicationControllerTest.test_internal_delete_details_by_id(test: TestDataGenerator { id = 1, message = ExceptionMessage { LastMessage = \&quot;No Message\&quot;, LastUserMessage = \&quot;No User Messages Set\&quot;, Messages = [...], Status = True, UserMessages = [...] }, security = null })" type="WebUILayer.UnitTest.SecurityApplicationControllerTest" method="test_internal_delete_details_by_id" time="0.0000194" result="Pass">
+        <traits>
+          <trait name="Category" value="SecurityApplicationController" />
+        </traits>
+      </test>
+      <test name="WebUILayer.UnitTest.SecurityApplicationControllerTest.test_internal_delete_details_by_id(test: TestDataGenerator { id = -1, message = null, security = null })" type="WebUILayer.UnitTest.SecurityApplicationControllerTest" method="test_internal_delete_details_by_id" time="0.0000173" result="Pass">
+        <traits>
+          <trait name="Category" value="SecurityApplicationController" />
+        </traits>
+      </test>
+      <test name="WebUILayer.UnitTest.SecurityApplicationControllerTest.test_internal_delete_details_by_id(test: TestDataGenerator { id = 0, message = null, security = null })" type="WebUILayer.UnitTest.SecurityApplicationControllerTest" method="test_internal_delete_details_by_id" time="0.0000219" result="Pass">
+        <traits>
+          <trait name="Category" value="SecurityApplicationController" />
+        </traits>
+      </test>
+      <test name="WebUILayer.UnitTest.SecurityApplicationControllerTest.test_internal_delete_details_by_id(test: TestDataGenerator { id = 1, message = null, security = null })" type="WebUILayer.UnitTest.SecurityApplicationControllerTest" method="test_internal_delete_details_by_id" time="0.0000201" result="Pass">
+        <traits>
+          <trait name="Category" value="SecurityApplicationController" />
+        </traits>
+      </test>
+      <test name="WebUILayer.UnitTest.SecurityApplicationControllerTest.test_internal_update_new_details_method" type="WebUILayer.UnitTest.SecurityApplicationControllerTest" method="test_internal_update_new_details_method" time="0.0003258" result="Pass">
+        <traits>
+          <trait name="Category" value="SecurityApplicationController" />
+        </traits>
+      </test>
+    </collection>
+  </assembly>
+</assemblies>

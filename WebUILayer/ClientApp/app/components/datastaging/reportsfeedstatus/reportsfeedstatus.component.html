@@ -1,0 +1,89 @@
+﻿<div class="row">
+    <div class="natural-source pdf-container" #naturalSource>
+        <div class="text-center center-block ns-all-controls two-lvl-ctrl">
+            <div class="col-xs-12 col-sm-6 col-md-3 col-md-offset-2  visible-xs-inline visible-sm-inline visible-md-inline visible-lg-inline ">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker id="periodEndDate" [(datepickerValue)]="searchModel.PeriodEndDate" (onChange)="onPeriodEndDateChange($event)" (onClear)="onPeriodEndDateClear()" [(ngModel)]="searchModel.FormattedPeriodEndDate" ngDefaultControl name="periodEndDate" class=" cust-widget"></datepicker>
+                        <label class="control-label"> Period End <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="hidden-xs hidden-sm visible-lg-inline visible-md-inline form-group">
+                <button (click)="onClickProduceReport()" class="k-button k-primary ns-btn" [disabled]="!searchModel.PeriodEndDate">Search</button>
+                <button (click)="pdf.saveAs('SourceFeedStatusReport.pdf')" [disabled]="(reportData == null) || (reportData.length == 0)" class="k-button k-primary ns-btn">Save As PDF</button>
+                <button (click)="excelexport.save()" [disabled]="(reportData == null) || (reportData.length == 0)" class="k-button k-primary ns-btn">Export As Excel</button>
+                <button (click)="onClickReset()" class="k-button ns-btn btn-srch-reset">Reset</button>
+            </div>
+            <div class="hidden-md hidden-lg visible-xs-inline visible-sm-inline form-group">
+                <span data-tooltip-right="Search">
+                    <button kendoButton (click)="onClickProduceReport()" [disabled]="!searchModel.FormattedPeriodEndDate" [icon]="'config'" [primary]="true" class="ns-btn float-none"></button>
+                </span>
+                <span data-tooltip-right="Save As PDF">
+                    <button kendoButton (click)="pdf.saveAs('SourceFeedStatusReport.pdf')" [disabled]="(reportData == null) || (reportData.length == 0)" [icon]="'pdf'" [primary]="true" class="ns-btn float-none"></button>
+                </span>
+                <span data-tooltip-right="Save As Excel">
+                    <button kendoButton (click)="excelexport.save()" [disabled]="(reportData == null) || (reportData.length == 0)" [icon]="'excel'" [primary]="true" class="ns-btn float-none"></button>
+                </span>
+                <span data-tooltip-right="Reset">
+                    <button kendoButton (click)="onClickReset()" [icon]="'reset'" [primary]="true" class="ns-btn btn-srch-reset float-none"></button>
+                </span>                
+            </div>
+            <div class="clearfix"> </div>
+        </div>
+    </div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel  kendo-panel-default" [hidden]="!reportData" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Report Detail </b>
+                </div>
+                <div class="kendo-panel-body">
+                        <kendo-pdf-export #pdf paperSize="legal" landscape="true" [scale]="0.8"
+                                          [margin]="{ top: '3cm', left: '0.1cm', right: '0.1cm', bottom: '0.5cm' }" [repeatHeaders]="true">
+                            <div class="export-pdf-wrapper">
+                                <ng-template kendoPDFTemplate let-pageNum="pageNum" let-totalPages="totalPages">
+                                    <div class="pageNum">
+                                        <div class="text-center pdf-heading">
+                                            <p> <strong>P.A.R.I.S </strong></p>
+                                            <p> <strong>Data Staging Feed Status Report </strong></p>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-xs-12">
+                                                <div class="pull-left">
+                                                    <table class="table table-condensed pp-left-content">
+                                                        <tr>
+                                                            <td style="padding:0px; border:none;font-size:9px"> <strong> Period End Date : </strong></td>
+                                                            <td style="padding:0px; border:none;font-size:9px"> {{ searchModel.FormattedPeriodEndDate}} </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td style="padding:0px; border:none;font-size:9px"> <strong> Page : </strong></td>
+                                                            <td style="padding:0px; border:none;font-size:9px"> {{ pageNum }} of {{ totalPages }} </td>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                                <div class="pull-right">
+                                                    <span style="font-size:9px"> {{ today | date: 'MM/dd/yyyy hh:mm'}}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ng-template>
+                                <div class="table-responsive">
+                                    <reporttemplate *ngIf="reportData" [columns]="GridModel" [data]="reportData" [isLastRowHighlight]="'true'" [dynamicHeight]="dynamicHeight"></reporttemplate>
+                                </div>
+                            </div>
+                        </kendo-pdf-export>
+                        <kendo-excelexport [data]="reportDataToExcel" fileName="SourceFeedStatusReport.xlsx" #excelexport>
+                            <kendo-excelexport-column *ngFor="let column of GridModel" [field]="column.field" [title]="column.title" [width]="column.excelwidth" [cellOptions]="column.options">
+                            </kendo-excelexport-column>
+                        </kendo-excelexport>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"> </loader>

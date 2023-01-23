@@ -1,0 +1,82 @@
+﻿<div class="kendo-panel-body view-panel" [style.height.px]="kpHeight">
+    <div class="fix-panel" *ngIf="mode== 'View'|| mode== 'Delete'">
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Guild:</strong>
+                    <p class="vp-value">{{entity?.guildName}}</p>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Guild Agreement Maintenance </span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title"> Effective Date:</strong>
+                    <p class="vp-value">{{entity?.rulesContractContractEntity?.effectiveDate}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Expiration Date:</strong>
+                    <p class="vp-value">{{entity?.rulesContractContractEntity?.expirationDate}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Comments:</strong>
+                    <p class="vp-value">{{entity?.rulesContractContractEntity?.comment }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="ad-ed-panel" *ngIf="mode== 'Add'|| mode== 'Edit'">
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Guild:</strong>
+                    <p class="vp-value">{{entity?.guildName}}</p>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Guild Agreement Maintenance </span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker id="EffectiveDate" [(datepickerValue)]="entity.rulesContractContractEntity.effectiveDateSelected" (onChange)="onChangeDatepicker($event,'effectiveDate')" (onClear)="onClearDatepicker($event,'effectiveDate')" [(ngModel)]="entity.rulesContractContractEntity.effectiveDate" ngDefaultControl name="EffectiveDate" class="cust-widget"></datepicker>
+                        <label class="control-label">Effective Date <span class="k-required"> * </span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker id="ExpirationDate" [(datepickerValue)]="entity.rulesContractContractEntity.expirationDateSelected" (onChange)="onChangeDatepicker($event,'expirationDate')" (onClear)="onClearDatepicker($event,'expirationDate')" [(ngModel)]="entity.rulesContractContractEntity.expirationDate" ngDefaultControl name="ExpirationDate" class="cust-widget"></datepicker>
+                        <label class="control-label">Expiration Date <span class="k-required"> * </span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <textarea rows="2" id="Comments" [(ngModel)]="entity.rulesContractContractEntity.comment" name="Comments" maxlength="500" inputfocus></textarea>
+                        <label class="control-label">Comments </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="kendo-panel-footer" *ngIf="mode== 'Delete'">
+    <auditdetail [CreatedBy]="entity.rulesContractContractEntity.createdby" [CreatedOn]="entity.rulesContractContractEntity.createdDate" [ModifiedBy]="entity.rulesContractContractEntity.revisedBy" [ModifiedOn]="entity.rulesContractContractEntity.revisedDate"></auditdetail>
+    <deletecancelbuttonpanel (onOkClick)="onClickDelete()" (onCancelClick)="closeChild()"></deletecancelbuttonpanel>
+</div>
+<div class="kendo-panel-footer" *ngIf="mode== 'Add' || mode== 'Edit'">
+    <auditdetail *ngIf="mode=='Edit'" [CreatedBy]="entity.rulesContractContractEntity.createdby" [CreatedOn]="entity.rulesContractContractEntity.createdDate" [ModifiedBy]="entity.rulesContractContractEntity.revisedBy" [ModifiedOn]="entity.rulesContractContractEntity.revisedDate"></auditdetail>
+    <savecancelbuttonpanel [disableSaveButton]="!entity.rulesContractContractEntity.effectiveDateSelected || !entity.rulesContractContractEntity.expirationDateSelected||disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+</div>
+<loader *ngIf="isLoading"></loader>

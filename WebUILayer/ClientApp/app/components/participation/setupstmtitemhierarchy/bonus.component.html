@@ -1,0 +1,225 @@
+﻿<div class="kendo-panel-body view-panel" [style.height.px]="kpScrollHeight">
+    <div class="fix-panel" *ngIf="mode== 'View'  || mode== 'Delete'">
+        <h5 class="h5"> <span> Items Info </span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title"> Item Code:</strong>
+                    <p class="vp-value">{{entity.itemHierarchyBonusEntity.statementItemCode}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Description:</strong>
+                    <p class="vp-value">{{entity.itemHierarchyBonusEntity.statementItemDescription1}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Effective Date:</strong>
+                    <p class="vp-value">{{entity.itemHierarchyBonusEntity.effectiveDateFormatted}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Expiration Date:</strong>
+                    <p class="vp-value">{{entity.itemHierarchyBonusEntity.expirationDateFormatted}}</p>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Bonus Detail </span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Bonus Type:</strong>
+                    <p class="vp-value">{{entity.itemHierarchyBonusEntity.bonusDesc}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Participant:</strong>
+                    <p class="vp-value">{{entity.itemHierarchyBonusEntity.sName}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Days before due:</strong>
+                    <p class="vp-value">{{entity.itemHierarchyBonusEntity.daystoPayNumber}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title"> Payment:</strong>
+                    <p class="vp-value">{{entity.itemHierarchyBonusEntity.paymentDesc}}</p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title"> Amount:</strong>
+                    <p class="vp-value">{{entity.itemHierarchyBonusEntity.advanceAmount}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Check Date:</strong>
+                    <p class="vp-value">{{entity.itemHierarchyBonusEntity.checkDateFormatted}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <label class="control control-checkbox">
+                        Charge Net Participants
+                        <input type="checkbox" disabled name="adminFeeIndicator" [checked]="entity.itemHierarchyBonusEntity.adminFeeIndicator" [(ngModel)]="entity.itemHierarchyBonusEntity.adminFeeIndicator">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Expression </span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-9">
+                <div class="form-group">
+                    <strong class="vp-title"> Expression:</strong>
+                    <p class="vp-value">{{entity.itemHierarchyBonusEntity.expression}}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="ad-ed-panel" *ngIf="mode== 'Add' || mode== 'Edit'">
+        <h5 class="h5"> <span> Items Info </span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input name="bonusItemCode" type="text" #itemCode="ngModel" [(ngModel)]="entity.itemHierarchyBonusEntity.statementItemCode" class="cust-widget" [disabled]="mode=='Edit'" inputfocus required />
+                        <label class="control-label">Item Code <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input name="itemCode" type="text" #itemCode="ngModel" [(ngModel)]="entity.itemHierarchyBonusEntity.statementItemDescription1" class="cust-widget" [disabled]="mode=='Edit'" inputfocus required />
+                        <label class="control-label">Description <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker id="EffectiveDate" [(datepickerValue)]="entity.itemHierarchyBonusEntity.effectiveDate" (onChange)="onChangeEffectiveDate($event)" (onClear)="onClearEffectiveDate($event)" [(ngModel)]="entity.itemHierarchyBonusEntity.effectiveDateFormatted" ngDefaultControl name="EffectiveDate" class="cust-widget" [isDisabled]="mode=='Edit'" required></datepicker>
+                        <label class="control-label">Effective Date <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker name="expirationDate" id="ExpirationDate" [(datepickerValue)]="entity.itemHierarchyBonusEntity.expirationDate" (onChange)="onChangeExpirationDate($event)" (onClear)="onClearExpirationDate($event)" [(ngModel)]="entity.itemHierarchyBonusEntity.expirationDateFormatted" ngDefaultControl name="ExpirationDate" class="cust-widget"></datepicker>
+                        <label class="control-label">Expiration Date </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Bonus Detail </span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.bonusTypeList" [(selectedValue)]="entity.itemHierarchyBonusEntity.bonusDesc" (onValueChange)="onbonusTypeChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget" [Disabled]="mode=='Edit'" required></autocompletelist>
+                        <label class="control-label">Bonus Type <span class="k-required">*</span> </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.participantTypeData" (onValueChange)="onParticipantTypeDataChange($event)" [(selectedValue)]="entity.itemHierarchyBonusEntity.sName" [istoggle]="'true'" class="cust-widget" [Disabled]="mode=='Edit'" required></autocompletelist>
+                        <label class="control-label"> Participant <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-widget cust-text-focus">
+                        <kendo-numerictextbox [value]="entity.itemHierarchyBonusEntity.daystoPayNumber"  [format]="'#'" [autoCorrect]="true" [(ngModel)]="entity.itemHierarchyBonusEntity.daystoPayNumber" class="cust-widget" [disabled]="mode=='Edit'"></kendo-numerictextbox>
+                        <label class="control-label"> Days before Due </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist name="paymentType" [(AutodataSource)]="autoDataSource.paymentTypeList" [(selectedValue)]="entity.itemHierarchyBonusEntity.paymentDesc" (onValueChange)="onpaymentChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget" [Disabled]="mode=='Edit'" required></autocompletelist>
+                        <label class="control-label">Payment Type <span class="k-required">*</span> </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-widget cust-text-focus">
+                        <kendo-numerictextbox [value]="entity.itemHierarchyBonusEntity.advanceAmount" [min]="0.01" [max]="999999999999.99" [format]="'n2'" [autoCorrect]="true" [(ngModel)]="entity.itemHierarchyBonusEntity.advanceAmount" class="cust-widget" [disabled]="mode=='Edit'"></kendo-numerictextbox>
+                        <label class="control-label"> Amount<span class="k-required">*</span> </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker name="checkDate" id="CheckDate" [(datepickerValue)]="entity.itemHierarchyBonusEntity.checkDate" (onChange)="onChangeCheckDate($event)" (onClear)="onClearCheckDate($event)" [(ngModel)]="entity.itemHierarchyBonusEntity.checkDateFormatted" ngDefaultControl class="cust-widget" [isDisabled]="mode=='Edit'" required></datepicker>
+                        <label class="control-label">Check Date <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <label class="control control-checkbox">
+                        Charge Net Participant
+                        <input type="checkbox" name="adminFeeIndicator" [checked]="entity.itemHierarchyBonusEntity.adminFeeIndicator" [(ngModel)]="entity.itemHierarchyBonusEntity.adminFeeIndicator">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Expression </span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-9">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <textarea class="textlable1" #expression="ngModel" readonly id="textarea1" [(ngModel)]="entity.itemHierarchyBonusEntity.expression" name="expression"></textarea>
+                        <label class="control-label"> Expression <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="kendo-panel-footer" *ngIf="mode== 'View'  || mode== 'Delete'">
+    <div class="text-right" *ngIf="mode == 'Delete'">
+        <deletecancelbuttonpanel (onOkClick)="onClickDelete()" (onCancelClick)="closeChild()"></deletecancelbuttonpanel>
+    </div>
+</div>
+<div class="kendo-panel-footer" *ngIf="mode== 'Add' || mode== 'Edit'">
+    <savecancelbuttonpanel [disableSaveButton]="!entity.itemHierarchyBonusEntity.statementItemCode ||  !entity.itemHierarchyBonusEntity.statementItemDescription1  ||!entity.itemHierarchyBonusEntity.effectiveDate  ||!entity.itemHierarchyBonusEntity.advanceAmount ||!entity.itemHierarchyBonusEntity.sName ||!entity.itemHierarchyBonusEntity.bonusDesc ||!entity.itemHierarchyBonusEntity.paymentDesc ||disableSaveButton " (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+</div>
+<kendo-dialog title="Item Deletion - Dependency List" *ngIf="showDependency" (close)="onClickClose()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <setupstmtItemHier-deletiondependency [itemCode]="itemCode" [stmtItemCode]="entity.itemHierarchyBonusEntity.statementItemCode" [header]="header" [statementId]="entity.statementId" (onclickClose)="onClickClose($event)"></setupstmtItemHier-deletiondependency>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

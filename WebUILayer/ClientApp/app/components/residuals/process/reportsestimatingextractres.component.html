@@ -1,0 +1,138 @@
+﻿<div #naturalSource>
+    <reports-menu [selectedMenuValue]="selectedMenuValue">
+        <ng-container cp-extra-control>
+            <h6 class="ns-legend-wrapper">
+                <span class="ns-lw-text">Selection Criteria </span>
+                <span class="ns-lw-line"> <i> </i> </span>
+            </h6>
+            <div class="row dsp-flex">
+                <div class="col-xs-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <input type="text" name="seriesAlphaCode" [(ngModel)]="searchModel.seriesAlphaCode" (change)="onChangeSeriesAlphaCode($event)" inputfocus />
+                            <label class="control-label">Series / Title</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-4">
+                    <div class="form-group">
+                        <div class="mask-text data-clear-button">
+                            <input type="text" name="product" inputfocus [(ngModel)]="searchModel.productTitle" readonly />
+                            <label class="control-label" for="product"> Product </label>
+                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event)">
+                            </span>
+                            <span class="cust-side-btn" (click)="openFlyoffSearch()" title="Flyoff Search">
+                                <span class="k-icon k-i-find-and-replace"></span>
+                            </span>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-3 col-lg-2">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="runR2MList" [(selectedValue)]="searchModel.runR2MDesc" (onValueChange)="onChangeAutoComplete($event,'runR2MList')" [Disabled]="searchModel.foreignFreeLevelIndicator" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label">Run R2M </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-3 col-lg-2">
+                    <div class="form-group cust-widget">
+                        <div class="mask-text">
+                            <kendo-numerictextbox #runFrom name="runFrom" [disabled]="searchModel.foreignFreeLevelIndicator" [format]="'#'" [decimals]="0" [value]="searchModel.runFrom" [autoCorrect]="true" [(ngModel)]="searchModel.runFrom" [min]="1" [step]="1" inputfocus>
+                            </kendo-numerictextbox>
+                            <label class="control-label" for="runFrom"> Runs From </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-3 col-lg-2">
+                    <div class="form-group cust-widget">
+                        <div class="mask-text">
+                            <kendo-numerictextbox #runTo name="runTo" [disabled]="searchModel.foreignFreeLevelIndicator" [format]="'#'" [decimals]="0" [value]="searchModel.runTo" [autoCorrect]="true" [(ngModel)]="searchModel.runTo" [min]="1" [step]="1" inputfocus>
+                            </kendo-numerictextbox>
+                            <label class="control-label" for="runTo"> Runs To </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-3 col-lg-2">
+                    <div class="form-group cust-widget">
+                        <div class="mask-text">
+                            <kendo-numerictextbox name="avgContractRevEpisode" [disabled]="searchModel.foreignFreeLevelIndicator" [format]="'n2'" [value]="searchModel.avgContractRevEpisodeFormatted" [(ngModel)]="searchModel.avgContractRevEpisodeFormatted" inputfocus></kendo-numerictextbox>
+                            <label class="control-label" for="avgContractRevEpisode"> Avg. Contracted Rev. per Episode </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-3 col-lg-2">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="emailRecipientList" [(selectedValue)]="searchModel.emailRecipientDesc" (onValueChange)="onChangeAutoComplete($event,'emailRecipientList')" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label">Email Recipient  </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-3 col-lg-2">
+                    <div class="form-group">
+                        <label class="control control-checkbox">
+                            Foreign Free TV Levels
+                            <input type="checkbox" name="foreignFreeLevelIndicator" [value]="true" [checked]="searchModel.foreignFreeLevelIndicator" [(ngModel)]="searchModel.foreignFreeLevelIndicator" (change)="onClickForeignFreeLevel()">
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-3 col-lg-3">
+                    <div class="form-group">
+                        <label class="control control-checkbox">
+                            Breakout by Guild
+                            <input type="checkbox" name="breakByGuild" [checked]="searchModel.breakByGuild" [(ngModel)]="searchModel.breakByGuild">
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-sm-offset-3 col-md-4  col-md-offset-0 col-lg-3 col-lg-pull-1">
+                    <div class="form-group">
+                        <searchresetbuttonpanel class="inline-group sr-notfor-ns" (onSearchClick)="onClickSearch()" (onResetClick)="onClickReset()"></searchresetbuttonpanel>
+                        <div class="clearfix"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="clearfix"></div>
+        </ng-container>
+    </reports-menu>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <buttonpanel [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="row view-panel">
+                            <div class="col-xs-6 col-md-4">
+                                <div class="inline-control form-group">
+                                    <div class="inline-group"> <button (click)="onClickExtract()" [primary]="true" kendoButton [disabled]="!gridData?.total>0">Extract</button></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <div class="fix-panel">
+                                <gridviewcomplex *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" [selectAll]="'true'" [(mySelection)]="mySelection" (onMultiSelect)="onMultiselect($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" tooltipRequired="'true'"></gridviewcomplex>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

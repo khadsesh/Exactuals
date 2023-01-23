@@ -1,0 +1,363 @@
+﻿<div #naturalSource>
+    <product-search (ondblClick)="onProductFlyoffSelect($event)" [isOpenedSearch]="flyoffMode == 'Product Search'" [isSearchRequired]="'true'">
+        <ng-container cp-extra-control-1>
+            <div class="inline-group">
+                <div class="form-group">
+                    <strong class="vp-title">Made For:</strong>
+                    <p class="vp-value">{{searchModel?.madeForDescription}}</p>
+                </div>
+            </div>
+            <div class="inline-group" *ngIf="searchModel.lowestLevelIndicator =='Y'">
+                <div class="form-group">
+                    <strong class="vp-title">Principal Photo Date:</strong>
+                    <p class="vp-value">{{searchModel?.principalPhotography}}</p>
+                </div>
+            </div>
+        </ng-container>
+        <ng-container cp-menu>
+            <div class="lt-control ns-menu">
+                <product-detail-menu [selectedMenuValue]="selectedMenuValue"></product-detail-menu>
+            </div>
+        </ng-container>
+    </product-search>
+    <div class="clearfix"></div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <span class="mode-label">
+                        <b> Talent List - </b> <small> Mode : </small>  <span class="label label-info">{{searchModel.mode == 'Edit' ? 'View/Edit/Delete' : searchModel.mode}}</span>
+                    </span>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" (onClickDelete)="onClickDelete()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="inline-control">
+                            <ng-container *ngIf="searchModel.mode == 'Add' && searchModel.lowestLevelIndicator =='Y'">
+                                <div class="inline-group col-md-1">
+                                    <div class="row">
+                                        <div class="col-xs-12">
+                                            <div class="form-group">
+                                                <div class="mask-text">
+                                                    <combobox [(dataSource)]="numberOfRowsToAddList" [textFieldName]="'itemData'" [valueFieldName]="'itemValue'" [(selectedItem)]="entity.rowCount"
+                                                              (onValueChange)="onChangeAutocomplete($event,null,'numberOfRowsToAdd')" class="cust-widget"></combobox>
+                                                    <label class="control-label">No.of rows to add <span *ngIf="!(entity.rowCount)" class="k-required">*</span></label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="inline-group">
+                                    <div class="form-group"><button (click)="onClickAddNewRows()" [primary]="true" kendoButton class="k-button" [disabled]="!(entity.rowCount) || actualButtonPanelMatrix?.AllowEdit!= true">Add {{entity.rowCount}} Row(s)</button></div>
+                                </div>
+                                <div class="inline-group">
+                                    <div class="form-group"> <button [disabled]="!(GridResult?.length) || actualButtonPanelMatrix?.AllowEdit!= true" (click)="onClickSave()" [primary]="true" kendoButton class="k-button">Save </button></div>
+                                </div>
+                            </ng-container>
+                            <div *ngIf="searchModel.mode == 'Edit' && searchModel.lowestLevelIndicator =='Y'" class="inline-group">
+                                <div class="form-group">
+                                    <button [disabled]="!(GridResult?.length) || actualButtonPanelMatrix?.AllowEdit!= true" (click)="onClickSave()" [primary]="true" kendoButton class="k-button">Save </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="clearfix"></div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <kendo-grid [data]="gridData"
+                                        [reorderable]="true"
+                                        [selectable]="config.selectable"
+                                        [height]="config.height"
+                                        [kendoGridSelectBy]="selectItem"
+                                        [selectedKeys]="mySelection"
+                                        [rowClass]="rowClass"
+                                        [scrollable]="'virtual'" [rowHeight]="20" [skip]="skip"
+                                        (cellClick)="onRowSelect($event)"
+                                        (pageChange)="pageChange($event)" [pageSize]="pageSize" class="grid-editable">
+                                <ng-template kendoGridToolbarTemplate>
+                                    <div [class.toolbarDisable]="(gridData && gridData.total==0) || !gridData" class="tool-wrapper">
+                                        <span (click)="onClickExcelExport()" data-tooltip-right="Export To Excel">
+                                            <span class="prs-excel k-button k-grid-excel"></span>
+                                        </span>
+                                        <span class="grid-total-record">(Total Records: {{gridData ? gridData.total : 0}})</span>
+                                    </div>
+                                </ng-template>
+                                <kendo-grid-column *ngIf="searchModel.mode == 'Edit'" [title]="'Setup Complete'" [width]="90" [headerClass]="'text-center'" class="text-center">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                        <span>{{dataItem.setupCompleteDate ? 'Y':'N'}}</span>
+                                    </ng-template>
+                                </kendo-grid-column>
+                                <kendo-grid-column title="Error" width="40" class="td-visible text-center" [headerClass]="'text-center'">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                        <ng-container *ngIf="dataItem.error">
+                                            <div class="grid-editable-popover">
+                                                <span class="k-icon k-i-warning text-danger" (mouseenter)="showError($event)" (mouseleave)="showError($event)"></span>
+                                                <div class="popover" role="tooltip">
+                                                    <div class="arrow" style="top: 50%;"></div>
+                                                    <div class="popover-content">
+                                                        <ul class="text-danger">
+                                                            <li *ngFor="let error of dataItem.errorList">{{error}}</li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </ng-container>
+                                    </ng-template>
+                                </kendo-grid-column>
+                                <kendo-grid-checkbox-column title="Delete" [width]="45" [headerClass]="'text-center'" class="text-center"></kendo-grid-checkbox-column>
+                                <kendo-grid-column [title]="'Guild'" [width]="entity.guildColumnWidth" [headerClass]="'text-center'">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                        <div *ngIf="dataItem.enableEdit" class="form-group resetMarg">
+                                            <div class="mask-text">
+                                                <autocompletelist attr.name="guild{{dataItem.myIndex}}" [Disabled]="(searchModel.mode == 'Edit')|| (dataItem.selectedGuildData =='No Contract Setup for this product yet')" [(AutodataSource)]="dataItem.guildList" (onValueChange)="onChangeAutocomplete($event,dataItem,'guild')" [(selectedValue)]="dataItem.selectedGuildData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                        <span *ngIf="!dataItem.enableEdit">{{dataItem.selectedGuildData}}</span>
+                                    </ng-template>
+                                </kendo-grid-column>
+                                <kendo-grid-column [title]="'Employee Id'" [width]="90" [headerClass]="'text-center'">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                        <div *ngIf="dataItem.enableEdit" class="form-group resetMarg">
+                                            <div class="mask-text">
+                                                <input type="text" (change)="onChangeTextbox(dataItem,'employeeId')" inputfocus attr.name="employeeId{{dataItem.myIndex}}" [disabled]="searchModel.mode == 'Edit'" #employeeId="ngModel" [(ngModel)]="dataItem.payeeLegacyId" maxlength="9" />
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                        <span *ngIf="!dataItem.enableEdit">{{dataItem.payeeLegacyId}}</span>
+                                    </ng-template>
+                                </kendo-grid-column>
+                                <kendo-grid-column [title]="'Talent SSN'" [width]="90" [headerClass]="'text-center'">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                        <div *ngIf="dataItem.enableEdit" class="form-group resetMarg">
+                                            <div class="mask-text">
+                                                <input type="text" (change)="onChangeTextbox(dataItem,'talentSSN')" inputfocus attr.name="talentSSN{{dataItem.myIndex}}" [disabled]="searchModel.mode == 'Edit'" #talentSSN="ngModel" [(ngModel)]="dataItem.talentSSN" maxlength="9" />
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                        <span *ngIf="!dataItem.enableEdit">{{dataItem.talentSSN}}</span>
+                                    </ng-template>
+                                </kendo-grid-column>
+                                <kendo-grid-column [title]="'Talent Name'" [width]="200" [headerClass]="'text-center'">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                        <div *ngIf="dataItem.enableEdit" class="form-group resetMarg data-clear-button">
+                                            <div class="mask-text">
+                                                <input type="text" attr.id="talentName" attr.name="talentName{{dataItem.myIndex}}" inputfocus [(ngModel)]="dataItem.talentName" readonly />
+                                                <label class="control-label" for="talentName"></label>
+                                                <span class="cust-side-btn" [class.disable-flyoff]="(dataItem.setupCompleteDate != null || searchModel.mode == 'Edit')" (click)="openFlyoffSearch(dataItem)" title="Flyoff Search">
+                                                    <span class="k-icon k-i-find-and-replace"></span>
+                                                </span>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                        <span *ngIf="!dataItem.enableEdit">{{dataItem.talentName}}</span>
+                                    </ng-template>
+                                </kendo-grid-column>
+                                <kendo-grid-column [title]="'Payee'" [width]="300" [headerClass]="'text-center'">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                        <div *ngIf="dataItem.enableEdit" class="form-group resetMarg">
+                                            <div class="mask-text">
+                                                <autocompletelist attr.name="payee{{dataItem.myIndex}}" [Disabled]="(dataItem.setupCompleteDate != null ) || (dataItem.selectedPayeeData =='No Payee Setup')" [(AutodataSource)]="dataItem.payeeList" (onValueChange)="onChangeAutocomplete($event,dataItem,'payee')" [(selectedValue)]="dataItem.selectedPayeeData" [istoggle]="'true'" class="cust-widget" [isDirectiveDisable]="false"></autocompletelist>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                        <span *ngIf="!dataItem.enableEdit">{{dataItem.selectedPayeeData}}</span>
+                                    </ng-template>
+                                </kendo-grid-column>
+                                <kendo-grid-column [title]="'Override Contract Date'" [width]="130" [headerClass]="'text-center'">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                        <div *ngIf="dataItem.enableEdit" class="form-group resetMarg">
+                                            <div class="mask-text">
+                                                <datepicker attr.name="overRideContractDate{{dataItem.myIndex}}" id="overRideContractDate" [isDisabled]="(dataItem.setupCompleteDate != null )" [(datepickerValue)]="dataItem.selectedContractDate" (onClear)="onClearOverRideContractDate(dataItem)" (onChange)="onChangeOverrideContractDate($event,dataItem)" [(ngModel)]="dataItem.contractDate" ngDefaultControl class="cust-widget" [isDirectiveDisable]="false" (onBlur)="onBlurOverRideContractDate(dataItem)" (onFocus)="onFocusOverRideContractDate(dataItem)"></datepicker>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                        <span *ngIf="!dataItem.enableEdit">{{dataItem.contractDate | date:"MM/dd/yyyy"}}</span>
+                                    </ng-template>
+                                </kendo-grid-column>
+                                <kendo-grid-column [title]="'Override Contract Version'" [width]="280" [headerClass]="'text-center'">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                        <div *ngIf="dataItem.enableEdit" class="form-group resetMarg">
+                                            <div class="mask-text">
+                                                <autocompletelist attr.name="overrideContractVersion{{dataItem.myIndex}}" [Disabled]="(dataItem.setupCompleteDate != null )|| (dataItem.selectedOverrideContractVersionData =='No Override (0 Options(s))')" [(AutodataSource)]="dataItem.overrideContractVersionList" (onValueChange)="onChangeAutocomplete($event,dataItem,'overrideContractVersion')" [(selectedValue)]="dataItem.selectedOverrideContractVersionData" [istoggle]="'true'" class="cust-widget" [isDirectiveDisable]="false"></autocompletelist>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                        <span *ngIf="!dataItem.enableEdit">{{dataItem.selectedOverrideContractVersionData}}</span>
+                                    </ng-template>
+                                </kendo-grid-column>
+                                <kendo-grid-column [title]="'Job Category'" [width]="250" [headerClass]="'text-center'">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                        <div *ngIf="dataItem.enableEdit" class="form-group resetMarg">
+                                            <div class="mask-text">
+                                                <autocompletelist attr.name="jobCategory{{dataItem.myIndex}}" [Disabled]="(dataItem.setupCompleteDate != null ) || (dataItem.selectedJobCategoryData =='Job Category Not Found') || (dataItem.fieldDisplay && ((dataItem.fieldDisplay.jobCategoryCode != 'N' && dataItem.fieldDisplay.jobCategoryCode == 'S') || dataItem.fieldDisplay.jobCategoryCode == 'N'))" [(AutodataSource)]="dataItem.jobCategoryList" (onValueChange)="onChangeAutocomplete($event,dataItem,'jobCategory')" [(selectedValue)]="dataItem.selectedJobCategoryData" [istoggle]="'true'" class="cust-widget" [isDirectiveDisable]="false"></autocompletelist>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                        <span *ngIf="!dataItem.enableEdit">{{dataItem.selectedJobCategoryData}}</span>
+                                    </ng-template>
+                                </kendo-grid-column>
+                                <kendo-grid-column [title]="'Days Worked'" [width]="80" [headerClass]="'text-center'">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                        <div *ngIf="dataItem.enableEdit" class="form-group cust-widget resetMarg">
+                                            <div class="mask-text">
+                                                <kendo-numerictextbox #daysWorked attr.name="daysWorked{{dataItem.myIndex}}" [disabled]="(dataItem.setupCompleteDate != null ) || (dataItem.fieldDisplay && ((dataItem.fieldDisplay.daysWorked != 'N' && dataItem.fieldDisplay.daysWorked == 'S') || dataItem.fieldDisplay.daysWorked == 'N'))" [format]="'#'" [decimals]="0" [value]="dataItem.daysWorked" [step]="1" [(ngModel)]="dataItem.daysWorked" #Description="ngModel" [isDirectiveDisable]="false"> </kendo-numerictextbox>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                        <span class="text-right center-block" *ngIf="!dataItem.enableEdit">{{dataItem.daysWorked}}</span>
+                                    </ng-template>
+                                </kendo-grid-column>
+                                <kendo-grid-column [title]="'Initial Comp'" [width]="145" [headerClass]="'text-center'">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                        <div *ngIf="dataItem.enableEdit" class="form-group cust-widget resetMarg">
+                                            <div class="mask-text">
+                                                <kendo-numerictextbox #initialComp attr.name="initialComp{{dataItem.myIndex}}" [disabled]="(dataItem.setupCompleteDate != null ) || (dataItem.fieldDisplay && ((dataItem.fieldDisplay.initCompAmount != 'N' && dataItem.fieldDisplay.initCompAmount == 'S') || dataItem.fieldDisplay.initCompAmount == 'N'))" [step]="1" [format]="'n2'" [value]="dataItem.initCompAmount" [(ngModel)]="dataItem.initCompAmount" #Description="ngModel" [isDirectiveDisable]="false"> </kendo-numerictextbox>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                        <span class="text-right center-block" *ngIf="!dataItem.enableEdit">{{dataItem.initCompAmount| number:'0.2'}}</span>
+                                    </ng-template>
+                                </kendo-grid-column>
+                                <kendo-grid-column [title]="'Prime Time'" [width]="145" [headerClass]="'text-center'">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                        <div *ngIf="dataItem.enableEdit" class="form-group cust-widget resetMarg">
+                                            <div class="mask-text">
+                                                <kendo-numerictextbox #primeTime attr.name="primeTime{{dataItem.myIndex}}" [disabled]="(dataItem.setupCompleteDate != null ) ||(dataItem.fieldDisplay && ((dataItem.fieldDisplay.ptBaseAmount != 'N' && dataItem.fieldDisplay.ptBaseAmount == 'S') || dataItem.fieldDisplay.ptBaseAmount == 'N'))" [step]="1" [format]="'n2'" [value]="dataItem.ptBaseAmount" [(ngModel)]="dataItem.ptBaseAmount" #Description="ngModel" [isDirectiveDisable]="false"> </kendo-numerictextbox>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                        <span class="text-right center-block" *ngIf="!dataItem.enableEdit">{{dataItem.ptBaseAmount| number:'0.2'}}</span>
+                                    </ng-template>
+                                </kendo-grid-column>
+                                <kendo-grid-column [title]="'HBSVOD Min'" [width]="145" [headerClass]="'text-center'">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                        <div *ngIf="dataItem.enableEdit" class="form-group cust-widget resetMarg">
+                                            <div class="mask-text">
+                                                <kendo-numerictextbox #hbsvodMin attr.name="hbsvodMin{{dataItem.myIndex}}" [disabled]="(dataItem.setupCompleteDate != null ) ||(dataItem.fieldDisplay && ((dataItem.fieldDisplay.hbsvodMinAmount != 'N' && dataItem.fieldDisplay.hbsvodMinAmount == 'S') || dataItem.fieldDisplay.hbsvodMinAmount == 'N'))" [step]="1" [format]="'n2'" [value]="dataItem.hbsvodMinAmount" [(ngModel)]="dataItem.hbsvodMinAmount" #Description="ngModel" [isDirectiveDisable]="false"> </kendo-numerictextbox>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                        <span class="text-right center-block" *ngIf="!dataItem.enableEdit">{{dataItem.hbsvodMinAmount| number:'0.2'}}</span>
+                                    </ng-template>
+                                </kendo-grid-column>
+                                <kendo-grid-column [title]="'Tax Location'" [width]="140" [headerClass]="'text-center'">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                        <div *ngIf="dataItem.enableEdit" class="form-group resetMarg">
+                                            <div class="mask-text">
+                                                <autocompletelist attr.name="taxLocation{{dataItem.myIndex}}" [Disabled]="(dataItem.setupCompleteDate != null ) || (dataItem.fieldDisplay && ((dataItem.fieldDisplay.payTaxCode != 'N' && dataItem.fieldDisplay.payTaxCode == 'S') || dataItem.fieldDisplay.payTaxCode == 'N'))" [(AutodataSource)]="dataItem.taxLocationList" (onValueChange)="onChangeAutocomplete($event,dataItem,'taxLocation')" [(selectedValue)]="dataItem.selectedTaxLocationData" [istoggle]="'true'" class="cust-widget" [isDirectiveDisable]="false"></autocompletelist>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                        <span *ngIf="!dataItem.enableEdit">{{dataItem.selectedTaxLocationData}}</span>
+                                    </ng-template>
+                                </kendo-grid-column>
+                                <kendo-grid-column [title]="'City Code'" [width]="75" [headerClass]="'text-center'">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                        <div *ngIf="dataItem.enableEdit" class="form-group resetMarg">
+                                            <div class="mask-text">
+                                                <input type="text" inputfocus attr.name="cityCode{{dataItem.myIndex}}" [disabled]="(dataItem.setupCompleteDate != null ) || (dataItem.fieldDisplay && ((dataItem.fieldDisplay.cityCode != 'N' && dataItem.fieldDisplay.cityCode == 'S') || dataItem.fieldDisplay.cityCode == 'N'))" #cityCode="ngModel" [(ngModel)]="dataItem.cityCode" maxlength="10" />
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                        <span *ngIf="!dataItem.enableEdit">{{dataItem.cityCode}}</span>
+                                    </ng-template>
+                                </kendo-grid-column>
+                                <kendo-grid-column [title]="'Pension'" [width]="55" [headerClass]="'text-center'" class="text-center">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                        <label *ngIf="dataItem.enableEdit" class="control control-checkbox">
+                                            <input type="checkbox" attr.name="pension{{dataItem.myIndex}}" [disabled]="(dataItem.setupCompleteDate != null ) ||(dataItem.fieldDisplay && ((dataItem.fieldDisplay.payPensionIndicator != 'N' && dataItem.fieldDisplay.payPensionIndicator == 'S') || dataItem.fieldDisplay.payPensionIndicator == 'N'))" [(ngModel)]="dataItem.payPensionCheckbox" [checked]="dataItem.payPensionCheckbox" />
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                        <span *ngIf="!dataItem.enableEdit">{{dataItem.payPensionCheckbox ? 'Y':'N'}}</span>
+                                    </ng-template>
+                                </kendo-grid-column>
+                                <kendo-grid-column [title]="'Supp. Ceiling'" [width]="145" [headerClass]="'text-center'">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                        <div *ngIf="dataItem.enableEdit" class="form-group cust-widget resetMarg">
+                                            <div class="mask-text">
+                                                <kendo-numerictextbox attr.name="suppCeiling{{dataItem.myIndex}}" [disabled]="(dataItem.setupCompleteDate != null ) ||(dataItem.fieldDisplay && ((dataItem.fieldDisplay.suppPenCeilingAmount != 'N' && dataItem.fieldDisplay.suppPenCeilingAmount != 'S') || dataItem.fieldDisplay.suppPenCeilingAmount == 'N'))" [step]="1" [format]="'n2'" [value]="dataItem.suppPenCeilingAmount" [(ngModel)]="dataItem.suppPenCeilingAmount" #Description="ngModel" [isDirectiveDisable]="false"> </kendo-numerictextbox>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                        <span class="text-right center-block" *ngIf="!dataItem.enableEdit">{{dataItem.suppPenCeilingAmount| number:'0.2'}}</span>
+                                    </ng-template>
+                                </kendo-grid-column>
+                                <kendo-grid-column [title]="'Other Ceiling'" [width]="145" [headerClass]="'text-center'">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                        <div *ngIf="dataItem.enableEdit" class="form-group cust-widget resetMarg">
+                                            <div class="mask-text">
+                                                <kendo-numerictextbox attr.name="otherCeiling{{dataItem.myIndex}}" [disabled]="(dataItem.setupCompleteDate != null ) || (dataItem.fieldDisplay && ((dataItem.fieldDisplay.otherPenCeilingAmount != 'N' && dataItem.fieldDisplay.otherPenCeilingAmount != 'S') || dataItem.fieldDisplay.otherPenCeilingAmount == 'N'))" [step]="1" [format]="'n2'" [value]="dataItem.otherPenCeilingAmount" [(ngModel)]="dataItem.otherPenCeilingAmount" #Description="ngModel" [isDirectiveDisable]="false"> </kendo-numerictextbox>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                        <span class="text-right center-block" *ngIf="!dataItem.enableEdit">{{dataItem.otherPenCeilingAmount| number:'0.2'}}</span>
+                                    </ng-template>
+                                </kendo-grid-column>
+                                <kendo-grid-column [title]="'Participant'" [width]="65" [headerClass]="'text-center'" class="text-center">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                        <label *ngIf="dataItem.enableEdit" class="control control-checkbox">
+                                            <input type="checkbox" attr.name="participant{{dataItem.myIndex}}" [disabled]="(dataItem.setupCompleteDate != null ) || (dataItem.fieldDisplay && ((dataItem.fieldDisplay.participantIndicator != 'N' && dataItem.fieldDisplay.participantIndicator == 'S') || dataItem.fieldDisplay.participantIndicator == 'N'))" [(ngModel)]="dataItem.participantCheckbox" [checked]="dataItem.participantCheckbox" />
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                        <span *ngIf="!dataItem.enableEdit">{{dataItem.participantCheckbox ? 'Y':'N'}}</span>
+                                    </ng-template>
+                                </kendo-grid-column>
+                                <kendo-grid-column [title]="'Team'" [width]="60" [headerClass]="'text-center'">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                        <div *ngIf="dataItem.enableEdit" class="form-group resetMarg">
+                                            <div class="mask-text">
+                                                <autocompletelist attr.name="team{{dataItem.myIndex}}" [Disabled]="(dataItem.setupCompleteDate != null ) || (dataItem.guildStakeholderRoleId != 1028) || (dataItem.guildStakeholderRoleId == 1028 && (dataItem.fieldDisplay && dataItem.fieldDisplay.wgaTeamFlag == 'N'))" [(AutodataSource)]="dataItem.teamList" (onValueChange)="onChangeAutocomplete($event,dataItem,'team')" [(selectedValue)]="dataItem.selectedTeamData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                        <span *ngIf="!dataItem.enableEdit">{{dataItem.selectedTeamData}}</span>
+                                    </ng-template>
+                                </kendo-grid-column>
+                                <kendo-grid-column [title]="'Recoup Amount'" [width]="145" [headerClass]="'text-center'">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                        <div *ngIf="dataItem.enableEdit" class="form-group cust-widget resetMarg">
+                                            <div class="mask-text">
+                                                <kendo-numerictextbox attr.name="recoupAmount{{dataItem.myIndex}}" [disabled]="(dataItem.setupCompleteDate != null ) || (dataItem.fieldDisplay && ((dataItem.fieldDisplay.recoupAmount != 'N' && dataItem.fieldDisplay.recoupAmount == 'S') || dataItem.fieldDisplay.recoupAmount == 'N'))" [step]="1" [format]="'n2'" [value]="dataItem.recoupAmount" [(ngModel)]="dataItem.recoupAmount" #Description="ngModel" [isDirectiveDisable]="false"> </kendo-numerictextbox>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                        <span class="text-right center-block" *ngIf="!dataItem.enableEdit">{{dataItem.recoupAmount| number:'0.2'}}</span>
+                                    </ng-template>
+                                </kendo-grid-column>
+                                <kendo-grid-column [field]="'applicationMinAmount'" [format]="'{0:n2}'" [class]="'text-right'" [title]="'App. Minimum'" [width]="100" [headerClass]="'text-center'"></kendo-grid-column>
+                                <kendo-grid-column [field]="'streamingMin'" [format]="'{0:n2}'" [class]="'text-right'" [title]="'FODD Minimum'" [width]="100" [headerClass]="'text-center'"></kendo-grid-column>
+                                <kendo-grid-column [field]="'ffreMinAmount'" [format]="'{0:n2}'" [class]="'text-right'" [title]="'FFRE Minimum'" [width]="100" [headerClass]="'text-center'"></kendo-grid-column>
+                                <kendo-grid-column [field]="'proRataPercentage'" [format]="'{0:n2}'" [class]="'text-right'" [title]="'Pro Rata'" [width]="60" [headerClass]="'text-center'"></kendo-grid-column>
+                                <kendo-grid-column [field]="'units'" [format]="'{0:n2}'" [class]="'text-right'" [title]="'1-2-3 Units'" [width]="70" [headerClass]="'text-center'"></kendo-grid-column>
+                                <kendo-grid-column [field]="'pickupTimeSalaryUnits'" [format]="'{0:n2}'" [class]="'text-right'" [title]="'TH/Time/Salary Units'" [width]="125" [headerClass]="'text-center'"></kendo-grid-column>
+                                <kendo-grid-column [field]="'timeUnits'" [format]="'{0:n2}'" [class]="'text-right'" [title]="'Time Units'" [width]="70" [headerClass]="'text-center'"></kendo-grid-column>
+                                <kendo-grid-column [field]="'salaryUnits'" [format]="'{0:n2}'" [class]="'text-right'" [title]="'Salary Units'" [width]="80" [headerClass]="'text-center'"></kendo-grid-column>
+                                <kendo-grid-column [field]="'baseAmount'" [format]="'{0:n2}'" [class]="'text-right'" [title]="'Base Amount'" [width]="100" [headerClass]="'text-center'"> </kendo-grid-column>
+                                <kendo-grid-column [field]="'recoupedAmount'" [format]="'{0:n2}'" [class]="'text-right'" [title]="'Amount Recouped'" [width]="120" [headerClass]="'text-center'"></kendo-grid-column>
+                            </kendo-grid>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+
+<kendo-dialog title="Stakeholder Search" *ngIf="flyoffMode == 'Stakeholder Search'" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <stakeholdersearch (ondblClickStakeholderRow)="ondblClickflyoff($event)" (onselStakeholderRow)="onClickflyoff($event)" [ScreenId]="'2'" [RoleCode]="'RESIDUAL TALENT'" [Caller]="'R'"></stakeholdersearch>
+    <div class="cust-kendo-dialog-buttons text-right">
+        <button class="k-button k-primary" (click)="onFlyOffOk()">OK</button>
+        <button class="k-button" (click)="closeSearch()">Cancel</button>
+    </div>
+</kendo-dialog>
+<kendo-excelexport [data]="excelData" fileName="TalentList.xlsx" #excelexport>
+    <kendo-excelexport-column *ngFor="let column of ExcelExportModel" [field]="column.field" [title]="column.field" [cellOptions]="column.options">
+    </kendo-excelexport-column>
+</kendo-excelexport>
+<loader *ngIf="isLoading"></loader>

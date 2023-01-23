@@ -1,0 +1,117 @@
+﻿<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>{{globalSettings.dataStagingUserSelection.sourceCode}}</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" (onClickDelete)="onClickDelete()"
+                                 [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="inline-control form-group">
+                            <div class="inline-group">
+                                <button (click)="onBack()" kendoButton [primary]="true">Back</button>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <gridview *ngIf="gridData" [data]="gridData" [excelExportData]="GridResult" [config]="config" [columns]="GridModel" [state]="state"
+                                      (resetFilter)="resetFilter()" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (dataStateChange)="dataStateChange($event)" tooltipRequired="'true'"  [(highlightedRow)]="highlightedRows"></gridview>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Source Notify Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">{{mode}}</span>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">User Id:</strong>
+                                <p class="vp-value">{{entity.systemUserID}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">User Name / E-Mail:</strong>
+                                <p class="vp-value">{{localVariables.selectedFullName }} </p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Notification Reason:</strong>
+                                <p class="vp-value">{{localVariables.selectednotificationReasonTypeData}}</p>
+                            </div>
+                        </div>
+                        <div class="kendo-panel-footer">
+                            <auditdetail [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate | date" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate | date"></auditdetail>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text data-clear-button">
+                                        <input type="text" name="BackupUser" #BackupUser="ngModel" inputfocus [(ngModel)]="entity.systemUserID" readonly />
+                                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event)">
+                                        </span>
+                                        <span class="cust-side-btn" (click)="openBackupUserFlyoffSearch()" title="Flyoff Search">
+                                            <span class="k-icon k-i-find-and-replace"></span>
+                                        </span>
+                                        <label class="control-label" for="User Id"> User Id <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="SourceDescription" type="text" #Route="ngModel" [(ngModel)]="localVariables.selectedFullName" inputfocus required readonly />
+                                        <label class="control-label" for="SourceDescription">User Name / E-Mail</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="notificationReasonTypeData" (onValueChange)="onNotificationReasonTypeChange($event)" [(selectedValue)]="localVariables.selectednotificationReasonTypeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label">Notification Reason <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="kendo-panel-footer">
+                            <auditdetail *ngIf="entity.Flag!=ActionFlags.Add" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate | date" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate | date"></auditdetail>
+                            <savecancelbuttonpanel [disableSaveButton]="checkFormValid()" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<kendo-dialog title="Search User Id" *ngIf="isOpenedSearch" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <supervisorsearch (ondblClickSupervisorRow)="ondblClickflyoffSearchUser($event)" (onSelSupervisorItemRow)="onSelectClickflyoffSearchUser($event)"></supervisorsearch>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="flyoffSearchUserOk()">OK</button>
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>
+

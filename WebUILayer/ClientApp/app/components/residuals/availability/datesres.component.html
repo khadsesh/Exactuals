@@ -1,0 +1,236 @@
+﻿<div #naturalSource>
+    <product-search (ondblClick)="onProductFlyoffSelect($event)" [isOpenedSearch]="isOpenedSearch" [isSearchRequired]="true" [clearSelectedProduct]="isOpenedSearch">
+        <ng-container cp-extra-control-1>
+            <div class="inline-group" *ngIf="searchModel?.type!='TITLE'">
+                <div class="form-group">
+                    <strong class="vp-title">Product Title:  </strong>
+                    <p class="vp-value">{{searchModel?.productTitle}}</p>
+                </div>
+            </div>
+            <div class="inline-group" *ngIf="searchModel?.type=='TITLE'">
+                <div class="form-group">
+                    <strong class="vp-title">Series Title:  </strong>
+                    <p class="vp-value">{{searchModel?.seriesTitle}}</p>
+                </div>
+            </div>
+            <div class="inline-group">
+                <div class="form-group">
+                    <strong class="vp-title">Made For:</strong>
+                    <p class="vp-value">{{searchModel?.madeForDescription}}</p>
+                </div>
+            </div>
+            <div class="inline-group" *ngIf="searchModel?.lowestLevelIndicator =='Y'">
+                <div class="form-group">
+                    <strong class="vp-title">Principal Photo Date:</strong>
+                    <p class="vp-value">{{searchModel?.principalPhotography}}</p>
+                </div>
+            </div>        
+            <div class="row fls-fieldset full-width">
+                <span class="ff-legend"> Filter By</span>
+                <div class="col-xs-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="autoDataSource.filterR2MGroupList" [(selectedValue)]="searchModel.selectedFilterR2MGroup" (onValueChange)="onChangeAutoComplete($event,null,'filterR2MGroup')" [istoggle]="'true'" class="cust-widget" [Disabled]="searchModel?.mode == 'Add'"></autocompletelist>
+                            <label class="control-label"> R2M Group</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="autoDataSource.filterR2MList" [(selectedValue)]="searchModel.selectedFilterR2M" (onValueChange)="onChangeAutoComplete($event,null,'filterR2M')" [istoggle]="'true'" class="cust-widget" [Disabled]="searchModel?.mode == 'Add'"></autocompletelist>
+                            <label class="control-label">R2M </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="autoDataSource.filterPlatformList" [(selectedValue)]="searchModel.selectedFilterPlatform" (onValueChange)="onChangeAutoComplete($event,null,'filterPlatform')" [istoggle]="'true'" class="cust-widget" [Disabled]="searchModel?.mode == 'Add'"></autocompletelist>
+                            <label class="control-label">Platform </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker name="filterFromDate" id="fromDatePicker" [(datepickerValue)]="searchModel.selectedFilterFromDate" (onClear)="onClearDate(null,'filterFromDate')" (onChange)="onChangeDate($event,null,'filterFromDate')" [(ngModel)]="searchModel.filterFromDate" ngDefaultControl class=" cust-widget" [isDisabled]="searchModel?.mode == 'Add'"></datepicker>
+                            <label class="control-label">Availability Date </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-2">
+                    <div class="inline-group">
+                        <div class="form-group pull-left">
+                            <button [disabled]="!searchModel.productId" (click)="onClickRetrieve()" [primary]="true" kendoButton class="k-button ns-btn align-mc">Retrieve </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row fls-fieldset full-width">
+                <span class="ff-legend">Assign</span>
+                <div class="col-xs-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist attr.name="assignR2MGroupList" [(AutodataSource)]="autoDataSource.assignR2MGroupList" [(selectedValue)]="searchModel.selectedAssignR2MGroup" (onValueChange)="onChangeAutoComplete($event,null,'assignR2MGroup')" [istoggle]="'true'" class="cust-widget" [Disabled]="searchModel?.mode == 'View/ Edit/ Delete'"></autocompletelist>
+                            <label class="control-label"> R2M Group</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="autoDataSource.assignR2MList" [(selectedValue)]="searchModel.selectedAssignR2M" (onValueChange)="onChangeAutoComplete($event,null,'assignR2MList')" [istoggle]="'true'" class="cust-widget" [Disabled]="searchModel?.mode == 'View/ Edit/ Delete'"></autocompletelist>
+                            <label class="control-label">R2M </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="autoDataSource.assignPlatformList" [(selectedValue)]="searchModel.selectedAssignPlatform" (onValueChange)="onChangeAutoComplete($event,null,'assignPlatform')" [istoggle]="'true'" class="cust-widget" [Disabled]="searchModel?.mode == 'View/ Edit/ Delete'"></autocompletelist>
+                            <label class="control-label">Platform </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker name="assignFromDate" id="fromDatePicker" [(datepickerValue)]="searchModel.assignFromDate" (onClear)="onClearDate(null,'assignFromDate')" (onChange)="onChangeDate($event,null,'assignFromDate')" [(ngModel)]="searchModel.assignFromDateFormatted" ngDefaultControl class=" cust-widget"></datepicker>
+                            <label class="control-label">Availability From </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker name="assignToDate" id="toDatePicker" [(datepickerValue)]="searchModel.assignToDate" (onClear)="onClearDate(null,'assignToDate')" (onChange)="onChangeDate($event,null,'assignToDate')" [(ngModel)]="searchModel.assignToDateFormatted" ngDefaultControl class=" cust-widget"></datepicker>
+                            <label class="control-label">Availability To </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-2">
+                    <div class="inline-group">
+                        <div class="form-group pull-left">
+                            <button [disabled]="!searchModel.productId" (click)="onClickApply()" [primary]="true" kendoButton class="k-button ns-btn align-mc">Apply </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </ng-container>
+    </product-search>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight" *ngIf="searchModel?.productId">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <span class="mode-label">
+                        <b> Availability Window - </b> <small> Mode : </small>  <span class="label label-info">{{searchModel.mode}}</span>
+                    </span>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" (onClickDelete)="onClickDelete()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="inline-control">
+                            <div class="inline-group">
+                                <div class="form-group">
+                                    <button [disabled]="actualButtonPanelMatrix?.AllowEdit!= true || !(GridResult?.length)" (click)="onClickSave()" [primary]="true" kendoButton class="k-button">Save </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="clearfix"></div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <kendo-grid [data]="gridData"
+                                        [reorderable]="true"
+                                        [selectable]="config.selectable"
+                                        [height]="config.height"
+                                        [kendoGridSelectBy]="selectItem"
+                                        class="grid-editable disable-grid-selection"
+                                        [selectedKeys]="mySelection"
+                                        [scrollable]="'virtual'" [rowHeight]="30" [skip]="skip"
+                                        (pageChange)="pageChange($event)" [pageSize]="pageSize">
+                                <ng-template kendoGridToolbarTemplate>
+                                    <div [class.toolbarDisable]="(gridData && gridData.total==0) || !gridData" class="tool-wrapper">
+                                        <span (click)="onClickExcelExport()" data-tooltip-right="Export To Excel">
+                                            <span class="prs-excel k-button k-grid-excel"></span>
+                                        </span>
+                                        <span class="grid-total-record">(Total Records: {{gridData ? gridData.total : 0}})</span>
+                                    </div>
+                                </ng-template>
+                                <kendo-grid-column title="Error" width="40" class="td-visible text-center" [headerClass]="'text-center'">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                        <ng-container *ngIf="dataItem.error">
+                                            <div class="grid-editable-popover">
+                                                <span class="k-icon k-i-warning text-danger" (mouseenter)="showError($event)" (mouseleave)="showError($event)"></span>
+                                                <div class="popover" role="tooltip">
+                                                    <div class="arrow" style="top: 50%;"></div>
+                                                    <div class="popover-content">
+                                                        <ul class="text-danger">
+                                                            <li *ngFor="let error of dataItem.errorList">{{error}}</li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </ng-container>
+                                    </ng-template>
+                                </kendo-grid-column>
+                                <kendo-grid-checkbox-column title="Sel" [width]="50" [headerClass]="'text-center'" class="text-center"></kendo-grid-checkbox-column>
+                                <kendo-grid-column [field]="'familyTitle'" [class]="'text-left'" [title]="'Family Title'" [width]="150" [headerClass]="'text-center'"></kendo-grid-column>
+                                <kendo-grid-column [field]="'productTitle'" [class]="'text-left'" [title]="'Product Title'" [width]="230" [headerClass]="'text-center'"></kendo-grid-column>
+                                <kendo-grid-column [field]="'issueTitle'" [class]="'text-left'" [title]="'Issue Title'" [width]="150" [headerClass]="'text-center'"></kendo-grid-column>
+                                <kendo-grid-column [field]="'mpmNumber'" [class]="'text-left'" [title]="'MPM Number'" [width]="100" [headerClass]="'text-center'"></kendo-grid-column>
+                                <kendo-grid-column [title]="'Platform'" [width]="130" [headerClass]="'text-center'">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                        <autocompletelist attr.name="platform{{dataItem.myIndex}}" [(AutodataSource)]="autoDataSource.assignPlatformList" (onValueChange)="onChangeAutoComplete($event,dataItem,'platform')" [(selectedValue)]="dataItem.selectedPlatform" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <i class="bar"></i>
+                                    </ng-template>
+                                </kendo-grid-column>
+                                <kendo-grid-column [title]="'Availability From'" [width]="110" [headerClass]="'text-center'">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                        <datepicker attr.name="fromDate{{dataItem.myIndex}}" id="fromDate{{dataItem.myIndex}}" [(datepickerValue)]="dataItem.fromDate" (onClear)="onClearDate(dataItem,'fromDate')" (onChange)="onChangeDate($event,dataItem,'fromDate')" [(ngModel)]="dataItem.fromDateFormatted" ngDefaultControl class="cust-widget"></datepicker>
+                                        <i class="bar"></i>
+                                    </ng-template>
+                                </kendo-grid-column>
+                                <kendo-grid-column [title]="'Availability To'" [width]="110" [headerClass]="'text-center'">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                        <datepicker attr.name="toDate{{dataItem.myIndex}}" id="toDate{{dataItem.myIndex}}" [(datepickerValue)]="dataItem.toDate" (onClear)="onClearDate(dataItem,'toDate')" (onChange)="onChangeDate($event,dataItem,'toDate')" [(ngModel)]="dataItem.toDateFormatted" ngDefaultControl class="cust-widget"></datepicker>
+                                        <i class="bar"></i>
+                                    </ng-template>
+                                </kendo-grid-column>
+                                <kendo-grid-column [title]="'R2M Group'" [width]="190" [headerClass]="'text-center'">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                        <autocompletelist attr.name="r2mGroup{{dataItem.myIndex}}" [(AutodataSource)]="dataItem.assignR2MGroupList" (onValueChange)="onChangeAutoComplete($event,dataItem,'r2mGroupList')" [(selectedValue)]="dataItem.selectedR2MGroup" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <i class="bar"></i>
+                                    </ng-template>
+                                </kendo-grid-column>
+                                <kendo-grid-column [title]="'R2M Code'" [width]="120" [headerClass]="'text-center'">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                        <autocompletelist attr.name="r2mList{{dataItem.myIndex}}" [(AutodataSource)]="dataItem.r2MList" (onValueChange)="onChangeAutoComplete($event,dataItem,'r2mList')" [(selectedValue)]="dataItem.selectedR2M" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <i class="bar"></i>
+                                    </ng-template>
+                                </kendo-grid-column>
+                            </kendo-grid>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<kendo-excelexport [data]="excelData" fileName="AvailabilityDatesList.xlsx" #excelexport>
+    <kendo-excelexport-column *ngFor="let column of ExcelExportModel" [field]="column.field" [title]="column.title" [width]="230">
+    </kendo-excelexport-column>
+</kendo-excelexport>
+<loader *ngIf="isLoading"></loader>

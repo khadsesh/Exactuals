@@ -1,0 +1,45 @@
+﻿<div class="row">
+    <div class="natural-source" #naturalSource>
+        <div class="text-center center-block ns-all-controls lg-ns-ctrl two-lvl-ctrl">
+            <div class="row">
+            </div>
+        </div>
+    </div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight" *ngIf="gridData">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b><strong class="prs-prim-text">{{globalSettings.dataStagingUserSelection.parentChildSharedVariables.headerSourceCode+', '+globalSettings.dataStagingUserSelection.parentChildSharedVariables.headerFrequencyDesc+', '+ globalSettings.dataStagingUserSelection.parentChildSharedVariables.headerSourceTypeDescription +', '+ globalSettings.dataStagingUserSelection.parentChildSharedVariables.headerSelectedScheduledDateData}}</strong> </b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" (onClickDelete)="onClickDelete()"
+                                 [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)"></gridview>
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="inline-control text-right form-group-reverse">
+                            <div class="inline-group ">
+                                <button (click)="onClickBack()" kendoButton [primary]="true">Back</button>
+                            </div>
+                            <div class="inline-group" *ngIf="gridData">
+                                <button class="k-button k-primary " (click)="onClickFirst()" [disabled]="!gridData?.total>0"><i class="k-icon k-i-arrow-end-left"> </i></button>
+                            </div>
+                            <div class="inline-group" *ngIf="gridData">
+                                <button class="k-button k-primary " (click)="onClickPrevious()" [disabled]="!gridData?.total>0"><i class="k-icon k-i-arrow-60-left"> </i></button>
+                            </div>
+                            <div class="inline-group" *ngIf="gridData">
+                                <button class="k-button k-primary " (click)="onClickNext()" [disabled]="!gridData?.total>0"><i class="k-icon k-i-arrow-60-right"> </i></button>
+                            </div>
+                            <div class="inline-group" *ngIf="gridData">
+                                <button class="k-button k-primary " (click)="onClickLast()" [disabled]="!gridData?.total>0"><i class="k-icon k-i-arrow-end-right"> </i></button>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

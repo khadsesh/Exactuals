@@ -1,0 +1,54 @@
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Application Result</b>
+                    <buttonpanel></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult ">
+                    <div class="row">
+                        <div class="col-sm-12 view-panel">
+                            <div class="fix-panel">
+                                <div *ngIf="gridData">
+                                    <gridview [data]="gridData" [config]="config" [columns]="columns" [excelExportData]="GridResult" [state]="state"
+                                              (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" (onSelectrow)="onSelectrow($event)"
+                                              (ondblClickrow)="ondblClickrow($event)"></gridview>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Application Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return" (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class="pull-right mode-label"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" *ngIf="!togglePanel.showPanelUpdate && togglePanel.showPanelDetail">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Application Description:</strong>
+                                <p class="vp-value">{{entity.applicationDesc}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Presentation Order:</strong>
+                                <p class="vp-value">{{entity.presentationOrder}}</p>
+                            </div>
+                        </div>
+                        <auditdetail [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+
+<loader *ngIf="isLoading"></loader>
+

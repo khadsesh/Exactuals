@@ -1,0 +1,40 @@
+﻿<div class="cust-kendo-content view-panel minHeight">
+    <section class="top-result-ctrl" #topResultDlgCtrl></section>
+    <div class="clearfix"></div>
+    <ng-container *ngIf="!gridData">
+        <div class="row">
+            <div class="col-xs-12">
+                <h5 class="h5" *ngIf="gridDataCustomG"><span> Guild </span></h5>
+                <gridviewcomplex *ngIf="gridDataCustomG" [data]="gridDataCustomG" [config]="customGridConfigG" [columns]="GridModelG"
+                                 [state]="stateG" [selectAll]="'true'" [(mySelection)]="mySelectionG" (onMultiSelect)="onMultiselectG($event)"
+                                 (resetFilter)="resetFilter()" [name]="'CopySetupG'" tooltipRequired="'true'"></gridviewcomplex>
+            </div>
+        </div>
+        <div class="row" [style.margin-top.px]="10">
+            <div class="col-xs-12">
+                <h5 class="h5" *ngIf="gridDataCustomE"><span> Products </span></h5>
+                <gridviewcomplex *ngIf="gridDataCustomE" [data]="gridDataCustomE" [config]="customGridConfigE" [columns]="GridModelE"
+                                 [state]="stateE" [selectAll]="'true'" [(mySelection)]="mySelectionE" (onMultiSelect)="onMultiselectE($event)"
+                                 (resetFilter)="resetFilter()" [name]="'CopySetupE'" tooltipRequired="'true'"></gridviewcomplex>
+            </div>
+        </div>
+    </ng-container>
+    <ng-container *ngIf="gridData">
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="form-group">
+                    <gridview [data]="gridData" [config]="config" [columns]="GridModel" [state]="state"
+                              (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" tooltipRequired="'true'"></gridview>
+                </div>
+            </div>
+        </div>
+    </ng-container>
+</div>
+<div class="cust-kendo-dialog-buttons">
+    <div class="inline-control text-right">
+        <div class="inline-group" *ngIf="gridDataCustomE || gridDataCustomG"><button class="k-button k-primary" (click)="onClickSave()"> Save </button></div>
+        <div class="inline-group" *ngIf="!gridData"><button class="k-button" (click)="closeChild()">Close</button></div>
+        <div class="inline-group" *ngIf="gridData"><button class="k-button" (click)="onClickBack()">Back</button></div>
+    </div>
+</div>
+<loader *ngIf="isLoading"></loader>

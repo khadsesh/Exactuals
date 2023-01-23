@@ -1,0 +1,491 @@
+﻿<div class="cust-kendo-content minHeight view-panel">
+    <section class="top-result-ctrl" #topResultCtrl> </section>
+    <h5 class="h5"> <span> Interest As/Of Date </span></h5>
+    <div class="row">
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="mask-text cust-text-focus">
+                    <datepicker id="interestDate" [(datepickerValue)]="entity.stmtConversionInterestEntity.selectedInterestDate" (onChange)="onInterestDateChange($event)" (onClear)="onInterestDateClear($event)" [(ngModel)]="entity.stmtConversionInterestEntity.interestAsOfDateFormatted" [isDisabled]="disableFields" ngDefaultControl name="interestDate" class=" cust-widget" required></datepicker>
+                    <label class="control-label"> Interest As/Of Date<span class="k-required"> * </span> </label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <h5 class="h5"> <span>Total Cost Of Production</span></h5>
+    <div class="visible-md-inline visible-lg-inline">
+        <div class="row">
+            <div class="col-xs-12 col-md-2">
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="row">
+                    <div class="col-xs-12 col-md-10">
+                        <div class="row">
+                            <div class="col-xs-4">
+                            </div>
+                            <div class="col-xs-8 col-md-12">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-md-2">
+                        <div class="row">
+                            <div class="col-xs-4">
+                            </div>
+                            <div class="col-xs-8 col-md-12">
+                                <div class="form-group text-center">
+                                    <span data-tooltip-top="Subject to Interest">
+                                        <i class="k-icon k-i-information text-info"> </i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="row">
+                    <div class="col-xs-12 col-md-10">
+                        <div class="row">
+                            <div class="col-xs-4">
+                            </div>
+                            <div class="col-xs-8 col-md-12">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-md-2">
+                        <div class="row">
+                            <div class="col-xs-4">
+                            </div>
+                            <div class="col-xs-8 col-md-12">
+                                <div class="form-group">
+                                    <span data-tooltip-top="Subject to Interest">
+                                        <i class="k-icon k-i-information text-info"> </i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12 col-md-2">
+            <div class="form-group">
+                <label class="control pad0">Participations:</label>
+            </div>
+        </div>
+        <div class="col-xs-12 col-md-3">
+            <div class="row">
+                <div class="col-xs-12 col-md-10">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <div class="form-group">
+                                <div class="mask-text cust-text-focus cust-widget">
+                                    <kendo-numerictextbox [format]="'#'" [value]="entity.stmtConversionInterestEntity.participationsAmount" [min]="-999999999999" [max]="999999999999" [autoCorrect]="true" [(ngModel)]="entity.stmtConversionInterestEntity.participationsAmount" (valueChange)="onConversionAmountChange($event)" [disabled]="disableFields">
+                                    </kendo-numerictextbox>
+                                    <label class="control-label"> Conversion Amount </label>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-md-2">
+                    <div class="row">
+                        <div class="col-xs-4 visible-xs-inline visible-sm-inline">
+                            <div class="form-group">
+                                <label class="control pad0">
+                                    Subject to Interest
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-xs-8 col-md-12">
+                            <div class="form-group">
+                                <label class="control control-checkbox">
+                                    <input type="checkbox" name="participationAmount" [checked]="entity.stmtConversionInterestEntity.includeGrossPartIndicator" [(ngModel)]="entity.stmtConversionInterestEntity.includeGrossPartIndicator" [disabled]="true">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-md-3">
+            <div class="row">
+                <div class="col-xs-12 col-md-10">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <div class="form-group">
+                                <div class="mask-text cust-text-focus cust-widget">
+                                    <kendo-numerictextbox [format]="'#'" [value]="entity.stmtConversionInterestEntity.interestbfPartAdmFee" [min]="-999999999999" [max]="999999999999" [autoCorrect]="true" [(ngModel)]="entity.stmtConversionInterestEntity.interestbfPartAdmFee" (valueChange)="onAdministrativeFeeChange($event)" [disabled]="disableFields">
+                                    </kendo-numerictextbox>
+                                    <label class="control-label"> Administrative Fee </label>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-md-2">
+                    <div class="row">
+                        <div class="col-xs-4 visible-xs-inline visible-sm-inline">
+                            <div class="form-group">
+                                <label class="control pad0">
+                                    Subject to Interest
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-xs-8 col-md-10">
+                            <div class="form-group">
+                                <label class="control control-checkbox">
+                                    <input type="checkbox" name="participationFee" [checked]="entity.stmtConversionInterestEntity.includeGrossPartFeeIndicator" [(ngModel)]="entity.stmtConversionInterestEntity.includeGrossPartFeeIndicator" [disabled]="true">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row short-divider  visible-xs-inline visible-sm-inline">
+        <hr />
+    </div>
+    <div class="row">
+        <div class="col-xs-12 col-md-2">
+            <div class="form-group">
+                <label class="control pad0"> Direct Cost :</label>
+            </div>
+        </div>
+        <div class="col-xs-12 col-md-3">
+            <div class="row">
+                <div class="col-xs-12 col-md-10">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <div class="form-group">
+                                <div class="mask-text cust-text-focus cust-widget">
+                                    <kendo-numerictextbox [format]="'#'" [value]="entity.stmtConversionInterestEntity.directCostAmount" [min]="-999999999999" [max]="999999999999" [autoCorrect]="true" [(ngModel)]="entity.stmtConversionInterestEntity.directCostAmount" (valueChange)="onConversionAmountChange($event)" [disabled]="disableFields">
+                                    </kendo-numerictextbox>
+                                    <label class="control-label"> Conversion Amount </label>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-md-2">
+                    <div class="row">
+                        <div class="col-xs-4 visible-xs-inline visible-sm-inline">
+                            <div class="form-group">
+                                <label class="control pad0">
+                                    Subject to Interest
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-xs-8 col-md-12">
+                            <div class="form-group">
+                                <label class="control control-checkbox">
+                                    <input type="checkbox" name="dircostAmount" [checked]="entity.stmtConversionInterestEntity.includeDircostIndicator" [(ngModel)]="entity.stmtConversionInterestEntity.includeDircostIndicator" [disabled]="true" />
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-md-3">
+            <div class="row">
+                <div class="col-xs-12 col-md-10">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <div class="form-group">
+                                <div class="mask-text cust-text-focus cust-widget">
+                                    <kendo-numerictextbox [format]="'#'" [value]="entity.stmtConversionInterestEntity.interestBfDirectCostFeeAmount" [min]="-999999999999" [max]="999999999999" [autoCorrect]="true" [(ngModel)]="entity.stmtConversionInterestEntity.interestBfDirectCostFeeAmount" (valueChange)="onAdministrativeFeeChange($event)" [disabled]="disableFields">
+                                    </kendo-numerictextbox>
+                                    <label class="control-label"> Administrative Fee </label>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-md-2">
+                    <div class="row">
+                        <div class="col-xs-4 visible-xs-inline visible-sm-inline">
+                            <div class="form-group">
+                                <label class="control pad0">
+                                    Subject to Interest
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-xs-8 col-md-12">
+                            <div class="form-group">
+                                <label class="control control-checkbox">
+                                    <input type="checkbox" name="dircostFee" [checked]="entity.stmtConversionInterestEntity.includeDirectCostFeeIndicator" [(ngModel)]="entity.stmtConversionInterestEntity.includeDirectCostFeeIndicator" [disabled]="true" />
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row short-divider  visible-xs-inline visible-sm-inline">
+        <hr />
+    </div>
+    <div class="row">
+        <div class="col-xs-12 col-md-2">
+            <div class="form-group">
+                <label class="control pad0"> Term Deal Cost :</label>
+            </div>
+        </div>
+        <div class="col-xs-12 col-md-3">
+            <div class="row">
+                <div class="col-xs-12 col-md-10">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <div class="form-group">
+                                <div class="mask-text cust-text-focus cust-widget">
+                                    <kendo-numerictextbox [format]="'#'" [value]="entity.stmtConversionInterestEntity.intrestBfTermDealAmount" [min]="-999999999999" [max]="999999999999" [autoCorrect]="true" [(ngModel)]="entity.stmtConversionInterestEntity.intrestBfTermDealAmount" (valueChange)="onConversionAmountChange($event)" [disabled]="disableFields">
+                                    </kendo-numerictextbox>
+                                    <label class="control-label"> Conversion Amount </label>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-md-2">
+                    <div class="row">
+                        <div class="col-xs-4 visible-xs-inline visible-sm-inline">
+                            <div class="form-group">
+                                <label class="control pad0">
+                                    Subject to Interest
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-xs-8 col-md-12">
+                            <div class="form-group">
+                                <label class="control control-checkbox">
+                                    <input type="checkbox" name="termdealAmount" [checked]="entity.stmtConversionInterestEntity.includeTermDealIndicator" [(ngModel)]="entity.stmtConversionInterestEntity.includeTermDealIndicator" [disabled]="true" />
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xs-12 col-md-3">
+            <div class="row">
+                <div class="col-xs-12 col-md-10">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <div class="form-group">
+                                <div class="mask-text cust-text-focus cust-widget">
+                                    <kendo-numerictextbox [format]="'#'" [value]="entity.stmtConversionInterestEntity.interestBfTermDealFeeAmount" [min]="-999999999999" [max]="999999999999" [autoCorrect]="true" [(ngModel)]="entity.stmtConversionInterestEntity.interestBfTermDealFeeAmount" (valueChange)="onAdministrativeFeeChange($event)" [disabled]="disableFields">
+                                    </kendo-numerictextbox>
+                                    <label class="control-label">   Administrative Fee </label>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-md-2">
+                    <div class="row">
+                        <div class="col-xs-4 visible-xs-inline visible-sm-inline">
+                            <div class="form-group">
+                                <label class="control pad0">
+                                    Subject to Interest
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-xs-8 col-md-12">
+                            <div class="form-group">
+                                <label class="control control-checkbox">
+                                    <input type="checkbox" name="termdealFee" [checked]="entity.stmtConversionInterestEntity.includeTermDealFeeIndicator" [(ngModel)]="entity.stmtConversionInterestEntity.includeTermDealFeeIndicator" [disabled]="true" />
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row short-divider  visible-xs-inline visible-sm-inline">
+        <hr />
+    </div>
+
+    <div class="row">
+        <div class="col-xs-12 col-md-2">
+            <div class="form-group">
+                <label class="control pad0"> Total :</label>
+            </div>
+        </div>
+        <div class="col-xs-12 col-md-3">
+            <div class="row">
+                <div class="col-xs-12 col-md-10">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <div class="form-group">
+                                <div class="mask-text cust-text-focus cust-widget">
+                                    <kendo-numerictextbox [format]="'#'" [value]="entity.stmtConversionInterestEntity.conversionAmountSum" [autoCorrect]="true" [(ngModel)]="entity.stmtConversionInterestEntity.conversionAmountSum" [disabled]="true">
+                                    </kendo-numerictextbox>
+                                    <label class="control-label"> Conversion Amount </label>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-md-2">
+                    <div class="row">
+                        <div class="col-xs-4">
+                        </div>
+                        <div class="col-xs-8 col-md-12">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xs-12 col-md-3">
+            <div class="row">
+                <div class="col-xs-12 col-md-10">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <div class="form-group">
+                                <div class="mask-text cust-text-focus cust-widget">
+                                    <kendo-numerictextbox [format]="'#'" [value]="entity.stmtConversionInterestEntity.administrativeFeeSum" [autoCorrect]="true" [(ngModel)]="entity.stmtConversionInterestEntity.administrativeFeeSum" [disabled]="true">
+                                    </kendo-numerictextbox>
+                                    <label class="control-label">   Administrative Fee </label>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-md-2">
+                    <div class="row">
+                        <div class="col-xs-4">
+                        </div>
+                        <div class="col-xs-8 col-md-12">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div>
+    </div>
+
+    <h5 class="h5"> <span>Principal and Interest</span></h5>
+    <div class="row">
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="mask-text cust-widget cust-text-focus">
+                    <kendo-numerictextbox name="prodShare" [format]="'#'" [value]="entity.stmtConversionInterestEntity.producerShareAmount" [autoCorrect]="true" [min]="-999999999999" [max]="999999999999" [(ngModel)]="entity.stmtConversionInterestEntity.producerShareAmount" #Description="ngModel" (valueChange)="onPrincipalAndInterestChange($event)" [disabled]="disableFields"> </kendo-numerictextbox>
+                    <label class="control-label" for="Description">Producer's Share </label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row short-divider  visible-xs-inline visible-sm-inline">
+        <hr />
+    </div>
+
+    <div class="row">
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="mask-text cust-widget cust-text-focus">
+                    <kendo-numerictextbox name="principalRecouped" [format]="'#'" [value]="entity.stmtConversionInterestEntity.interestBfRecoupedPrincipal" [autoCorrect]="true" [min]="-999999999999" [max]="999999999999" [(ngModel)]="entity.stmtConversionInterestEntity.interestBfRecoupedPrincipal" #Description="ngModel" (valueChange)="onPrincipalChange($event)" [disabled]="disableFields"> </kendo-numerictextbox>
+                    <label class="control-label" for="principalRecouped">Principal Recouped </label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="mask-text cust-widget cust-text-focus">
+                    <kendo-numerictextbox name="principalUnrecouped" [format]="'#'" [value]="entity.stmtConversionInterestEntity.interestBfUnrecoupedPrincipal" [autoCorrect]="true" [min]="-999999999999" [max]="999999999999" [(ngModel)]="entity.stmtConversionInterestEntity.interestBfUnrecoupedPrincipal" #Description="ngModel" (valueChange)="onPrincipalChange($event)" [disabled]="disableFields"> </kendo-numerictextbox>
+                    <label class="control-label" for="Description">Unrecouped </label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="mask-text cust-widget cust-text-focus">
+                    <kendo-numerictextbox name="principalTotal" [format]="'#'"  [value]="entity.stmtConversionInterestEntity.principalSum" [autoCorrect]="true" [(ngModel)]="entity.stmtConversionInterestEntity.principalSum" #Description="ngModel" [disabled]="true"> </kendo-numerictextbox>
+                    <label class="control-label" for="Description">Total </label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row short-divider  visible-xs-inline visible-sm-inline">
+        <hr />
+    </div>
+
+    <div class="row">
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="mask-text cust-widget cust-text-focus">
+                    <kendo-numerictextbox name="interestRecouped" [format]="'#'" [value]="entity.stmtConversionInterestEntity.interestBfRecoupedInterest" [autoCorrect]="true" [min]="-999999999999" [max]="999999999999" [(ngModel)]="entity.stmtConversionInterestEntity.interestBfRecoupedInterest" #Description="ngModel" (valueChange)="onInterestChange($event)" [disabled]="disableFields"> </kendo-numerictextbox>
+                    <label class="control-label" for="interestRecouped">Interest Recouped </label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="mask-text cust-widget cust-text-focus">
+                    <kendo-numerictextbox name="interestUnRecouped" [format]="'#'" [value]="entity.stmtConversionInterestEntity.interestBfUnrecoupedInterest" [autoCorrect]="true" [min]="-999999999999" [max]="999999999999" [(ngModel)]="entity.stmtConversionInterestEntity.interestBfUnrecoupedInterest" #Description="ngModel" (valueChange)="onInterestChange($event)" [disabled]="disableFields"> </kendo-numerictextbox>
+                    <label class="control-label" for="Description">Unrecouped </label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="mask-text cust-widget cust-text-focus">
+                    <kendo-numerictextbox name="interestSum" [format]="'#'" [value]="entity.stmtConversionInterestEntity.interestSum" [autoCorrect]="false" [(ngModel)]="entity.stmtConversionInterestEntity.interestSum" #Description="ngModel" [disabled]="true"> </kendo-numerictextbox>
+                    <label class="control-label" for="interestSum">Total</label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row short-divider  visible-xs-inline visible-sm-inline">
+        <hr />
+    </div>
+
+    <div class="row">
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="mask-text cust-widget cust-text-focus">
+                    <kendo-numerictextbox name="recoupedPrincipalAndInterestSum" [format]="'#'" [class.text-danger]="entity.stmtConversionInterestEntity.applyRedPrincipalAndInterestSum" [value]="entity.stmtConversionInterestEntity.recoupedPrincipalAndInterestSum" [autoCorrect]="false" [min]="-999999999999" [max]="999999999999" [(ngModel)]="entity.stmtConversionInterestEntity.recoupedPrincipalAndInterestSum" #Description="ngModel" [disabled]="true"> </kendo-numerictextbox>
+                    <label class="control-label" for="recoupedPrincipalAndInterestSum">Total </label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="cust-kendo-dialog-buttons text-right">
+    <savecancelbuttonpanel [disableSaveButton]="disableFields || !entity.stmtConversionInterestEntity.selectedInterestDate" (onSaveClick)="onClickSave()" (onCancelClick)="onClickedCancel()"></savecancelbuttonpanel>
+</div>
+<loader *ngIf="isLoading"></loader>

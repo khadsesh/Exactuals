@@ -1,0 +1,75 @@
+﻿<div class="cust-kendo-content view-panel">
+    <h5 class="resetMarg">
+        <span class="pull-left mode-label form-group"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+        <div class="clearfix"></div>
+    </h5>
+    <div *ngIf="mode== 'View'  || mode== 'Delete'">
+        <div class="row">
+            <div class="col-xs-12">
+                <h5 class="h5"><span>Statement Column Detail</span></h5>
+            </div>
+            <div class="col-xs-12 col-sm-6">
+                <div class="form-group">
+                    <strong class="vp-title">Column Heading:</strong>
+                    <p class="vp-value">{{entity?.addColumnEntity.columnLabel}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6">
+                <div class="form-group">
+                    <strong class="vp-title">Column Content:</strong>
+                    <p class="vp-value">{{entity?.addColumnEntity.selectedColContentData}}</p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <label class="control control-checkbox checkbox-inline">
+                    Print Column
+                    <input type="checkbox" [checked]="entity.addColumnEntity.printInd" disabled>
+                    <div class="control-indicator"></div>
+                </label>
+            </div>
+        </div>
+    </div>
+    <div *ngIf="mode== 'Add' || mode== 'Edit'">
+        <div class="row">
+            <div class="col-xs-12">
+                <h5 class="h5"><span>Statement Column Detail</span></h5>
+            </div>
+            <div class="col-xs-12 col-sm-6">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input name="columnLabel" type="text" #columnLabel="ngModel" [(ngModel)]="entity?.addColumnEntity.columnLabel" maxlength="39" inputfocus required />
+                        <label class="control-label">Column Heading <span class="k-required"> * </span> </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="colContentList" (onValueChange)="onColContentChange($event)" [(selectedValue)]="entity.addColumnEntity.selectedColContentData" [istoggle]="'true'" class="cust-widget" [AutoReset]="'true'" required></autocompletelist>
+                        <label class="control-label">Column Content <span class="k-required"> * </span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <label class="control control-checkbox checkbox-inline">
+                    Print Column
+                    <input type="checkbox" name="printInd" [checked]="entity.addColumnEntity.printInd" [(ngModel)]="entity.addColumnEntity.printInd">
+                    <div class="control-indicator"></div>
+                </label>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="cust-kendo-dialog-buttons" *ngIf="mode== 'Add' || mode== 'Edit'">
+    <savecancelbuttonpanel [disableSaveButton]="!entity.addColumnEntity.columnLabel|| !entity.addColumnEntity.selectedColContentData || disableSaveButton " (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+</div>
+<div class="cust-kendo-dialog-buttons" *ngIf="mode== 'View'  || mode== 'Delete'">
+    <deletecancelbuttonpanel *ngIf="mode=='Delete'" (onOkClick)="onClickDelete()" (onCancelClick)="closeChild()"></deletecancelbuttonpanel>
+</div>
+<loader *ngIf="isLoading"></loader>

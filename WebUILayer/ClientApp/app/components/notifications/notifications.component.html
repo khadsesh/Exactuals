@@ -1,0 +1,71 @@
+﻿<div class="kendo-panel kendo-panel-default">
+    <div class="kendo-panel-heading" data-penel="data-panel">
+        <b>Notification</b>                
+    </div>
+
+    <div class="kendo-panel-body">
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6 example-col">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <input type="text" name="title" required [(ngModel)]="entity.title" />
+                        <label class="control-label" for="title"> Title <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6 example-col">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <input type="text" name="detail" [(ngModel)]="entity.details" />
+                        <label class="control-label" for="detail">Detail</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6 example-col">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <input type="text" name="title" [(ngModel)]="entity.url" />
+                        <label class="control-label" for="title"> URL </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6 example-col">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker id="fromtDate" [(datepickerValue)]="notificationFromDate" [(ngModel)]="entity.fromDate" (onChange)="onStartDateChange($event)" ngDefaultControl name="fromtDate" class=" cust-widget" (onClear)="onClearNotificationFromDate($event)"></datepicker>
+                        <label class="control-label">From Date<span class="k-required">*</span> </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6 example-col">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker id="endDate" [(datepickerValue)]="notificationEndDate" [(ngModel)]="entity.endDate" (onChange)="onEndDateChange($event)" ngDefaultControl name="endDate" class=" cust-widget" (onClear)="onClearnotificationEndDate($event)"></datepicker>
+                        <label class="control-label">End Date <span class="k-required">*</span> </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6 example-col">
+                <label class="control control-checkbox">
+                    Is Active
+                    <input type="checkbox" name="isActive" [checked]="entity.isActive" [(ngModel)]="entity.isActive">
+                    <div class="control-indicator"></div>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <div class="cust-kendo-dialog-buttons">       
+        <div class="text-right">            
+            <savecancelbuttonpanel [disableSaveButton]="!entity.title || !entity.fromDate || !entity.endDate" (onSaveClick)="onClickAddNotification()" (onCancelClick)="onClickCancel()"></savecancelbuttonpanel>
+        </div>
+    </div>
+
+</div>
+
+

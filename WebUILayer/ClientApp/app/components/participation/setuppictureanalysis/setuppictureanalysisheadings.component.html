@@ -1,0 +1,198 @@
+﻿<div #naturalSource>
+    <setup-pictureanalysis [selectedMenuValue]="selectedMenuValue"></setup-pictureanalysis>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <b> {{picAnalysisMetadata.mode}}, Column Hierarchy </b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" (onClickDelete)="onClickDelete()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <div class="top-result-ctrl" #topResultCtrl>
+                        <div class="inline-control form-group">
+                            <div class="inline-group"><button (click)="onClickBack()" kendoButton class="k-button">Back </button></div>
+                            <div class="inline-group"><button (click)="onClickAssignItem()" kendoButton [primary]="true" class="k-button">Assign Item</button></div>
+                        </div>
+                    </div>
+                    <div class="clearfix"></div>
+                    <div [style.height.px]="treeViewHeight" class="tree-vert-scroll">
+                        <treeviewkendo *ngIf="treeEntity?.treeNodes" [treeNodes]="treeEntity.treeNodes" [config]="treeconfig" [(expandedNodeKeys)]="treeEntity.expandedKeys"
+                                       [(selectedNodeKeys)]="treeEntity.selectedKeys" (onSelectNode)="onTreeNodeSelect($event)"
+                                       [expandAllTreeNode]="treeEntity.expandAllNodes" (onExpandAllNodeClick)="onTreeNodeExpand($event)"
+                                       [checkableSetting]="checkableSetting"></treeviewkendo>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel  kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Column detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <strong class="vp-title">Description  :   </strong>
+                                <p class="vp-value">{{entity.description}}</p>
+                            </div>
+                            <ng-container *ngIf="entity.rptCode =='S1' && entity.level == '3'">
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <label class="control control-radio">
+                                            Use Items
+                                            <input type="radio" name="spIndicator" [(ngModel)]="entity.spIndicator" [disabled]="true" [value]="0" />
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <label class="control control-radio">
+                                            Calculation by Procedure
+                                            <input type="radio" name="spIndicator" [(ngModel)]="entity.spIndicator" [disabled]="true" [value]="1" />
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </ng-container>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <form>
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <input name="Description" type="text" #Description="ngModel" [(ngModel)]="entity.description" inputfocus maxlength="40" [disabled]="mode=='Delete'" />
+                                            <label class="control-label" for="Name"> Description  <span *ngIf="mode!='Delete'" class="k-required">*</span></label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <ng-container *ngIf="entity.rptCode =='S1' && entity.level == '3'">
+                                    <div class="col-xs-12 col-sm-6 col-md-3">
+                                        <div class="form-group">
+                                            <div class="mask-text ">
+                                                <label class="control control-radio">
+                                                    Use Items
+                                                    <input type="radio" name="spIndicator" [(ngModel)]="entity.spIndicator" [value]="0" [disabled]="mode=='Delete'" />
+                                                    <div class="control-indicator"></div>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3">
+                                        <div class="form-group">
+                                            <div class="mask-text ">
+                                                <label class="control control-radio">
+                                                    Calculation by Procedure
+                                                    <input type="radio" name="spIndicator" [(ngModel)]="entity.spIndicator" [value]="1" [disabled]="mode=='Delete'" />
+                                                    <div class="control-indicator"></div>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ng-container>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" [hidden]="togglePanel.showPanelUpdate">
+                    <auditdetail [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate | date" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate | date"></auditdetail>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                    <auditdetail *ngIf="mode!='Add'" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate | date" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate | date"></auditdetail>
+                    <savecancelbuttonpanel *ngIf="mode=='Add' || mode=='Edit'" (onSaveClick)="onClickSave()" (onCancelClick)="close()" [disableSaveButton]="!entity.description || disableSaveButton"></savecancelbuttonpanel>
+                    <div *ngIf="mode=='Delete'" class="cust-kendo-dialog-buttons">
+                        <div class="text-right">
+                            <button class="k-button k-primary" (click)="onClickDeleteOk()">OK</button>
+                            <button class="k-button" (click)="close()">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<kendo-dialog title="{{picAnalysisMetadata.mode}} Assign Items" *ngIf="isOpenAssignRemove" (close)="closeDlg()" class="cust-kendo-dialog edit-dialog lg-dialog " [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <div class="cust-kendo-content view-panel minHeight">
+        <section class="top-result-ctrl" #topResultCtrlDlg>
+            <div class="row">
+                <div class="natural-source" #naturalSource>
+                    <div class="text-center center-block ns-all-controls">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input type="text" name="ItemCode" [(ngModel)]="entity.itemCodeLike" inputfocus />
+                                        <label class="control-label">Item Code Contains</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input type="text" name="ItemDescription" [(ngModel)]="entity.itemDescLike" inputfocus />
+                                        <label class="control-label">Description contains</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <div class="form-group">
+                                    <searchresetbuttonpanel (onSearchClick)="onClickSearch()" (onResetClick)="onClickReset()"></searchresetbuttonpanel>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="clearfix"></div>
+        <div class="row">
+            <div class="col-xs-6">
+                <h5 class="h5"> <span> UnAssigned Items </span></h5>
+                <gridviewcomplexdraggable [name]="'Unassigned'" [data]="gridUnAssignDataResult" [excelExportData]="gridUnAssignData" [selectAll]="'true'" [(mySelection)]="gridAssignArray" [config]="gridUnAssignConfig" [columns]="AssignUnAssignColumns" [state]="gridUnAssignState" (onMultiSelect)="onMultiselectUnAssign($event)" (onselectAllChange)="onSelectAllUnassign($event)" (dataStateChange)="dataStateChangeUnAssign($event)" (resetFilter)="resetFilterUnAssign()"></gridviewcomplexdraggable>
+            </div>
+            <div class="col-xs-6">
+                <h5 class="h5"> <span> Assigned Items</span> </h5>
+                <gridviewcomplexdraggable [name]="'Assigned'" [data]="gridAssignDataResult" [excelExportData]="gridAssignData" [selectAll]="'true'" [(mySelection)]="gridUnAssignArray" [config]="gridAssignConfig" [columns]="AssignUnAssignColumns" [state]="gridAssignState" (onMultiSelect)="onMultiselectAssign($event)" (onselectAllChange)="onSelectAllAssign($event)" (dataStateChange)="dataStateChangeAssign($event)" (resetFilter)="resetFilterAssign()"></gridviewcomplexdraggable>
+            </div>
+        </div>
+    </div>
+    <div class="cust-kendo-dialog-buttons ">
+        <div class="row">
+            <div class="col-xs-6 text-left">
+                <div class="inline-control">
+                    <div class="inline-group">
+                        <button class="k-button  k-primary" (click)="onClickAssign()" [disabled]="!gridAssignArray.length">Assign</button>
+                    </div>
+                    <div class="inline-group">
+                        <button class="k-button" (click)="onClickRemove()" [disabled]="!gridUnAssignArray.length">Remove</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-6 text-right">
+                <div class="inline-control">
+                    <div class="inline-group">
+                        <button class="k-button k-primary" (click)="onOKAssignUnassign()">OK</button>
+                    </div>
+                    <div class="inline-group">
+                        <button class="k-button" (click)="closeDlg()">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

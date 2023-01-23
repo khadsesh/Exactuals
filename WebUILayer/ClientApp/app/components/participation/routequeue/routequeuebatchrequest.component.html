@@ -1,0 +1,210 @@
+﻿<div class="cust-kendo-content minHeight view-panel">
+    <div class="row">
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <strong class="vp-title">Contract Group :</strong>
+                <p class="vp-value">{{ multipleGroupIndicator == "Y" ? "Multiple Groups selected" : mySelection[0].groupDesc }}</p>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <strong class="vp-title">Period:</strong>
+                <p class="vp-value">{{periodEndFormatted}}</p>
+            </div>
+        </div>
+    </div>
+    <h5 class="h5"> <span>Batch Processing Options </span></h5>
+    <div class="content">
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-4">
+                <h5> <strong>For Each Product Selected: </strong></h5>
+                <div class="short-divider">
+                    <hr />
+                </div>
+                <ul class="batch-rqst-wrapper ctrl-align-nrml">
+                    <li>
+                        <div class="form-group">
+                            <label class="control control-checkbox ">
+                                Product Reports
+                                <input type="checkbox" name="productReportIndicator" [checked]="entity.sch1Indicator" [(ngModel)]="entity.sch1Indicator">
+                                <div class="control-indicator"></div>
+                            </label>
+                        </div>
+                        <ul>
+                            <li>
+                                <div class="form-group">
+                                    <label class="control control-checkbox">
+                                        Include Related Products
+                                        <input type="checkbox" name="childProductIndicator" [checked]="entity.childProductIndicator" [(ngModel)]="entity.childProductIndicator">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <div class="form-group">
+                            <label class="control control-checkbox">
+                                Data Staging Reconciliation
+                                <input type="checkbox" name="reconIndicator" [checked]="entity.reconIndicator" [(ngModel)]="entity.reconIndicator" [disabled]="true">
+                                <div class="control-indicator"></div>
+                            </label>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="form-group">
+                            <label class="control control-checkbox">
+                                Calculate Residuals
+                                <input type="checkbox" name="residualsCalcIndicator" [checked]="entity.residualsCalcIndicator" [(ngModel)]="entity.residualsCalcIndicator">
+                                <div class="control-indicator"></div>
+                            </label>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="form-group">
+                            <label class="control control-checkbox">
+                                HV Activity
+                                <input type="checkbox" name="hVActivityCalcIndicator" [checked]="entity.hVActivityCalcIndicator" [(ngModel)]="entity.hVActivityCalcIndicator">
+                                <div class="control-indicator"></div>
+                            </label>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-4">
+                <h5> <strong> For Each Statement Selected: </strong> </h5>
+                <div class="short-divider">
+                    <hr />
+                </div>
+                <ul class="batch-rqst-wrapper ctrl-align-nrml">
+                    <li>
+                        <div class="form-group">
+                            <label class="control control-checkbox">
+                                Adjustment Reports
+                                <input type="checkbox" name="adjustmentIndicator" [checked]="entity.adjustmentIndicator" [(ngModel)]="entity.adjustmentIndicator">
+                                <div class="control-indicator"></div>
+                            </label>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="form-group">
+                            <label class="control control-checkbox">
+                                Calculate Statement
+                                <input type="checkbox" name="calcStmtIndicator" [checked]="entity.calcStmtIndicator" [(ngModel)]="entity.calcStmtIndicator">
+                                <div class="control-indicator"></div>
+                            </label>
+                        </div>
+                        <ul>
+                            <li>
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-6">
+                                        <div class="form-group">
+                                            <div class="mask-text">
+                                                <autocompletelist name="reason" [(AutodataSource)]="requestStatusList" [(selectedValue)]="entity.requestStatusDesc" (onValueChange)="onRequestStatusChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                                                <label class="control-label">Reason</label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <div class="form-group">
+                            <label class="control control-checkbox">
+                                Template Vs Statement Analysis
+                                <input type="checkbox" name="templAnalysisIndicator" [checked]="entity.templAnalysisIndicator" [(ngModel)]="entity.templAnalysisIndicator" (change)="onTemplateStatementAnalysisClick()">
+                                <div class="control-indicator"></div>
+                            </label>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="form-group">
+                            <label class="control control-checkbox">
+                                Force Recalc
+                                <input type="checkbox" name="forceRecalcIndicator" [checked]="entity.forceRecalcIndicator" [(ngModel)]="entity.forceRecalcIndicator">
+                                <div class="control-indicator"></div>
+                            </label>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="form-group">
+                            <label class="control control-checkbox">
+                                Reconciliation Report
+                                <input type="checkbox" name="costReconRptIndicator" [checked]="entity.costReconRptIndicator" [(ngModel)]="entity.costReconRptIndicator">
+                                <div class="control-indicator"></div>
+                            </label>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="form-group">
+                            <label class="control control-checkbox">
+                                Drilldown Report
+                                <input type="checkbox" name="drilldownRptIndicator" [checked]="entity.drilldownRptIndicator" [(ngModel)]="entity.drilldownRptIndicator">
+                                <div class="control-indicator"></div>
+                            </label>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="form-group">
+                            <label class="control control-checkbox">
+                                Statement Package Report
+                                <input type="checkbox" name="preloadRptdataIndicator" [checked]="entity.preloadRptdataIndicator" [(ngModel)]="entity.preloadRptdataIndicator">
+                                <div class="control-indicator"></div>
+                            </label>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-4">
+                <h5> <strong> Process: </strong></h5>
+                <div class="short-divider">
+                    <hr />
+                </div>
+                <ul class="batch-rqst-wrapper ctrl-align-nrml">
+                    <li>
+                        <div class="form-group">
+                            <label class="control control-radio radio-inline">
+                                Immediate
+                                <input type="radio" name="processMode" [(ngModel)]="entity.processMode" [value]="0" />
+                                <div class="control-indicator"></div>
+                            </label>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="form-group">
+                            <label class="control control-radio radio-inline">
+                                Overnight
+                                <input type="radio" name="processMode" [(ngModel)]="entity.processMode" [value]="1" />
+                                <div class="control-indicator"></div>
+                            </label>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="form-group">
+                            <label class="control control-radio radio-inline">
+                                Weekend
+                                <input type="radio" name="processMode" [(ngModel)]="entity.processMode" [value]="2" />
+                                <div class="control-indicator"></div>
+                            </label>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="cust-kendo-dialog-buttons">
+    <div class="inline-control text-right">
+        <div class="inline-group">
+            <button class="k-button k-primary" type="button" [disabled]="this.disableSaveButton" (click)="onClickSave()">Ok</button>
+        </div>
+        <div class="inline-group">
+            <button class="k-button" type="button" (click)="closeChild()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<loader *ngIf="isLoading"></loader>

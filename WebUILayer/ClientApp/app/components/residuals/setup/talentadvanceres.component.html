@@ -1,0 +1,111 @@
+﻿<div class="kendo-panel-body view-panel" [style.height.px]="kpScrollHeight">
+    <ng-content select="[cp-menu]"></ng-content>
+    <h5 class="h5"> <span> Advance Details </span></h5>
+    <div class="row">
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group cust-widget">
+                <div class="mask-text">
+                    <kendo-numerictextbox name="advanceAmount" #advanceAmount="ngModel" [format]="'n2'" [value]="entity.setupTalentAdvanceEntity.advanceAmount" [(ngModel)]="entity.setupTalentAdvanceEntity.advanceAmount" [step]="1" required>
+                    </kendo-numerictextbox>
+                    <label class="control-label">Advance Amount <span class="k-required"> * </span></label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="mask-text">
+                    <input type="text" name="advanceDescription" inputfocus maxlength="8000" [(ngModel)]="entity.setupTalentAdvanceEntity.advanceDescription">
+                    <label class="control-label"> Advance Description </label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="inline-control">
+            <ng-container>
+                <div class="inline-group col-md-1">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <div class="form-group">
+                                <div class="mask-text">
+                                    <combobox [(dataSource)]="numberOfRowsToAddList" [textFieldName]="'itemData'" [valueFieldName]="'itemValue'" [(selectedItem)]="entity.rowCount"
+                                              (onValueChange)="onChangeAutocomplete($event,null,'numberOfRowsToAddList')" class="cust-widget"></combobox>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="inline-group">
+                    <div class="form-group"><button (click)="onClickAddNewRows()" [primary]="true" kendoButton class="k-button" [disabled]="!(entity.rowCount)">Add </button></div>
+                </div>
+                <div class="inline-group">
+                    <div class="form-group"> <button [disabled]="!(GridResult?.length)" (click)="onClickDeleteRows()" [primary]="true" kendoButton class="k-button">Delete </button></div>
+                </div>
+            </ng-container>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="tbl-content" [style.height.px]="500" #tblContent>
+                <div [class.toolbarDisable]="(gridData && gridData.total==0) || !gridData" class="tool-wrapper">
+                    <span class="grid-total-record">(Total Records: {{gridData ? gridData.total : 0}})</span>
+                </div>
+                <table class="table table-bordered table-condensed table-striped">
+                    <thead>
+                        <tr>
+                            <th width="50" align="center"><b>Delete</b></th>
+                            <th width="200" align="center"><b>R2M Group</b></th>
+                            <th width="200" align="center"><b>R2M Code</b></th>
+                            <th width="50" align="center"><b>Exclude</b></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let dataItem of GridResult;">
+                            <td width="50">
+                                <label class="control control-checkbox">
+                                    <input type="checkbox" attr.name="deleteIndicator{{dataItem.myIndex}}" [(ngModel)]="dataItem.deleteIndicator" [checked]="dataItem.deleteIndicator" />
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </td>
+                            <td width="200">
+                                <div class="form-group resetMarg">
+                                    <div class="mask-text">
+                                        <autocompletelist attr.name="r2mGroup{{dataItem.myIndex}}" [(AutodataSource)]="r2mGroupList" (onValueChange)="onChangeAutocomplete($event,dataItem,'r2mGroupList')" [(selectedValue)]="dataItem.selectedR2mGroupData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </td>
+                            <td width="200">
+                                <div class="form-group resetMarg">
+                                    <div class="mask-text">
+                                        <autocompletelist attr.name="r2mCode{{dataItem.myIndex}}" [(AutodataSource)]="dataItem.r2mCodeList" (onValueChange)="onChangeAutocomplete($event,dataItem,'r2mCodeList')" [(selectedValue)]="dataItem.selectedR2mCodeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </td>
+                            <td width="50">
+                                <label class="control control-checkbox">
+                                    <input type="checkbox" attr.name="exclude{{dataItem.myIndex}}" [(ngModel)]="dataItem.exclude" [checked]="dataItem.exclude" />
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="kendo-panel-footer">
+    <div class="inline-control text-right">
+        <div class="inline-group form-group"><savecancelbuttonpanel [disableSaveButton]="entity.setupTalentAdvanceEntity.advanceAmount==null||entity.setupTalentAdvanceEntity.advanceAmount==undefined" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel></div>
+        <div class="inline-group form-group"><button (click)="onClickAdvanceUpdate()" [primary]="true" [disabled]="!entity.setupTalentAdvanceEntity.advanceAmount" kendoButton>Update</button></div>
+        <div class="inline-group form-group"><button (click)="onClickAddAdvance()" [primary]="true" kendoButton>Add Advance</button></div>
+        <div class="inline-group form-group"><button (click)="onClickDeleteAdvance()" [primary]="true" kendoButton [disabled]="!entity.setupTalentAdvanceEntity.advanceAmount">Delete Advance</button></div>
+    </div>
+</div>
+<loader *ngIf="isLoading" (loaderActivator)="loaderActivator($event)"></loader>

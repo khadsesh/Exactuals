@@ -1,0 +1,854 @@
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <b> Blackout Windows </b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdateRecord()" (onClickDelete)="onClickDelete()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="row">
+                            <div class="col-xs-6 col-sm-3">
+                                <div class="form-group">
+                                    <div class="mask-text data-clear-button">
+                                        <input type="text" name="Description" inputfocus [(ngModel)]="searchModel.description" />
+                                        <label class="control-label" for="ContractGroup"> Description </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-sm-3">
+                                <div class="form-group">
+                                    <div class="mask-text ">
+                                        <autocompletelist [(AutodataSource)]="autoDataSource.recurrTypeList" (onValueChange)="onRecurrTypeChange($event)" [selectedValue]="searchModel.selectedRecurrTypeData" [istoggle]="'true'" class="cust-widget "></autocompletelist>
+                                        <label class="control-label"> Recurrence  Type </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-sm-3">
+                                <div class="form-group">
+                                    <searchresetbuttonpanel (onSearchClick)="onClickSearch()" (onResetClick)="onClickReset()" class="sr-notfor-ns"></searchresetbuttonpanel>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)"
+                                      (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Details</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">{{mode}}</span>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Description:</strong>
+                                    <p class="vp-value">{{entity?.description}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Comments:</strong>
+                                    <p class="vp-value">{{entity?.comments}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Start Date:</strong>
+                                    <p class="vp-value">{{entity?.startWindow}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">End Date:</strong>
+                                    <p class="vp-value">{{entity?.endWindow}}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="short-divider">
+                            <hr />
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <label class="control control-checkbox pad0">
+                                        Recurrence Pattern:
+                                    </label>
+                                    <label class="control control-checkbox">
+                                        Is Recurring
+                                        <input type="checkbox" [checked]="entity?.isRecur" disabled>
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="short-divider">
+                            <hr />
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Start Date:</strong>
+                                    <p class="vp-value">{{entity?.recurRangeStartDateFormatted}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Start Time:</strong>
+                                    <p class="vp-value">{{entity?.recurStartTimeFormatted}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">End Time:</strong>
+                                    <p class="vp-value">{{entity?.recurEndTimeFormatted}}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="short-divider">
+                            <hr />
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group control-inline-row">
+                                    <label class="control control-radio radio-inline">
+                                        No End Date
+                                        <input type="radio" name="recurNoEndDate" [(ngModel)]="entity.recurNoEndDate" [value]="true" [disabled]="true" />
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="row">
+                                    <div class="col-xs-6">
+                                        <div class="form-group control-inline-row">
+                                            <label class="control control-radio radio-inline">
+                                                End After
+                                                <input type="radio" name="recurNoEndDate" [(ngModel)]="entity.recurEndAfter" [value]="true" [disabled]="true" />
+                                                <div class="control-indicator"></div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-6">
+                                        <div class="form-group">
+                                            <strong class="vp-title">Occurences:</strong>
+                                            <p class="vp-value">{{entity?.recurEndAfterOccurences}}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="row">
+                                    <div class="col-xs-6">
+                                        <div class="form-group control-inline-row">
+                                            <label class="control control-radio radio-inline">
+                                                End Date
+                                                <input type="radio" name="recurNoEndDate" [(ngModel)]="entity.recurWithEndDate" [value]="true" [disabled]="true" />
+                                                <div class="control-indicator"></div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-6">
+                                        <div class="form-group">
+                                            <strong class="vp-title">End Date:</strong>
+                                            <p class="vp-value">{{entity?.recurRangeEndDateFormatted}}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="short-divider">
+                            <hr />
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <div class="form-group control-inline-row">
+                                    <label class="control control-radio radio-inline">
+                                        Daily
+                                        <input type="radio" name="recurFrequencyView" [(ngModel)]="entity.recurrType" [value]="'Daily'" [disabled]="true" />
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                    <label class="control control-radio radio-inline">
+                                        Weekly
+                                        <input type="radio" name="recurFrequencyView" [(ngModel)]="entity.recurrType" [value]="'Weekly'" [disabled]="true" />
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                    <label class="control control-radio radio-inline">
+                                        Monthly
+                                        <input type="radio" name="recurFrequencyView" [(ngModel)]="entity.recurrType" [value]="'Monthly'" [disabled]="true" />
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                    <label class="control control-radio radio-inline">
+                                        Yearly
+                                        <input type="radio" name="recurFrequencyView" [(ngModel)]="entity.recurrType" [value]="'Yearly'" [disabled]="true" />
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="short-divider">
+                            <hr />
+                        </div>
+
+                        <ng-container *ngIf="entity.recurrType == 'Daily'">
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group control-inline-row">
+                                        <label class="control control-radio radio-inline">
+                                            Every
+                                            <input type="radio" name="recurDailyOptionView" [(ngModel)]="entity.recurDailyOption" value="Every" [disabled]="true" />
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <strong class="vp-title"> Days</strong>
+                                        <p class="vp-value">{{entity?.dailyRecurEveryNumberOfDays}}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group control-inline-row">
+                                        <label class="control control-radio radio-inline">
+                                            Every weekdays
+                                            <input type="radio" name="recurDailyOptionView" [(ngModel)]="entity.recurDailyOption" value="EveryWeekday" [disabled]="true" />
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </ng-container>
+                        <ng-container *ngIf="entity.recurrType == 'Weekly'">
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <strong class="vp-title"> Recover Every Week(s) on</strong>
+                                        <p class="vp-value">{{entity?.weeklyRecurEveryNumberOfWeeks}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-9">
+                                    <div class="form-group control-inline-row">
+                                        <label class="control control-checkbox checkbox-inline">
+                                            Monday
+                                            <input type="checkbox" [checked]="entity?.weeklyRecurMonday" disabled>
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                        <label class="control control-checkbox checkbox-inline">
+                                            Tuesday
+                                            <input type="checkbox" [checked]="entity?.weeklyRecurTuesday" disabled>
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                        <label class="control control-checkbox checkbox-inline">
+                                            Wednesday
+                                            <input type="checkbox" [checked]="entity?.weeklyRecurWednesday" disabled>
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                        <label class="control control-checkbox checkbox-inline">
+                                            Thursday
+                                            <input type="checkbox" [checked]="entity?.weeklyRecurThursday" disabled>
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                        <label class="control control-checkbox checkbox-inline">
+                                            Friday
+                                            <input type="checkbox" [checked]="entity?.weeklyRecurFriday" disabled>
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                        <label class="control control-checkbox checkbox-inline">
+                                            Saturday
+                                            <input type="checkbox" [checked]="entity?.weeklyRecurSaturday" disabled>
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                        <label class="control control-checkbox checkbox-inline">
+                                            Sunday
+                                            <input type="checkbox" [checked]="entity?.weeklyRecurSunday" disabled>
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </ng-container>
+                        <ng-container *ngIf="entity.recurrType== 'Monthly'">
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group control-inline-row">
+                                        <label class="control control-radio radio-inline">
+                                            Day
+                                            <input type="radio" name="recurMonthlyOptionView" [(ngModel)]="entity.recurMonthlyOption" value="Day" [disabled]="true" />
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <strong class="vp-title"> of every   </strong>
+                                    <p class="vp-value" *ngIf="entity.recurMonthlyOption == 'Day'">{{entity?.monthlyRecurDayOfEvery}}</p>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <strong class="vp-title"> month(s)</strong>
+                                    <p class="vp-value" *ngIf="entity.recurMonthlyOption == 'Day'">{{entity?.monthlyRecurDayMonths}}</p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group control-inline-row">
+                                        <label class="control control-radio radio-inline">
+                                            The
+                                            <input type="radio" name="recurMonthlyOptionView" [(ngModel)]="entity.recurMonthlyOption" value="The" [disabled]="true" />
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                    </div>
+                                </div>
+                                <ng-container *ngIf="entity.recurMonthlyOption == 'The'">
+                                    <div class="col-xs-12 col-sm-6 col-md-3">
+                                        <strong class="vp-title"> </strong>
+                                        <p class="vp-value">{{entity?.monthlyFrequencyDesc}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3">
+                                        <strong class="vp-title">of every</strong>
+                                        <p class="vp-value">{{entity?.monthlyWeekDesc}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3">
+                                        <strong class="vp-title"> month(s)</strong>
+                                        <p class="vp-value">{{entity?.monthlyRecurTheofEveryMonths}}</p>
+                                    </div>
+                                </ng-container>
+                            </div>
+                        </ng-container>
+                        <ng-container *ngIf="entity.recurrType == 'Yearly'">
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group control-inline-row">
+                                        <label class="control control-radio radio-inline">
+                                            Every
+                                            <input type="radio" name="recurYearlyOptionView" [(ngModel)]="entity.recurYearlyOption" value="Every" [disabled]="true" />
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <strong class="vp-title"></strong>
+                                    <p class="vp-value" *ngIf="entity.recurYearlyOption == 'Every'">{{entity?.yearlyEveryMonthDesc}}</p>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <strong class="vp-title"></strong>
+                                    <p class="vp-value" *ngIf="entity.recurYearlyOption == 'Every'">{{entity?.yearlyRecurDayOfMonth}}</p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group control-inline-row">
+                                        <label class="control control-radio radio-inline">
+                                            The
+                                            <input type="radio" name="recurYearlyOptionView" [(ngModel)]="entity.recurYearlyOption" value="The" [disabled]="true" />
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                    </div>
+                                </div>
+                                <ng-container *ngIf="entity.recurYearlyOption == 'The'">
+                                    <div class="col-xs-12 col-sm-6 col-md-3">
+                                        <strong class="vp-title"></strong>
+                                        <p class="vp-value">{{entity?.yearlyFrequencyDesc}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3">
+                                        <strong class="vp-title"> </strong>
+                                        <p class="vp-value">{{entity?.yearlyWeekDesc}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3">
+                                        <strong class="vp-title"> </strong>
+                                        <p class="vp-value">{{entity?.yearlyMonthDesc}}</p>
+                                    </div>
+                                </ng-container>
+                            </div>
+                        </ng-container>
+                    </div>
+                    <div class="ad-ed-panel" [hidden]="!togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="Description" type="text" #Description="ngModel" [(ngModel)]="entity.description" inputfocus required />
+                                        <label class="control-label" for="Description"> Description <span class="k-required">*</span> </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="Comments" type="text" #Comments="ngModel" [(ngModel)]="entity.comments" inputfocus />
+                                        <label class="control-label" for="Comments"> Comments </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="row">
+                                    <div class="col-xs-6">
+                                        <div class="form-group">
+                                            <div class="mask-text cust-text-focus">
+                                                <datepicker id="StartDate" [(datepickerValue)]="entity.startWindowDate" (onChange)="onChangeStartDate($event)" (onClear)="onClearStartDate($event)" [(ngModel)]="entity.startWindowDt" ngDefaultControl name="StartDate" [isDisabled]="entity.isRecur==true" class="cust-widget" required></datepicker>
+                                                <label class="control-label">Start Date <span *ngIf="!entity.isRecur" class="k-required">*</span> </label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-6">
+                                        <div class="form-group">
+                                            <div class="mask-text cust-text-focus">
+                                                <timepicker id="StartTime" [(timepickerValue)]="entity.startWindowTime" (onChange)="onChangeStartTime($event)" [(ngModel)]="entity.StartTimeTm" ngDefaultControl name="StartTime" [isDisabled]="entity.isRecur==true" class="cust-widget"></timepicker>
+                                                <label class="control-label">Start Time <span *ngIf="!entity.isRecur" class="k-required">*</span></label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="row">
+                                    <div class="col-xs-6">
+                                        <div class="form-group">
+                                            <div class="mask-text cust-text-focus">
+                                                <datepicker id="EndDate" [(datepickerValue)]="entity.endWindowDate" (onChange)="onChangeEndDate($event)" (onClear)="onClearEndDate($event)" [(ngModel)]="entity.endWindowDt" ngDefaultControl name="EndDate" [isDisabled]="entity.isRecur==true" class="cust-widget" required></datepicker>
+                                                <label class="control-label">End Date <span *ngIf="!entity.isRecur" class="k-required">*</span> </label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-6">
+                                        <div class="form-group">
+                                            <div class="mask-text cust-text-focus">
+                                                <timepicker id="EndTime" [(timepickerValue)]="entity.endWindowTime" (onChange)="onChangeEndTime($event)" [(ngModel)]="entity.endWindowTm" ngDefaultControl name="EndTime" [isDisabled]="entity.isRecur==true" class="cust-widget"></timepicker>
+                                                <label class="control-label">End Time <span *ngIf="!entity.isRecur" class="k-required">*</span> </label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="short-divider">
+                            <hr />
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <label class="control control-checkbox pad0">
+                                        Recurrence Pattern:
+                                    </label>
+                                    <label class="control control-checkbox">
+                                        Is Recurring
+                                        <input type="checkbox" name="isRecur" [checked]="entity.isRecur" [(ngModel)]="entity.isRecur" [value]="true" (change)="onChangeIsRecurring($event)">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="short-divider">
+                            <hr />
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-4 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <datepicker name="recurRangeStartDate" id="RecurStartDate" [(datepickerValue)]="entity.recurRangeStartDate" (onChange)="onChangeRecurStartDate($event)" (onClear)="onClearRecurStartDate($event)" [(ngModel)]="entity.recurRangeStartDateFormatted" ngDefaultControl class="cust-widget" [isDisabled]="!entity.isRecur" required></datepicker>
+                                        <label class="control-label">Start Date <span *ngIf="entity.isRecur" class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-4 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <timepicker id="RecurStartTime" [(timepickerValue)]="entity.recurStartTime" [formatPlaceHolder]="'narrow'" (onChange)="onChangeRecurStartTime($event)" [(ngModel)]="entity.recurStartTimeFormatted" ngDefaultControl name="StartTime" class="cust-widget" [isDisabled]="!entity.isRecur"></timepicker>
+                                        <label class="control-label">Start Time <span *ngIf="entity.isRecur" class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-4 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <timepicker id="RecurEndTime" [(timepickerValue)]="entity.recurEndTime" (onChange)="onChangeRecurEndTime($event)" [(ngModel)]="entity.recurEndTimeFormatted" ngDefaultControl name="EndTime" class="cust-widget" [isDisabled]="!entity.isRecur"></timepicker>
+                                        <label class="control-label">End Time <span *ngIf="entity.isRecur" class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <label class="control control-radio radio-inline">
+                                        No End Date
+                                        <input type="radio" name="recurEndOption" [(ngModel)]="entity.recurEndOption" value="1" (click)="OnRecurEndOptionChange($event)" [disabled]="!entity.isRecur">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="row">
+                                    <div class="col-xs-6">
+                                        <div class="form-group">
+                                            <label class="control control-radio radio-inline">
+                                                End After
+                                                <input type="radio" name="recurEndOption" [(ngModel)]="entity.recurEndOption" value="2" (click)="OnRecurEndOptionChange($event)" [disabled]="!entity.isRecur">
+                                                <div class="control-indicator"></div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-6">
+                                        <div class="form-group">
+                                            <div class="mask-text focused cust-widget">
+                                                <kendo-numerictextbox name="recurEndAfterOccurences" [format]="'#'" [value]="entity.recurEndAfterOccurences" [autoCorrect]="false" [(ngModel)]="entity.recurEndAfterOccurences" [disabled]="!entity.isRecur"></kendo-numerictextbox>
+                                                <label class="control-label">Occurences <span *ngIf="entity.isRecur && entity.recurEndOption == '2'" class="k-required">*</span></label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="row">
+                                    <div class="col-xs-6">
+                                        <div class="form-group">
+                                            <label class="control control-radio radio-inline">
+                                                End Date
+                                                <input type="radio" name="recurEndOption" [(ngModel)]="entity.recurEndOption" value="3" (click)="OnRecurEndOptionChange($event)" [disabled]="!entity.isRecur">
+                                                <div class="control-indicator"></div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-6">
+                                        <div class="form-group">
+                                            <div class="mask-text cust-text-focus">
+                                                <datepicker name="recurRangeEndDate" id="recurRangeEndDate" [(datepickerValue)]="entity.recurRangeEndDate" (onChange)="onChangeRecurEndDate($event)" (onClear)="onClearRecurEndDate($event)" [(ngModel)]="entity.recurRangeEndDateFormatted" ngDefaultControl class="cust-widget" [isDisabled]="!entity.isRecur" required></datepicker>
+                                                <label class="control-label">End Date <span *ngIf="entity.isRecur && entity.recurEndOption == '3'" class="k-required">*</span></label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="short-divider">
+                            <hr />
+                        </div>
+
+
+
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <div class="form-group control-inline-row">
+                                    <label class="control control-radio radio-inline">
+                                        Daily
+                                        <input type="radio" name="recurFrequency" [(ngModel)]="entity.recurrType" [disabled]="!entity.isRecur" [value]="'Daily'">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                    <label class="control control-radio radio-inline">
+                                        Weekly
+                                        <input type="radio" name="recurFrequency" [(ngModel)]="entity.recurrType" [disabled]="!entity.isRecur" [value]="'Weekly'">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                    <label class="control control-radio radio-inline">
+                                        Monthly
+                                        <input type="radio" name="recurFrequency" [(ngModel)]="entity.recurrType" [disabled]="!entity.isRecur" [value]="'Monthly'">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                    <label class="control control-radio radio-inline">
+                                        Yearly
+                                        <input type="radio" name="recurFrequency" [(ngModel)]="entity.recurrType" [disabled]="!entity.isRecur" [value]="'Yearly'">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="short-divider">
+                            <hr />
+                        </div>
+
+                        <div class="row">
+                            <div class="col-xs-12 col-md-9">
+                                <ng-container *ngIf="entity.recurrType == 'Daily'">
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-4 ">
+                                            <div class="row">
+                                                <div class="col-xs-6">
+                                                    <div class="form-group">
+                                                        <label class="control control-radio radio-inline">
+                                                            Every
+                                                            <input type="radio" name="recurDailyOption" [(ngModel)]="entity.recurDailyOption" value="Every" (click)="onRecurDailyOptionChange($event)" [disabled]="!entity.isRecur">
+                                                            <div class="control-indicator"></div>
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xs-6">
+                                                    <div class="form-group">
+                                                        <div class="mask-text focused cust-widget">
+                                                            <kendo-numerictextbox name="dailyRecurEveryNumberOfDays" [value]="entity.dailyRecurEveryNumberOfDays" [autoCorrect]="true" [(ngModel)]="entity.dailyRecurEveryNumberOfDays" [disabled]="!entity.isRecur" [format]="'#'"></kendo-numerictextbox>
+                                                            <label class="control-label">day(s) <span *ngIf="entity.isRecur && entity.recurrType == 'Daily' && entity.recurDailyOption =='Every'" class="k-required">*</span></label>
+                                                            <i class="bar"></i>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-6 col-sm-8 col-md-3">
+                                            <div class="form-group">
+                                                <label class="control control-radio radio-inline">
+                                                    Every weekday
+                                                    <input type="radio" name="recurDailyOption" [(ngModel)]="entity.recurDailyOption" value="EveryWeekday" (click)="onRecurDailyOptionChange($event)" [disabled]="!entity.isRecur">
+                                                    <div class="control-indicator"></div>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ng-container>
+
+                                <ng-container *ngIf="entity.recurrType == 'Weekly'">
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-6 col-md-3">
+                                            <div class="form-group">
+                                                <div class="mask-text focused cust-widget">
+                                                    <kendo-numerictextbox name="weeklyRecurEveryNumberOfWeeks" [value]="entity.weeklyRecurEveryNumberOfWeeks" [format]="'#'" [min]="0" [max]="99" [autoCorrect]="true" [(ngModel)]="entity.weeklyRecurEveryNumberOfWeeks" [disabled]="!entity.isRecur"></kendo-numerictextbox>
+                                                    <label class="control-label">Recur Every Week(s) on <span *ngIf="entity.isRecur && entity.recurrType == 'Weekly'" class="k-required">*</span></label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <div class="form-group control-inline-row">
+                                                <label class="control control-checkbox checkbox-inline">
+                                                    Monday
+                                                    <input type="checkbox" name="weeklyRecurMonday" [checked]="entity.weeklyRecurMonday" [(ngModel)]="entity.weeklyRecurMonday">
+                                                    <div class="control-indicator"></div>
+                                                </label>
+                                                <label class="control control-checkbox checkbox-inline">
+                                                    Tuesday
+                                                    <input type="checkbox" name="weeklyRecurTuesday" [checked]="entity.weeklyRecurTuesday" [(ngModel)]="entity.weeklyRecurTuesday">
+                                                    <div class="control-indicator"></div>
+                                                </label>
+                                                <label class="control control-checkbox checkbox-inline">
+                                                    Wednesday
+                                                    <input type="checkbox" name="weeklyRecurWednesday" [checked]="entity.weeklyRecurWednesday" [(ngModel)]="entity.weeklyRecurWednesday">
+                                                    <div class="control-indicator"></div>
+                                                </label>
+                                                <label class="control control-checkbox checkbox-inline">
+                                                    Thursday
+                                                    <input type="checkbox" name="weeklyRecurThursday" [checked]="entity.weeklyRecurThursday" [(ngModel)]="entity.weeklyRecurThursday">
+                                                    <div class="control-indicator"></div>
+                                                </label>
+                                                <label class="control control-checkbox checkbox-inline">
+                                                    Friday
+                                                    <input type="checkbox" name="weeklyRecurFriday" [checked]="entity.weeklyRecurFriday" [(ngModel)]="entity.weeklyRecurFriday">
+                                                    <div class="control-indicator"></div>
+                                                </label>
+                                                <label class="control control-checkbox checkbox-inline">
+                                                    Saturday
+                                                    <input type="checkbox" name="weeklyRecurSaturday" [checked]="entity.weeklyRecurSaturday" [(ngModel)]="entity.weeklyRecurSaturday">
+                                                    <div class="control-indicator"></div>
+                                                </label>
+                                                <label class="control control-checkbox checkbox-inline">
+                                                    Sunday
+                                                    <input type="checkbox" name="weeklyRecurSunday" [checked]="entity.weeklyRecurSunday" [(ngModel)]="entity.weeklyRecurSunday">
+                                                    <div class="control-indicator"></div>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ng-container>
+                                <ng-container *ngIf="entity.recurrType== 'Monthly'">
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-4">
+                                            <div class="row">
+                                                <div class="col-xs-4">
+                                                    <div class="form-group">
+                                                        <label class="control control-radio radio-inline">
+                                                            Day
+                                                            <input type="radio" name="recurMonthlyOption" [(ngModel)]="entity.recurMonthlyOption" value="Day" (click)="onRecurMonthlyOptionChange($event)" [disabled]="!entity.isRecur">
+                                                            <div class="control-indicator"></div>
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xs-4">
+                                                    <div class="form-group">
+                                                        <div class="mask-text focused cust-widget">
+                                                            <kendo-numerictextbox name="monthlyRecurDayOfEvery" [value]="entity.monthlyRecurDayOfEvery" [min]="0" [max]="99" [autoCorrect]="false" [format]="'#'" [(ngModel)]="entity.monthlyRecurDayOfEvery" [disabled]="!entity. isRecur"></kendo-numerictextbox>
+                                                            <label class="control-label">of every <span *ngIf="entity.isRecur && entity.recurrType == 'Monthly' && entity.recurMonthlyOption == 'Day'" class="k-required">*</span> </label>
+                                                            <i class="bar"></i>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xs-4">
+                                                    <div class="form-group">
+                                                        <div class="mask-text focused cust-widget">
+                                                            <kendo-numerictextbox name="monthlyRecurDayMonths" [value]="entity.monthlyRecurDayMonths" [min]="0" [max]="99" [autoCorrect]="false" [format]="'#'" [(ngModel)]="entity.monthlyRecurDayMonths" [disabled]="!entity. isRecur"></kendo-numerictextbox>
+                                                            <label class="control-label">month(s) <span *ngIf="entity.isRecur && entity.recurrType == 'Monthly'&& entity.recurMonthlyOption == 'Day'" class="k-required">*</span></label>
+                                                            <i class="bar"></i>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-4">
+                                            <div class="row">
+                                                <div class="col-xs-4">
+                                                    <div class="form-group">
+                                                        <label class="control control-radio radio-inline">
+                                                            The
+                                                            <input type="radio" name="recurMonthlyOption" [(ngModel)]="entity.recurMonthlyOption" value="The" (click)="onRecurMonthlyOptionChange($event)" [disabled]="!entity.isRecur">
+                                                            <div class="control-indicator"></div>
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xs-4">
+                                                    <div class="form-group">
+                                                        <div class="mask-text">
+                                                            <autocompletelist [(AutodataSource)]="autoDataSource.monthlyFrequencyList" [(selectedValue)]="entity.monthlyFrequencyDesc" (onValueChange)="onMonthlyFrequencyChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                                                            <label class="control-label"> <span *ngIf="entity.isRecur && entity.recurrType == 'Monthly' && entity.recurMonthlyOption =='The'" class="k-required">*</span></label>
+                                                            <i class="bar"></i>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xs-4">
+                                                    <div class="form-group">
+                                                        <div class="mask-text">
+                                                            <autocompletelist [(AutodataSource)]="autoDataSource.monthlyWeekdayList" [(selectedValue)]="entity.monthlyWeekDesc" (onValueChange)="onMonthlyWeekDayChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                                                            <label class="control-label"><span *ngIf="entity.isRecur && entity.recurrType == 'Monthly' && entity.recurMonthlyOption =='The'" class="k-required">*</span> </label>
+                                                            <i class="bar"></i>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-4">
+                                            <div class="row">
+                                                <div class="col-xs-12 col-sm-6">
+                                                    <div class="form-group">
+                                                        <div class="mask-text focused cust-widget">
+                                                            <kendo-numerictextbox name="monthlyRecurTheofEveryMonths" [value]="entity.monthlyRecurTheofEveryMonths" [min]="0" [max]="99" [autoCorrect]="true" [format]="'#'" [(ngModel)]="entity.monthlyRecurTheofEveryMonths"></kendo-numerictextbox>
+                                                            <label class="control-label">of every month(s) <span *ngIf="entity.isRecur && entity.recurrType == 'Monthly' && entity.recurMonthlyOption =='The'" class="k-required">*</span></label>
+                                                            <i class="bar"></i>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ng-container>
+
+                                <ng-container *ngIf="entity.recurrType == 'Yearly'">
+                                    <div class="row">
+                                        <div class="col-xs-12 col-md-4">
+                                            <div class="row">
+                                                <div class="col-xs-4">
+                                                    <div class="form-group">
+                                                        <label class="control control-radio radio-inline">
+                                                            Every
+                                                            <input type="radio" name="recurYearlyOption" [(ngModel)]="entity.recurYearlyOption" value="Every" (click)="onRecurYearlyOptionChange($event)" [disabled]="!entity.isRecur">
+                                                            <div class="control-indicator"></div>
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xs-4">
+                                                    <div class="form-group">
+                                                        <div class="mask-text">
+                                                            <autocompletelist [(AutodataSource)]="autoDataSource.yearlyEveryMonthList" [(selectedValue)]="entity.yearlyEveryMonthDesc" (onValueChange)="onYearlyEveryMonthChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget" [Disabled]="!entity.isRecur"></autocompletelist>
+                                                            <label class="control-label"> <span *ngIf="entity.isRecur && entity.recurrType == 'Yearly' && entity.recurYearlyOption=='Every'" class="k-required">*</span></label>
+                                                            <i class="bar"></i>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xs-4">
+                                                    <div class="form-group">
+                                                        <div class="mask-text focused cust-widget">
+                                                            <kendo-numerictextbox name="yearlyRecurDayOfMonth" [value]="entity.yearlyRecurDayOfMonth" [autoCorrect]="false" [(ngModel)]="entity.yearlyRecurDayOfMonth" [disabled]="!entity.isRecur" [format]="'#'"></kendo-numerictextbox>
+                                                            <label class="control-label"> <span *ngIf="entity.isRecur && entity.recurrType == 'Yearly' && entity.recurYearlyOption=='Every'" class="k-required">*</span> </label>
+                                                            <i class="bar"></i>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-8 col-sm-6 col-md-4">
+                                            <div class="row">
+                                                <div class="col-xs-4">
+                                                    <div class="form-group">
+                                                        <label class="control control-radio radio-inline">
+                                                            The
+                                                            <input type="radio" name="recurYearlyOption" [(ngModel)]="entity.recurYearlyOption" value="The" (click)="onRecurYearlyOptionChange($event)" [disabled]="!entity.isRecur">
+                                                            <div class="control-indicator"></div>
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xs-4">
+                                                    <div class="form-group">
+                                                        <div class="mask-text">
+                                                            <autocompletelist [(AutodataSource)]="autoDataSource.yearlyFrequencyList" [(selectedValue)]="entity.yearlyFrequencyDesc" (onValueChange)="onYearlyFrequencyChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget" [Disabled]="!entity.isRecur"></autocompletelist>
+                                                            <label class="control-label"> <span *ngIf="entity.isRecur && entity.recurrType == 'Yearly' && entity.recurYearlyOption=='The'" class="k-required">*</span></label>
+                                                            <i class="bar"></i>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xs-4">
+                                                    <div class="form-group">
+                                                        <div class="mask-text">
+                                                            <autocompletelist [(AutodataSource)]="autoDataSource.yearlyWeekdayList" [(selectedValue)]="entity.yearlyWeekDesc" (onValueChange)="onYearlyWeekDayChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget" [Disabled]="!entity.isRecur"></autocompletelist>
+                                                            <label class="control-label"> <span *ngIf="entity.isRecur && entity.recurrType == 'Yearly'&& entity.recurYearlyOption=='The'" class="k-required">*</span></label>
+                                                            <i class="bar"></i>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-4">
+                                            <div class="row">
+                                                <div class="col-xs-12 col-sm-6">
+                                                    <div class="form-group">
+                                                        <div class="mask-text">
+                                                            <autocompletelist [(AutodataSource)]="autoDataSource.yearlymonthList" [(selectedValue)]="entity.yearlyMonthDesc" (onValueChange)="onYearlyMonthChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget" [Disabled]="!entity.isRecur"></autocompletelist>
+                                                            <label class="control-label"> <span *ngIf="entity.isRecur && entity.recurrType == 'Yearly'&& entity.recurYearlyOption=='The'" class="k-required">*</span></label>
+                                                            <i class="bar"></i>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ng-container>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                    <savecancelbuttonpanel [disableSaveButton]="checkFormValid()" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader> 

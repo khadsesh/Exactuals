@@ -1,0 +1,22 @@
+﻿<div class="cust-kendo-content minHeight">
+    <section class="top-result-ctrl" #topResultCtrl>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-4 col-lg-4">
+                <div class="form-group">
+                    <div class="mask-text ">
+                        <autocompletelist [(AutodataSource)]="dataOriginSourceList" (onValueChange)="onDataSourceOriginChange($event)" [selectedValue]="entity.dataSourceOrigin" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label"> Data Origin Source </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="clearfix"> </div>
+    <div class="row">
+        <div class="col-sm-12">
+            <gridview [data]="gridData" [config]="gridConfig" [columns]="columns" [state]="state" (dataStateChange)="dataStateChange($event)" (onSelectrow)="onSelectrow($event)" (ondblClickrow)="ondblClickrow($event)"></gridview>
+        </div>
+    </div>
+</div>
+<loader *ngIf="isLoading"></loader>

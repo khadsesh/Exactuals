@@ -1,0 +1,318 @@
+﻿using BusinessLayer.Participations.Interfaces;
+using BusinessModelEntities.ParticipationsEntities;
+using ExceptionHandler;
+using Microsoft.AspNetCore.Http;
+using System.Collections.Generic;
+using WebUILayer.Controllers.Common;
+using WebUILayer.Utils;
+
+namespace WebUILayer.Controllers.Participations
+{
+
+
+    /*
+    public class OPSCChecksController : PageController<OPSCCheckEntity>
+    {
+
+        private readonly IBLOPSC _BLLogicClass;
+
+        public OPSCChecksController(IBLOPSC bLOPSC)
+        {
+
+            _BLLogicClass = bLOPSC;
+
+        }
+
+
+        protected override void InternalUpdateNewDetails(OPSCCheckEntity newEntity, ExceptionMessage message)
+        {
+            SetUserIndentity(message);
+            _BLLogicClass.AddOPSCCheckEntity(newEntity, message);
+        }
+
+        
+        protected override OPSCCheckEntity GetRecordDetail(OPSCCheckEntity searchContext, ExceptionMessage message)
+        {
+            SetUserIndentity(message);
+            return _BLLogicClass.GetOPSCCheck(searchContext, message);
+        }
+
+
+
+        protected override List<OPSCCheckEntity> GridSearch(OPSCCheckEntity SearchContext, ExceptionMessage message)
+        {
+            SetUserIndentity(message);
+            RowsLimit = 150000;
+            return _BLLogicClass.GetStatementChecks(SearchContext, message);
+        }
+
+
+    }
+    */
+    
+
+    public class OPSCStatementQueueController : GridController<OPSCStatmentDetailEntity,OPSCStatmentQueueEntity>
+    {
+
+        private readonly IBLOPSC _BLLogicClass;
+
+
+        public OPSCStatementQueueController(IBLOPSC bLOPSC)
+        {
+            _BLLogicClass = bLOPSC;
+        }
+        
+
+        protected override List<OPSCStatmentQueueEntity> GridSearch(OPSCStatmentDetailEntity SearchContext, ExceptionMessage message)
+        {
+            SetUserIndentity(message);
+            RowsLimit = 150000;
+            return _BLLogicClass.GetStatementRecordList(SearchContext, message);
+        }
+
+
+        protected override OPSCStatmentDetailEntity GetRecordDetail(OPSCStatmentDetailEntity SearchContext, ExceptionMessage message)
+        {
+            SetUserIndentity(message);
+            return _BLLogicClass.GetStatementDetail(SearchContext, message);
+        }
+
+        protected override void InsertInsertUpdateDetails(OPSCStatmentDetailEntity newEntity, ExceptionMessage message)
+        {
+            SetUserIndentity(message);
+                _BLLogicClass.UpdateOPSCFreeFormStatementEntity(newEntity, message);
+        }
+
+
+
+    }
+
+
+    public class OPSCContractListController : GridController<OPSCContractDetailEntity, OPSCContractListEntity>
+    {
+        private readonly IBLOPSC _BLLogicClass;
+
+        public OPSCContractListController(IBLOPSC bLOPSC)
+        {
+            _BLLogicClass = bLOPSC;
+        }
+
+
+        protected override List<OPSCContractListEntity> GridSearch(OPSCContractDetailEntity SearchContext, ExceptionMessage message)
+        {
+            SetUserIndentity(message);
+
+            RowsLimit = 150000;
+
+            return _BLLogicClass.GetContractRecordList(SearchContext, message);
+
+        }
+
+        protected override OPSCContractDetailEntity GetRecordDetail(OPSCContractDetailEntity SearchContext, ExceptionMessage message)
+        {
+            SetUserIndentity(message);
+
+            return _BLLogicClass.GetContractDetail(SearchContext, message);
+        }
+
+        protected override void InsertInsertUpdateDetails(OPSCContractDetailEntity newEntity, ExceptionMessage message)
+        {
+            SetUserIndentity(message);
+            _BLLogicClass.AddOPSCContractDetailEntity(newEntity, message);
+        }
+
+
+
+
+    }
+
+    public class GenericExcelGenerationRequestController : GridController<GenericExcelGenerationRequest, GenericExcelGenerationRequest>
+    {
+
+        private readonly IBLOPSC _BLLogicClass;
+        public GenericExcelGenerationRequestController(IBLOPSC bLOPSC)
+        {
+            _BLLogicClass = bLOPSC;
+        }
+
+        protected override List<GenericExcelGenerationRequest> GridSearch(GenericExcelGenerationRequest SearchContext, ExceptionMessage message)
+        {
+            SetUserIndentity(message);
+            RowsLimit = 150000;
+            List<GenericExcelGenerationRequest> lgens = new List<GenericExcelGenerationRequest>();
+            return lgens;
+
+        }
+
+        protected override GenericExcelGenerationRequest GetRecordDetail(GenericExcelGenerationRequest SearchContext, ExceptionMessage message)
+        {
+            SetUserIndentity(message);
+            GenericExcelGenerationRequest mrequest = new GenericExcelGenerationRequest();
+            return mrequest;
+        }
+
+        protected override void InsertInsertUpdateDetails(GenericExcelGenerationRequest newEntity, ExceptionMessage message)
+        {
+            SetUserIndentity(message);
+            _BLLogicClass.SubmitGenericExcelGenerationRequest(newEntity, message);
+        }
+
+
+    }
+
+
+    public class OPSCStatmentDetailController : PageController<OPSCStatmentDetailEntity>
+    {
+        private readonly IBLOPSC _BLLogicClass;
+
+        public OPSCStatmentDetailController(IBLOPSC bLOPSC)
+        {
+            _BLLogicClass = bLOPSC;
+        }
+
+
+        protected override List<OPSCStatmentDetailEntity> GridSearch(OPSCStatmentDetailEntity SearchContext, ExceptionMessage message)
+        {
+            SetUserIndentity(message);
+
+            RowsLimit = 150000;
+
+            return _BLLogicClass.GetStatementDetailList(SearchContext, message);
+
+        }
+
+        protected override OPSCStatmentDetailEntity GetRecordDetail(OPSCStatmentDetailEntity SearchContext, ExceptionMessage message)
+        {
+            SetUserIndentity(message);
+
+            return _BLLogicClass.GetStatementDetailList(SearchContext, message)[0];
+        }
+
+
+
+
+
+    }
+
+
+    public class OPSCContractDetailController : PageController<OPSCContractDetailEntity>
+    {
+        private readonly IBLOPSC _BLLogicClass;
+        public OPSCContractDetailController(IBLOPSC bLOPSC)
+        {
+            _BLLogicClass = bLOPSC;
+        }
+        
+        protected override List<OPSCContractDetailEntity> GridSearch(OPSCContractDetailEntity SearchContext, ExceptionMessage message)
+        {
+            SetUserIndentity(message);
+            RowsLimit = 150000;
+            return _BLLogicClass.GetContractDetailList(SearchContext, message);
+        }
+
+        protected override OPSCContractDetailEntity GetRecordDetail(OPSCContractDetailEntity SearchContext, ExceptionMessage message)
+        {
+            SetUserIndentity(message);
+            return _BLLogicClass.GetContractDetail(SearchContext, message);
+        }
+    }
+
+
+
+    public class OPSCUsersRepositoryController : PageController<OPSCUsers>
+    {
+        private readonly IBLOPSC _BLLogicClass;
+        public OPSCUsersRepositoryController(IBLOPSC bLOPSC)
+        {
+            _BLLogicClass = bLOPSC;
+        }
+
+        protected override List<OPSCUsers> GridSearch(OPSCUsers SearchContext, ExceptionMessage message)
+        {
+            SetUserIndentity(message);
+            RowsLimit = 150000;
+            return _BLLogicClass.GetOPSCUsers(SearchContext, message);
+        }
+
+        protected override OPSCUsers GetRecordDetail(OPSCUsers SearchContext, ExceptionMessage message)
+        {
+            SetUserIndentity(message);
+            return _BLLogicClass.GetOPSCUsers(SearchContext, message)[0];
+        }
+    }
+
+
+
+    public class OPSCPaymentTypeController : PageController<OPSCPaymentType>
+    {
+        private readonly IBLOPSC _BLLogicClass;
+        public OPSCPaymentTypeController(IBLOPSC bLOPSC)
+        {
+            _BLLogicClass = bLOPSC;
+        }
+
+        protected override List<OPSCPaymentType> GridSearch(OPSCPaymentType SearchContext, ExceptionMessage message)
+        {
+            SetUserIndentity(message);
+            RowsLimit = 150000;
+            return _BLLogicClass.GetOPSCPaymentTypes(SearchContext, message);
+        }
+
+        protected override OPSCPaymentType GetRecordDetail(OPSCPaymentType SearchContext, ExceptionMessage message)
+        {
+            SetUserIndentity(message);
+            return _BLLogicClass.GetOPSCPaymentTypes(SearchContext, message)[0];
+        }
+    }
+
+
+
+
+    public class OPSCPriorityController : PageController<OPSCPriority>
+    {
+        private readonly IBLOPSC _BLLogicClass;
+        public OPSCPriorityController(IBLOPSC bLOPSC)
+        {
+            _BLLogicClass = bLOPSC;
+        }
+
+        protected override List<OPSCPriority> GridSearch(OPSCPriority SearchContext, ExceptionMessage message)
+        {
+            SetUserIndentity(message);
+            RowsLimit = 150000;
+            return _BLLogicClass.GetOPSCPriorites(SearchContext, message);
+        }
+
+        protected override OPSCPriority GetRecordDetail(OPSCPriority SearchContext, ExceptionMessage message)
+        {
+            SetUserIndentity(message);
+            return _BLLogicClass.GetOPSCPriorites(SearchContext, message)[0];
+        }
+    }
+
+
+
+    public class OPSCScheduleTypeController : PageController<OPSCScheduleType>
+    {
+        private readonly IBLOPSC _BLLogicClass;
+        public OPSCScheduleTypeController(IBLOPSC bLOPSC)
+        {
+            _BLLogicClass = bLOPSC;
+        }
+
+        protected override List<OPSCScheduleType> GridSearch(OPSCScheduleType SearchContext, ExceptionMessage message)
+        {
+            SetUserIndentity(message);
+            RowsLimit = 150000;
+            return _BLLogicClass.GetOPSCScheduletypes(SearchContext, message);
+        }
+
+        protected override OPSCScheduleType GetRecordDetail(OPSCScheduleType SearchContext, ExceptionMessage message)
+        {
+            SetUserIndentity(message);
+            return _BLLogicClass.GetOPSCScheduletypes(SearchContext, message)[0];
+        }
+    }
+
+
+}

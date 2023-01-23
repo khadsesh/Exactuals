@@ -1,0 +1,201 @@
+﻿<contract-search [isSearchRequired]="'false'" (getNaturalSourceHeight)="getNaturalSourceHeight($event)"></contract-search>
+<div class="split-example" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <div class="row">
+                        <div class="col-xs-4"><b>Assign Templates</b></div>
+                        <div class="col-xs-4">
+                            <multistate-progressbar [listItems]="listItems"> </multistate-progressbar>
+                        </div>
+                    </div>
+                    <buttonpanel [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body view-panel" [hidden]="!togglePanel.ShowPanelResult">
+                    <div class="inline-control form-group">
+                        <div class="inline-group"><button (click)="onClickCancel()" kendoButton class="k-button">Cancel</button></div>
+                        <div class="inline-group"><button (click)="onClickNext()" kendoButton [primary]="true" [disabled]="checkFormValid()" class="k-button">Next</button></div>
+                    </div>
+                    <div *ngIf="entity.wizardType != 'TV'">
+                        <h5 class="h5"> <span> Presentation </span></h5>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="grossTemplateTypeData" (onValueChange)="onGrossTemplateChange($event)" [selectedValue]="localvariables.selectedGrossTemplateData" [istoggle]="'true'" class="cust-widget" [Disabled]="localvariables.disableGrossTemplate"></autocompletelist>
+                                        <label class="control-label"> Gross Template <span *ngIf="localvariables.disableGrossTemplate==false" class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="netTemplateTypeData" (onValueChange)="onNetTemplateChange($event)" [selectedValue]="localvariables.selectedNetTemplateTypeData" [istoggle]="'true'" class="cust-widget" [Disabled]="localvariables.disableNetTemplate"></autocompletelist>
+                                        <label class="control-label"> Net Template <span *ngIf="localvariables.disableNetTemplate==false" class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input type="text" name="statementDesc" inputfocus maxlength="40" [(ngModel)]="entity.statementDesc" required />
+                                        <label class="control-label" for="statementDesc"> Statement Name <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <h5 class="h5"> <span> Breakeven </span></h5>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox [value]="entity.aboveLineBudgetAmount" [format]="'#'" [decimals]="0" [disabled]="localvariables.disableNumberBreak" [min]="1" [max]="999" [autoCorrect]="true" [(ngModel)]="entity.numberOfBreak">
+                                        </kendo-numerictextbox>
+                                        <label class="control-label" for="numberOfBreak"> Number <span *ngIf="localvariables.disableNumberBreak==false" class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="breakEvenTempGrosData" (onValueChange)="onBreakEvenTempGrosChange($event)" [selectedValue]="localvariables.selectedBreakEvenTempGrosData" [istoggle]="'true'" class="cust-widget" [Disabled]="localvariables.disableBreakEvenTempGros"></autocompletelist>
+                                        <label class="control-label"> Templates Gross <span *ngIf="localvariables.disableBreakEvenTempGros==false" class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist name="fixed" [(AutodataSource)]="fixedTypeData" (onValueChange)="onFixedChange($event)" [selectedValue]="localvariables.selectedFixedData" [istoggle]="'true'" class="cust-widget" [Disabled]="localvariables.disableFixed"></autocompletelist>
+                                        <label class="control-label"> Fixed </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="rollingTypeData" (onValueChange)="onRollingChange($event)" [selectedValue]="localvariables.selectedRollingData" [istoggle]="'true'" class="cust-widget" [Disabled]="localvariables.disableRolling"></autocompletelist>
+                                        <label class="control-label"> Rolling </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <h5 class="h5"> <span> Fee </span></h5>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="feeTemplateTypeData" (onValueChange)="onFeeTemplateChange($event)" [selectedValue]="localvariables.selectedFeeTemplateTypeData" [istoggle]="'true'" class="cust-widget" [Disabled]="localvariables.disableFeeTemplate"></autocompletelist>
+                                        <label class="control-label"> Fee Template <span *ngIf="localvariables.disableFeeTemplate==false" class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div *ngIf="entity.wizardType == 'TV'">
+                        <h5 class="h5"> <span> Wizard </span></h5>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="wizardOptionsData" (onValueChange)="onWizardOptionsChange($event)" [selectedValue]="localvariables.selectedWizardOption" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                                        <label class="control-label"> Options <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <h5 class="h5"> <span> Presentation </span></h5>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="templateData" (onValueChange)="onPresentationTemplateChange($event)" [selectedValue]="localvariables.selectedPresentationTemplate" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                                        <label class="control-label"> Template <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input type="text" name="StmtDescription" inputfocus maxlength="40" [(ngModel)]="entity.stmtWizardTVAssignTemplatesEntity.stmtDescription" [disabled]="presentationTemplateData" required />
+                                        <label class="control-label" for="StmtDescription"> Statement Name <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <h5 class="h5"> <span> Season Summary </span></h5>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox name="numberOfSummaryStmts" [format]="'#'" [decimals]="0" [value]="entity.stmtWizardTVAssignTemplatesEntity.numberOfSummaryStmts" [min]="1" [max]="999" [autoCorrect]="true" [(ngModel)]="entity.stmtWizardTVAssignTemplatesEntity.numberOfSummaryStmts" [disabled]="localvariables.disableNumberOfSummaryStmts">
+                                        </kendo-numerictextbox>
+                                        <label class="control-label" for="numberOfSummaryStmts"> Number </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist name="template" [(AutodataSource)]="templateData" (onValueChange)="onSummaryTemplateChange($event)" [selectedValue]="localvariables.selectedSummaryTemplate" [istoggle]="'true'" class="cust-widget" [Disabled]="localvariables.disableSummaryTemplate"></autocompletelist>
+                                        <label class="control-label"> Template </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <h5 class="h5"> <span> Season </span></h5>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox name="numberOfSeasonStmts" [format]="'#'" [decimals]="0" [value]="entity.stmtWizardTVAssignTemplatesEntity.numberOfSeasonStmts" [min]="1" [max]="999" [autoCorrect]="true" [(ngModel)]="entity.stmtWizardTVAssignTemplatesEntity.numberOfSeasonStmts" [disabled]="localvariables.disableNumberOfSeasonStmts">
+                                        </kendo-numerictextbox>
+                                        <label class="control-label" for="numberOfSeasonStmts"> Number <span *ngIf="!localvariables.disableNumberOfSeasonStmts" class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="templateData" (onValueChange)="onSeasonTemplateChange($event)" [selectedValue]="localvariables.selectedSeasonTemplate" [istoggle]="'true'" class="cust-widget" [Disabled]="localvariables.disableSeasonTemplate"></autocompletelist>
+                                        <label class="control-label"> Template <span class="k-required" *ngIf="!localvariables.disableSeasonTemplate">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <h5 class="h5"> <span> Fee </span></h5>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="feeTemplateTypeData" (onValueChange)="onFeeTemplateChange($event)" [selectedValue]="localvariables.selectedFeeTemplateTypeData" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                                        <label class="control-label"> Fee Template <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

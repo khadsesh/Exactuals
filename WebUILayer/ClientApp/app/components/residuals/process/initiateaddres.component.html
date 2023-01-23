@@ -1,0 +1,43 @@
+﻿<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Submit Batch Calculation</b>
+                    <span class="pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">Add</span>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <h5 class="h5"> <span> Batch Request </span></h5>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <div class="form-group control-inline-row">
+                                <label class="control control-radio radio-inline">
+                                    Revenue Based
+                                    <input type="radio" name="initiateAddOption" [value]="0" [(ngModel)]="entity.batchReqMode">
+                                    <div class="control-indicator"></div>
+                                </label>
+                                <label class="control control-radio radio-inline">
+                                    Usage Based
+                                    <input type="radio" name="initiateAddOption" [value]="1" [(ngModel)]="entity.batchReqMode">
+                                    <div class="control-indicator"></div>
+                                </label>
+                                <label class="control control-radio radio-inline">
+                                    Audit Reports
+                                    <input type="radio" name="initiateAddOption" [value]="2" [(ngModel)]="entity.batchReqMode">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="clearfix"></div>
+                <batchreq-revenuebased-res *ngIf="entity.batchReqMode==0" (onclickCancel)="close()" (onSaveSuccess)="onclickSaveSuccess($event)" [kpScrollHeight]="kpScrollHeight"></batchreq-revenuebased-res>
+                <batchreq-usagebased-res *ngIf="entity.batchReqMode==1" (onclickCancel)="close()" (onSaveSuccess)="onclickSaveSuccess($event)" [kpScrollHeight]="kpScrollHeight"></batchreq-usagebased-res>
+                <batchreq-audit-reports-res *ngIf="entity.batchReqMode==2" (onclickCancel)="close()" (onSaveSuccess)="onclickSaveSuccess($event)" [kpScrollHeight]="kpScrollHeight"></batchreq-audit-reports-res>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

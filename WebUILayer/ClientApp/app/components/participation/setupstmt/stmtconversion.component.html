@@ -1,0 +1,172 @@
+﻿<contract-search [menuData]="statementSetupMenuData" (ondblClick)="ondContractGroupSelect($event)" [selectedMenuValue]="selectedMenuValue" (getNaturalSourceHeight)="getNaturalSourceHeight($event)" [isSearchRequired]="'false'">
+    <ng-container cp-extra-control>
+        <div class="row">
+            <div class="col-xs-6 col-md-3">
+                <strong class="vp-title">Period Ending: </strong>
+                <p class="vp-value">{{conversionPeriodEnding}}</p>
+            </div>
+            <div class="col-xs-6 col-md-3">
+                <strong class="vp-title">Converted to Paris: </strong>
+                <p class="vp-value">{{parisConversionDate}}</p>
+            </div>
+        </div>
+    </ng-container>
+</contract-search>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default">
+                <div class="kendo-panel-heading">
+                    <b>Statement Conversion</b>
+                    <buttonpanel [PanelAccess]="buttonPanelAccess" (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdateRecord()"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="row view-panel">
+                            <div class="col-xs-12 col-sm-6 col-md-2">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="productTypeData" (onValueChange)="onProductChange($event)" [(selectedValue)]="searchModel.selectedProductData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label"> Product</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-10">
+                                <div class="form-group">
+                                    <div class="inline-control">
+                                        <div class="inline-group">
+                                            <button (click)="onClickBack()" kendoButton>Back</button>
+                                        </div>
+                                        <div class="inline-group">
+                                            <button (click)="onClickSourceUpdate()" kendoButton [primary]="true">Source Update </button>
+                                        </div>
+                                        <div class="inline-group">
+                                            <button (click)="onClickReport()" kendoButton [primary]="true" [disabled]="(GridResult == null) || (GridResult.length == 0)">Report</button>
+                                        </div>
+                                        <div class="inline-group">
+                                            <button (click)="onClickConversionDates()" kendoButton [primary]="true" [disabled]="(GridResult == null) || (GridResult.length == 0)">Conversion Dates</button>
+                                        </div>
+                                        <div class="inline-group">
+                                            <button (click)="onClickInterest()" kendoButton [primary]="true">Interest </button>
+                                        </div>
+                                        <div class="inline-group">
+                                            <button (click)="onClickNPBreakeven()" kendoButton [primary]="true" [disabled]="(GridResult == null) || (GridResult.length == 0)">N / P Breakeven</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <div class="fix-panel">
+                                <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" preserveWHiteSpace="true"></gridview>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Conversion Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">{{mode}}</span>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <strong class="vp-title">Item ITD Amount:</strong>
+                                <p class="vp-value">{{entity?.itdAmount}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <strong class="vp-title">Conversion Source ITD Amount:</strong>
+                                <p class="vp-value">{{entity?.sourceAmount}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <strong class="vp-title">Control Amount:</strong>
+                                <p class="vp-value">{{entity?.controlAmount}}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" [hidden]="!togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-12 col-md-6 or-operator-wrap">
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-6">
+                                        <div class="form-group">
+                                            <div class="mask-text">
+                                                <input name="itdAmount" type="number" #itdAmount="ngModel" [(ngModel)]="entity.itdAmount" maxlength="20" inputfocus [disabled]="itdCtrlAmtDisabled" />
+                                                <label class="control-label" for="itdAmount"> Item ITD Amount <i class="max-length-controller text-info"></i></label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                        <span class="or-operator">
+                                            <strong> OR</strong>
+                                        </span>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6">
+                                        <div class="form-group">
+                                            <div class="mask-text">
+                                                <input name="sourceAmount" type="number" #sourceAmount="ngModel" [(ngModel)]="entity.sourceAmount" maxlength="20" inputfocus [disabled]="!itdCtrlAmtDisabled" />
+                                                <label class="control-label" for="sourceAmount"> Conversion Source ITD Amount <i class="max-length-controller text-info"></i></label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="controlAmount" type="number" #controlAmount="ngModel" [(ngModel)]="entity.controlAmount" maxlength="20" inputfocus [disabled]="itdCtrlAmtDisabled" />
+                                        <label class="control-label" for="controlAmount"> Control Amount <i class="max-length-controller text-info"></i></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                    <auditdetail *ngIf="entity.Flag==ActionFlags.Update" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate | date" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate | date"></auditdetail>
+                    <savecancelbuttonpanel [disableSaveButton]="!(entity.itdAmount || entity.controlAmount || entity.sourceAmount)  || disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+
+<kendo-dialog title="Statement Conversion Report" *ngIf="isOpenedReportDlg" (close)="closeDlg()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <stmtconversionreport (onclickCancel)="closeDlg()"></stmtconversionreport>
+</kendo-dialog>
+
+<kendo-dialog title="Interest Conversion Detail" *ngIf="isOpenInterestDlg" (close)="closeDlg()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <setupstmtconversioninterest *ngIf="isOpenInterestDlg" [disableFields]="!actualButtonPanelMatrix?.AllowAdd" (onSaveSuccess)="onclickSaveSuccess($event)" (onclickCancel)="closeDlg()"></setupstmtconversioninterest>
+</kendo-dialog>
+
+<kendo-dialog title="Conversion Dates Update" *ngIf="isOpenConvDateDlg" (close)="closeDlg()" class="cust-kendo-dialog edit-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <stmtconversiondate *ngIf="isOpenConvDateDlg" [disableFields]="!actualButtonPanelMatrix?.AllowAdd" (onSaveSuccess)="onclickSaveSuccess($event)" (onclickCancel)="closeDlg()"></stmtconversiondate>
+</kendo-dialog>
+
+<kendo-dialog title="Breakeven Conversion Detail" *ngIf="isOpenNPBEDlg" (close)="closeDlg()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <stmtconversionnpbe *ngIf="isOpenNPBEDlg" [disableFields]="!actualButtonPanelMatrix?.AllowAdd" (onSaveSuccess)="onclickSaveSuccess($event)" (onclickCancel)="closeDlg()"></stmtconversionnpbe>
+</kendo-dialog>
+
+<loader *ngIf="isLoading"></loader>

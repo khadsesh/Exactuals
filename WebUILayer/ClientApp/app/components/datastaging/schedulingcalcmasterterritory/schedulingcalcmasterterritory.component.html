@@ -1,0 +1,56 @@
+﻿<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Scheduling Calc Master Territory</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickDelete)="onClickDelete()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <div class="row">
+                        <section class="top-result-ctrl" #topResultCtrl>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="sourceCodeData" (onValueChange)="onSourceCodeDataChange($event)" [selectedValue]="entity.source" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label">Select Source</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="territoryTemplateData" (onValueChange)="onTerritoryTemplateDataChange($event)" [selectedValue]="entity.territoryTemplateData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label">Select Territory Template</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3" *ngIf="entity.treeNodes">
+                                <div class="form-group">
+                                    <button class="k-button k-primary" (click)="onSaveClick()" [disabled]="disableSaveButton || !entity.source || !entity.territoryTemplateId"> Save </button>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                    <div [style.max-height.px]="treeViewHeight" class="tree-vert-scroll">
+                        <div class="row">
+                            <div class="col-sm-12 view-panel">
+                                <div class="fix-panel">
+                                    <treeviewkendo *ngIf="entity.treeNodes" [treeNodes]="entity.treeNodes" [config]="treeConfig" [(expandedNodeKeys)]="entity.expandedKeys" [requireSelectAll] ="'true'"
+                                                   [(checkedNodeKeys)]="entity.checkedNodes" [(selectedNodeKeys)]="entity.selectedKeys"
+                                                   [expandAllTreeNode]="entity.expandAllNodes" (onExpandAllNodeClick)="onClickExpandTree($event)"
+                                                   [selectAllTreeNode]="entity.selectAll" (onSelectAllNodeClick)="onClickSelectAll($event)"
+                                                   (oncheckedKeysChange)="handelOncheckedKeysChange($event)"
+                                                   [checkableSetting]="checkableSetting"></treeviewkendo>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

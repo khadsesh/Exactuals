@@ -1,0 +1,203 @@
+﻿<div class="row">
+    <div class="natural-source" #naturalSource>
+        <div class="center-block ns-all-controls two-lvl-ctrl">
+            <div class="row">
+                <div class="col-xs-12 col-md-3 hidden-xs">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker id="periodEndDate" [(datepickerValue)]="searchModel.PeriodEndDate" (onClear)="onEndDateClear()" (onChange)="onEndDateChange($event)" [(ngModel)]="localVariables.selectedPeriodEndDate" ngDefaultControl class=" cust-widget"></datepicker>
+                            <label class="control-label"> Period End Date </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-3 hidden-sm hidden-md hidden-lg">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="periodEndDateTypeData" (onValueChange)="onPeriodEndDateChange($event)" [AutoReset]="'true'" [istoggle]="'true'" [(selectedValue)]="localVariables.selectedPeriodEndDate" class="cust-widget"></autocompletelist>
+                            <label class="control-label">Period End Date</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-3  ">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="actionTypeData" (onValueChange)="onActionTypeChange($event)" [AutoReset]="'true'" [istoggle]="'true'" [(selectedValue)]="localVariables.selectedActionData" class="cust-widget"></autocompletelist>
+                            <label class="control-label">Action</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6">
+                    <div class="form-group">
+                        <label class="control control-checkbox pad0">
+                            Process Mode:
+                        </label>
+                        <label class="control control-checkbox">
+                            Immediate
+                            <input type="checkbox" [disabled]="localVariables.isProcessModeIdDisabled" name="immediate" [checked]="searchModel.ProcessModeId" [(ngModel)]="searchModel.ProcessModeId">
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-4 col-sm-3 col-md-2">
+                    <div class="form-group text-left">
+                        <label class="control control-radio pad0">
+                            <b>Source Type: </b>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-xs-4 col-sm-3 col-md-2">
+                    <div class="form-group text-left">
+                        <label class="control control-radio">
+                            Automatic
+                            <input type="radio" name="sourceType" (click)="onClickRadioAutomaticSource()" [(ngModel)]="searchModel.SourceTypeCode" [disabled]="localVariables.isAutomaticSourceDisabled" [value]="1006" />
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-xs-4 col-sm-3 col-md-2">
+                    <div class="form-group text-left">
+                        <label class="control control-radio">
+                            Manual
+                            <input type="radio" name="sourceType" (click)="onClickRadioManualSource()" [(ngModel)]="searchModel.SourceTypeCode" [disabled]="localVariables.isManualSourceDisabled" [value]="1005" />
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-3 col-md-2 hidden-xs">
+                    <div class="form-group text-left">
+                        <label class="control control-radio">
+                            Calculated
+                            <input type="radio" name="sourceType" (click)="onClickRadioManualSource()" [(ngModel)]="searchModel.SourceTypeCode" [disabled]="localVariables.isCalculatedSourceDisabled" [value]="2436" />
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-3 col-md-2 col-lg-1 hidden-xs">
+                    <div class="form-group text-left">
+                        <label class="control control-radio">
+                            Usage
+                            <input type="radio" name="sourceType" (click)="onClickRadioManualSource()" [(ngModel)]="searchModel.SourceTypeCode" [disabled]="localVariables.isUsageSourceDisabled" [value]="252" />
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-md-offset-4 col-md-3 col-lg-offset-0">
+                    <div class="form-group">
+                        <searchresetbuttonpanel [AllowSearch]="validateSearch()" (onSearchClick)="onClickSearch()" (onResetClick)="onClickReset()"></searchresetbuttonpanel>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Data Staging Console List</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickDelete)="onClickDelete()"
+                                 [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body ">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div *ngIf="gridData" class="inline-control form-group ">
+                            <div class="inline-group">
+                                <button [disabled]="gridData==null ||gridData?.total==0" (click)="onClickSubmit()" kendoButton [primary]="true" class="k-button">Submit</button>
+                            </div>
+                            <div class="inline-group">
+                                <button [disabled]="gridData==null ||gridData?.total==0 || disableError" (click)="onClickViewErrors()" kendoButton [primary]="true" class="k-button">View Errors</button>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridviewcomplex *ngIf="gridData || gridData?.total>0" [data]="gridData" [config]="config" [columns]="columns" (onSelectrow)="onSelectrow($event)" [state]="state" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [selectAll]="localVariables.showSelectAllCheckBox" [(mySelection)]="mySelection" (onMultiSelect)="onMultiselect($event)" (onselectAllChange)="onSelectAllChange($event)"></gridviewcomplex>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Data Staging Console Request Details</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">
+                            {{mode}}
+                        </span> &nbsp;
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" *ngIf="!togglePanel.showPanelUpdate && togglePanel.showPanelDetail">
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <strong class="vp-title">Criteria:</strong>
+                                <p class="vp-value prs-prim-text ">{{entity?.dataStagingRequestStatusErrorEntity?.errorHeader}}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="kendo-panel-body ">
+                                <div>
+                                    <gridview *ngIf="customGridData;" [data]="customGridData" [config]="sourceStatusConfig" [columns]="CustomGridModel" [state]="stateDetailGrid" (resetFilter)="resetFilterDetailGrid()" (dataStateChange)="dataStateChangeDetailGrid($event)"></gridview>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>
+<kendo-dialog title="Target Period" *ngIf="rollForwardDetailEntity" (close)="onCloseTargetPeriod()" class="cust-kendo-dialog edit-dialog " [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <form>
+        <div class="row">
+            <div class="col-xs-12 col-md-12">
+                <strong class="vp-title">From Period End Date: {{rollForwardDetailEntity?.fromPeriodEndDate}}</strong>
+            </div>
+        </div>
+        <div class="cust-kendo-content">
+            <div class="row">
+                <div class="col-xs-12 col-md-12">
+                    <strong class="vp-title">Target Period End Date</strong>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="form-group">
+                    <label class="control control-radio">
+                        Monthly&nbsp;&nbsp;  - {{rollForwardDetailEntity?.nextMonthEndDate}}
+                        <input type="radio" [(ngModel)]="rollForwardDetailEntity.nextMonthDayId" (onclick)="onMonthlyDateSelected()" [value]="rollForwardDetailEntity.nextMonthDayId" name="TargetPeriod">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label class="control control-radio">
+                        Quarterly - {{rollForwardDetailEntity?.nextQuaterEndDate}}
+                        <input type="radio" [disabled]="rollForwardDetailEntity.disableQuarterEndIndicator=='Y'" (onclick)="onQuaterlyDateSelected()" [value]="rollForwardDetailEntity.nextQuaterDayId" name="TargetPeriod">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+        <div class="cust-kendo-dialog-buttons">
+            <div class="text-right">
+                <button class="k-button  k-primary" (click)="onOkTargetPeriod()">OK</button>
+                <button class="k-button" (click)="onCloseTargetPeriod()">Cancel</button>
+            </div>
+        </div>
+    </form>
+</kendo-dialog>

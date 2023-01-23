@@ -1,0 +1,732 @@
+﻿<div class="row">
+    <div class="natural-source" #naturalSource>
+        <div class="text-center center-block ns-all-controls">
+            <div class="row">
+                <div class="col-lg-2 col-md-2 col-sm-6 col-xs-12">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="viewTypeData" (onValueChange)="onviewTypeChange($event)" [(selectedValue)]="localvariables.selectedViewTypeData" [istoggle]="'false'" class="cust-widget" [AutoReset]="'true'"></autocompletelist>
+                            <label class="control-label">View Type</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
+                    <div class="form-group">
+                        <div class="mask-text center-block ">
+                            <autocompletelist [(AutodataSource)]="productTitleData" [manupulateValueOnChange]="false" [showsuggestion]="false" [isfilterable]="'true'" [(selectedValue)]="searchModel.SeasonDescription" (onValueChange)="onProductTitleChange($event)" (onFilter)="onProductTitleFilter($event)" [istoggle]="'true'" [suggest]="false" class="cust-widget"></autocompletelist>
+                            <label class="control-label">Product Title</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12 ">
+                    <div class="row">
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+                            <div class="form-group">
+                                <searchresetbuttonpanel [AllowSearch]="!searchModel.ResultViewType" (onSearchClick)="onClickSearch()" (onResetClick)="onClickReset()"></searchresetbuttonpanel>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12 text-left">
+                            <div class="form-group">
+                                <span class="ad-search"> Advance Search </span>
+                                <kendo-switch [(ngModel)]="togglePanel.showAdvancedSearch" (click)="toggleAdvanceSearch()"></kendo-switch>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showAdvancedSearch" #advanceSearchElm>
+    <div class="kendo-panel-heading" data-panel="data-panel">
+        <b> Advance Search</b>
+    </div>
+    <div class="kendo-panel-body">
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-2 col-lg-2">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="reportTypeData" [(selectedValue)]="localvariables.selectedReportTypeData" (onValueChange)="onReportTypeChange($event)" [istoggle]="'true'" class="cust-widget" [AutoReset]="'true'"></autocompletelist>
+                        <label class="control-label">Reporting Group</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-2 col-lg-2">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="searchTypeData" [(selectedValue)]="localvariables.selectedSearchTypeData" (onValueChange)="onSearchTypeChange($event)" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label">Search Type</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-2 col-lg-2">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input type="text" name="PMPMNumber" #MpmNumber="ngModel" inputfocus [(ngModel)]="searchModel.MPMNumber" />
+                        <label class="control-label">MPM Number</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-2 col-lg-2">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input type="text" name="PSeriesDescription" #FamilyTitle="ngModel" inputfocus [(ngModel)]="searchModel.SeriesDescription" />
+                        <label class="control-label">Family Title</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-2 col-lg-2">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input type="text" name="PEpisodeTitle" #IssueTitle="ngModel" inputfocus [(ngModel)]="searchModel.EpisodeTitle" />
+                        <label class="control-label">Issue Title  </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-2 col-lg-2">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input type="text" name="Ppicnbr" #PpcNumber="ngModel" inputfocus [(ngModel)]="searchModel.PPCNumber" />
+                        <label class="control-label">PPC Number </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+                <div class="form-group">
+                    <div class="mask-text ">
+                        <multiselect [(dataSource)]="productTypeData" (OnValueChange)="onProductTypeChangeSearch($event)" class="cust-widget"></multiselect>
+                        <label class="control-label">Product Type</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-2 col-lg-2">
+                <div class="form-group">
+                    <label class="control control-radio">
+                        Show All
+                        <input type="radio" [(ngModel)]="searchModel.ShowIndex" [value]="'A'" name="ShowIndex">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-2 col-lg-2">
+                <div class="form-group">
+                    <label class="control control-radio">
+                        Effective Titles Only
+                        <input type="radio" [(ngModel)]="searchModel.ShowIndex" [value]="'E'" name="ShowIndex">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default collapsable-grid" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b> Product Result </b>
+                    <buttonpanel (onClickUpdate)="onClickUpdate()" (onClickReset)="onClickReset()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <gridview *ngIf="gridData" [data]="gridData" [excelExportData]="GridResult" [config]="config" [columns]="columns" [state]="state" (resetFilter)="resetFilter()" (onSelectrow)="onSelectrow($event)" (ondblClickrow)="onDoubleClick($event)" (dataStateChange)="dataStateChange($event)" tooltipRequired="'true'" [(highlightedRow)]="highlightedRows"></gridview>
+                    <div [style.height.px]="treeViewHeight" class="tree-vert-scroll" *ngIf="nodes; else loading;">
+                        <treeview [nodes]="nodes" [focused]="true" [(treeState)]="treeState" [options]="options"></treeview>
+                    </div>
+                    <div class="clearfix"> </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel  kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b> Product Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+                <div class="kendo-panel-body">
+                    <div class="row">
+                        <div class="col-sm-12 view-panel">
+                            <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                                <h5 class="h5"> <span> Result Details </span></h5>
+                                <div class="row">
+                                    <div class="col-sm-12 view-panel">
+                                        <div class="row" *ngIf="!entity.showSeriesDetails">
+                                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                                <strong class="vp-title">Title:</strong>
+                                                <p class="vp-value badge badge-highlight">{{entity.productTitle}}</p>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                                <strong class="vp-title">Year:</strong>
+                                                <p class="vp-value">{{entity.seasonYear}}</p>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                                <strong class="vp-title">Effective Date:</strong>
+                                                <p class="vp-value">{{entity.formatedEffectiveDate}}</p>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                                <strong class="vp-title">Product Type:</strong>
+                                                <p class="vp-value">{{entity.productTypeData}}</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="row" *ngIf="!entity.showSeriesDetails">
+                                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                                <strong class="vp-title">Principal Photo Date:</strong>
+                                                <p class="vp-value">{{entity.principalPhotography}}</p>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                                <strong class="vp-title">Theat Release - Dom:</strong>
+                                                <p class="vp-value">{{entity.domesticTheatricalReleaseDate | date:"MM/dd/yyyy"}}</p>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                                <strong class="vp-title">Made for Market:</strong>
+                                                <p class="vp-value">{{entity.madeForDescription}}</p>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                                <strong class="vp-title">Answer Print Date:</strong>
+                                                <p class="vp-value">{{entity.formatedAnswerPrintDate}}</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="row" *ngIf="!entity.showSeriesDetails">
+                                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                                <strong class="vp-title">Theat Release - For:</strong>
+                                                <p class="vp-value">{{entity.foreignTheatricalReleaseDate | date:"MM/dd/yyyy"}}</p>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                                <label class="control control-radio">
+                                                    Co Production
+                                                    <input type="radio" disabled="disabled" [(ngModel)]="localvariables.coProductionRadio" [value]="localvariables.coProductionReadOnlyVariable" name="ResultDetailsProduction">
+                                                    <div class="control-indicator"></div>
+                                                </label>
+                                            </div>
+
+                                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                                <strong class="vp-title">Pickup Date:</strong>
+                                                <p class="vp-value">{{entity.pickUpDate | date:"MM/dd/yyyy"}}</p>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                                <strong class="vp-title">HV Release - Dom:</strong>
+                                                <p class="vp-value">{{entity.domesticHighVideoReleaseDate | date:"MM/dd/yyyy"}}</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="row" *ngIf="!entity.showSeriesDetails">
+                                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                                <label class="control control-radio">
+                                                    Joint Venture
+                                                    <input type="radio" disabled="disabled" [(ngModel)]="localvariables.coProductionRadio" [value]="localvariables.jointVentureReadOnlyVariable" name="Production">
+                                                    <div class="control-indicator"></div>
+                                                </label>
+                                            </div>
+
+                                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                                <strong class="vp-title">Performance Type:</strong>
+                                                <p class="vp-value">{{entity.performanceType}}</p>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                                <strong class="vp-title">HV Release - For:</strong>
+                                                <p class="vp-value">{{entity.foreignHighVideoReleaseDate | date:"MM/dd/yyyy"}}</p>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                                <strong class="vp-title">Length:</strong>
+                                                <p class="vp-value">{{entity.productLengthType}}</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="row" *ngIf="!entity.showSeriesDetails">
+                                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                                <strong class="vp-title">Paramount Product ID:</strong>
+                                                <p class="vp-value">{{entity.ppcNumber}}</p>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                                <strong class="vp-title">Product ID:</strong>
+                                                <p class="vp-value">{{entity.productId}}</p>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                                <strong class="vp-title">MPM Number:</strong>
+                                                <p class="vp-value badge badge-highlight">{{entity.mpmNumber}}</p>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                                <strong class="vp-title">Genre:</strong>
+                                                <p class="vp-value">{{entity.genreType}}</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="row" *ngIf="entity.showSeriesDetails">
+                                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                                <strong class="vp-title">Series:</strong>
+                                                <p class="vp-value badge badge-highlight">{{entity.seriesTitle}}</p>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                                <strong class="vp-title">Season: </strong>
+                                                <p class="vp-value badge badge-highlight">{{entity.seasonTitle}}</p>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                                <strong class="vp-title">Episode: </strong>
+                                                <p class="vp-value">{{entity.episodeTitle}}</p>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                                <strong class="vp-title">Season Number: </strong>
+                                                <p class="vp-value">{{entity.SeasonNumber}}</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="row" *ngIf="entity.showSeriesDetails">
+                                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                                <strong class="vp-title">Principal Photo:</strong>
+                                                <p class="vp-value">{{entity.principalPhotography}}</p>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                                <strong class="vp-title">Telecast Date: </strong>
+                                                <p class="vp-value">{{entity.telecastDate | date:"MM/dd/yyyy"}}</p>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                                <strong class="vp-title">Season Year: </strong>
+                                                <p class="vp-value">{{entity.seasonYear}}</p>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                                <strong class="vp-title">Episode Count: </strong>
+                                                <p class="vp-value">{{entity.episodeCount}}</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="row" *ngIf="entity.showSeriesDetails">
+                                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                                <strong class="vp-title">Product Type:</strong>
+                                                <p class="vp-value">{{entity.productType}}</p>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                                <strong class="vp-title">Level: </strong>
+                                                <p class="vp-value">{{entity.level}}</p>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                                <strong class="vp-title">Part. Episodes: </strong>
+                                                <p class="vp-value">{{entity.partEpisodeCount}}</p>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                                <strong class="vp-title">Made for Market: </strong>
+                                                <p class="vp-value">{{entity.madeForDescription}}</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="row" *ngIf="entity.showSeriesDetails">
+                                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                                <strong class="vp-title">HV Release - Dom:</strong>
+                                                <p class="vp-value">{{entity.domesticHighVideoReleaseDate | date:"MM/dd/yyyy"}}</p>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                                <strong class="vp-title">HV Release - For: </strong>
+                                                <p class="vp-value">{{entity.foreignHighVideoReleaseDate | date:"MM/dd/yyyy"}}</p>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                                <strong class="vp-title">Theat Release - For: </strong>
+                                                <p class="vp-value">{{entity.foreignTheatricalReleaseDate | date:"MM/dd/yyyy"}}</p>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                                <strong class="vp-title">Genre:</strong>
+                                                <p class="vp-value">{{entity.genre}}</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="row" *ngIf="entity.showSeriesDetails">
+                                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                                <strong class="vp-title">Length:</strong>
+                                                <p class="vp-value">{{entity.productLengthType}}</p>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                                <strong class="vp-title">Performance Type: </strong>
+                                                <p class="vp-value">{{entity.performanceType}}</p>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                                <strong class="vp-title">Effective Date:</strong>
+                                                <p class="vp-value">{{entity.formatedEffectiveDate}}</p>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                                <strong class="vp-title">Product ID:</strong>
+                                                <p class="vp-value">{{entity.productId}}</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="row" *ngIf="entity.showSeriesDetails">
+
+                                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                                <strong class="vp-title">Paramount Product ID: </strong>
+                                                <p class="vp-value">{{entity.episodeNumber}}</p>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                                <strong class="vp-title">MPM Number:</strong>
+                                                <p class="vp-value badge badge-highlight">{{entity.mpmNumber}}</p>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                                <strong class="vp-title">Product Type:</strong>
+                                                <p class="vp-value">{{entity.productType}}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <h5 class="h5"> <span> Source System Product Info </span></h5>
+                                <div class="row" *ngIf="!entity.showSeriesDetails">
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                        <strong class="vp-title">Title:</strong>
+                                        <p class="vp-value">{{entity.productTitle}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                        <strong class="vp-title">Initially Released on:</strong>
+                                        <p class="vp-value">{{entity.initialReleaseToMarketDate | date:"MM/dd/yyyy"}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                        <strong class="vp-title">Answer Print Date:</strong>
+                                        <p class="vp-value">{{entity.formatedAnswerPrintDate}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                        <strong class="vp-title">Pickup Date:</strong>
+                                        <p class="vp-value">{{entity.pickUpDate | date:"MM/dd/yyyy"}}</p>
+                                    </div>
+                                </div>
+
+                                <div class="row" *ngIf="!entity.showSeriesDetails">
+                                    <div class="col-md-3">
+                                        <strong class="vp-title">Currency:</strong>
+                                        <p class="vp-value">{{entity.currency}}</p>
+                                    </div>
+                                </div>
+
+                                <div class="row" *ngIf="entity.showSeriesDetails">
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                        <strong class="vp-title">Series Title:</strong>
+                                        <p class="vp-value">{{entity.seriesTitle}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                        <strong class="vp-title">Season: </strong>
+                                        <p class="vp-value">{{entity.seasonYear}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                        <strong class="vp-title">Episode Number: </strong>
+                                        <p class="vp-value">{{entity.episodeNumber}}</p>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <strong class="vp-title">Currency:</strong>
+                                        <p class="vp-value">{{entity.currency}}</p>
+                                    </div>
+                                </div>
+                                <div class="row" *ngIf="entity.showSeriesDetails">
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                        <strong class="vp-title">Episode Title: </strong>
+                                        <p class="vp-value">{{entity.episodeTitle}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                        <strong class="vp-title">Initially Released on: </strong>
+                                        <p class="vp-value">{{entity.initialReleaseToMarketDate}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                        <strong class="vp-title">Answer Print Date: </strong>
+                                        <p class="vp-value">{{entity.formatedAnswerPrintDate}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                        <strong class="vp-title">Pickup Date: </strong>
+                                        <p class="vp-value">{{entity.pickUpDate}}</p>
+                                    </div>
+                                </div>
+
+                                <div class="row" *ngIf="entity.showSeriesDetails">
+
+                                </div>
+
+                                <h5 class="h5"> <span> Product Info Maintained in Paris </span></h5>
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                        <strong class="vp-title">Effective Date:</strong>
+                                        <p class="vp-value">{{entity.formatedEffectiveDate}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                        <strong class="vp-title">Expiration Date:</strong>
+                                        <p class="vp-value">{{entity.formatedExpirationDate}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                        <strong class="vp-title">Begin Photo Date: </strong>
+                                        <p class="vp-value">{{entity.formatedPhotoBeginDate}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                        <strong class="vp-title">End Photo Date: </strong>
+                                        <p class="vp-value">{{entity.formatedPhotoEndDate}}</p>
+                                    </div>
+
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                        <strong class="vp-title">Product Type:</strong>
+                                        <p class="vp-value">{{entity.productType}}</p>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <strong class="vp-title">Perfomance Type:</strong>
+                                        <p class="vp-value">{{entity.performanceType}}</p>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <strong class="vp-title">Length:</strong>
+                                        <p class="vp-value">{{entity.productLengthType}}</p>
+                                    </div>
+
+                                </div>
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                        <strong class="vp-title">Initially Released to:</strong>
+                                        <p class="vp-value">{{entity.initialReleaseToMarket}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3" *ngIf="entity.showSeriesDetails">
+                                        <strong class="vp-title">Series Type :</strong>
+                                        <p class="vp-value">{{entity.seriesType}}</p>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <label class="control control-radio">
+                                            Co Production
+                                            <input type="radio" disabled="disabled" [(ngModel)]="localvariables.coProductionRadio" [value]="localvariables.coProductionReadOnlyVariable" name="Production">
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="control control-radio">
+                                            Joint Venture
+                                            <input type="radio" disabled="disabled" [(ngModel)]="localvariables.coProductionRadio" [value]="localvariables.jointVentureReadOnlyVariable" name="Production">
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="control control-checkbox">
+                                            Residuals Forecast
+                                            <input type="checkbox" disabled="disabled" name="residualsForecast" [checked]="entity.ResidualsForecastIndex" [(ngModel)]="entity.residualsForecastIndex">
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="control control-checkbox">
+                                            Joint Distribution
+                                            <input type="checkbox" disabled="disabled" name="jointDistribution" [checked]="entity.jointDistributionIndex" [(ngModel)]="entity.jointDistributionIndex">
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div *ngIf="entity.jointDistributionIndex">
+                                    <h5 class="h5"><span> Distribution </span></h5>
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                            <label class="control control-radio">
+                                                Universal Pays all residuals
+                                                <input type="radio" disabled="disabled" [(ngModel)]="localvariables.distribution" [value]="'1'" name="Distribution">
+                                                <div class="control-indicator"></div>
+                                            </label>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label class="control control-radio">
+                                                Other distributor pays all residuals
+                                                <input type="radio" disabled="disabled" [(ngModel)]="localvariables.distribution" [value]="'2'" name="Distribution">
+                                                <div class="control-indicator"></div>
+                                            </label>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label class="control control-radio">
+                                                Each distributor pays own residuals
+                                                <input type="radio" disabled="disabled" [(ngModel)]="localvariables.distribution" [value]="'3'" name="Distribution">
+                                                <div class="control-indicator"></div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="ad-ed-panel" [hidden]="!togglePanel.showPanelUpdate">
+                                <form>
+                                    <div class="form-group">
+                                        <h5 class="h5"><span>Common Product Information</span></h5>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <div class="form-group">
+                                                <div class="mask-text">
+                                                    <autocompletelist [(AutodataSource)]="productTypeData" (onValueChange)="onProductTypeChangeUpdate($event)" [(selectedValue)]="localvariables.selectedproductTypeUpdateData" [istoggle]="'true'" class="cust-widget" [AutoReset]="'true'"></autocompletelist>
+                                                    <label class="control-label">Product Type <span class="k-required"> * </span></label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <div class="form-group">
+                                                <div class="mask-text">
+                                                    <autocompletelist [(AutodataSource)]="productLengthTypeData" (onValueChange)="onLengthTypeChange($event)" [(selectedValue)]="localvariables.selectedproductLengthData" [istoggle]="'true'" class="cust-widget" [AutoReset]="'true'"></autocompletelist>
+                                                    <label class="control-label">Length</label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <div class="form-group">
+                                                <div class="mask-text">
+                                                    <autocompletelist [(AutodataSource)]="genreTypeData" (onValueChange)="onGenreTypeChange($event)" [(selectedValue)]="localvariables.selectedGenreData" [istoggle]="'true'" class="cust-widget" [AutoReset]="'true'"></autocompletelist>
+                                                    <label class="control-label">Genre <span class="k-required"> * </span></label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <div class="form-group">
+                                                <div class="mask-text">
+                                                    <autocompletelist [(AutodataSource)]="performanceTypeData" (onValueChange)="onPerformanceTypeChange($event)" [(selectedValue)]="localvariables.selectedPerformanceData" [istoggle]="'true'" class="cust-widget" [AutoReset]="'true'"></autocompletelist>
+                                                    <label class="control-label">Performance Type <span class="k-required"> * </span></label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <div class="form-group">
+                                                <label class="control control-radio">
+                                                    Co Production
+                                                    <input type="radio" [(ngModel)]="localvariables.coProductionRadio" [value]="localvariables.coProductionReadOnlyVariable" name="Production">
+                                                    <div class="control-indicator"></div>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <div class="form-group">
+                                                <label class="control control-radio">
+                                                    Joint Venture
+                                                    <input type="radio" [(ngModel)]="localvariables.coProductionRadio" [value]="localvariables.jointVentureReadOnlyVariable" name="Production">
+                                                    <div class="control-indicator"></div>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <h5 class="h5" *ngIf="entity.showSeriesDetails"><span>Series Information</span></h5>
+                                    </div>
+                                    <div class="row" *ngIf="entity.showSeriesDetails">
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <div class="form-group">
+                                                <div class="mask-text">
+                                                    <autocompletelist [(AutodataSource)]="seriesTypeData" (onValueChange)="onSeriesTypeChangeUpdate($event)" [(selectedValue)]="localvariables.selectedSeriesTypeData" [istoggle]="'true'" class="cust-widget" [AutoReset]="'true'"></autocompletelist>
+                                                    <label class="control-label">Series Type</label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <div class="form-group">
+                                                <div class="mask-text">
+                                                    <input type="number" name="ParticipationsEpisodeCount" #ParticipationsEpisodeCount="ngModel" inputfocus [(ngModel)]="entity.partEpisodeCount" maxlength="3" />
+                                                    <label class="control-label">Participations Episode Count</label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <div class="form-group">
+                                                <div class="mask-text">
+                                                    <input type="number" name="ActualEpisodeCount" #ActualEpisodeCount="ngModel" inputfocus [(ngModel)]="entity.actualEpisodeCount" maxlength="3" disabled="disabled" />
+                                                    <label class="control-label">Actual Episode Count</label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <h5 class="h5"><span>Residuals Product Information</span></h5>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <div class="form-group">
+                                                <label class="control control-checkbox">
+                                                    Residuals Forecast
+                                                    <input type="checkbox" name="residualsForecast" [checked]="entity.residualsForecastIndex" [(ngModel)]="entity.residualsForecastIndex">
+                                                    <div class="control-indicator"></div>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <div class="form-group ">
+                                                <label class="control control-checkbox">
+                                                    Joint Distribution
+                                                    <input type="checkbox" name="jointDistribution" [checked]="entity.jointDistributionIndex" [(ngModel)]="entity.jointDistributionIndex">
+                                                    <div class="control-indicator"></div>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <div class="form-group">
+                                                <div class="mask-text cust-text-focus">
+                                                    <datepicker id="photoStartDate" [(datepickerValue)]="entity.photoBeginDate" (onChange)="onStartDateChange($event)" [(ngModel)]="entity.formatedPhotoBeginDate" ngDefaultControl name="PhotoBeginDate" class=" cust-widget" (onClear)="onphotoStartDateClear($event)"></datepicker>
+                                                    <label class="control-label"> Photo Start Date </label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+
+                                            <div class="form-group">
+                                                <div class="mask-text cust-text-focus">
+                                                    <datepicker id="photoEndDate" [(datepickerValue)]="entity.photoEndDate" (onChange)="onEndDateChange($event)" [(ngModel)]="entity.formatedPhotoEndDate" ngDefaultControl name="PhotoEndnDate" class=" cust-widget" (onClear)="onphotoEndDateClear($event)"></datepicker>
+                                                    <label class="control-label"> Photo End Date </label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <div class="form-group">
+                                                <div class="mask-text">
+                                                    <autocompletelist [(AutodataSource)]="mfmTypeData" (onValueChange)="onMFMTypeChange($event)" [(selectedValue)]="localvariables.selectedMfmData" [istoggle]="'true'" class="cust-widget" [AutoReset]="'true'"></autocompletelist>
+                                                    <label class="control-label">MFM</label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <div class="form-group">
+                                                <div class="mask-text">
+                                                    <autocompletelist [(AutodataSource)]="initialR2mTypeData" (onValueChange)="onInitialR2MTypeChange($event)" [(selectedValue)]="localvariables.selectedInitialR2mData" [istoggle]="'true'" class="cust-widget" [AutoReset]="'true'"></autocompletelist>
+                                                    <label class="control-label">Initial Release To Market</label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="cust-kendo-dialog-buttons">
+                                        <auditdetail [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate | date" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate | date"></auditdetail>
+                                        <div class="text-right">
+                                            <savecancelbuttonpanel [disableSaveButton]="!localvariables.selectedproductTypeUpdateValue || !localvariables.selectedGenreValue || !localvariables.selectedPerformanceData || disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

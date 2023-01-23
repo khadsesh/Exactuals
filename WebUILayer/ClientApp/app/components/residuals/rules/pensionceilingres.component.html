@@ -1,0 +1,335 @@
+﻿<div class="row" *ngIf="searchModel">
+    <div class="natural-source" #naturalSource>
+        <div class="center-block ns-all-controls two-lvl-ctrl lg-ns-ctrl full-width btn-txt-grp cover-partial no-swap view-panel">
+            <div class="lt-control">
+                <div class="row">
+                    <div class="col-xs-6 col-md-2">
+                        <div class="form-group">
+                            <strong class="vp-title">Guild:</strong>
+                            <p class="vp-value">{{contractHeader?.guildName}}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-3">
+                        <div class="form-group">
+                            <strong class="vp-title">Contract Name:</strong>
+                            <p class="vp-value"> {{contractHeader?.versionName}} </p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-3">
+                        <div class="form-group">
+                            <strong class="vp-title">Contract Version: </strong>
+                            <p class="vp-value"> {{ (contractHeader?.versionEffDate && contractHeader?.versionExpDate) ? contractHeader?.versionEffDate + " - "+ contractHeader?.versionExpDate: "" }} </p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-2">
+                        <div class="form-group">
+                            <strong class="vp-title">Air/Release Date: </strong>
+                            <p class="vp-value"> {{ contractHeader?.airReleaseEffDate}} </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <b *ngIf="currenturl == '/residuals/rules/pension-ceiling'">DGA/SAG Pension Ceiling List</b>
+                    <b *ngIf="currenturl == '/residuals/rules/pension-ceiling-wga'">WGA Pension Ceiling List</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <section *ngIf="gridData" class="top-result-ctrl" #topResultCtrl>
+                        <div class="inline-control form-group">
+                            <div class="inline-group"><button (click)="onClickBack()" kendoButton [disabled]="togglePanel.showPanelUpdate">Back</button></div>
+                            <div class="inline-group"><button (click)="onClickCeilingHistory()" [primary]="true" kendoButton [disabled]="togglePanel.showPanelUpdate">Ceiling History</button></div>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="currenturl == '/residuals/rules/pension-ceiling-wga'? GridModelWGA : GridModel" [state]="state" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows" [amtFieldsIds]="amtFieldsIds" tooltipRequired="'true'"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail" #secondSplitArea>
+            <div *ngIf="currenturl == '/residuals/rules/pension-ceiling'" class="kendo-panel kendo-panel-default">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b> DGA/SAG Pension Ceiling Maintenance</b>
+                    &nbsp;&nbsp;
+                    <i>No.of rows : <b>{{entity.rulesPensionCeilingDetailEntity?.length}}</b></i>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onClickCancel();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">{{mode}}</span>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="row hidden-xs cameo-tbl-header no-wrap" #cameoHeader>
+                        <div class="col-xs-1 cmo-fxd-width">
+                        </div>
+                        <div class="col-xs-1 col-sm-2">
+                            <strong class="vp-title"> Made For Market </strong>
+                        </div>
+                        <div class="col-xs-12 col-sm-2">
+                            <strong class="vp-title">Pension Group</strong>
+                        </div>
+                        <div class="col-xs-12 col-sm-1">
+                            <strong class="vp-title">Show Type  </strong>
+                        </div>
+                        <div class="col-xs-12 col-sm-2">
+                            <strong class="vp-title">Product Length  </strong>
+                        </div>
+                        <div class="col-xs-12 col-sm-1">
+                            <strong class="vp-title">Season  </strong>
+                        </div>
+                        <div class="col-xs-12 col-sm-1">
+                            <strong class="vp-title">Ceiling Amount   </strong>
+                        </div>
+                    </div>
+                    <div class="only-vert-scroll" [style.height.px]="kpScrollHeight">
+                        <ng-container *ngFor=" let item of entity.rulesPensionCeilingDetailEntity; let rowIndex = index">
+                            <div class="row divtable-marg0 no-wrap">
+                                <div class="col-xs-1 cmo-fxd-width">
+                                    <div class="form-group">
+                                        <p class="row-count">{{rowIndex+1}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 visible-xs">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Made For Market:</strong>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-2">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <autocompletelist attr.name="mfmList{{rowIndex}}" [Disabled]="(item.selectedMFM =='No MFMs available')" [(AutodataSource)]="mfmList" (onValueChange)="onChangeAutocomplete($event,'mfmList',rowIndex)" [(selectedValue)]="item.selectedMFM" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 visible-xs">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Pension Group :</strong>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-2">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <autocompletelist attr.name="pensionGroupList{{rowIndex}}" [Disabled]="(item.selectedPensionGroup =='No Pension Groups available')" [(AutodataSource)]="pensionGroupList" (onValueChange)="onChangeAutocomplete($event,'pensionGroupList',rowIndex)" [(selectedValue)]="item.selectedPensionGroup" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 visible-xs">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Show Type : </strong>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-1">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <autocompletelist attr.name="showTypeList{{rowIndex}}" [Disabled]="(item.selectedShowType =='No Show Types available')" [(AutodataSource)]="showTypeList" (onValueChange)="onChangeAutocomplete($event,'showTypeList',rowIndex)" [(selectedValue)]="item.selectedShowType" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 visible-xs">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Product Length: </strong>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-2">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <autocompletelist attr.name="productLengthList{{rowIndex}}" [(AutodataSource)]="productLengthList" (onValueChange)="onChangeAutocomplete($event,'productLengthList',rowIndex)" [(selectedValue)]="item.selectedProductLength" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 visible-xs">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Season: </strong>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-1">
+                                    <div class="form-group">
+                                        <label class="control control-checkbox">
+                                            <input type="checkbox" attr.name="seasonIndicator{{rowIndex}}" [disabled]="(contractHeader?.guildName !='DGA')" [(ngModel)]="item.seasonIndicator" [checked]="item.seasonIndicator" />
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 visible-xs">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Ceiling Amount : </strong>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-1">
+                                    <div class="form-group">
+                                        <div class="mask-text cust-widget cust-text-focus">
+                                            <kendo-numerictextbox attr.name="ceilingAmount{{rowIndex}}" [value]="item.ceilingAmount" [format]="'n2'" [step]="1" [(ngModel)]="item.ceilingAmount"> </kendo-numerictextbox>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="short-divider visible-xs">
+                                    <hr />
+                                </div>
+                            </div>
+                        </ng-container>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer">
+                    <div class="inline-control text-right all-top">
+                        <div class="inline-group col-md-1 float-none">
+                            <div class="form-group">
+                                <div class="mask-text">
+                                    <combobox [(dataSource)]="noOfRowsToAddList" [textFieldName]="'itemData'" [valueFieldName]="'itemValue'" [(selectedItem)]="entity.rowCount"
+                                              (onValueChange)="onChangeAutocomplete($event,'numberOfRowsToAdd',null)" class="cust-widget"></combobox>
+                                    <label class="control-label">No.of rows to add <span *ngIf="!(entity.rowCount)" class="k-required">*</span></label>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="inline-group"><div class="form-group"><button (click)="onClickAddNewRows()" [primary]="true" kendoButton class="k-button" [disabled]="!(entity.rowCount)">Add {{entity.rowCount}} Row(s)</button></div></div>
+                        <div class="inline-group"><div class="form-group"><savecancelbuttonpanel [disableSaveButton]="disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="onClickCancel()"></savecancelbuttonpanel></div></div>
+                    </div>
+                </div>
+            </div>
+            <div *ngIf="currenturl == '/residuals/rules/pension-ceiling-wga'" class="kendo-panel kendo-panel-default">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b> WGA Pension Ceiling Maintenance</b>
+                    &nbsp;&nbsp;
+                    <i>No.of rows : <b>{{entity.rulesPensionCeilingDetailEntity?.length}}</b></i>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onClickCancel();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">{{mode}}</span>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="row hidden-xs cameo-tbl-header no-wrap" #cameoHeader>
+                        <div class="col-xs-1 cmo-fxd-width">
+                        </div>
+                        <div class="col-xs-12 col-sm-2">
+                            <strong class="vp-title">Pension Group</strong>
+                        </div>
+                        <div class="col-xs-12 col-sm-2">
+                            <strong class="vp-title">Contract Type  </strong>
+                        </div>
+                        <div class="col-xs-12 col-sm-2">
+                            <strong class="vp-title">Product Length  </strong>
+                        </div>
+                        <div class="col-xs-12 col-sm-2">
+                            <strong class="vp-title">Ceiling Amount   </strong>
+                        </div>
+                    </div>
+                    <div class="only-vert-scroll" [style.height.px]="kpScrollHeight">
+                        <ng-container *ngFor=" let item of entity.rulesPensionCeilingDetailEntity; let rowIndex = index">
+                            <div class="row divtable-marg0 no-wrap">
+                                <div class="col-xs-1 cmo-fxd-width">
+                                    <div class="form-group">
+                                        <p class="row-count">{{rowIndex+1}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 visible-xs">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Pension Group :</strong>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-2">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <autocompletelist attr.name="pensionGroupList{{rowIndex}}" [Disabled]="(item.selectedPensionGroup =='No Pension Groups available')" [(AutodataSource)]="pensionGroupList" (onValueChange)="onChangeAutocomplete($event,'pensionGroupList',rowIndex)" [(selectedValue)]="item.selectedPensionGroup" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 visible-xs">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Contract Type : </strong>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-2">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <autocompletelist attr.name="contractTypeList{{rowIndex}}" [Disabled]="(item.selectedContractType =='No Contract Types available')" [(AutodataSource)]="contractTypeList" (onValueChange)="onChangeAutocomplete($event,'contractTypeList',rowIndex)" [(selectedValue)]="item.selectedContractType" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 visible-xs">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Product Length: </strong>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-2">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <autocompletelist attr.name="productLengthList{{rowIndex}}" [(AutodataSource)]="productLengthList" (onValueChange)="onChangeAutocomplete($event,'productLengthList',rowIndex)" [(selectedValue)]="item.selectedProductLength" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 visible-xs">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Ceiling Amount : </strong>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-2">
+                                    <div class="form-group">
+                                        <div class="mask-text cust-widget cust-text-focus">
+                                            <kendo-numerictextbox attr.name="ceilingAmount{{rowIndex}}" [value]="item.ceilingAmount" [format]="'n2'" [step]="1" [(ngModel)]="item.ceilingAmount"> </kendo-numerictextbox>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="short-divider visible-xs">
+                                    <hr />
+                                </div>
+                            </div>
+                        </ng-container>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer">
+                    <div class="inline-control text-right all-top">
+                        <div class="inline-group col-md-1 float-none">
+                            <div class="form-group">
+                                <div class="mask-text">
+                                    <combobox [(dataSource)]="noOfRowsToAddList" [textFieldName]="'itemData'" [valueFieldName]="'itemValue'" [(selectedItem)]="entity.rowCount"
+                                              (onValueChange)="onChangeAutocomplete($event,'numberOfRowsToAdd',null)" class="cust-widget"></combobox>
+                                    <label class="control-label">No.of rows to add <span *ngIf="!(entity.rowCount)" class="k-required">*</span></label>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="inline-group"><div class="form-group"><button (click)="onClickAddNewRows()" [primary]="true" kendoButton class="k-button" [disabled]="!(entity.rowCount)">Add {{entity.rowCount}} Row(s)</button></div></div>
+                        <div class="inline-group"><div class="form-group"><savecancelbuttonpanel [disableSaveButton]="disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="onClickCancel()"></savecancelbuttonpanel></div></div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<kendo-dialog title="NPRS2500 - Contract Search" *ngIf="isOpenedSearch" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <div class="cust-kendo-content minHeight">
+        <contract-hier (onNodeSelect)="onGuildNodeSelect($event)"></contract-hier>
+    </div>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="onClickOk()">Ok</button>
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

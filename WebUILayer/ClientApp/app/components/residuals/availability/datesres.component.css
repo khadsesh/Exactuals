@@ -1,0 +1,77 @@
+﻿td.td-visible {
+    overflow: visible;
+}
+
+.grid-editable-popover {
+    position: relative;
+}
+
+    .grid-editable-popover .popover {
+        left: 40px;
+        max-width: none;
+    }
+
+    .grid-editable-popover > span.k-icon {
+        cursor: pointer;
+    }
+
+        .grid-editable-popover > span.k-icon:hover + .popover {
+            display: block;
+        }
+
+.popover-content ul {
+    padding-left: 7px;
+    margin-bottom: 0px;
+}
+
+    .popover-content ul li {
+        font-size: 11px;
+        white-space: nowrap;
+    }
+
+.grid-editable td i.bar {
+    border-bottom: 1px solid #999;
+    display: block;
+}
+
+.grid-editable td > input {
+    border: 1px solid transparent;
+    padding: 4px 0px;
+    height: 1.81818em;
+    box-sizing: content-box;
+    border: 0;
+    outline: 0;
+    color: inherit;
+    background: none;
+    font: inherit;
+    line-height: 1.81818;
+    display: inline-block;
+    flex: 1;
+}
+
+.toolbarDisable {
+    position: relative;
+    -webkit-filter: grayscale(100%);
+    filter: grayscale(100%);
+    opacity: 0.8;
+}
+
+    .toolbarDisable:after {
+        content: "";
+        position: absolute;
+        left: -5px;
+        right: -5px;
+        bottom: -5px;
+        top: -5px;
+        background: rgba(255, 255, 255, 0.6392156862745098);
+    }
+
+.grid-total-record {
+    position: relative;
+    vertical-align: middle;
+    line-height: 100%;
+}
+
+.toolbarDisable .grid-total-record {
+    z-index: 11;
+}

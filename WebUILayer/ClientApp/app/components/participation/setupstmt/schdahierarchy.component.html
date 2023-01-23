@@ -1,0 +1,147 @@
+﻿<stmt-search [menuData]="statementSetupMenuData" [selectedMenuValue]="selectedMenuValue" [isOpenedSearch]="false" (getNaturalSourceHeight)="getNaturalSourceHeight($event)" [(selectedContractGroup)]=selectedContractGroup [isSearchRequired]="'false'"></stmt-search>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="horizontal" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <b> Schedule A Column Headings </b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" (onClickDelete)="onClickDelete()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="inline-control form-group">
+                            <div class="inline-group"><button (click)="onClickColumnOrder()" kendoButton [primary]="true" class="k-button">Column Order </button></div>
+                            <div class="inline-group"><button (click)="onClickRowOrder()" kendoButton [primary]="true" class="k-button">Row Order</button></div>
+                            <div class="inline-group"><button (click)="onClickView()" kendoButton [primary]="true" class="k-button">View</button></div>
+                        </div>
+                    </section>
+                    <div class="clearfix"></div>
+                    <div [style.height.px]="treeViewHeight" class="tree-vert-scroll">
+                        <treeviewkendo *ngIf="treeEntity?.treeNodes" [treeNodes]="treeEntity.treeNodes" [config]="treeconfig" [(expandedNodeKeys)]="treeEntity.expandedKeys"
+                                       [(selectedNodeKeys)]="treeEntity.selectedKeys" (onSelectNode)="onTreeNodeSelect($event)"
+                                       [expandAllTreeNode]="treeEntity.expandAllNodes" (onExpandAllNodeClick)="onTreeNodeExpand($event)"
+                                       [checkableSetting]="checkableSetting" [menuItems]="menuItems" (onMenuItemclicked)="onMenuItemClicked($event)"></treeviewkendo>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+            <div class="kendo-panel  kendo-panel-default">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Schedule A Column Maintenance </b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+                <div class="kendo-panel-body view-panel" [style.height.px]="kpScrollHeightSet">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Name: </strong>
+                                    <p class="vp-value">{{entity.columnCode}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Type :</strong>
+                                    <p class="vp-value">{{entity.selectedColumnType}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Heading Line 1 :  </strong>
+                                    <p class="vp-value">{{entity.columnHeading1}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Heading Line 2 : </strong>
+                                    <p class="vp-value">{{entity.columnHeading2}}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Heading Line 3 : </strong>
+                                    <p class="vp-value">{{entity.columnHeading3}}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <form>
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <input name="Name" type="text" #Description="ngModel" [(ngModel)]="entity.columnCode" inputfocus maxlength="20" [disabled]="mode=='Delete'" />
+                                            <label class="control-label" for="Name"> Name  <span *ngIf="mode!='Delete'" class="k-required">*</span></label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <autocompletelist [(AutodataSource)]="autoDataSource.columnTypeData" (onValueChange)="onColumnTypeDataChange($event)" [(selectedValue)]="entity.selectedColumnType" [istoggle]="'true'" class="cust-widget" [Disabled]="mode=='Delete'"></autocompletelist>
+                                            <label class="control-label"> Type <span *ngIf="mode!='Delete'" class="k-required">*</span></label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <input name="columnHeading1" type="text" #Description="ngModel" [(ngModel)]="entity.columnHeading1" inputfocus maxlength="15" [disabled]="mode=='Delete'" />
+                                            <label class="control-label" for="columnHeading1"> Heading Line 1</label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <input name="columnHeading2" type="text" #Description="ngModel" [(ngModel)]="entity.columnHeading2" inputfocus maxlength="15" [disabled]="mode=='Delete'" />
+                                            <label class="control-label" for="columnHeading2"> Heading Line 2 </label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <input name="columnHeading3" type="text" #Description="ngModel" [(ngModel)]="entity.columnHeading3" inputfocus maxlength="15" [disabled]="mode=='Delete'" />
+                                            <label class="control-label" for="columnHeading3"> Heading Line 3</label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="!togglePanel.showPanelUpdate">
+                    <auditdetail [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate | date" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate | date"></auditdetail>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                    <auditdetail *ngIf="mode!='Add'" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate | date" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate | date"></auditdetail>
+                    <savecancelbuttonpanel *ngIf="mode=='Add' || mode=='Edit'" (onSaveClick)="onClickSave()" (onCancelClick)="close()" [disableSaveButton]="!entity.columnCode || !entity.selectedColumnType || disableSaveButton"></savecancelbuttonpanel>
+                    <div class="inline-control text-right" *ngIf="mode=='Delete'">
+                        <div class="inline-group">
+                            <button class="k-button k-primary" (click)="onClickDeleteOk()">OK</button>
+                        </div>
+                        <div class="inline-group">
+                            <button class="k-button" (click)="close()">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

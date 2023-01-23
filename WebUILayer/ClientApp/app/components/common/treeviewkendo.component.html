@@ -1,0 +1,70 @@
+﻿<label class="control control-checkbox">
+    Expand Tree
+    <input type="checkbox" (change)="onClickExpandAllTreeNode()" [(ngModel)]="expandAllTreeNode" (disabled)="!treeNodes">
+    <div class="control-indicator"></div>
+</label>
+<label class="control control-checkbox" *ngIf="requireSelectAll">
+    Select All
+    <input type="checkbox" (change)="onClickSelectAllTreeNode()" [(ngModel)]="selectAllTreeNode" (disabled)="!treeNodes">
+    <div class="control-indicator"></div>
+</label>
+<ng-container *ngIf="menuItems">
+    <walkthrough [id]="'walkt-3'" [positioning]="{align:'left',value:120}" [helpContent]="helpContent"></walkthrough>
+</ng-container>
+<div class="clearfix"></div>
+<kendo-treeview *ngIf="!config.isHierarchicalData" [nodes]="treeNodes"
+                textField={{config.DisplayField}}
+                kendoTreeViewExpandable
+                expandBy={{config.expandByIdField}}
+                [(expandedKeys)]="expandedNodeKeys"
+                (expandedKeysChange)="handleExpand($event)"
+                kendoTreeViewFlatDataBinding
+                idField={{config.IdField}}
+                parentIdField={{config.ParentIdField}}
+                [kendoTreeViewCheckable]="checkableSettings"
+                (checkedKeysChange)="handelcheckedKeysChange($event)"
+                checkBy={{config.checkByIdField}}
+                [(checkedKeys)]="checkedNodeKeys"
+                (checkedChange)="handleChecking($event)"
+                [kendoTreeViewSelectable]="selectionSettings"
+                selectBy={{config.IdField}}
+                [(selectedKeys)]="selectedNodeKeys"
+                (selectionChange)="handleSelection($event)"
+                kendoTreeViewDisable={{config.IdField}}
+                [disabledKeys]="disabledKeys" (contextmenu)="onRightClick($event)" style="display: inline-block">
+
+</kendo-treeview>
+<kendo-treeview *ngIf="config.isHierarchicalData" [nodes]="treeNodes"
+                textField={{config.DisplayField}}
+                kendoTreeViewExpandable
+                expandBy={{config.expandByIdField}}
+                [(expandedKeys)]="expandedNodeKeys"
+                (expandedKeysChange)="handleExpand($event)"
+                kendoTreeViewHierarchyBinding
+                childrenField={{config.childNodes}}
+                [kendoTreeViewCheckable]="checkableSettings"
+                (checkedKeysChange)="handelcheckedKeysChange($event)"
+                checkBy={{config.checkByIdField}}
+                [(checkedKeys)]="checkedNodeKeys"
+                (checkedChange)="handleChecking($event)"
+                [kendoTreeViewSelectable]="selectionSettings"
+                selectBy={{config.IdField}}
+                [(selectedKeys)]="selectedNodeKeys"
+                (selectionChange)="handleSelection($event)"
+                kendoTreeViewDisable={{config.IdField}}
+                [disabledKeys]="disabledKeys" (contextmenu)="onRightClick($event)" style="display: inline-block">
+    <ng-template kendoTreeViewNodeTemplate let-dataItem>
+        <span class="initials" [ngStyle]="{background: setInitialNodeColor(dataItem.nodeDescription)}">{{dataItem.nodeDescription | wordInitials}}</span>
+        <span [ngStyle]="{color: setNodeColor(dataItem)}" *ngIf="!isDashed">{{dataItem.nodeDescription}}</span>
+        <span [ngStyle]="{color: setNodeColor(dataItem)}" *ngIf="isDashed">
+            <ng-container *ngIf="!dataItem.nodeDescription.split(' - ')[1]">
+                {{dataItem.nodeDescription.split(' - ')[0]}}
+            </ng-container>
+            <ng-container *ngIf="dataItem.nodeDescription.split(' - ')[1]">
+                <strong>{{dataItem.nodeDescription.split(' - ')[0]}}&nbsp;</strong> - <span class="text-muted">{{dataItem.nodeDescription.substring(dataItem.nodeDescription.indexOf('-')+1 ,dataItem.nodeDescription.length)}}</span>
+            </ng-container>
+        </span>
+    </ng-template>
+</kendo-treeview>
+<context-menu *ngIf="menuItems" [for]="this" [menuItems]="menuItems" [screenName]="config.screenName" (onClickContextMenu)="onMenuItemClicked($event)">
+</context-menu>

@@ -1,0 +1,279 @@
+﻿<div #naturalSource>
+    <product-search (ondblClick)="onProductFlyoffSelect($event)" [isOpenedSearch]="isOpenedSearch" [isSearchRequired]="'true'" [isDisabled]="togglePanel?.showPanelUpdate">
+        <ng-container cp-extra-control-1>
+            <div class="inline-group">
+                <div class="form-group">
+                    <strong class="vp-title">Made For:</strong>
+                    <p class="vp-value">{{entity?.madeFor}}</p>
+                </div>
+            </div>
+            <div class="inline-group" *ngIf="entity.lowestLevelIndicator =='Y'">
+                <div class="form-group">
+                    <strong class="vp-title">Principal Photo Date:</strong>
+                    <p class="vp-value">{{entity?.formatedPhotoBeginDate}}</p>
+                </div>
+            </div>
+        </ng-container>
+        <ng-container cp-menu>
+            <div class="lt-control ns-menu">
+                <product-detail-menu [selectedMenuValue]="selectedMenuValue" [isDisabled]="togglePanel?.showPanelUpdate"></product-detail-menu>
+            </div>
+        </ng-container>
+    </product-search>
+    <div class="clearfix"></div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Product Detail</b>
+                    &nbsp;&nbsp;
+                    <a data-tooltip-left="Talent" class="pull-right" (click)="onClickTalentPage()" [class.hide]="togglePanel.showPanelUpdate" [routerLink]="" [style.margin-right.px]="225">
+                        <i class="k-icon k-i-hyperlink-open"> </i>
+                    </a>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdateRecord()" (onClickDelete)="onClickDeleteRecord()" [PanelAccess]="buttonPanelAccess">
+                    </buttonpanel>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div [class.hide]="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <div class="inline-control form-group">
+                                    <ng-container *ngFor="let item of menuItems">
+                                        <div class="inline-group" *ngIf="item.isEnable && (item.displayName == 'Guild / Contract Setup' || item.displayName == 'Previous' || item.displayName == 'Next')">
+                                            <button (click)="onMenuItemSelected(item)" kendoButton [primary]="true" class="k-button">{{ item?.displayName }}</button>
+                                        </div>
+                                    </ng-container>
+                                </div>
+                            </div>
+                        </div>
+                        <div #productDetail>
+                            <div *ngIf="searchModel">
+                                <div class="row dsp-flex">
+                                    <div class="col-xs-6 col-md-3">
+                                        <div class="form-group">
+                                            <strong class="vp-title">Analyst : </strong>
+                                            <p class="vp-value"> {{entity?.preparer}}</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-6 col-md-3">
+                                        <div class="form-group">
+                                            <strong class="vp-title">Series / Title: </strong>
+                                            <p class="vp-value"> {{entity?.seriesDescription}}</p>
+                                            <p class="vp-value"> {{entity?.title}}</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-6 col-md-3">
+                                        <div class="form-group">
+                                            <strong class="vp-title">Season: </strong>
+                                            <p class="vp-value"> {{entity?.seasonDescription}}</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-6 col-md-3">
+                                        <div class="form-group">
+                                            <strong class="vp-title">Episode:  </strong>
+                                            <p class="vp-value"> {{entity?.episodeTitle}}</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-6 col-md-3">
+                                        <div class="form-group">
+                                            <strong class="vp-title">MPM Number:  </strong>
+                                            <p class="vp-value"> {{entity?.mpmNumber}}</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-6 col-md-3">
+                                        <div class="form-group">
+                                            <strong class="vp-title">Product Type:  </strong>
+                                            <p class="vp-value"> {{entity?.productType}}</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-6 col-md-3">
+                                        <div class="form-group">
+                                            <strong class="vp-title">Report Group:  </strong>
+                                            <p class="vp-value"> {{entity?.reportDescription}}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row dsp-flex">
+                                    <div class="col-xs-6 col-md-3">
+                                        <div class="form-group">
+                                            <strong class="vp-title">Obligation: </strong>
+                                            <p class="vp-value"> {{entity?.obligation}}</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-6 col-md-3" *ngIf="entity.lowestLevelIndicator =='Y'">
+                                        <div class="form-group">
+                                            <strong class="vp-title">TM Time Slot:</strong>
+                                            <p class="vp-value"> {{entity?.productLength}}</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-6 col-md-3" *ngIf="entity.lowestLevelIndicator =='Y'">
+                                        <div class="form-group">
+                                            <strong class="vp-title">Time Slot Override: </strong>
+                                            <p class="vp-value"> {{entity?.runTimeOverride}}</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-6 col-md-3">
+                                        <div class="form-group">
+                                            <strong class="vp-title">Show Type: </strong>
+                                            <p class="vp-value"> {{entity?.showTypeCd}}</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-6 col-md-3">
+                                        <div class="form-group">
+                                            <strong class="vp-title"> Media Type: </strong>
+                                            <p class="vp-value"> {{entity?.mediaType}}</p>
+                                        </div>
+                                    </div>                                    
+                                    <div class="col-xs-6 col-md-3">
+                                        <div class="form-group">
+                                            <strong class="vp-title">Budget:</strong>
+                                            <p class="vp-value"> {{entity?.defaultOverallBudgetAmount}}</p>
+                                        </div>
+                                    </div>                                                                      
+                                    <div class="col-xs-6 col-md-3">
+                                        <div class="form-group">
+                                            <strong class="vp-title">Signatory: </strong>
+                                            <p class="vp-value"> {{entity?.residualSignatoryText}}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-xs-6 col-sm-6 col-md-3">
+                                        <div class="form-group">
+                                            <label class="control control-checkbox">
+                                                <input type="checkbox" name="PaidInd" [(ngModel)]="entity.revenueAllocationIndicator" [checked]="entity.revenueAllocationIndicator" [disabled]="true">
+                                                <span>Revenue Allocation</span>
+                                                <div class="control-indicator"></div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-6 col-md-3" *ngIf="entity.lowestLevelIndicator =='Y'">
+                                        <div class="form-group">
+                                            <label class="control control-checkbox">
+                                                <input type="checkbox" name="dramaticInd" [(ngModel)]="entity.dramaticIndicator" [checked]="entity.dramaticIndicator" [disabled]="true">
+                                                <span>Dramatic</span>
+                                                <div class="control-indicator"></div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-6 col-md-3" *ngIf="entity.lowestLevelIndicator =='Y'">
+                                        <div class="form-group">
+                                            <label class="control control-checkbox">
+                                                <input type="checkbox" name="activeIndicator" [(ngModel)]="entity.activeIndicator" [checked]="entity.activeIndicator" [disabled]="true">
+                                                <span>Active</span>
+                                                <div class="control-indicator"></div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-6 col-md-3" *ngIf="entity.lowestLevelIndicator =='Y'">
+                                        <div class="form-group">
+                                            <label class="control control-checkbox">
+                                                <input type="checkbox" name="activeMiniSeries" [(ngModel)]="entity.activeMiniSeriesIndicator" [checked]="entity.activeMiniSeriesIndicator" [disabled]="true">
+                                                <span>Active Mini-Series</span>
+                                                <div class="control-indicator"></div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">                                   
+                                    <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="entity.lowestLevelIndicator =='Y'">
+                                        <div class="dsp-flex row">
+                                            <div class="col-md-6 col-lg-4">
+                                                <div class="form-group-reverse">
+                                                    <label class="vp-title float-none"> Alloc Excludes:</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-7 col-md-6">
+                                                <div class="form-group">
+                                                    <div class="mask-text">
+                                                        <autocompletelist [(AutodataSource)]="allocExcludesList" [(selectedValue)]="entity.selectedAllocationExcludes" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                                        <i class="bar"></i>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-6 col-md-3">
+                                        <div class="form-group">
+                                            <strong class="vp-title">Free Window Override: </strong>
+                                            <p class="vp-value"> {{entity?.selectedFreeWindowOverride}}</p>
+                                        </div>
+                                    </div>                                    
+                                    <div class="col-xs-6 col-md-3">
+                                        <div class="form-group">
+                                            <strong class="vp-title">New Media Production: </strong>
+                                            <p class="vp-value"> {{entity?.newMediaProduction}}</p>
+                                        </div>
+                                    </div>                                   
+                                    <div class="col-xs-6 col-md-3" *ngIf="entity.lowestLevelIndicator !='Y'">
+                                        <div class="form-group">
+                                            <strong class="vp-title">Contracted :</strong>
+                                            <p class="vp-value">Episodes {{entity?.contractEpisodeCount}} Hours {{entity?.contractEpisodeHours !='0' ? (entity?.contractEpisodeHours| number:'0.0-0'):''}}</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-6 col-md-3" *ngIf="entity.lowestLevelIndicator !='Y'">
+                                        <div class="form-group">
+                                            <strong class="vp-title">Actual :</strong>
+                                            <p class="vp-value">Episodes {{entity?.actualEpisodeCount}} Hours {{entity?.actualEpisodeHours !='0' ? (entity?.actualEpisodeHours| number:'0.0-0'):''}}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                    <div class="row">
+                                        <div class="col-xs-12">
+                                            <div class="form-group">
+                                                <strong class="vp-title">Product Comments : </strong>
+                                                <p class="vp-value"> {{entity?.residualComments}}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                        </div>
+                    </div>
+                    <ng-container *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                        <div class="kendo-panel  kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                            <div class="kendo-panel-heading">
+                                <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="closeChild()">
+                                    <i class="glyphicon glyphicon-share-alt"> </i>
+                                </span>
+                                <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label"> <small> Mode : </small>  <span class="label label-info">Edit</span> &nbsp;</span>
+                            </div>
+                            <productdetailupdateres [mode]="'Edit'" [productId]="searchModel.productId" (onclickCancel)="closeChild()" (onSaveSuccess)="onClickSaveSuccess($event)" [gridHeight]="gridHeight"></productdetailupdateres>
+                        </div>
+                    </ng-container>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<kendo-contextmenu [target]="productDetail" #menu>
+    <ng-template kendoContextMenuTemplate>
+        <ul class="menu">
+            <ng-container *ngFor="let item of menuItems">
+                <li *ngIf="item.isEnable" (click)="onMenuItemSelected(item);menu.hide()" class="menu-item">
+                    {{ item?.displayName }} <strong class="short-cut-key pull-right font" *ngIf="item?.shortCutKey"><i> {{item?.shortCutKey}} </i></strong>
+                </li>
+            </ng-container>
+        </ul>
+    </ng-template>
+</kendo-contextmenu>
+<kendo-dialog [title]="dialogTitle" *ngIf="isOpenCopySetup || isOpenDeleteTalent" (close)="closeDlg()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <productdetail-copysetup *ngIf="isOpenCopySetup" [guildUserDetail]="guildUserDetail" [productId]="searchModel.productId" (onclickCancel)="closeDlg()" (onSaveSuccess)="onClickSaveSuccess($event)"></productdetail-copysetup>
+    <div *ngIf="isOpenDeleteTalent">
+        <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state"
+                  (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" tooltipRequired="'true'"></gridview>
+        <div class="row">
+            <div class="cust-kendo-dialog-buttons text-right">
+                <div class="inline-control">
+                    <div class="inline-group">
+                        <button class="k-button" (click)="closeDlg()">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

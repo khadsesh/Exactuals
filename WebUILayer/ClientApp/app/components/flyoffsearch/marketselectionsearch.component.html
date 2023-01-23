@@ -1,0 +1,37 @@
+﻿<div class="cust-kendo-content minHeight">
+    <section class="top-result-ctrl" #topResultCtrl>
+        <div class="row">
+            <div class="col-xs-6 col-md-3 ">
+                <div class="form-group">
+                    <div class="mask-text ">
+                        <input type="text" name="CallLetter" #ItemCode="ngModel" inputfocus [(ngModel)]="entity.callLetter" />
+                        <label class="control-label">Call Letters Contain </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-6 col-md-3 ">
+                <div class="form-group">
+                    <div class="mask-text ">
+                        <input type="text" name="CityName" #ItemDescription="ngModel" inputfocus [(ngModel)]="entity.city" />
+                        <label class="control-label">City Name Contains </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-xs-offset-5 col-md-3 col-md-offset-0">
+                <div class="form-group ">
+                    <button class="k-button k-primary" (click)="onClickSearch()">Search</button>
+                    <button class="k-button " (click)="onClickReset()">Reset</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="clearfix"></div>
+    <div class="row">
+        <div class="col-xs-12">
+            <gridview [data]="gridData" [config]="gridConfig" [columns]="MarketSelectionGridModel" [state]="state" (dataStateChange)="dataStateChange($event)" (onSelectrow)="onSelectrow($event)" (ondblClickrow)="ondblClickrow($event)"></gridview>
+        </div>
+    </div>
+</div>
+<loader *ngIf="isLoading"></loader>

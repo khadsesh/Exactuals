@@ -1,0 +1,67 @@
+﻿<div class="kendo-panel-body view-panel" [style.height.px]="kpScrollHeight">
+    <div class="fix-panel" *ngIf="mode== 'View'|| mode== 'Delete'">
+        <h5 class="h5"> <span> Define Home Video Selection Range </span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Type:</strong>
+                    <p class="vp-value">{{entity.setupStmtSelectionRangeEntity.productNumberType}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">From:</strong>
+                    <p class="vp-value">{{entity.setupStmtSelectionRangeEntity.fromProductNumber}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">To:</strong>
+                    <p class="vp-value">{{entity.setupStmtSelectionRangeEntity.toProductNumber}}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="ad-ed-panel" *ngIf="mode== 'Add' || mode== 'Edit'">
+        <h5 class="h5"> <span> Define Home Video Selection Range </span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Type:</strong>
+                    <p class="vp-value">{{entity.setupStmtSelectionRangeEntity.productNumberType}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-widget cust-text-focus">
+                        <kendo-numerictextbox name="fromProductNumber" [value]="entity.setupStmtSelectionRangeEntity.fromProductNumber" [min]="0" [max]="99999999" [autoCorrect]="true" [(ngModel)]="entity.setupStmtSelectionRangeEntity.fromProductNumber"></kendo-numerictextbox>
+                        <label class="control-label">From <span class="k-required"> * </span> </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-widget cust-text-focus">
+                        <kendo-numerictextbox name="toProductNumber" [value]="entity.setupStmtSelectionRangeEntity.toProductNumber" [min]="0" [max]="99999999" [autoCorrect]="true" [(ngModel)]="entity.setupStmtSelectionRangeEntity.toProductNumber"></kendo-numerictextbox>
+                        <label class="control-label">To <span class="k-required"> * </span> </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="kendo-panel-footer" *ngIf="mode== 'View'|| mode== 'Delete'">
+    <auditdetail [CreatedBy]="entity.setupStmtSelectionRangeEntity.createdby" [CreatedOn]="entity.setupStmtSelectionRangeEntity.createdDate | date" [ModifiedBy]="entity.setupStmtSelectionRangeEntity.revisedBy" [ModifiedOn]="entity.setupStmtSelectionRangeEntity.revisedDate | date"></auditdetail>
+    <div class="text-right">
+        <deletecancelbuttonpanel *ngIf="mode== 'Delete'" (onOkClick)="onClickDelete()" (onCancelClick)="closeChild()"></deletecancelbuttonpanel>
+    </div>
+</div>
+<div class="kendo-panel-footer" *ngIf="mode== 'Add' || mode== 'Edit'">
+    <auditdetail *ngIf="mode== 'Edit'" [CreatedBy]="entity.setupStmtSelectionRangeEntity.createdby" [CreatedOn]="entity.setupStmtSelectionRangeEntity.createdDate | date" [ModifiedBy]="entity.setupStmtSelectionRangeEntity.revisedBy" [ModifiedOn]="entity.setupStmtSelectionRangeEntity.revisedDate | date"></auditdetail>
+    <savecancelbuttonpanel [disableSaveButton]="!entity.setupStmtSelectionRangeEntity.fromProductNumber|| !entity.setupStmtSelectionRangeEntity.toProductNumber|| disableSaveButton " (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+</div>
+
+<loader *ngIf="isLoading"></loader>

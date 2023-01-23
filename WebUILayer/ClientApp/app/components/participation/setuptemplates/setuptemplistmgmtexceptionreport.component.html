@@ -1,0 +1,784 @@
+﻿<div class="cust-kendo-content view-panel" *ngIf="GridResult">
+    <kendo-pdf-export #pdf paperSize="legal" landscape="true" [scale]="0.8"
+                      [margin]="{ top: '2cm', left: '0.1cm', right: '0.1cm', bottom: '0.5cm' }" [repeatHeaders]="true">
+        <div class="export-pdf-wrapper">           
+            <ng-template kendoPDFTemplate let-pageNum="pageNum" let-totalPages="totalPages">
+                <div class="pageNum">                   
+                    <div>
+                        <div class="pull-left">
+                            <span style="font-size: 9pt; color: black; font-family: Arial;"><strong> Page :</strong> {{ pageNum }} of {{ totalPages }}</span>
+                        </div>
+                        <div class="pull-right">
+                            <span style="font-size: 9pt; color: black; font-family: Arial;"> {{ today | date: 'EEEE, MMMM d, yyyy'}}</span>
+                        </div>
+                    </div>
+                    <div class="text-center pdf-heading">
+                        <p style="font-size: 11pt; font-family: Arial; text-align: center;" class="resetMarg"> <strong>P.A.R.I.S. </strong></p>
+                        <p style="font-size: 11pt; font-family: Arial; text-align: center;"> <strong>Template Change Management Report</strong></p>
+                    </div>
+                </div>
+            </ng-template>
+            <div class="row">
+                <div class="col-xs-12">
+                    <div class="pull-left">
+                        <table class="table table-condensed pp-left-content table-no-border">
+                            <tr>
+                                <td style="font-size: 9pt; color: black; font-family: Arial;"> <strong> List Name: </strong></td>
+                                <td style="font-size: 9pt; color: black; font-family: Arial;"> {{entity.changeDescription}} </td>
+                            </tr>
+                            <tr>
+                                <td style="font-size: 9pt; color: black; font-family: Arial;"> <strong> Revised Date:</strong></td>
+                                <td style="font-size: 9pt; color: black; font-family: Arial;"> {{entity.revisedDate}} </td>
+                                <td style="font-size: 9pt; color: black; font-family: Arial;"> <strong> Refreshed Date:</strong></td>
+                                <td style="font-size: 9pt; color: black; font-family: Arial;"> {{entity.refreshedDate}} </td>
+                                <td style="font-size: 9pt; color: black; font-family: Arial;"> <strong> Created Date: </strong></td>
+                                <td style="font-size: 9pt; color: black; font-family: Arial;"> {{entity.createdDate}} </td>
+                            </tr>
+                            <tr>
+                                <td style="font-size: 9pt; color: black; font-family: Arial;"> <strong>Template:</strong></td>
+                                <td style="font-size: 9pt; color: black; font-family: Arial;"> {{template}}</td>
+                                <td style="font-size: 9pt; color: black; font-family: Arial;"> <strong>{{entity.itemCaptionVariable}}:</strong></td>
+                                <td style="font-size: 9pt; color: black; font-family: Arial;"> <strong>{{entity.itemValueVariable}}</strong></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <table class="table table-condensed table-no-border mb5" *ngFor="let record of GridResult">
+                    <ng-container *ngIf="record.printDetail">
+                        <tbody>
+                            <tr> <td colspan=5></td></tr>
+                            <tr>
+                                <td [ngStyle]="style.headType" colspan=5>
+                                    &nbsp;<b>Group:</b>&nbsp;&nbsp;&nbsp;
+                                    <b *ngIf="entity.comparisonType=='Terr'">&nbsp;&nbsp;&nbsp;</b>
+                                    {{record.contractGroupDescription}}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                    <b>Participant:</b>&nbsp;
+                                    {{record.participant}}
+                                    <div *ngIf="entity.comparisonType=='Terr'">
+                                        &nbsp;<b>Contract:</b>&nbsp;&nbsp;&nbsp;
+                                        {{record.contractNumber}}
+                                    </div>
+                                    <div *ngIf="entity.comparisonType!='Terr'">
+                                        &nbsp;<b>Statement:</b>&nbsp;&nbsp;&nbsp;
+                                        {{record.statementNumber}}-{{record.statementDescription}}
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr><td colspan=5></td></tr>
+                            <tr>
+                                <td [ngStyle]="style.lineType">&nbsp;<b>Selected:</b>&nbsp;{{record.selectedIndicatorString}}&nbsp;&nbsp;</td>
+                                <td [ngStyle]="style.lineType"><b>Added to List:</b>&nbsp;{{record.createdDate}}&nbsp;&nbsp;</td>
+                                <td [ngStyle]="style.lineType" colspan=3><b>{{record.column40}}</b>&nbsp;&nbsp;</td>
+                            </tr>
+                        </tbody>
+                        <tbody *ngIf="entity.comparisonType=='Terr'">
+                            <tr><td colspan=5></td></tr>
+                            <tr>
+                                <td [ngStyle]="style.lineType">&nbsp;<b>Territory:</b>&nbsp;{{record.childTerritoryCode}}&nbsp;&nbsp;</td>
+                                <td [ngStyle]="style.lineType"><b>Name:</b>&nbsp;{{record.column08}}&nbsp;&nbsp;</td>
+                                <td [ngStyle]="style.lineType"><b>Type:</b>&nbsp;{{record.column06}}&nbsp;&nbsp;</td>
+                                <td [ngStyle]="style.lineType"><b>Language:</b>&nbsp;{{record.column07}}&nbsp;&nbsp;</td>
+                                <td [ngStyle]="style.lineType">&nbsp;</td>
+                            </tr>
+                            <tr><td colspan=5></td></tr>
+                            <tr>
+                                <td [ngStyle]="style.lineType" colspan=5>&nbsp;<b>Parent Territory:</b>&nbsp;{{record.parentTerritoryCode}} &nbsp;&nbsp;</td>
+                            </tr>
+                            <tr><td colspan=5></td></tr>
+                            <tr>
+                                <td [ngStyle]="style.lineType" colspan=5>&nbsp;<b>Child Territories:</b>&nbsp;&nbsp;</td>
+                            </tr>
+                            <tr><td colspan=5></td></tr>
+                            <tr><td colspan=5></td></tr>
+                            <tr>
+                                <td [ngStyle]="style.ulineType">&nbsp;Territory&nbsp;&nbsp;</td>
+                                <td [ngStyle]="style.ulineType">Name&nbsp;&nbsp;</td>
+                                <td [ngStyle]="style.ulineType">Type&nbsp;&nbsp;</td>
+                                <td [ngStyle]="style.ulineType">Language&nbsp;&nbsp;</td>
+                                <td [ngStyle]="style.lineType">&nbsp;</td>
+                            </tr>
+                            <ng-template *ngIf="record.column01">
+                                <tr><td colspan=5></td></tr>
+                                <tr>
+                                    <td [ngStyle]="style.lineType">&nbsp;{{record.column01}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType">{{record.column05}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType">{{record.column02}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType">{{record.column03}}&nbsp;&nbsp;</td>
+                                    <td>&nbsp;</td>
+                                </tr>
+                            </ng-template>
+                        </tbody>
+                        <tbody *ngIf="entity.comparisonType=='New Item'">
+                            <tr><td colspan=5></td></tr>
+                            <tr>
+                                <td [ngStyle]="style.lineType">&nbsp;<b>Type:</b>&nbsp;{{record.itemCategoryDescription}}&nbsp;&nbsp;</td>
+                                <td [ngStyle]="style.lineType"><b>Code:</b>&nbsp;{{record.itemcode}}&nbsp;&nbsp;&nbsp;&nbsp;</td>
+                                <td [ngStyle]="style.lineType" colspan=3><b>Description:</b>&nbsp;{{record.itemDescription}}&nbsp;&nbsp;</td>
+                            </tr>
+                            <tr><td colspan=5></td></tr>
+                            <tr>
+                                <td [ngStyle]="style.lineType">&nbsp;<b>Eff Date:</b>&nbsp;{{record.effectivedate}}&nbsp;&nbsp;</td>
+                                <td [ngStyle]="style.lineType"><b>Exp Date:</b>&nbsp;{{record.expirationdate}}&nbsp;&nbsp;</td>
+                                <td [ngStyle]="style.lineType" colspan=3>&nbsp;</td>
+                            </tr>
+                        </tbody>
+                        <tbody *ngIf="entity.comparisonType=='Item'">
+                            <tr><td colspan=5></td></tr>
+                            <tr>
+                                <td [ngStyle]="style.lineType">&nbsp;<b>Type:</b>&nbsp;{{record.itemCategoryDescription}}&nbsp;&nbsp;</td>
+                                <td [ngStyle]="style.lineType"><b>Code:</b>&nbsp;{{record.itemcode}}&nbsp;&nbsp;&nbsp;&nbsp;</td>
+                                <td [ngStyle]="style.lineType" colspan=3><b>Description:</b>&nbsp;{{record.itemDescription}}&nbsp;&nbsp;</td>
+                            </tr>
+                            <tr><td colspan=5></td></tr>
+                            <tr>
+                                <td [ngStyle]="style.lineType">&nbsp;<b>Eff Date:</b>&nbsp;{{record.effectivedate}}&nbsp;&nbsp;</td>
+                                <td [ngStyle]="style.lineType"><b>Exp Date:</b>&nbsp;{{record.expirationdate}}&nbsp;&nbsp;</td>
+                                <td [ngStyle]="style.lineType" colspan=3>&nbsp;</td>
+                            </tr>
+                            <tr><td colspan=5></td></tr>
+                            <tr>
+                                <td [ngStyle]="style.lineType" colspan=5>&nbsp;<b>{{record.itemCategoryDescription}} Detail:</b>&nbsp;&nbsp;</td>
+                            </tr>
+                            <ng-container *ngIf="record.itemCategory=='CONTRACT' ||record.itemCategory=='CONSTANT'">
+                                <tr><td colspan=5></td></tr>
+                                <tr>
+                                    <td [ngStyle]="style.lineType">&nbsp;<b>Exclude from Calc:</b>&nbsp;{{record.excludeFromCalcIndicatorString}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType"><b>Results:</b>{{record.resultsIndicatorString}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType"><b>Wizard Item:</b>&nbsp;{{record.wizardIndicatorString}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType"><b>Schedule A:</b>&nbsp;{{record.repeatAsSchAcolumn}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType">&nbsp;</td>
+                                </tr>
+                                <tr><td colspan=5></td></tr>
+                                <tr>
+                                    <td [ngStyle]="style.lineType" colspan=5>&nbsp;<b>Unit of Measurement:</b>&nbsp;{{record.dbLocationcode}}&nbsp;&nbsp;</td>
+                                </tr>
+                                <tr><td colspan=5></td></tr>
+                                <tr>
+                                    <td [ngStyle]="style.lineType">&nbsp;<b>Constants:</b>&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType" colspan=4>&nbsp;</td>
+                                </tr>
+                                <tr><td colspan=5></td></tr>
+                                <tr>
+                                    <td [ngStyle]="style.lineType">&nbsp;<b>Date:</b>&nbsp;{{record.DCONSTANT}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType"><b>Amount:</b>&nbsp;{{record.NCONSTANT}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType"><b>String:</b>&nbsp;{{record.SCONSTANT}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType" colspan=2>&nbsp;</td>
+                                </tr>
+                                <tr><td colspan=5></td></tr>
+                                <tr>
+                                    <td [ngStyle]="style.lineType">&nbsp;<b>Expression:</b>&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType" colspan=4>&nbsp;</td>
+                                </tr>
+                                <tr><td colspan=5></td></tr>
+                                <tr>
+                                    <td [ngStyle]="style.lineType" colspan=5>&nbsp;{{record.column01}}&nbsp;&nbsp;</td>
+                                </tr>
+                            </ng-container>
+                            <ng-container *ngIf="record.itemCategory=='ADVANCE' ||record.itemCategory=='BONUS'">
+                                <tr><td colspan=5></td></tr>
+                                <tr>
+                                    <td [ngStyle]="style.lineType">&nbsp;<b>Type:</b>&nbsp;{{record.column02}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType"><b>Amount:</b>&nbsp;{{record.column03}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType">
+                                        <b>Participant:</b>&nbsp;{{record.column04}}&nbsp;&nbsp;
+                                        <b *ngIf="!record.column05">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</b>
+                                        <b>Check Date:</b>&nbsp;{{record.column05}}&nbsp;&nbsp;
+                                    </td>
+                                </tr>
+                                <tr><td colspan=5></td></tr>
+                                <tr>
+                                    <td [ngStyle]="style.lineType">&nbsp;<b>Payment:</b>&nbsp;{{record.column06}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType"><b>Mail Within:</b>&nbsp;{{record.column07}}&nbsp;<b>days</b>&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType">
+                                        <b>Charge Net Participant:</b>&nbsp;{{record.column08}}&nbsp;&nbsp;
+                                        <b *ngIf="record.itemCategory=='ADVANCE'">Recoup Interest:</b>&nbsp;{{record.column09}}&nbsp;&nbsp;
+                                    </td>
+                                </tr>
+                            </ng-container>
+                            <ng-container *ngIf="record.itemCategory=='GETCELL'">
+                                <tr><td colspan=5></td></tr>
+                                <tr>
+                                    <td [ngStyle]="style.lineType">&nbsp;<b>Cell Item:</b>&nbsp;{{record.mode}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType"><b>Column Content:</b>&nbsp;{{record.column01}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType"><b>Ending As of:</b>&nbsp;{{record.column02}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType" colspan=2>&nbsp;</td>
+                                </tr>
+                                <tr><td colspan=5></td></tr>
+                                <tr>
+                                    <td [ngStyle]="style.lineType">&nbsp;<b>Item Options:</b>&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType" colspan=4>&nbsp;</td>
+                                </tr>
+                                <tr><td colspan=5></td></tr>
+                                <tr>
+                                    <td [ngStyle]="style.lineType">&nbsp;<b>Exclude from Calc:</b>&nbsp;{{record.excludeFromCalcIndicatorString}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType"><b>Results:</b>&nbsp{{record.resultsIndicatorString}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType"><b>Wizard Item:</b>&nbsp;{{record.wizardIndicatorString}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType"><b>Schedule A:</b>&nbsp;{{record.repeatAsSchAcolumn}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType">&nbsp;</td>
+                                </tr>
+                            </ng-container>
+                            <ng-container *ngIf="record.itemCategory=='GETDUE'">
+                                <tr><td colspan=5></td></tr>
+                                <tr>
+                                    <td [ngStyle]="style.lineType">&nbsp;<b>Unit of Measurement:</b>&nbsp;&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType"><b>Type:</b>&nbsp;&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType"><b>Advance Type:</b>&nbsp;&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType">&nbsp;</td>
+                                </tr>
+                                <tr><td colspan=5></td></tr>
+                                <tr>
+                                    <td [ngStyle]="style.lineType">&nbsp;<b>Exclude from Calc:</b>&nbsp;{{record.excludeFromCalcIndicatorString}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType"><b>Results:</b>&nbsp{{record.resultsIndicatorString}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType"><b>Wizard Item:</b>&nbsp;{{record.wizardIndicatorString}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType"><b>Schedule A:</b>&nbsp;{{record.repeatAsSchAcolumn}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType">&nbsp;</td>
+                                </tr>
+                            </ng-container>
+                            <ng-container *ngIf="record.itemCategory=='CALCFEE'">
+                                <tr><td colspan=5></td></tr>
+                                <tr>
+                                    <td [ngStyle]="style.lineType" colspan=5>&nbsp;<b>Unit of Measurement:</b>&nbsp;{{record.dbLocationcode}}&nbsp;&nbsp;</td>
+                                </tr>
+                                <tr><td colspan=5></td></tr>
+                                <tr>
+                                    <td [ngStyle]="style.lineType">&nbsp;<b>Exclude from Calc:</b>&nbsp;{{record.excludeFromCalcIndicatorString}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType"><b>Results:</b>&nbsp{{record.resultsIndicatorString}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType"><b>Wizard Item:</b>&nbsp;{{record.wizardIndicatorString}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType"><b>Schedule A:</b>&nbsp;{{record.repeatAsSchAcolumn}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType">&nbsp;</td>
+                                </tr>
+                            </ng-container>
+                            <ng-container *ngIf="record.itemCategory=='CALCGRSPARTICIPATION'">
+                                <tr><td colspan=5></td></tr>
+                                <tr>
+                                    <td [ngStyle]="style.lineType">
+                                        &nbsp;<b>Pre Break Item:</b>&nbsp;{{record.dbLocationcode}}&nbsp;&nbsp;
+                                    </td>
+                                    <td [ngStyle]="style.lineType" colspan=2>
+                                        <b>Deemed Base Item:</b>&nbsp;{{record.column02}}&nbsp;&nbsp;
+                                    </td>
+                                    <td [ngStyle]="style.lineType" colspan=2>
+                                        <b>3rd Party Only:</b>&nbsp;{{record.column03}}&nbsp;&nbsp;
+                                    </td>
+                                </tr>
+                                <tr><td colspan=5></td></tr>
+                                <tr>
+                                    <td [ngStyle]="style.lineType">&nbsp;<b>Exclude from Calc:</b>&nbsp;{{record.excludeFromCalcIndicatorString}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType"><b>Results:</b>&nbsp{{record.resultsIndicatorString}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType"><b>Wizard Item:</b>&nbsp;{{record.wizardIndicatorString}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType"><b>Schedule A:</b>&nbsp;{{record.repeatAsSchAcolumn}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType">&nbsp;</td>
+                                </tr>
+                            </ng-container>
+                            <ng-container *ngIf="record.itemCategory=='HVROYALTY'">
+                                <tr><td colspan=5></td></tr>
+                                <tr>
+                                    <td [ngStyle]="style.lineType" colspan=2>&nbsp;<b>Format:</b>&nbsp;{{record.column01}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType" colspan=3><b>Deduct Reserves:</b>&nbsp;{{record.column02}}&nbsp;&nbsp;</td>
+                                </tr>
+                                <tr><td colspan=5></td></tr>
+                                <tr>
+                                    <td [ngStyle]="style.lineType" colspan=5>&nbsp;<b>Home Video Items:</b>&nbsp;&nbsp;</td>
+                                </tr>
+                                <tr><td colspan=5></td></tr>
+                                <tr>
+                                    <td [ngStyle]="style.ulineType">&nbsp;Item Code&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.ulineType">Item Description&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.ulineType">HV Category&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.ulineType">Item Category&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType">&nbsp;</td>
+                                </tr>
+                            </ng-container>
+                            <ng-container *ngIf="record.itemCategory=='PRODCOSTINT'">
+                                <tr><td colspan=5></td></tr>
+                                <tr>
+                                    <td [ngStyle]="style.lineType">&nbsp;<b>Exclude from Calc:</b>&nbsp;{{record.excludeFromCalcIndicatorString}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType"><b>Results:</b>&nbsp{{record.resultsIndicatorString}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType"><b>Wizard Item:</b>&nbsp;{{record.wizardIndicatorString}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType"><b>Schedule A:</b>&nbsp;{{record.repeatAsSchAcolumn}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType">&nbsp;</td>
+                                </tr>
+                                <tr><td colspan=5></td></tr>
+                                <tr>
+                                    <td [ngStyle]="style.lineType">&nbsp;<b>Formula:</b>&nbsp;{{record.column01}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType"><b>Days:</b>&nbsp;{{record.column30}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType" colspan=3><b>Report Format:</b>&nbsp;{{record.column31}}&nbsp;&nbsp;</td>
+                                </tr>
+                                <tr><td colspan=5></td></tr>
+                                <tr>
+                                    <td [ngStyle]="style.lineType">&nbsp;<b>Index:</b>&nbsp;{{record.column02}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType"><b>Frequency:</b>&nbsp;{{record.column03}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType"><b>Source:</b>&nbsp;{{record.column04}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType"><b>Flat Rate:</b>&nbsp;{{record.column05}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType">&nbsp;</td>
+                                </tr>
+                                <tr><td colspan=5></td></tr>
+                                <tr>
+                                    <td [ngStyle]="style.lineType" colspan=5>
+                                        <b>&nbsp;Operator:</b>&nbsp;{{record.column06}}&nbsp;&nbsp;
+                                        <b>Rate1:</b>&nbsp;{{record.column07}}&nbsp;&nbsp;
+                                        <b>Operator2:</b>&nbsp;{{record.column08}}&nbsp;&nbsp;
+                                        <b>Rate2:</b>&nbsp;{{record.column09}}&nbsp;&nbsp;
+                                        <b>Min Rate:</b>&nbsp;{{record.column32}} &nbsp;&nbsp;
+                                        <b>Max Rate:</b>&nbsp;{{record.column33}}&nbsp;&nbsp;
+                                    </td>
+                                </tr>
+                                <tr><td colspan=5></td></tr>
+                                <tr>
+                                    <td colspan=5>
+                                        <b>&nbsp;Max Operator1:</b>&nbsp;{{record.column34}}&nbsp;&nbsp;
+                                        <b>Max Rate1:</b>&nbsp;{{record.column35}}&nbsp;&nbsp;
+                                        <b>Max Operator2:</b>&nbsp;{{record.column38}}&nbsp;&nbsp;
+                                        <b>Max Rate2:</b>&nbsp;{{record.column39}}&nbsp;&nbsp;
+                                    </td>
+                                </tr>
+                                <tr><td colspan=5></td></tr>
+                                <tr>
+                                    <td [ngStyle]="style.lineType" colspan=5><b>&nbsp;Interest Variables:</b></td>
+                                </tr>
+                                <tr><td colspan=5></td></tr>
+                                <tr>
+                                    <td colspan=5>
+                                        <table>
+                                            <tr><td colspan=6></td></tr>
+                                            <tr>
+                                                <td [ngStyle]="style.ulineType">&nbsp;Desc&nbsp;&nbsp;</td>
+                                                <td [ngStyle]="style.ulineType">Inc in Princ&nbsp;&nbsp;</td>
+                                                <td [ngStyle]="style.ulineType">Principal options&nbsp;&nbsp;</td>
+                                                <td [ngStyle]="style.ulineType">Inc in Princ&nbsp;&nbsp;</td>
+                                                <td [ngStyle]="style.ulineType">Administrative Fees&nbsp;&nbsp;</td>
+                                                <td [ngStyle]="style.ulineType">Administrative Fees&nbsp;&nbsp;</td>
+                                            </tr>
+                                            <tr><td colspan=6></td></tr>
+                                            <tr>
+                                                <td [ngStyle]="style.lineType">&nbsp;<b>Direct Cost:</b>&nbsp;&nbsp;</td>
+                                                <td [ngStyle]="style.lineType">{{record.column14}}&nbsp;&nbsp;</td>
+                                                <td [ngStyle]="style.lineType">{{record.column10}}&nbsp;&nbsp;</td>
+                                                <td [ngStyle]="style.lineType">{{record.column20}}&nbsp;&nbsp;</td>
+                                                <td [ngStyle]="style.lineType">{{record.column17}}&nbsp;&nbsp;</td>
+                                                <td [ngStyle]="style.lineType">{{record.column23}}&nbsp;&nbsp;</td>
+                                            </tr>
+                                            <tr><td colspan=6></td></tr>
+                                            <tr>
+                                                <td [ngStyle]="style.lineType">&nbsp;<b>Gross Participations:</b>&nbsp;&nbsp;</td>
+                                                <td [ngStyle]="style.lineType">{{record.column15}}&nbsp;&nbsp;</td>
+                                                <td [ngStyle]="style.lineType">{{record.column11}}&nbsp;&nbsp;</td>
+                                                <td [ngStyle]="style.lineType">{{record.column21}}&nbsp;&nbsp;</td>
+                                                <td [ngStyle]="style.lineType">{{record.column18}}&nbsp;&nbsp;</td>
+                                                <td [ngStyle]="style.lineType">{{record.column24}}&nbsp;&nbsp;</td>
+                                            </tr>
+                                            <tr><td colspan=6></td></tr>
+                                            <tr>
+                                                <td [ngStyle]="style.lineType">&nbsp;<b>Term Deal Costs:</b>&nbsp;&nbsp;</td>
+                                                <td [ngStyle]="style.lineType">{{record.column16}}&nbsp;&nbsp;</td>
+                                                <td [ngStyle]="style.lineType">{{record.column12}}&nbsp;&nbsp;</td>
+                                                <td [ngStyle]="style.lineType">{{record.column22}}&nbsp;&nbsp;</td>
+                                                <td [ngStyle]="style.lineType">{{record.column19}}&nbsp;&nbsp;</td>
+                                                <td [ngStyle]="style.lineType">{{record.column25}}&nbsp;&nbsp;</td>
+                                            </tr>
+                                            <tr><td colspan=6></td></tr>
+                                            <tr>
+                                                <td [ngStyle]="style.lineType" colspan=4>&nbsp;</td>
+                                                <td [ngStyle]="style.lineType"><b>Producer Share</b>&nbsp;&nbsp;</td>
+                                                <td [ngStyle]="style.lineType">&nbsp;</td>
+                                            </tr>
+                                            <tr><td colspan=6></td></tr>
+                                            <tr>
+                                                <td [ngStyle]="style.lineType">&nbsp;<b>Over Budget:</b>&nbsp;&nbsp;</td>
+                                                <td [ngStyle]="style.lineType">N/A&nbsp;&nbsp;</td>
+                                                <td [ngStyle]="style.lineType">{{record.column13}}&nbsp;&nbsp;</td>
+                                                <td [ngStyle]="style.lineType">N/A&nbsp;&nbsp;</td>
+                                                <td [ngStyle]="style.lineType">{{record.column26}}&nbsp;&nbsp;</td>
+                                                <td [ngStyle]="style.lineType">{{record.column27}}&nbsp;&nbsp;</td>
+                                            </tr>
+                                            <tr><td [ngStyle]="style.ulineType" colspan=6>&nbsp;</td></tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <tr><td colspan=5></td></tr>
+                                <tr>
+                                    <td [ngStyle]="style.lineType" colspan=5>
+                                        <b>Recoup Interest:</b>&nbsp;{{record.column28}}&nbsp;&nbsp;
+                                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                        <b>Recouped Date:</b>&nbsp;{{record.column29}}&nbsp;&nbsp;
+                                    </td>
+                                </tr>
+                            </ng-container>
+                            <ng-container *ngIf="record.itemCategory=='CALCRESIDUALS'">
+                                <tr><td colspan=5></td></tr>
+                                <tr>
+                                    <td [ngStyle]="style.lineType" colspan=5>&nbsp;<b>Unit of Measurement:</b>&nbsp;{{record.dbLocationcode}}&nbsp;&nbsp;</td>
+                                </tr>
+                                <tr><td colspan=5></td></tr>
+                                <tr>
+                                    <td [ngStyle]="style.lineType">&nbsp;<b>Residuals Amount:</b>&nbsp;{{record.column01}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType"><b>Guild:</b>&nbsp;{{record.column02}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType"><b>Accrued or Paid:</b>&nbsp;{{record.column03}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType"><b>Contract Participants Only:</b>&nbsp;{{record.column04}}&nbsp;&nbsp;</td>
+                                </tr>
+                                <tr>
+                                    <td [ngStyle]="style.lineType">&nbsp;<b>Employees Only:</b>&nbsp;{{record.column05}}&nbsp;&nbsp;</td>
+                                </tr>
+                                <tr><td colspan=5></td></tr>
+                                <tr>
+                                    <td [ngStyle]="style.lineType">&nbsp;<b>Exclude from Calc:</b>&nbsp;{{record.excludeFromCalcIndicatorString}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType"><b>Results:</b>&nbsp{{record.resultsIndicatorString}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType"><b>Wizard Item:</b>&nbsp;{{record.wizardIndicatorString}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType"><b>Schedule A:</b>&nbsp;{{record.repeatAsSchAcolumn}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType">&nbsp;</td>
+                                </tr>
+                            </ng-container>
+                            <ng-container *ngIf="record.itemCategory=='CALCTERMDEALSHARE'">
+                                <tr><td colspan=5></td></tr>
+                                <tr>
+                                    <td [ngStyle]="style.lineType" colspan=3>&nbsp;<b>Unit of Measurement:</b>&nbsp;{{record.dbLocationcode}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType" colspan=2><b>Return Share of:</b>&nbsp;{{record.column06}}&nbsp;&nbsp;</td>
+                                </tr>
+                                <tr><td colspan=5></td></tr>
+                                <tr>
+                                    <td [ngStyle]="style.lineType">&nbsp;<b>Exclude from Calc:</b>&nbsp;{{record.excludeFromCalcIndicatorString}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType"><b>Results:</b>&nbsp{{record.resultsIndicatorString}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType"><b>Wizard Item:</b>&nbsp;{{record.wizardIndicatorString}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType"><b>Schedule A:</b>&nbsp;{{record.repeatAsSchAcolumn}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType">&nbsp;</td>
+                                </tr>
+                            </ng-container>
+                            <ng-container *ngIf="record.itemCategory=='TOTAL'">
+                                <tr><td colspan=5></td></tr>
+                                <tr>
+                                    <td [ngStyle]="style.lineType">&nbsp;<b>Exclude from Calc:</b>&nbsp;{{record.excludeFromCalcIndicatorString}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType"><b>Results:</b>&nbsp{{record.resultsIndicatorString}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType"><b>Wizard Item:</b>&nbsp;{{record.wizardIndicatorString}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType"><b>Schedule A:</b>&nbsp;{{record.repeatAsSchAcolumn}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType">&nbsp;</td>
+                                </tr>
+                                <tr><td colspan=5></td></tr>
+                                <tr>
+                                    <td [ngStyle]="style.ulineType">&nbsp;Operation&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.ulineType" colspan=2>Row From&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.ulineType" colspan=2>Row To&nbsp;&nbsp;</td>
+                                </tr>
+                                <tr><td colspan=5></td></tr>
+                                <tr *ngIf="record.column03">
+                                    <td [ngStyle]="style.lineType">&nbsp;{{record.column03}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType" colspan=2>{{record.column01}}&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType" colspan=2>{{record.column02}}&nbsp;&nbsp;</td>
+                                </tr>
+                            </ng-container>
+                        </tbody>
+                        <tbody *ngIf="entity.comparisonType=='Row'">
+                            <tr><td colspan=5></td></tr>
+                            <tr>
+                                <td [ngStyle]="style.lineType" colspan=5>
+                                    &nbsp;<b>Type:</b>&nbsp;
+                                    Statement Layout Row&nbsp;&nbsp;
+                                    <b>Section:</b>&nbsp;
+                                    {{record.column02}}&nbsp;&nbsp;
+                                    <b>Description:</b>&nbsp;
+                                    {{record.column01}}&nbsp;&nbsp;
+                                </td>
+                            </tr>
+                            <tr><td colspan=5></td></tr>
+                            <tr>
+                                <td [ngStyle]="style.lineType">&nbsp;<b>Start Recalc:</b>&nbsp;{{record.column12}}&nbsp;&nbsp;</td>
+                                <td [ngStyle]="style.lineType"><b>Page Break:</b>&nbsp;{{record.column13}}&nbsp;&nbsp;</td>
+                                <td [ngStyle]="style.lineType"><b>Carry Forward:</b>&nbsp;{{record.column14}}&nbsp;&nbsp;</td>
+                                <td [ngStyle]="style.lineType" colspan=2>&nbsp;</td>
+                            </tr>
+                            <tr><td colspan=5></td></tr>
+                            <tr>
+                                <td [ngStyle]="style.lineType" colspan=2>&nbsp;<b>$$ in Desc Item:</b>&nbsp;{{record.column15}}&nbsp;&nbsp;</td>
+                                <td [ngStyle]="style.lineType"><b>Content Type:</b>&nbsp;{{record.column16}}&nbsp;&nbsp;</td>
+                                <td [ngStyle]="style.lineType" colspan=2>&nbsp;</td>
+                            </tr>
+                            <tr><td colspan=5></td></tr>
+                            <tr>
+                                <td [ngStyle]="style.lineType" colspan=5>&nbsp;<b><u>Prior Row Detail:</u></b>&nbsp;&nbsp;&nbsp;</td>
+                            </tr>
+                            <tr><td colspan=5></td></tr>
+                            <tr>
+                                <td [ngStyle]="style.lineType" colspan=5><b>&nbsp;Description:</b>&nbsp;{{record.column21}}&nbsp;&nbsp;</td>
+                            </tr>
+                            <tr><td colspan=5></td></tr>
+                            <tr>
+                                <td [ngStyle]="style.lineType" colspan=5><b>&nbsp;Seq Number:</b>{{record.column22}}&nbsp;&nbsp;</td>
+                            </tr>
+                            <tr><td colspan=5></td></tr>
+                            <tr>
+                                <td [ngStyle]="style.lineType" colspan=5>&nbsp;<b><u>Format Options:</u></b>&nbsp;&nbsp;</td>
+                            </tr>
+                            <tr><td colspan=5></td></tr>
+                            <tr>
+                                <td colspan=5>
+                                    <table>
+                                        <tr><td colspan=6></td></tr>
+                                        <tr>
+                                            <td [ngStyle]="style.lineType"> width=100>&nbsp;<b>Font:</b>&nbsp;&nbsp;</td>
+                                            <td [ngStyle]="style.lineType"> width=100>{{record.column03}}&nbsp;&nbsp;</td>
+                                            <td [ngStyle]="style.lineType"> width=100><b>Font Style:</b>&nbsp;&nbsp;</td>
+                                            <td [ngStyle]="style.lineType"> width=100>{{record.column10}}&nbsp;&nbsp;</td>
+                                            <td [ngStyle]="style.lineType"> width=100><b>Font Color:</b>&nbsp;&nbsp;</td>
+                                            <td [ngStyle]="style.lineType"> width=100>{{record.column05}}&nbsp;&nbsp;</td>
+                                        </tr>
+                                        <tr><td colspan=6></td></tr>
+                                        <tr>
+                                            <td [ngStyle]="style.lineType">&nbsp;<b>Horizontal Alignment:</b>&nbsp;&nbsp;</td>
+                                            <td [ngStyle]="style.lineType">{{record.column07}}&nbsp;&nbsp;</td>
+                                            <td [ngStyle]="style.lineType"><b>Vertical Alignment:</b>&nbsp;&nbsp;</td>
+                                            <td [ngStyle]="style.lineType">{{record.column06}}&nbsp;&nbsp;</td>
+                                            <td [ngStyle]="style.lineType" colspan=2>&nbsp;</td>
+                                        </tr>
+                                        <tr><td colspan=6></td></tr>
+                                        <tr>
+                                            <td [ngStyle]="style.lineType">&nbsp;<b>Underline:</b>&nbsp;&nbsp;</td>
+                                            <td [ngStyle]="style.lineType">{{record.column08}}&nbsp;&nbsp;</td>
+                                            <td [ngStyle]="style.lineType"><b>Point Size:</b>&nbsp;&nbsp;</td>
+                                            <td [ngStyle]="style.lineType">{{record.column04}}&nbsp;&nbsp;</td>
+                                            <td [ngStyle]="style.lineType"><b>Number Mask:</b>&nbsp;&nbsp;</td>
+                                            <td [ngStyle]="style.lineType">{{record.column11}}&nbsp;&nbsp;</td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </tbody>
+                        <tbody *ngIf="entity.comparisonType=='Column'">
+                            <tr><td colspan=5></td></tr>
+                            <tr>
+                                <td [ngStyle]="style.lineType" colspan=5>
+                                    &nbsp;<b>Type:</b>&nbsp;
+                                    Statement Layout Column&nbsp;&nbsp;
+                                    <b>Heading:</b>&nbsp;
+                                    {{record.column01}}&nbsp;&nbsp;
+                                    <b>Content:</b>&nbsp;
+                                    {{record.column01}}&nbsp;&nbsp;
+                                    <b>Print:</b>&nbsp;
+                                    {{record.column12}}&nbsp;&nbsp;
+                                </td>
+                            </tr>
+                            <tr><td colspan=5></td></tr>
+                            <tr>
+                                <td colspan=5>
+                                    <table>
+                                        <tr><td colspan=6></td></tr>
+                                        <tr>
+                                            <td [ngStyle]="style.lineType"> width=100>&nbsp;<b>Font:</b>&nbsp;&nbsp;</td>
+                                            <td [ngStyle]="style.lineType"> width=100>{{record.column03}}&nbsp;&nbsp;</td>
+                                            <td [ngStyle]="style.lineType"> width=100><b>Font Style:</b>&nbsp;&nbsp;</td>
+                                            <td [ngStyle]="style.lineType"> width=100>{{record.column10}}&nbsp;&nbsp;</td>
+                                            <td [ngStyle]="style.lineType"> width=100><b>Font Color:</b>&nbsp;&nbsp;</td>
+                                            <td [ngStyle]="style.lineType"> width=100>{{record.column05}}&nbsp;&nbsp;</td>
+                                        </tr>
+                                        <tr><td colspan=6></td></tr>
+                                        <tr>
+                                            <td [ngStyle]="style.lineType">&nbsp;<b>Horizontal Alignment:</b>&nbsp;&nbsp;</td>
+                                            <td [ngStyle]="style.lineType">{{record.column07}}&nbsp;&nbsp;</td>
+                                            <td [ngStyle]="style.lineType"><b>Vertical Alignment:</b>&nbsp;&nbsp;</td>
+                                            <td [ngStyle]="style.lineType">{{record.column06}}&nbsp;&nbsp;</td>
+                                            <td [ngStyle]="style.lineType" colspan=2>&nbsp;</td>
+                                        </tr>
+                                        <tr><td colspan=6></td></tr>
+                                        <tr>
+                                            <td [ngStyle]="style.lineType">&nbsp;<b>Underline:</b>&nbsp;&nbsp;</td>
+                                            <td [ngStyle]="style.lineType">{{record.column08}}&nbsp;&nbsp;</td>
+                                            <td [ngStyle]="style.lineType"><b>Point Size:</b>&nbsp;&nbsp;</td>
+                                            <td [ngStyle]="style.lineType">{{record.column04}}&nbsp;&nbsp;</td>
+                                            <td [ngStyle]="style.lineType"><b>Number Mask:</b>&nbsp;&nbsp;</td>
+                                            <td [ngStyle]="style.lineType">{{record.column11}}&nbsp;&nbsp;</td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </tbody>
+                        <tbody *ngIf="entity.comparisonType=='Cell'">
+                            <tr><td colspan=5></td></tr>
+                            <tr>
+                                <td [ngStyle]="style.lineType" colspan=5>
+                                    &nbsp;<b>Type:</b>&nbsp;
+                                    Statement Layout Cell&nbsp;&nbsp;
+                                    <b>Row:</b>&nbsp;
+                                    {{record.column01}}&nbsp;&nbsp;
+                                    <b>Column:</b>&nbsp;
+                                    {{record.column02}}&nbsp;&nbsp;
+                                    <b>Item:</b>&nbsp;
+                                    {{record.column09}}&nbsp;&nbsp;
+                                </td>
+                            </tr>
+                            <tr><td colspan=5></td></tr>
+                            <tr>
+                                <td colspan=5>
+                                    <table>
+                                        <tr><td colspan=6></td></tr>
+                                        <tr>
+                                            <td [ngStyle]="style.lineType"> width=100>&nbsp;<b>Font:</b>&nbsp;&nbsp;</td>
+                                            <td [ngStyle]="style.lineType"> width=100>{{record.column03}}&nbsp;&nbsp;</td>
+                                            <td [ngStyle]="style.lineType"> width=100><b>Font Style:</b>&nbsp;&nbsp;</td>
+                                            <td [ngStyle]="style.lineType"> width=100>{{record.column10}}&nbsp;&nbsp;</td>
+                                            <td [ngStyle]="style.lineType"> width=100><b>Font Color:</b>&nbsp;&nbsp;</td>
+                                            <td [ngStyle]="style.lineType"> width=100>{{record.column05}}&nbsp;&nbsp;</td>
+                                        </tr>
+                                        <tr><td colspan=6></td></tr>
+                                        <tr>
+                                            <td [ngStyle]="style.lineType">&nbsp;<b>Horizontal Alignment:</b>&nbsp;&nbsp;</td>
+                                            <td [ngStyle]="style.lineType">{{record.column07}}&nbsp;&nbsp;</td>
+                                            <td [ngStyle]="style.lineType"><b>Vertical Alignment:</b>&nbsp;&nbsp;</td>
+                                            <td [ngStyle]="style.lineType">{{record.column06}}&nbsp;&nbsp;</td>
+                                            <td [ngStyle]="style.lineType" colspan=2>&nbsp;</td>
+                                        </tr>
+                                        <tr><td colspan=6></td></tr>
+                                        <tr>
+                                            <td [ngStyle]="style.lineType">&nbsp;<b>Underline:</b>&nbsp;&nbsp;</td>
+                                            <td [ngStyle]="style.lineType">{{record.column08}}&nbsp;&nbsp;</td>
+                                            <td [ngStyle]="style.lineType"><b>Point Size:</b>&nbsp;&nbsp;</td>
+                                            <td [ngStyle]="style.lineType">{{record.column04}}&nbsp;&nbsp;</td>
+                                            <td [ngStyle]="style.lineType"><b>Number Mask:</b>&nbsp;&nbsp;</td>
+                                            <td [ngStyle]="style.lineType">{{record.column11}}&nbsp;&nbsp;</td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </ng-container>
+                    <tbody *ngIf="entity.comparisonType=='Terr'">
+                        <ng-container *ngIf="record.column01">
+                            <tr><td colspan=5></td></tr>
+                            <tr>
+                                <td [ngStyle]="style.lineType">&nbsp;{{record.column01}}&nbsp;&nbsp;</td>
+                                <td [ngStyle]="style.lineType">{{record.column05}}&nbsp;&nbsp;</td>
+                                <td [ngStyle]="style.lineType">{{record.column02}}&nbsp;&nbsp;</td>
+                                <td [ngStyle]="style.lineType">{{record.column03}}&nbsp;&nbsp;</td>
+                                <td [ngStyle]="style.lineType">&nbsp;</td>
+                            </tr>
+                        </ng-container>
+                    </tbody>
+                    <tbody *ngIf="entity.comparisonType=='Item'">
+                        <ng-container *ngIf="record.repSection =='DTLTOTA'">
+                            <tr><td colspan=5></td></tr>
+                            <tr>
+                                <td [ngStyle]="style.lineType">&nbsp;{{record.column03}}&nbsp;&nbsp;</td>
+                                <td [ngStyle]="style.lineType" colspan=2>{{record.column01}}&nbsp;&nbsp;</td>
+                                <td [ngStyle]="style.lineType" colspan=2>{{record.column02}}&nbsp;&nbsp;</td>
+                            </tr>
+                        </ng-container>
+                        <ng-container *ngIf="record.repSection =='DTLHVRITM'">
+                            <tr><td colspan=5></td></tr>
+                            <tr>
+                                <td [ngStyle]="style.lineType">&nbsp;{{record.column01}}</td>
+                                <td [ngStyle]="style.lineType">{{record.column02}}</td>
+                                <td [ngStyle]="style.lineType">{{record.column03}}</td>
+                                <td [ngStyle]="style.lineType">{{record.column04}}</td>
+                                <td [ngStyle]="style.lineType">&nbsp;</td>
+                            </tr>
+                        </ng-container>
+                        <ng-container *ngIf="record.repSection =='DTLEXCL'">
+                            <ng-container *ngIf="record.printIncExcHeader">
+                                <tr><td colspan=5></td></tr>
+                                <tr><td colspan=5></td></tr>
+                                <tr>
+                                    <td [ngStyle]="style.lineType" colspan=5>&nbsp;<b><u>Includes/Excludes Details:</u></b>&nbsp;&nbsp;</td>
+                                </tr>
+                            </ng-container>
+                            <tr><td colspan=5></td></tr>
+                            <tr><td colspan=5></td></tr>
+                            <ng-container *ngIf="record.column40">
+                                <tr>
+                                    <td [ngStyle]="style.lineType" colspan=5>&nbsp;<b>{{record.column40}}</b>&nbsp;&nbsp;</td>
+                                </tr>
+                                <tr><td colspan=5></td></tr>
+                            </ng-container>
+                            <ng-container *ngIf="record.column40==''">
+                                <tr>
+                                    <td colspan=5>
+                                        <table>
+                                            <tr><td colspan=6></td></tr>
+                                            <tr>
+                                                <td [ngStyle]="style.lineType" colspan=6>
+                                                    &nbsp;<b>Type:</b>&nbsp;{{record.column01}}&nbsp;&nbsp;
+                                                    <b>Description:</b>&nbsp;{{record.column02}}&nbsp;&nbsp;
+                                                    <b>Market Group:</b>&nbsp;{{record.column03}}&nbsp;&nbsp;
+                                                    <b *ngIf="!record.column03">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</b>
+                                                    <b>Territory:</b>&nbsp;{{record.column04}}&nbsp;&nbsp;
+                                                    <b *ngIf="!record.column04">
+                                                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                                    </b>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td [ngStyle]="style.lineType">&nbsp;<b>Financial Source:</b>&nbsp;&nbsp;</td>
+                                                <td [ngStyle]="style.lineType">{{record.column05}}&nbsp;&nbsp;</td>
+                                                <td [ngStyle]="style.lineType"><b>Product:</b>&nbsp;&nbsp;</td>
+                                                <td [ngStyle]="style.lineType">{{record.column06}}&nbsp;&nbsp;</td>
+                                                <td [ngStyle]="style.lineType"><b>Video:</b>&nbsp;&nbsp;</td>
+                                                <td [ngStyle]="style.lineType">{{record.column13}}&nbsp;&nbsp;</td>
+                                            </tr>
+                                            <tr>
+                                                <td [ngStyle]="style.lineType">&nbsp;<b>Label:</b>&nbsp;&nbsp;</td>
+                                                <td [ngStyle]="style.lineType">{{record.column08}}&nbsp;&nbsp;</td>
+                                                <td [ngStyle]="style.lineType"><b>License Source:</b>&nbsp;&nbsp;</td>
+                                                <td [ngStyle]="style.lineType">{{record.column14}}&nbsp;{{record.column12}}&nbsp;&nbsp;</td>
+                                                <td [ngStyle]="style.lineType"><b>Collection Type:</b>&nbsp;&nbsp;</td>
+                                                <td [ngStyle]="style.lineType">{{record.column10}}&nbsp;&nbsp;</td>
+                                            </tr>
+                                            <tr>
+                                                <td [ngStyle]="style.lineType">&nbsp;<b>Revenue Type:</b>&nbsp;&nbsp;</td>
+                                                <td [ngStyle]="style.lineType">{{record.column11}}&nbsp;&nbsp;</td>
+                                                <td [ngStyle]="style.lineType"><b>Dist Channel:</b>&nbsp;&nbsp;</td>
+                                                <td [ngStyle]="style.lineType">{{record.column09}}&nbsp;&nbsp;</td>
+                                                <td [ngStyle]="style.lineType"><b>Selection:</b>&nbsp;&nbsp;</td>
+                                                <td [ngStyle]="style.lineType">{{record.column07}}&nbsp;&nbsp;</td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </ng-container>
+                        </ng-container>
+                        <ng-container *ngIf="record.repSection=='DTLMMAX'">
+                            <ng-container *ngIf="record.printMinMaxHeader">
+                                <tr><td colspan=5></td></tr>
+                                <tr><td colspan=5></td></tr>
+                                <tr>
+                                    <td [ngStyle]="style.lineType" colspan=5>&nbsp;<b><u>Minimums/Maximums Details:</u></b>&nbsp;&nbsp;</td>
+                                </tr>
+                            </ng-container>
+                            <tr><td colspan=5></td></tr>
+                            <tr><td colspan=5></td></tr>
+                            <ng-container *ngIf="record.column40">
+                                <tr>
+                                    <td colspan=5>&nbsp;<b>{{record.column40}}</b>&nbsp;&nbsp;</td>
+                                </tr>
+                                <tr><td colspan=5></td></tr>
+                            </ng-container>
+                            <ng-container *ngIf="!record.column40">
+                                <tr><td colspan=5></td></tr>
+                                <tr>
+                                    <td [ngStyle]="style.lineType" colspan=5>
+                                        &nbsp;<b>Type:</b>&nbsp;{{record.column03}}&nbsp;&nbsp;
+                                        <b>Description:</b>&nbsp;{{record.column02}}&nbsp;&nbsp;
+                                        <b>Allocation Type:</b>&nbsp;{{record.column04}}&nbsp;&nbsp;
+                                        <b>Flat Amount:</b>&nbsp;{{record.column05}}&nbsp;&nbsp;
+                                    </td>
+                                </tr>
+                                <tr><td colspan=5></td></tr>
+                                <tr>
+                                    <td [ngStyle]="style.lineType">&nbsp;<b>Expression:</b>&nbsp;&nbsp;</td>
+                                    <td [ngStyle]="style.lineType" colspan=4>&nbsp;</td>
+                                </tr>
+
+                                <tr><td colspan=5></td></tr>
+                                <tr>
+                                    <td [ngStyle]="style.lineType" colspan=5>&nbsp;{{record.column01}}&nbsp;&nbsp;</td>
+                                </tr>
+                            </ng-container>
+                        </ng-container>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </kendo-pdf-export>
+</div>
+<div class="cust-kendo-dialog-buttons text-right">
+    <button (click)="onClickClose()" kendoButton [disabled]="false">Cancel</button>
+    <button (click)="onClickSave()" kendoButton [primary]="true" [disabled]="false">Save as PDF</button>
+</div>
+<loader *ngIf="isLoading"></loader>

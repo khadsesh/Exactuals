@@ -1,0 +1,142 @@
+﻿<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b> Database Location </b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" (onClickDelete)="onClickDelete()"
+                                 [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12 view-panel">
+                            <div class="fix-panel">
+                                <gridview *ngIf="gridData" [data]="gridData" [excelExportData]="GridResult" [config]="config" [columns]="columns" [state]="state" (resetFilter)="resetFilter()" (onSelectrow)="onSelectrow($event)"
+                                          (ondblClickrow)="onDoubleClick($event)" (dataStateChange)="dataStateChange($event)" tooltipRequired="'true'" [(highlightedRow)]="highlightedRows"></gridview>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Database Location Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" *ngIf="!togglePanel.showPanelUpdate && togglePanel.showPanelDetail">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-2 col-lg-2">
+                                <strong class="vp-title">Database Location Code:</strong>
+                                <p class="vp-value">{{entity.dbLocationCode}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Description: </strong>
+                                <p class="vp-value">{{entity.dbLocationDescription}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-2 col-lg-2">
+                                <strong class="vp-title">Table Name: </strong>
+                                <p class="vp-value">{{entity.tableName}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Column Name: </strong>
+                                <p class="vp-value">{{entity.columnName}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-2 col-lg-2">
+                                <strong class="vp-title">Unit of Measurement:</strong>
+                                <p class="vp-value">{{localVariables.selectedUom}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <label class="control control-checkbox">
+                                    Get Value Item
+                                    <input type="checkbox" name="getValue" [(ngModel)]="entity.valueIndex" disabled>
+                                    <span class="control-indicator"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <form>
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3 ">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <input type="text" maxlength="4" name="Description" #Description="ngModel" [(ngModel)]="entity.dbLocationCode" required inputfocus [disabled]="mode==='Edit'" />
+                                            <label class="control-label" for="DBLocationCode">Database Location Code <span class="k-required">*</span> <i class="max-length-controller text-info"> (max length 4) </i></label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <input type="text" name="Description" #Description="ngModel" [(ngModel)]="entity.dbLocationDescription" required inputfocus maxlength="40" />
+                                            <label class="control-label" for="Description">Description <span class="k-required">*</span> <i class="max-length-controller text-info"> (max length 40) </i></label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <autocompletelist [(AutodataSource)]="tableNameData" [placeholderText]="'Table Name'" (onValueChange)="onTableNameChange($event)" [selectedValue]="localVariables.selectedTableName" [istoggle]="'true'" class="cust-widget "></autocompletelist>
+                                            <label class="control-label" for="TableName">Table Name <span class="k-required">*</span></label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <autocompletelist [(AutodataSource)]="columnNameData" [placeholderText]="'Column Name'" (onValueChange)="onColumnNameChange($event)" [selectedValue]="localVariables.selectedColumnName" [istoggle]="'true'" class="cust-widget "></autocompletelist>
+                                            <label class="control-label" for="ColumnName">Column Name <span class="k-required">*</span></label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <autocompletelist [(AutodataSource)]="uomData" [placeholderText]="'Unit Of Measurement'" (onValueChange)="onUomChange($event)" [selectedValue]="localVariables.selectedUom" [istoggle]="'true'" class="cust-widget "></autocompletelist>
+                                            <label class="control-label" for="UOMCode">Unit of Measurement <span class="k-required">*</span></label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-2 col-lg-2">
+                                    <label class="control control-checkbox">
+                                        Get Value Item
+                                        <input type="checkbox" name="getValue" [(ngModel)]="entity.valueIndex">
+                                        <span class="control-indicator"></span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <auditdetail *ngIf="entity.Flag == ActionFlags.Update;" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+
+                            <div class="cust-kendo-dialog-buttons">
+                                <auditdetail *ngIf="entity.flag == ActionFlags.Update;" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                                <div class="text-right">
+                                    <savecancelbuttonpanel [disableSaveButton]="checkFormValid()" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>
+
+

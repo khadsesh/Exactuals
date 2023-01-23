@@ -1,0 +1,235 @@
+﻿<div class="row">
+    <div class="natural-source main-ns-wrap" #naturalSource>
+        <div class="center-block ns-all-controls lg-ns-ctrl">
+            <div class="row">
+                <div class="row view-panel">
+                    <div class="col-xs-6 col-md-4 col-md-offset-4">
+                        <strong class="vp-title">Fee Template :  </strong>
+                        <p class="vp-value">{{searchModel?.feeTemplateDescription}}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate || isOpenReplace">
+                <div class="kendo-panel-heading">
+                    <b>Fee Item Template List</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdateRecord()" (onClickDelete)="onClickDeleteRecord()"
+                                 [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="inline-control">
+                            <div class="inline-group form-group">
+                                <button (click)="onClickBack()" kendoButton [primary]="false">Back</button>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="clearfix">
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows"></gridview>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading">
+                    <b>Statement Fee Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">{{mode}}</span>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3 ">
+                                <strong class="vp-title">Fee Item :</strong>
+                                <p class="vp-value">{{entity.itemCode}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 ">
+                                <strong class="vp-title">Statement Item :</strong>
+                                <p class="vp-value">{{entity.stmtItemCode}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 ">
+                                <strong class="vp-title">Period End :</strong>
+                                <p class="vp-value">{{entity.periodEndDate}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 ">
+                                <strong class="vp-title">Territory :</strong>
+                                <p class="vp-value">{{entity.shortName}}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3 ">
+                                <strong class="vp-title">Made For Market :</strong>
+                                <p class="vp-value">{{entity.selectedMFM}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 ">
+                                <strong class="vp-title">Release Group :</strong>
+                                <p class="vp-value">{{entity.selectedR2M}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 ">
+                                <strong class="vp-title">Distribution Fee % :</strong>
+                                <p class="vp-value">{{entity.feePercent}} <strong *ngIf="entity.feeNumerator">OR</strong> {{entity.feeNumerator}} <strong *ngIf="entity.feeNumerator">/</strong> {{entity.feeDenominator}}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3 ">
+                                <div class="form-group">
+                                    <div class="mask-text data-clear-button">
+                                        <input type="text" name="glItemCode" inputfocus [(ngModel)]="entity.itemCode" readonly required />
+                                        <label class="control-label">Fee Item <span class="k-required">*</span></label>
+                                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'glitem')"></span>
+                                        <span class="cust-side-btn " (click)="openFlyoffSearch('glitem')" title="Flyoff Search">
+                                            <span class="k-icon k-i-find-and-replace"></span>
+                                        </span>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>  
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="stmtItemList" (onValueChange)="onStatementItemChange($event)" [selectedValue]="entity.selectedStmtItem" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label"> Statement Item <span class="k-required">*</span> </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>                               
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 ">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <datepicker name="periodEndDate" id="periodEndDate" [(datepickerValue)]="entity.selectedPeriodEnd" (onChange)="onPeriodEndDateChange($event)" (onClear)="onClearPeriodEndDate($event)"
+                                                    [(ngModel)]="entity.periodEndDate" ngDefaultControl class=" cust-widget"></datepicker>
+                                        <label class="control-label"> Period End  </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 ">
+                                <div class="form-group">
+                                    <div class="mask-text data-clear-button">
+                                        <input type="text" name="Territory" [(ngModel)]="entity.shortName" inputfocus readonly/>
+                                        <label class="control-label" for="Territory">  Territory  </label>
+                                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'territory')">
+                                        </span>
+                                        <span class="cust-side-btn" (click)="openFlyoffSearch('territory')" title="Flyoff Search">
+                                            <span class="k-icon k-i-find-and-replace"></span>
+                                        </span>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="madeForMarketList" (onValueChange)="onMadeForMarketChange($event)" [selectedValue]="entity.selectedMFM" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label"> Made For Market  </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="releaseGroupList" (onValueChange)="onReleaseGroupChange($event)" [selectedValue]="entity.selectedR2M" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label"> Release Group </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-xs-12 col-sm-12 col-md-6 or-operator-wrap">
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-4">
+                                        <div class="form-group">
+                                            <span class="k-icon k-i-percent icon-placeholder">
+                                            </span>
+                                            <div class="mask-text cust-widget cust-text-focus">
+                                                <kendo-numerictextbox name="feePercent" [value]="entity.feePercent" [format]="'n6'" [min]="0" [max]="100" [autoCorrect]="true" [(ngModel)]="entity.feePercent">
+                                                </kendo-numerictextbox>
+                                                <label class="control-label" for="Description">Distribution Fee <span class="k-required"> * </span></label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                        <span class="or-operator">
+                                            <strong>OR</strong>
+                                        </span>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-4 more-or-operator">
+                                        <div class="form-group">
+                                            <div class="mask-text cust-widget cust-text-focus">
+                                                <kendo-numerictextbox name="feeNumerator" [value]="entity.feeNumerator" [format]="'#'" [min]="1" [max]="100" [autoCorrect]="true" [(ngModel)]="entity.feeNumerator">
+                                                </kendo-numerictextbox>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                        <span class="or-operator">
+                                            <strong>/</strong>
+                                        </span>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-4">
+                                        <div class="form-group">
+                                            <div class="mask-text cust-widget cust-text-focus">
+                                                <kendo-numerictextbox name="feeDenominator" [value]="entity.feeDenominator" [format]="'#'" [min]="1" [max]="100" [autoCorrect]="true" [(ngModel)]="entity.feeDenominator">
+                                                </kendo-numerictextbox>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                    <savecancelbuttonpanel [disableSaveButton]="!entity.itemCode || !entity.stmtItemCode || (!entity.feePercent && !entity.feeNumerator && !entity.feeDenominator)" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+
+<kendo-dialog title="Select Item" *ngIf="isOpenItemSearch" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <glitemcodesearch [GLIndicator]="'0'" [statementId]="entity.statementId" [GLSearchModuleType]="'1'" (onselGLItemRow)="onSelFlyoffRow($event)" (ondblClickGLItemRow)="onDblClickFlyoffRow($event)"></glitemcodesearch>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="onClickFlyoffOk()">OK</button>
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+
+<kendo-dialog title="Select Territory" *ngIf="isOpenTerritorySearch" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <div class="cust-kendo-content minHeight">
+        <section class="top-result-ctrl" #topResultCtrlDlgElementView></section>
+        <template-territory (onTreeNodeClick)="setTempFlyoffRow($event)" [treeViewHeight]="treeViewHeightCal"></template-territory>
+    </div>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="onClickFlyoffOk()">OK</button>
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+
+<loader *ngIf="isLoading"></loader>

@@ -1,0 +1,160 @@
+﻿<div class="kendo-panel-body view-panel" [style.height.px]="kpScrollHeight">
+    <div class="fix-panel" *ngIf="mode== 'View'  || mode== 'Delete'">
+        <div class="Payee Detail">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title"> Title:</strong>
+                        <p class="vp-value">{{entity.itemHierMinMaxAllocationsEntity.titleDescription}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Release Group:</strong>
+                        <p class="vp-value">{{entity.itemHierMinMaxAllocationsEntity.releaseGroupDescription}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Territory:</strong>
+                        <p class="vp-value">{{entity.itemHierMinMaxAllocationsEntity.territoryName}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Effective Date:</strong>
+                        <p class="vp-value">{{entity.itemHierMinMaxAllocationsEntity.effectiveDateFormatted}}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Expiration Date:</strong>
+                        <p class="vp-value">{{entity.itemHierMinMaxAllocationsEntity.expirationDateFormatted}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Allocation %:</strong>
+                        <p class="vp-value">{{entity.itemHierMinMaxAllocationsEntity.allocationPercentage}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title"> Allocation Amt :</strong>
+                        <p class="vp-value">{{entity.itemHierMinMaxAllocationsEntity.allocationAmount}}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="ad-ed-panel" *ngIf="mode== 'Add' || mode== 'Edit'">
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.titleList" [(selectedValue)]="entity.itemHierMinMaxAllocationsEntity.titleDescription" (onValueChange)="onTitleChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label">Title </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.releaseGroupList" [(selectedValue)]="entity.itemHierMinMaxAllocationsEntity.releaseGroupDescription" (onValueChange)="onReleaseGroupChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label">Release Group </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text data-clear-button">
+                        <input type="text" name="TerritoryName" #TerritoryName="ngModel" [(ngModel)]="entity.itemHierMinMaxAllocationsEntity.territoryName" readonly />
+                        <label class="control-label" for="TerritoryName"> Territory </label>
+                        <span class="cust-side-btn" (click)="openFlyoffSearch()" title="Flyoff Search">
+                            <span class="k-icon k-i-find-and-replace"></span>
+                        </span>
+                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event)">
+                        </span>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker id="EffectiveDate" [(datepickerValue)]="entity.itemHierMinMaxAllocationsEntity.effectiveDate" (onChange)="onChangeEffectiveDate($event)" (onClear)="onClearEffectiveDate($event)" [(ngModel)]="entity.itemHierMinMaxAllocationsEntity.effectiveDateFormatted" ngDefaultControl name="EffectiveDate" class="cust-widget" [isDisabled]="mode=='Edit'" required></datepicker>
+                        <label class="control-label">Effective Date <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-md-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker id="ExpirationDate" [(datepickerValue)]="entity.itemHierMinMaxAllocationsEntity.expirationDate" (onChange)="onChangeExpirationDate($event)" (onClear)="onClearExpirationDate($event)" [(ngModel)]="entity.itemHierMinMaxAllocationsEntity.expirationDateFormatted" ngDefaultControl name="ExpirationDate" class="cust-widget"></datepicker>
+                        <label class="control-label">Expiration Date </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-lg-6 or-operator-wrap">
+                <div class="row">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <span class="k-icon k-i-percent icon-placeholder">
+                            </span>
+                            <div class="mask-text focused cust-widget">
+                                <kendo-numerictextbox [value]="entity.itemHierMinMaxAllocationsEntity.allocationPercentage" [format]="'n2'" [min]="0.01" [max]="100.00" [autoCorrect]="true" [(ngModel)]="entity.itemHierMinMaxAllocationsEntity.allocationPercentage"></kendo-numerictextbox>
+                                <label class="control-label">Allocation <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                        <span class="or-operator">
+                            <strong>OR</strong>
+                        </span>
+                    </div>
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <div class="mask-text focused cust-widget">
+                                <kendo-numerictextbox name="allocationAmount" [value]="entity.itemHierMinMaxAllocationsEntity.allocationAmount" [format]="'n2'" [min]="-999999" [max]="9999999" [autoCorrect]="true" [(ngModel)]="entity.itemHierMinMaxAllocationsEntity.allocationAmount"></kendo-numerictextbox>
+                                <label class="control-label"> Allocation Amt <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="kendo-panel-footer" *ngIf="mode== 'View'  || mode== 'Delete'">
+    <auditdetail [CreatedBy]="entity.itemHierMinMaxAllocationsEntity.createdby" [CreatedOn]="entity.itemHierMinMaxAllocationsEntity.createdDate | date" [ModifiedBy]="entity.itemHierMinMaxAllocationsEntity.revisedBy" [ModifiedOn]="entity.itemHierMinMaxAllocationsEntity.revisedDate | date"></auditdetail>
+    <div class="text-right" *ngIf="mode == 'Delete'">
+        <deletecancelbuttonpanel (onOkClick)="onClickDelete()" (onCancelClick)="closeChild()"></deletecancelbuttonpanel>
+    </div>
+</div>
+<div class="kendo-panel-footer" *ngIf="mode== 'Add' || mode== 'Edit'">
+    <auditdetail *ngIf="mode== 'Edit'" [CreatedBy]="entity.itemHierMinMaxAllocationsEntity.createdby" [CreatedOn]="entity.itemHierMinMaxAllocationsEntity.createdDate | date" [ModifiedBy]="entity.itemHierMinMaxAllocationsEntity.revisedBy" [ModifiedOn]="entity.itemHierMinMaxAllocationsEntity.revisedDate | date"></auditdetail>
+    <savecancelbuttonpanel [disableSaveButton]="!entity.itemHierMinMaxAllocationsEntity.effectiveDateFormatted||  disableSaveButton " (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+</div>
+
+<kendo-dialog title="Search Detail" *ngIf="isTerritoryOpenSearch" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <div class="cust-kendo-content minHeight">
+        <territory-hierarchy (onTreeNodeClick)="onClickflyoff($event)" [treeViewHeight]="treeViewHeightDlgCal"></territory-hierarchy>
+    </div>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="onFlyOffOk()">OK</button>
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

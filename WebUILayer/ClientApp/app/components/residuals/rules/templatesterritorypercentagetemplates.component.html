@@ -1,0 +1,115 @@
+﻿<div #naturalSource>
+    <rules-templates-menu [selectedMenuValue]="selectedMenuValue" [isDisabled]="togglePanel?.showPanelUpdate"></rules-templates-menu>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight" *ngIf="gridData">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <b>Animation Territory Distribution Percentage Templates</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdateRecord()" (onClickDelete)="onClickDelete()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="inline-control form-group" *ngIf="searchModel.checkAccess=='N'">
+                            <div class="inline-group"><button (click)="onClickCopy()" kendoButton [primary]="true" [disabled]="togglePanel.showPanelUpdate">Copy</button></div>
+                            <div class="inline-group"><button (click)="onClickTerritory()" kendoButton [primary]="true" [disabled]="togglePanel.showPanelUpdate">Territory</button></div>
+                        </div>
+                    </section>
+                    <div class="clearfix"></div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <div class="fix-panel">
+                                <gridview *ngIf="gridData" [data]="gridData" [excelExportData]="GridResult" [config]="config" [columns]="GridModel" [state]="state" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" (onSelectrow)="onSelectGridRow($event)" [(highlightedRow)]="highlightedRows" (ondblClickrow)="onDoubleClickGridRow($event)" tooltipRequired="'true'"></gridview>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel  kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading">
+                    <b>Template Name Maintenance</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <h5 class="h5"> <span>Animation Territory Percentage Template Name</span></h5>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Name: </strong>
+                                    <p class="vp-value">{{entity?.territoryPercentageTemplateDesc}}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" [hidden]="!togglePanel.showPanelUpdate">
+                        <form>
+                            <h5 class="h5"> <span>Animation Territory Percentage Template Name</span></h5>
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <input name="Name" type="text" #Description="ngModel" [(ngModel)]="entity.territoryPercentageTemplateDesc" inputfocus maxlength="60" />
+                                            <label class="control-label" for="Name"> Name <span class="k-required"> * </span></label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="!togglePanel.showPanelUpdate">
+                    <auditdetail [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                    <auditdetail *ngIf="mode=='Edit'" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                    <div class="inline-control text-right" *ngIf="mode== 'Add' || mode== 'Edit'">
+                        <savecancelbuttonpanel [disableSaveButton]="!entity.territoryPercentageTemplateDesc" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<kendo-dialog title="NPRS2754 - Copy Territory Percentage Maintenance" *ngIf="entity?.copyFlag" (close)="closeChild()" [ngClass]="'cust-kendo-dialog edit-dialog'" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <div class="cust-kendo-content view-panel">
+        <section class="top-result-ctrl" #topResultCtrl></section>
+        <div class="clearfix"></div>
+        <h5 class="h5"> <span>Copy Territory Percentage Template</span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-6">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="territoryList" (onValueChange)="onChangeAutoComplete($event)" [(selectedValue)]="entity.selectedTerritory" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label"> From <span class="k-required"> * </span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-6">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input name="newName" type="text" #Description="ngModel" [(ngModel)]="entity.territoryPercentageTemplateDesc" inputfocus maxlength="60" />
+                        <label class="control-label" for="newName">New Name <span class="k-required"> * </span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="inline-control form-group text-right">
+            <savecancelbuttonpanel [disableSaveButton]="!entity.territoryPercentageTemplateDesc ||!entity.selectedTerritory " (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+        </div>
+    </div>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

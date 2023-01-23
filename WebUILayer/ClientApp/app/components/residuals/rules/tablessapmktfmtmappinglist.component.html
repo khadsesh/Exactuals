@@ -1,0 +1,105 @@
+﻿<div #naturalSource>
+    <tables-menu [selectedMenuValue]="selectedMenuValue"></tables-menu>
+    <div class="clearfix"></div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <b>SAP Market Format Mapping List</b>
+                    <buttonpanel (onClickAdd)="onClickAddNewRows()" (onClickDelete)="onClickDelete()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="inline-control">
+                            <div class="inline-group form-group">
+                                <button [disabled]="actualButtonPanelMatrix?.AllowEdit!= true || !(GridResult?.length)" (click)="onClickSave()" [primary]="true" kendoButton class="k-button">Save </button>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="clearfix"></div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <kendo-grid [data]="gridData"
+                                        [reorderable]="true"
+                                        [height]="config.height"
+                                        [kendoGridSelectBy]="selectItem"
+                                        [selectable]="false"
+                                        [scrollable]="'virtual'" [rowHeight]="30" [skip]="skip" class="grid-editable disable-grid-selection">
+                                <ng-template kendoGridToolbarTemplate>
+                                    <div [class.toolbarDisable]="(gridData && gridData.total==0) || !gridData" class="tool-wrapper">
+                                        <span class="prs-pdf k-button k-grid-pdf" data-tooltip-right="Export To PDF">
+                                            <span (click)="onClickPDFExport()" class='prs-pdf' kendoGridPDFCommand></span>
+                                        </span>
+                                        <span (click)="onClickExcelExport()" data-tooltip-right="Export To Excel">
+                                            <span class="prs-excel k-button k-grid-excel"></span>
+                                        </span>
+                                        <span class="grid-total-record">(Total Records: {{gridData ? gridData.total : 0}})</span>
+                                    </div>
+                                </ng-template>
+                                <kendo-grid-checkbox-column title="Delete" [width]="20" [headerClass]="'text-center'" class="text-center">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                        <label class="control control-checkbox">
+                                            <input type="checkbox" attr.name="deleteIndicator{{dataItem.myIndex}}" [(ngModel)]="dataItem.deleteIndicator" [checked]="dataItem.deleteIndicator" [value]="true" />
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                    </ng-template>
+                                </kendo-grid-checkbox-column>
+                                <kendo-grid-column [title]="'PARIS Market Group Code'" [width]="100" [headerClass]="'text-center'">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                        <div class="form-group resetMarg">
+                                            <div class="mask-text">
+                                                <autocompletelist attr.name="marketGroupCodeTypeList{{dataItem}}" [(AutodataSource)]="marketGroupCodeTypeList" (onValueChange)="onChangeMarketGroupType($event,dataItem)" [(selectedValue)]="dataItem.marketGroupDesc" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </ng-template>
+                                </kendo-grid-column>
+                                <kendo-grid-column [field]="'formatCode'" [class]="'text-left'" [title]="'SAP Format Code'" [width]="75" [headerClass]="'text-center'">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                        <div class="form-group resetMarg">
+                                            <div class="mask-text">
+                                                <input type="text" inputfocus attr.name="formatCode{{dataItem.myIndex}}" #cityCode="ngModel" [(ngModel)]="dataItem.formatCode" maxlength="5" />
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </ng-template>
+                                </kendo-grid-column>
+                                <kendo-grid-column [field]="'marketCode'" [class]="'text-left'" [title]="'SAP Market Code'" [width]="75" [headerClass]="'text-center'">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                        <div class="form-group resetMarg">
+                                            <div class="mask-text">
+                                                <input type="text" inputfocus attr.name="marketCode{{dataItem.myIndex}}" #cityCode="ngModel" [(ngModel)]="dataItem.marketCode" maxlength="4" />
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </ng-template>
+                                </kendo-grid-column>
+                            </kendo-grid>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<kendo-excelexport [data]="excelData" fileName="SAPMarketFormatMappingList.xlsx" #excelexport>
+    <kendo-excelexport-column *ngFor="let column of ExcelExportModel" [width]="180" [field]="column.field" [title]="column.title" [cellOptions]="column.options">
+    </kendo-excelexport-column>
+</kendo-excelexport>
+<kendo-pdf-export #pdf paperSize="legal" landscape="true" [scale]="0.8"
+                  [margin]="{ top: '1cm', left: '0.1cm', right: '0.1cm', bottom: '0.5cm' }" [repeatHeaders]="false">
+    <div class="export-pdf-wrapper">
+        <ng-template kendoPDFTemplate>
+            <div class="row">
+                <div class="col-xs-12">
+                    <div class="fix-panel">
+                        <reporttemplate *ngIf="gridData" [columns]="ExcelExportModel" [data]="gridData.data"></reporttemplate>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+    </div>
+</kendo-pdf-export>
+<loader *ngIf="isLoading"></loader>

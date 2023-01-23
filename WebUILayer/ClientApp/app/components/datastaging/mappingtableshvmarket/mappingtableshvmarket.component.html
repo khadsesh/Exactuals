@@ -1,0 +1,136 @@
+﻿<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>SAP Market Codes to PARIS Collection, Revenue and distribution channel</b>
+                    <buttonpanel (onClickUpdate)="onClickUpdateRecord()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)"  [(highlightedRow)]="highlightedRows"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>HV Market Mapping Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">{{mode}}</span>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">SAP Market Code:</strong>
+                                <p class="vp-value">{{entity.sapMarketCode}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3 ">
+                                <strong class="vp-title">SAP Market Description:</strong>
+                                <p class="vp-value">{{entity.sapMarketDescription}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">PARIS Collection Type:</strong>
+                                <p class="vp-value">{{localVariables.selectedCollectionTypeData==''?'None': localVariables.selectedCollectionTypeData}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3 ">
+                                <strong class="vp-title">PARIS Revenue Type:</strong>
+                                <p class="vp-value">{{localVariables.selectedRevenueTypeData==''?'None': localVariables.selectedRevenueTypeData}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">PARIS Distribution Channel:</strong>
+                                <p class="vp-value">{{localVariables.selectedDistributionChannelTypeData==''?'None': localVariables.selectedDistributionChannelTypeData}}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-12 form-group">
+                                <h5 class="h5"> <span> Feeder System - Market</span></h5>
+                            </div>
+                            <div class="col-xs-12 col-sm-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input type="text" name="sapMarketCode" [disabled]="mode == 'Edit'" [(ngModel)]="entity.sapMarketCode" inputfocus />
+                                        <label class="control-label">SAP Market Code</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input type="text" name="sapMarketDescription" [disabled]="mode == 'Edit'" [(ngModel)]="entity.sapMarketDescription" inputfocus />
+                                        <label class="control-label">SAP Market Description</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 form-group">
+                                <h5 class="h5"> <span> Paris System - Collection Type</span></h5>
+                            </div>
+                            <div class="col-xs-12 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="collectionTypeData" (onValueChange)="onCollectionTypeDataChange($event)"
+                                                          [(selectedValue)]="localVariables.selectedCollectionTypeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label">PARIS Collection Description</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 form-group">
+                                <h5 class="h5"> <span> Paris System - Revenue Type</span></h5>
+                            </div>
+                            <div class="col-xs-12 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="revenueTypeData" (onValueChange)="onRevenueTypeDataChange($event)"
+                                                          [(selectedValue)]="localVariables.selectedRevenueTypeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label">PARIS Revenue Description</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 form-group">
+                                <h5 class="h5"> <span> Paris System - Distribution Channel</span></h5>
+                            </div>
+                            <div class="col-xs-12 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="distributionChannelTypeData" (onValueChange)="onDistributionChannelTypeDataChange($event)"
+                                                          [(selectedValue)]="localVariables.selectedDistributionChannelTypeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label">PARIS Distribution Channel <span class="k-required"> *</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" [hidden]="togglePanel.showPanelUpdate">
+                    <auditdetail *ngIf="entity.createdby" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                    <auditdetail *ngIf="entity.Flag == ActionFlags.Update && entity.createdby" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                    <savecancelbuttonpanel [disableSaveButton]="!entity.distributionChannelId || disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

@@ -1,0 +1,153 @@
+﻿<div class="row">
+    <div class="natural-source" #naturalSource>
+        <div class="text-center center-block ns-all-controls lg-ns-ctrl">
+            <div class="row">
+                <div class="col-xs-12 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker id="periodEndDate" [(datepickerValue)]="searchModel.PeriodEndDate" (onClear)="onPeriodEndDateClear()" (onChange)="onPeriodEndDateChange($event)" [(ngModel)]="searchModel.FormatedPeriodEndDate" ngDefaultControl class=" cust-widget"></datepicker>
+                            <label class="control-label">Period End Date <span class="k-required"> *</span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="requestedByTypeData" (onValueChange)="onRequestedByTypeChange($event)" [istoggle]="'true'" [(selectedValue)]="localvariables.selectedRequestedByData" class="cust-widget" [AutoReset]="'true'"></autocompletelist>
+                            <label class="control-label">Requested By</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker id="requestDate" [(datepickerValue)]="searchModel.RequestDate" (onChange)="onRequestDateChange($event)" (onClear)="onRequestDateClear()" [(ngModel)]="searchModel.FormatedRequestDate" ngDefaultControl class=" cust-widget"></datepicker>
+                            <label class="control-label"> Requested Date </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-md-6">
+                    <div class="clearfix"></div>
+                    <div class="row">
+                        <div class="col-xs-6">
+                            <div class="form-group">
+                                <searchresetbuttonpanel [AllowSearch]="!(searchModel.PeriodEndDate)" (onSearchClick)="onClickSearch()" (onResetClick)="onClickReset()"></searchresetbuttonpanel>
+                            </div>
+                        </div>
+                        <div class="col-xs-6">
+                            <div class="form-group">
+                                <span class="ad-search">Advance Search</span>
+                                <kendo-switch [(ngModel)]="togglePanel.showAdvancedSearch" (click)="toggleAdvanceSearch()"></kendo-switch>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showAdvancedSearch" #advanceSearchElm>
+    <div class="kendo-panel-heading" data-panel="data-panel">
+        <b> Advance Search</b>
+    </div>
+    <div class="kendo-panel-body">
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="actionTypeData" (onValueChange)="onActionTypeChange($event)" [istoggle]="'true'" [(selectedValue)]="localvariables.selectedActionData" class="cust-widget" [AutoReset]="'true'"></autocompletelist>
+                        <label class="control-label">Action</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="sourceTypeData" (onValueChange)="onSourceTypeChange($event)" [istoggle]="'true'" [(selectedValue)]="localvariables.selectedSourceData" class="cust-widget" [AutoReset]="'true'"></autocompletelist>
+                        <label class="control-label">Source</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="requestStatusTypeData" (onValueChange)="onRequestStatusChange($event)" [istoggle]="'true'" [(selectedValue)]="localvariables.selectedRequestStatusData" class="cust-widget" [AutoReset]="'true'"></autocompletelist>
+                        <label class="control-label">Request Status</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <label class="control control-checkbox pad0">
+                        Process Mode:
+                    </label>
+                    <label class="control control-checkbox checkbox-inline">
+                        Immediate
+                        <input type="checkbox" name="immediate" [checked]="searchModel.ProcessModeId" [(ngModel)]="searchModel.ProcessModeId">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Data Staging Console Request List</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickDelete)="onClickDelete()"
+                                 [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body ">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div *ngIf="gridData" class="inline-control form-group">
+                            <div class="inline-group">
+                                <button [disabled]="gridData==null || gridData?.total==0" (click)="onClickChangeMode()" kendoButton [primary]="true" class="k-button">Change Mode</button>
+                            </div>
+                            <div class="inline-group">
+                                <button [disabled]="gridData==null || gridData?.total==0" (click)="onClickViewErrors()" kendoButton [primary]="true" class="k-button">View Errors</button>
+                            </div>
+                            <div class="inline-group">
+                                <button [disabled]="gridData==null || gridData?.total==0" (click)="onClickChangeStatus()" kendoButton [primary]="true" class="k-button">Change Status</button>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" (onSelectrow)="onSelectrow($event)" [state]="state" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>
+
+<kendo-dialog title="Console Request Error List" *ngIf="isOpenedErrorList" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <div class="cust-kendo-content">
+        <div class="row">
+            <div class="col-xs-12 view-panel">
+                <strong class="vp-title">Criteria:</strong>
+                <p class="vp-value">{{entity?.dataStagingRequestStatusErrorEntity?.errorHeader}}</p>
+            </div>
+        </div>
+        <gridview *ngIf="customGridData;" [data]="customGridData" [config]="customConfig" [columns]="CustomGridModel" [state]="stateCustomGrid" (resetFilter)="resetFilterCustomGrid()" (dataStateChange)="dataStateChangeCustomGrid($event)"></gridview>
+    </div>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>

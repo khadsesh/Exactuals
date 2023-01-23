@@ -1,0 +1,266 @@
+﻿<div #naturalSource>
+    <div class="kendo-panel kendo-panel-default">
+        <div class="kendo-panel-heading" data-panel="data-panel">
+            <b>Search </b>
+        </div>
+        <div class="kendo-panel-body">
+            <div class="row">
+                <div class="col-xs-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <combobox [(dataSource)]="dataContainers.tableIndicatorTypeData" [textFieldName]="'itemData'" [valueFieldName]="'itemValue'" [(selectedItem)]="localvariables.selectedTableIndicatorValue"
+                                      (onValueChange)="onTableIndicatorTypeChange($event)" class="cust-widget" disableItem="true" [(itemListForCustomColor)]="dataContainers.reportTypeDisableItemData"></combobox>
+                            <label class="control-label">Type <span class="k-required">*</span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-6">
+                    <div class="form-group sr-notfor-ns">
+                        <div class="visible-xs-inline visible-sm-inline visible-md-inline visible-lg-inline ">
+                            <searchresetbuttonpanel [AllowSearch]="!localvariables.selectedTableIndicatorValue" (onSearchClick)="onClickSearch()" (onResetClick)="onClickReset()" class="pull-left"></searchresetbuttonpanel>
+                        </div>
+                        <div class="visible-xs-inline visible-sm-inline visible-md-inline visible-lg-inline ">
+                            &nbsp;
+                            <span *ngIf="isToggleSearch"> Expand Search </span>
+                            <span *ngIf="!isToggleSearch"> Collapse Search </span>
+                            <kendo-switch [(ngModel)]="isToggleSearch" (click)="toggleSearch()"></kendo-switch>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row" [hidden]="isToggleSearch">
+                <div class="col-xs-12">
+                    <revenueexpmid [tableIndicator]="localvariables.selectedTableIndicatorValue" [showFiscalDaySelection]="true"></revenueexpmid>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight" [hidden]="!localvariables.revExpHeaderDetails">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b> <strong class="prs-prim-text">{{revenueExpMidComponent?.localvariables?.selectedTitle}}</strong> </b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" (onClickDelete)="onClickDelete()"
+                                 [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body ">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="table-responsive table-revenueexp-light">
+                            <table class="table table-bordered table-condensed" border="1" cellspacing="0" cellpadding="0" align="center" style="width:100%">
+                                <tr class="ColumnHeading">
+                                    <th>&nbsp;</th>
+                                    <th class="textlable1 text-center" colspan=3>DOLLARS</th>
+                                    <th class="textlable1 text-center" colspan=3>UNITS</th>
+                                    <th class="textlable1 text-center" colspan=3>COUNT</th>
+                                </tr>
+                                <tr class="ColumnHeading">
+                                    <th>&nbsp;</th>
+                                    <th class="textlable1 text-center" style="width:10%">Debit(+)</th>
+                                    <th class="textlable1 text-center" style="width:10%">Credit(-)</th>
+                                    <th class="textlable1 text-center" style="width:10%">Total</th>
+                                    <th class="textlable1 text-center" style="width:10%">Debit(+)</th>
+                                    <th class="textlable1 text-center" style="width:10%">Credit(-)</th>
+                                    <th class="textlable1 text-center" style="width:10%">Total</th>
+                                    <th class="textlable1 text-center" style="width:10%">Debit(+)</th>
+                                    <th class="textlable1 text-center" style="width:10%">Credit(-)</th>
+                                    <th class="textlable1 text-center" style="width:10%">Total</th>
+                                </tr>
+                                <tr>
+                                    <td class="TextLable1">Gross</td>
+                                    <td class="TextLable1" style="text-align:right;width:10%">{{ localvariables.revExpHeaderDetails?.dollarDr | number:'1.2-2'}}</td>
+                                    <td class="TextLable1" style="text-align:right;width:10%">{{ localvariables.revExpHeaderDetails?.dollarCr | number:'1.2-2'}}</td>
+                                    <td class="TextLable1" style="text-align:right;width:10%">{{ localvariables.revExpHeaderDetails?.dollarDr  + localvariables.revExpHeaderDetails?.dollarDr | number:'1.2-2'}}</td>
+                                    <td class="TextLable1" style="text-align:right;width:10%">{{ localvariables.revExpHeaderDetails?.unitDr | number:'1.2-2'}}</td>
+                                    <td class="TextLable1" style="text-align:right;width:10%">{{ localvariables.revExpHeaderDetails?.unitCr | number:'1.2-2'}}</td>
+                                    <td class="TextLable1" style="text-align:right;width:10%">{{ localvariables.revExpHeaderDetails?.unitDr + localvariables.revExpHeaderDetails?.unitDr | number:'1.2-2'}}</td>
+                                    <td class="TextLable1" style="text-align:right;width:10%">{{ localvariables.revExpHeaderDetails?.dollarCntDr | number:'1.2-2'}}</td>
+                                    <td class="TextLable1" style="text-align:right;width:10%">{{ localvariables.revExpHeaderDetails?.dollarCntCr | number:'1.2-2'}}</td>
+                                    <td class="TextLable1" style="text-align:right;width:10%">{{ localvariables.revExpHeaderDetails?.dollarCntCr + localvariables.revExpHeaderDetails?.dollarCntDr | number:'1.2-2'}}</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div class="row">
+                        <div class="col-xs-12" *ngIf="gridData || gridData?.total>0;">
+                            <gridview [data]="gridData" [excelExportData]="GridResult" [config]="config" [columns]="GridModel" [state]="state" (resetFilter)="resetFilter()" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (dataStateChange)="dataStateChange($event)" tooltipRequired="'true'"></gridview>
+                            <section class="top-result-ctrl" #topResultCtrl>
+                                <div class="inline-control text-right">
+                                    <div class="inline-group form-group-reverse" [hidden]="!gridData">
+                                        <button class="k-button k-primary " (click)="onClickFirst()" [disabled]="!gridData?.total>0"><i class="k-icon k-i-arrow-end-left"> </i></button>
+                                    </div>
+                                    <div class="inline-group form-group-reverse" [hidden]="!gridData">
+                                        <button class="k-button k-primary " (click)="onClickPrevious()" [disabled]="!gridData?.total>0"><i class="k-icon k-i-arrow-60-left"> </i></button>
+                                    </div>
+                                    <div class="inline-group form-group-reverse" [hidden]="!gridData">
+                                        <button class="k-button k-primary " (click)="onClickNext()" [disabled]="!gridData?.total>0"><i class="k-icon k-i-arrow-60-right"> </i></button>
+                                    </div>
+                                    <div class="inline-group form-group-reverse" [hidden]="!gridData">
+                                        <button class="k-button k-primary " (click)="onClickLast()" [disabled]="!gridData?.total>0"><i class="k-icon k-i-arrow-end-right"> </i></button>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Revenue/Expense Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">
+                            {{mode}}
+                        </span> &nbsp;
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" *ngIf="!togglePanel.showPanelUpdate && togglePanel.showPanelDetail">
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Product Id:</strong>
+                                <p class="vp-value">{{entity?.productId}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Product Title:</strong>
+                                <p class="vp-value">{{entity?.productTitle}}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Sys Gen Nbr:</strong>
+                                <p class="vp-value">{{entity?.sGenNumber}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Sysnumid:</strong>
+                                <p class="vp-value">{{entity?.systemNumberId}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Sysprod:</strong>
+                                <p class="vp-value">{{entity?.systemProduct}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Upd Number:</strong>
+                                <p class="vp-value">{{entity?.updNumber}}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">G/L Srce:</strong>
+                                <p class="vp-value">{{entity?.glSourceCode}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">G/L Code:</strong>
+                                <p class="vp-value">{{entity?.glCode}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">G/L Desc:</strong>
+                                <p class="vp-value">{{entity?.glDescription}}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Terr Type:</strong>
+                                <p class="vp-value">{{entity?.territoryCode}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Terr Code:</strong>
+                                <p class="vp-value">{{entity?.territotyTypeCode}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Terr Name:</strong>
+                                <p class="vp-value">{{entity?.territoryName}}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">License Srce:</strong>
+                                <p class="vp-value">{{entity?.licenseSourceCode}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">License #:</strong>
+                                <p class="vp-value">{{entity?.licenseId}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Data Source Origin:</strong>
+                                <p class="vp-value">{{entity?.dataOriginCode}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Data Source Code:</strong>
+                                <p class="vp-value">{{entity?.dataOriginSourceCode}}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Distribution Channel:</strong>
+                                <p class="vp-value">{{entity?.distributionChannel}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Made for Market:</strong>
+                                <p class="vp-value">{{entity?.mfmCode}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Release To Market:</strong>
+                                <p class="vp-value">{{entity?.r2MCode}}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Fiscal Day Source:</strong>
+                                <p class="vp-value">{{entity?.calSourceCode}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Fiscal Day Frequency:</strong>
+                                <p class="vp-value">{{entity?.frequencyCode}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Fiscal Day:</strong>
+                                <p class="vp-value">{{entity?.dayId}}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Originating Fiscal Day Source:</strong>
+                                <p class="vp-value">{{entity?.originalCalSourceCode}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Originating Fiscal Day:</strong>
+                                <p class="vp-value">{{entity?.originalDayId}}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Measure Type Code:</strong>
+                                <p class="vp-value">{{entity?.commonCode1}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Quantity Type:</strong>
+                                <p class="vp-value">{{entity?.commonCode2}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">ITD Dollar Amount:</strong>
+                                <p class="vp-value">{{entity?.dollarAmount}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">ITD Unit Amount:</strong>
+                                <p class="vp-value">{{entity?.unitDollarAmount}}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kendo-panel-footer" [hidden]="togglePanel.showPanelUpdate">
+                        <auditdetail *ngIf="entity?.createdby" [CreatedBy]="entity?.createdby" [CreatedOn]="entity?.createdDate | date" [ModifiedBy]="entity?.revisedBy" [ModifiedOn]="entity?.revisedDate | date"></auditdetail>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

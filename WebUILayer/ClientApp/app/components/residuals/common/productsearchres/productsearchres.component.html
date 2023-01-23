@@ -1,0 +1,62 @@
+﻿<div class="row">
+    <div class="natural-source" #naturalSource>
+        <div class="center-block ns-all-controls two-lvl-ctrl full-width btn-txt-grp cover-partial">
+            <div class="lt-control">
+                <div class="view-panel">
+                    <div class="inline-control ex-marg all-top">
+                        <div class="inline-group" *ngIf="selectedProduct?.type=='TITLE'">
+                            <div class="form-group">
+                                <strong class="vp-title">Product Title:  </strong>
+                                <p class="vp-value">{{selectedProduct?.productTitle}}</p>
+                            </div>
+                        </div>
+                        <ng-container *ngIf="selectedProduct?.type!='TITLE'">
+                            <div class="inline-group">
+                                <div class="form-group">
+                                    <strong class="vp-title">Series Title:  </strong>
+                                    <p class="vp-value">{{selectedProduct?.seriesTitle}}</p>
+                                </div>
+                            </div>
+                            <div class="inline-group" *ngIf="selectedProduct?.mpmNumber && (selectedProduct?.mpmNumber.substring(0,1) == '2' || selectedProduct?.mpmNumber.substring(0,1) == '3')">
+                                <div class="form-group">
+                                    <strong class="vp-title">Season Title:</strong>
+                                    <p class="vp-value"> {{selectedProduct?.seasonTitle}} </p>
+                                </div>
+                            </div>
+                            <div class="inline-group" *ngIf="selectedProduct?.mpmNumber && selectedProduct?.mpmNumber.substring(0,1) == '3'">
+                                <div class="form-group">
+                                    <strong class="vp-title">Episode Title:</strong>
+                                    <p class="vp-value"> {{selectedProduct?.episodeTitle}} </p>
+                                </div>
+                            </div>
+                        </ng-container>
+                        <div class="inline-group">
+                            <div class="form-group">
+                                <strong class="vp-title">Product Type:</strong>
+                                <p class="vp-value"> {{selectedProduct?.productType}} </p>
+                            </div>
+                        </div>
+                        <div class="inline-group">
+                            <div class="form-group">
+                                <strong class="vp-title">MPM Number: </strong>
+                                <p class="vp-value"> {{ selectedProduct?.mpmNumber}} </p>
+                            </div>
+                        </div>
+                        <ng-content select="[cp-extra-control-1]"></ng-content>
+                    </div>
+                </div>
+            </div>
+            <div class="rt-control ns-rt-shadow">
+                <div class="btn-txt-grp">
+                    <ng-content select="[cp-menu]">
+                    </ng-content>
+                    &nbsp;
+                    <div class="rt-control">
+                        <button *ngIf="isSearchRequired" kendoButton [icon]="'find-and-replace'" [primary]="true" (click)="openFlyoffSearch()" class="ns-btn align-mc float-none" [disabled]="isDisabled"> </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<loader *ngIf="isLoading"></loader>

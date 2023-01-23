@@ -1,0 +1,130 @@
+﻿<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Calendar List</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdateRecord()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <section class="top-result-ctrl " #topResultCtrl>
+                        <div class="row">
+                            <div class="col-xs-12 form-group">
+                                <button (click)="onClickDay()" kendoButton [primary]="true" [disabled]="(GridResult == null) || (GridResult.length == 0)">Day</button>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)"  [(highlightedRow)]="highlightedRows"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Calendar Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">{{mode}}</span>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel ctrl-align-nrml">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Cal Source Code:</strong>
+                                <p class="vp-value">{{entity.calendarSourceCode}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Cal Source Description:</strong>
+                                <p class="vp-value">{{entity.calendarSourceDescription}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Begin Date:</strong>
+                                <p class="vp-value">{{entity.effectiveDate}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">End Date:</strong>
+                                <p class="vp-value">{{entity.expireDate}}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6 col-sm-4">
+                                <label class="control control-checkbox">
+                                    PARIS Mapping Required
+                                    <input type="checkbox" disabled="disabled" name="ParisMappingRequired" [checked]="entity.parisMappingIndicator" [(ngModel)]="entity.parisMappingIndicator">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>                      
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="CalSourceCode" type="text" #SourceCode="ngModel" [(ngModel)]="entity.calendarSourceCode" maxlength="8" [disabled]="mode==='Edit'" inputfocus required />
+                                        <label class="control-label" for="CalendarSourceCode"> Cal Source Code <span class="k-required">*</span> <i class="max-length-controller text-info"> (max length 8) </i></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="SourceDescription" type="text" #Route="ngModel" [(ngModel)]="entity.calendarSourceDescription" maxlength="40" inputfocus required />
+                                        <label class="control-label" for="CalendarSourceDescription"> Cal Source Description  <span class="k-required">*</span> <i class="max-length-controller text-info"> (max length 40) </i></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <datepicker id="beginDate" [(datepickerValue)]="localVariables.selectedBeginDate" [minValue]="localVariables.minValue" [maxValue]="localVariables.maxValue" (onChange)="onChangeBeginDate($event)" (onClear)="onClearBeginDate($event)"
+                                                     [(ngModel)]="entity.effectiveDate" ngDefaultControl name="beginDate" [isDisabled]="mode == 'Edit'" class=" cust-widget"></datepicker>
+                                        <label class="control-label"> Begin Date  <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <datepicker id="endDate" [(datepickerValue)]="localVariables.selectedEndDate" [minValue]="localVariables.minValue" [maxValue]="localVariables.maxValue" (onChange)="onChangeEndDate($event)" (onClear)="onClearEndDate($event)"
+                                                     [(ngModel)]="entity.expireDate" ngDefaultControl name="endDate" class=" cust-widget"></datepicker>
+                                        <label class="control-label"> End Date  </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-4">
+                                <label class="control control-checkbox">
+                                    PARIS Mapping Required
+                                    <input type="checkbox" name="ParisMappingIndicator " [checked]="entity.parisMappingIndicator" [(ngModel)]="entity.parisMappingIndicator">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" [hidden]="togglePanel.showPanelUpdate">
+                    <auditdetail [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate | date" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate | date"></auditdetail>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                    <auditdetail *ngIf="mode==='Edit'" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate | date" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate | date"></auditdetail>
+                    <savecancelbuttonpanel [disableSaveButton]="!entity.calendarSourceCode || !entity.calendarSourceDescription || !localVariables.selectedBeginDate || disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

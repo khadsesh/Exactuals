@@ -1,0 +1,123 @@
+﻿<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default collapsable-grid" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b> Setup Route </b>
+                    <buttonpanel (onClickUpdate)="onClickUpdate()" (onClickAdd)="onClickAdd()" (onClickDelete)="onClickDelete()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div>
+                    <div class="kendo-panel-body">
+                        <section class="top-result-ctrl" #topResultCtrl>
+                            <div class="inline-control form-group">
+                                <div class="inline-group">
+                                    <button (click)="onActivitiesClick()" kendoButton [primary]="true">Activities</button>
+                                </div>
+                            </div>
+                        </section>
+                        <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="columns" [excelExportData]="GridResult" [state]="state"
+                                  (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" (onSelectrow)="onSelectrow($event)"
+                                  (ondblClickrow)="onDoubleClick($event)" [(highlightedRow)]="highlightedRows"></gridview>                       
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel  kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Route Template Detail </b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn()">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+                <div class="kendo-panel-body">
+                    <div class="fix-panel" *ngIf="!togglePanel.showPanelUpdate && togglePanel.showPanelDetail">
+                        <div class="row">
+                            <div class="col-sm-12 view-panel">
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-6 col-md-3">
+                                        <strong class="vp-title">Route:</strong>
+                                        <p class="vp-value">{{entity.routeDescription}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3">
+                                        <strong class="vp-title">Department:</strong>
+                                        <p class="vp-value">{{entity.departmentDescription}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3">
+                                        <strong class="vp-title">Route Type:</strong>
+                                        <p class="vp-value">{{entity.routeType}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3">
+                                        <strong class="vp-title">Skill Required:</strong>
+                                        <p class="vp-value">{{entity.skillDescription}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3">
+                                        <strong class="vp-title">Review By:</strong>
+                                        <p class="vp-value">{{entity.reviewBy}}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="Route" type="text" #Route="ngModel" [(ngModel)]="entity.routeDescription" inputfocus required maxlength="50"/>
+                                        <label class="control-label" for="Route"> Route  <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="departmentTypeData" (onValueChange)="onDepartmentTypeChange($event)" [(selectedValue)]="localVariables.selectedDepartmentTypeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label"> Department <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="routeTypeData" (onValueChange)="onRouteTypeDataChange($event)" [(selectedValue)]="localVariables.selectedRouteTypeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label"> Route Type <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="skillLevelTypeData" (onValueChange)="onSkillLevelTypeChange($event)" [(selectedValue)]="localVariables.selectedSkillLevelTypeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label"> Skill Required </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="reviewByTypeData" (onValueChange)="onReviewByTypeChange($event)" [(selectedValue)]="localVariables.selectedReviewByTypeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label"> Review By </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>                       
+                        <div class="cust-kendo-dialog-buttons">
+                            <div class="text-right">
+                                <savecancelbuttonpanel [disableSaveButton]="!(entity.responsibleDepartmentCode && entity.routeTypeCode && Route.valid) || disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading" ></loader>

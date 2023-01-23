@@ -1,0 +1,227 @@
+﻿<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>System Code</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()"
+                                 (onClickSearch)="onClickSearch()" (onClickReset)="onClickReset()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <div class="form-group">
+                                    <div class="btn-txt-grp ">
+                                        <div class="lt-control full-width">
+                                            <div class="mask-text ">
+                                                <autocompletelist [(AutodataSource)]="codeTypeData" (onValueChange)="onCodeTypeChange($event)" [(selectedValue)]="localvariables.selectedCodeTypeValue" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                                <label class="control-label"> Code Type </label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                        <div class="rt-control">
+                                            <span data-tooltip-top="Export To Excel"> <button class="prs-excel btn btn-link" (click)="excelexport.save()"> </button></span>
+                                        </div>
+                                        <kendo-excelexport [data]="codeTypeData" fileName="SystemCodes.xlsx" #excelexport>
+                                            <kendo-excelexport-column field="itemData" title="Code" [width]="200">
+                                            </kendo-excelexport-column>
+                                        </kendo-excelexport>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <label class="control control-checkbox">
+                                    Show only ACTIVE system codes
+                                    <input type="checkbox" name="activeSystemCode" (change)="onClickactiveSystemCode($event)" [checked]="entity.active" [(ngModel)]="entity.active">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <div *ngIf="gridData;" class="inline-control form-group">
+                                    <div class="inline-group">
+                                        <button (click)="onClickActivate()" kendoButton [primary]="true" class="k-button">Activate</button>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="row">
+                        <div class="col-sm-12 view-panel">
+                            <div class="fix-panel">
+                                <gridview *ngIf="gridData;" [data]="gridData" [config]="config" [columns]="columns" [excelExportData]="GridResult" [state]="state" (resetFilter)="resetFilter()" tooltipRequired="'true'" (onSelectrow)="onSelectrow($event)" (ondblClickrow)="onDoubleClick($event)" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows"></gridview>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>System Code Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return" (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class="pull-right mode-label"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" *ngIf="!togglePanel.showPanelUpdate && togglePanel.showPanelDetail">
+                        <h5 class="h5"><span> System Codes Details </span></h5>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Code Type :</strong>
+                                <p class="vp-value">{{entity.codeTypeCode}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Code:</strong>
+                                <p class="vp-value">{{entity.commonCode}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Maximum Length:</strong>
+                                <p class="vp-value">{{entity.codeLength}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Effective Date:</strong>
+                                <p class="vp-value">{{entity.effectiveDate}}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Expiration Date:</strong>
+                                <p class="vp-value">{{entity.expireDate}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Order in Primary Sort:</strong>
+                                <p class="vp-value">{{entity.sort1}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Order in Secondary Sort:</strong>
+                                <p class="vp-value">{{entity.sort2}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Expiration Comment:</strong>
+                                <p class="vp-value">{{entity.expireComment}}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Code Description:</strong>
+                                <p class="vp-value">{{entity.systemCodeDescription}}</p>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="CodeTypeCode" type="text" [disabled]="entity.Flag == ActionFlags.Update" #CodeTypeCode="ngModel" [(ngModel)]="entity.codeTypeCode" required inputfocus maxlength="20" />
+                                        <label class="control-label" for="CodeTypeCode"> Code Type <span class="k-required">*</span>  </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="CommonCode" type="text" [disabled]="entity.Flag == ActionFlags.Update" #CommonCode="ngModel" [(ngModel)]="entity.commonCode" required inputfocus maxlength="20" />
+                                        <label class="control-label" for="CommonCode"> Code <span class="k-required">*</span>  <i class="max-length-controller text-info"> (max length 20) </i></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="CodeLength" type="number" #CodeLength="ngModel" [(ngModel)]="entity.codeLength" required inputfocus maxlength="4" />
+                                        <label class="control-label" for="CodeLength">Maximum Length <span class="k-required">*</span> </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <datepicker id="dtEffective" [(datepickerValue)]="effectiveDate" [isDisabled]="entity.Flag == ActionFlags.Update" (onChange)="onEffectiveDateChange($event)" (onClear)="onClearEffectiveDate($event)" [(ngModel)]="entity.effectiveDate" ngDefaultControl name="effectiveDate" class="cust-widget"></datepicker>
+                                        <label class="control-label" for="dtEffective"> Effective Date <span class="k-required">*</span> </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <datepicker id="dtExpireDate" [(datepickerValue)]="expireDate" (onChange)="onExpireDateChange($event)" [(ngModel)]="entity.expireDate" (onClear)="onClearExpirationDate($event)" ngDefaultControl name="expireDate" class=" cust-widget"></datepicker>
+                                        <label class="control-label" for="dtExpireDate"> Expiration Date </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="Sort1" type="text" #Sort1="ngModel" [disabled]="entity.Flag == ActionFlags.Update" [(ngModel)]="entity.sort1" inputfocus maxlength="4" />
+                                        <label class="control-label" for="Sort1"> Order in Primary Sort </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="Sort1" type="text" #Sort2="ngModel" [disabled]="entity.Flag == ActionFlags.Update" [(ngModel)]="entity.sort2" inputfocus maxlength="4" />
+                                        <label class="control-label" for="Sort2"> Order in Secondary Sort  </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="ExpireComment" type="text" #ExpireComment="ngModel" [(ngModel)]="entity.expireComment" inputfocus />
+                                        <label class="control-label" for="ExpireComment"> Expiration Comment  </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="CodeDescription" type="text" #CodeDescription="ngModel" [(ngModel)]="entity.systemCodeDescription" inputfocus required maxlength="120" />
+                                        <label class="control-label" for="CodeDescription"> Code Description <span class="k-required">*</span> <i class="max-length-controller text-info"> (max length 120) </i></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <auditdetail *ngIf="entity.Flag == ActionFlags.Update;" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+
+                        <div class="cust-kendo-dialog-buttons">
+                            <div class="text-right">
+                                <savecancelbuttonpanel [disableSaveButton]="!CodeDescription.valid || !effectiveDate || !CodeLength.valid  || (entity.Flag == ActionFlags.Add && !CommonCode.valid)" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+
+    </split>
+</div>
+
+
+
+<loader *ngIf="isLoading"></loader>

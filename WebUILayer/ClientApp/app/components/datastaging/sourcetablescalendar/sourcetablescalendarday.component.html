@@ -1,0 +1,255 @@
+﻿<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>{{globalSettings.dataStagingUserSelection.calendarSourceDescription}}</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdateRecord()" (onClickDelete)="onClickDelete()"
+                                 [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="row">
+                            <div class="col-xs-6 col-sm-2 ">
+                                <div class="form-group">
+                                    <div class="mask-text focused cust-widget">
+                                        <kendo-numerictextbox [value]="selectedEffectiveYear" [min]="1900" [max]="2078" [(ngModel)]="selectedEffectiveYear" [format]="'d'">
+                                        </kendo-numerictextbox>                                        
+                                        <label class="control-label" for="EffectiveYear"> Effective Year <span class="k-required">*</span> </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-sm-8">
+                                <div class="inline-control ">
+                                    <div class="inline-group form-group ">
+                                        <button (click)="onClickSearch()" kendoButton [primary]="true" [disabled]="!selectedEffectiveYear">Search</button>
+                                    </div>
+                                    <div class="inline-group form-group ">
+                                        <button (click)="onClickBack()" kendoButton [primary]="true">Back</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Calendar Day Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">{{mode}}</span>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel ctrl-align-nrml">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3 form-group">
+                                <strong class="vp-title">Calender Date:</strong>
+                                <p class="vp-value">{{entity.dayId}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3 form-group">
+                                <strong class="vp-title">Calender Day Description:</strong>
+                                <p class="vp-value">{{entity.dayDescription}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3 form-group">
+                                <strong class="vp-title">Paris Date:</strong>
+                                <p class="vp-value">{{entity.parisDescription}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3 form-group">
+                                <label class="control control-checkbox">
+                                    Holiday Flag
+                                    <input type="checkbox" disabled="disabled" name="HolidayFlag" [checked]="entity.holidayFlagIndicator" [(ngModel)]="entity.holidayFlagIndicator">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3 form-group">
+                                <label class="control control-checkbox">
+                                    Year-End
+                                    <input type="checkbox" disabled="disabled" name="YearEnd" [checked]="entity.yearEndIndicator" [(ngModel)]="entity.yearEndIndicator">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                            <div class="col-xs-6 col-md-3 form-group">
+                                <label class="control control-checkbox">
+                                    Year-End-Close
+                                    <input type="checkbox" disabled="disabled" name="YearEndClose" [checked]="entity.yearEndCloseIndicator" [(ngModel)]="entity.yearEndCloseIndicator">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                            <div class="col-xs-6 col-md-3 form-group">
+                                <label class="control control-checkbox">
+                                    Qtr-End
+                                    <input type="checkbox" disabled="disabled" name="QtrEnd" [checked]="entity.qtrEndIndicator" [(ngModel)]="entity.qtrEndIndicator">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                            <div class="col-xs-6 col-md-3 form-group">
+                                <label class="control control-checkbox">
+                                    Qtr-End-Close
+                                    <input type="checkbox" disabled="disabled" name="QtrEndClose" [checked]="entity.qtrEndCloseIndicator" [(ngModel)]="entity.qtrEndCloseIndicator">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3 form-group">
+                                <label class="control control-checkbox">
+                                    Month-End
+                                    <input type="checkbox" disabled="disabled" name="MonthEnd" [checked]="entity.monthEndIndicator" [(ngModel)]="entity.monthEndIndicator">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                            <div class="col-xs-6 col-md-3 form-group">
+                                <label class="control control-checkbox">
+                                    Month-End-Close
+                                    <input type="checkbox" disabled="disabled" name="MonthEndClose" [checked]="entity.monthEndCloseIndicator" [(ngModel)]="entity.monthEndCloseIndicator">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                            <div class="col-xs-6 col-md-3 form-group">
+                                <label class="control control-checkbox">
+                                    Week-End
+                                    <input type="checkbox" disabled="disabled" name="WeekEnd" [checked]="entity.weekEndIndicator" [(ngModel)]="entity.weekEndIndicator">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                            <div class="col-xs-6 col-md-3 form-group">
+                                <label class="control control-checkbox">
+                                    Week-End-Close
+                                    <input type="checkbox" disabled="disabled" name="WeekEndClose" [checked]="entity.weekEndCloseIndicator" [(ngModel)]="entity.weekEndCloseIndicator">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="kendo-panel-footer">
+                            <auditdetail [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate | date" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate | date"></auditdetail>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3 form-group">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <datepicker id="calendarDate" [(datepickerValue)]="localVariables.selectedCalenderDate" [minValue]="localVariables.minValue" [maxValue]="localVariables.maxValue" (onChange)="onChangeCalendarDate($event)" (onClear)="onClearCalendarDate($event)"
+                                                    [(ngModel)]="entity.dayId" ngDefaultControl name="calendarDate" [isDisabled]="mode==='Edit'" class=" cust-widget"></datepicker>
+                                        <label class="control-label"> Calender Date  <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3 form-group">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="calendarDayDescription" type="text" #SourceCode="ngModel" [(ngModel)]="entity.dayDescription" maxlength="30" inputfocus required />
+                                        <label class="control-label" for="calendarDayDescription"> Cal Day Description <span class="k-required">*</span> <i class="max-length-controller text-info"> (max length 30) </i></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <datepicker id="parisDate" [(datepickerValue)]="localVariables.selectedParisDescriptionDate" [minValue]="localVariables.minValue" [maxValue]="localVariables.maxValue" (onChange)="onChangeParisDate($event)" (onClear)="onClearParisDate($event)"
+                                                    [(ngModel)]="entity.parisDescription" ngDefaultControl name="parisDate" class=" cust-widget"></datepicker>
+                                        <label class="control-label"> Paris Date  </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3 form-group">
+                                <label class="control control-checkbox">
+                                    Year-End
+                                    <input type="checkbox" name="YearEndIndicator " [checked]="entity.yearEndIndicator" [(ngModel)]="entity.yearEndIndicator">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                            <div class="col-xs-6 col-md-3 form-group">
+                                <label class="control control-checkbox">
+                                    Year-End-Close
+                                    <input type="checkbox" name="YearEndCloseIndicator " [checked]="entity.yearEndCloseIndicator" [(ngModel)]="entity.yearEndCloseIndicator">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                            <div class="col-xs-6 col-md-3 form-group">
+                                <label class="control control-checkbox">
+                                    Holiday Flag
+                                    <input type="checkbox" name="HolidayFlagIndicator " [checked]="entity.holidayFlagIndicator" [(ngModel)]="entity.holidayFlagIndicator">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3 form-group">
+                                <label class="control control-checkbox">
+                                    Qtr-End
+                                    <input type="checkbox" name="QtrEndIndicator " [checked]="entity.qtrEndIndicator" [(ngModel)]="entity.qtrEndIndicator">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                            <div class="col-xs-6 col-md-3 form-group">
+                                <label class="control control-checkbox">
+                                    Qtr-End-Close
+                                    <input type="checkbox" name="QtrEndCloseIndicator " [checked]="entity.qtrEndCloseIndicator" [(ngModel)]="entity.qtrEndCloseIndicator">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3 form-group">
+                                <label class="control control-checkbox">
+                                    Month-End
+                                    <input type="checkbox" name="MonthEndIndicator " [checked]="entity.monthEndIndicator" [(ngModel)]="entity.monthEndIndicator">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                            <div class="col-xs-6 col-md-3 form-group">
+                                <label class="control control-checkbox">
+                                    Month-End-Close
+                                    <input type="checkbox" name="MonthEndCloseIndicator " [checked]="entity.monthEndCloseIndicator" [(ngModel)]="entity.monthEndCloseIndicator">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3 form-group">
+                                <label class="control control-checkbox">
+                                    Week-End
+                                    <input type="checkbox" name="WeekEndIndicator " [checked]="entity.weekEndIndicator" [(ngModel)]="entity.weekEndIndicator">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                            <div class="col-xs-6 col-md-3 form-group">
+                                <label class="control control-checkbox">
+                                    Week-End-Close
+                                    <input type="checkbox" name="WeekEndCloseIndicator " [checked]="entity.weekEndCloseIndicator" [(ngModel)]="entity.weekEndCloseIndicator">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                    <auditdetail *ngIf="mode=='Edit'" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate | date" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate | date"></auditdetail>
+                    <savecancelbuttonpanel [disableSaveButton]="!localVariables.selectedCalenderDate || !entity.dayDescription || disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

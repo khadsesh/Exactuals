@@ -1,0 +1,211 @@
+﻿<div class="row">
+    <div clss="row">
+        <div class="natural-source" #naturalSource>
+            <div class="center-block ns-all-controls two-lvl-ctrl full-width">
+                <div class="inline-control min-width text-center all-top">
+                    <div class="inline-group">
+                        <div class="form-group">
+                            <div class="mask-text cust-text-focus">
+                                <multiselect [(dataSource)]="autoDataSource.reportGroupList" [(selectedValues)]="searchModel.selectedReportGroup" class="cust-widget" (OnValueChange)="onChangeMultiselect($event,'ReportGroup')"></multiselect>
+                                <label class="control-label">Reporting Group</label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="inline-group">
+                        <div class="form-group">
+                            <div class="mask-text cust-text-focus">
+                                <datepicker id="periodEndDate" name="periodEndDate" [(datepickerValue)]="searchModel.selectedPeriodEndDate" (onChange)="onChangePeriodEndDate($event)" (onClear)="onClearPeriodEndDate($event)" [(ngModel)]="searchModel.periodEndDate" ngDefaultControl class="cust-datepicker cust-widget" required></datepicker>
+                                <label class="control-label">Period End</label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="inline-group">
+                        <div class="form-group">
+                            <div class="mask-text cust-text-focus">
+                                <datepicker id="reportingDate" name="reportingDate" [(datepickerValue)]="searchModel.selectedReportingDate" (onChange)="onChangeReportingDate($event)" (onClear)="onClearReportingDate($event)" [(ngModel)]="searchModel.reportingDate" ngDefaultControl class="cust-datepicker cust-widget" required></datepicker>
+                                <label class="control-label">Reporting Date</label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="inline-group">
+                        <div class="form-group">
+                            <div class="mask-text cust-text-focus">
+                                <multiselect [(dataSource)]="autoDataSource.guildList" [(selectedValues)]="searchModel.selectedGuild" class="cust-widget" (OnValueChange)="onChangeMultiselect($event,'Guild')"></multiselect>
+                                <label class="control-label">Guild </label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="inline-group">
+                        <div class="form-group">
+                            <div class="mask-text cust-text-focus">
+                                <multiselect [(dataSource)]="autoDataSource.r2mGroupList" [(selectedValues)]="searchModel.selectedR2MGroup" class="cust-widget" (OnValueChange)="onChangeMultiselect($event,'R2MGroup')"></multiselect>
+                                <label class="control-label">R2M Group </label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="inline-group col-xs-6 col-md-4 pad0 float-none">
+                        <div class="row coupling">
+                            <div class="col-xs-4 hide">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input type="text" name="oldObligationNumber" inputfocus maxlength="16" [(ngModel)]="searchModel.episodeNumber" />
+                                        <label class="control-label">Product</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12">
+                                <div class="form-group">
+                                    <div class="mask-text data-clear-button">
+                                        <input type="text" name="product" inputfocus [(ngModel)]="searchModel.productTitle" readonly />
+                                        <label class="control-label" for="product">Product</label>
+                                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'Product')">
+                                        </span>
+                                        <span class="cust-side-btn" (click)="openFlyoffSearch('Product')" title="Flyoff Search">
+                                            <span class="k-icon k-i-find-and-replace"></span>
+                                        </span>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="inline-group">
+                        <div class="form-group">
+                            <searchresetbuttonpanel (onSearchClick)="onClickSearch()" (onResetClick)="onClickReset()"></searchresetbuttonpanel>
+                        </div>
+                    </div>
+                    <div class="inline-group">
+                        <div class="form-group">
+                            <span class="ad-search"> Advance Search </span>
+                            <kendo-switch [(ngModel)]="togglePanel.showAdvancedSearch" (click)="toggleAdvanceSearch()"></kendo-switch>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showAdvancedSearch" #advanceSearchElm>
+    <div class="kendo-panel-heading">
+        <b> Advance Search</b>
+    </div>
+    <div class="kendo-panel-body">
+        <div class="inline-control min-width all-top">
+            <div class="inline-group">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <multiselect [(dataSource)]="autoDataSource.analystList" [(selectedValues)]="searchModel.selectedAnalyst" class="cust-widget" (OnValueChange)="onChangeMultiselect($event,'Analyst')"></multiselect>
+                        <label class="control-label">Analyst </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="inline-group">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <multiselect [(dataSource)]="autoDataSource.statusList" [(selectedValues)]="searchModel.selectedStatus" class="cust-widget" (OnValueChange)="onChangeMultiselect($event,'Status')"></multiselect>
+                        <label class="control-label">Status </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="inline-group">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <dropdownlist [(ListdataSource)]="viewTypeData" (onValueChange)="onChangeViewType($event)" [(selectedValue)]="searchModel.selectedViewTypeData" [istoggle]="'false'" class="cust-widget"></dropdownlist>
+                        <label class="control-label">View Type</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="inline-group">
+                <div class="form-group">
+                    <div class="mask-text cust-widget cust-text-focus">
+                        <kendo-numerictextbox name="versionId" [format]="'#'" [decimals]="0" [value]="searchModel.versionId" [(ngModel)]="searchModel.versionId"> </kendo-numerictextbox>
+                        <label class="control-label">Version Id</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="inline-group">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <multiselect [(dataSource)]="autoDataSource.calcTypeList" [(selectedValues)]="searchModel.selectedCalcType" class="cust-widget" (OnValueChange)="onChangeMultiselect($event,'CalcType')"></multiselect>
+                        <label class="control-label">Calc Type</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="inline-group">
+                <div class="form-group">
+                    <label class="control control-checkbox">
+                        <input type="checkbox" name="GroupEpisodes" [checked]="'true'" disabled>
+                        <span>Group Episodes</span>
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight" [hidden]="!treeEntity?.treeNodes">
+    <split direction="horizontal" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default">
+                <div class="kendo-panel-heading">
+                    <b> Tree View Product Grouping </b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" (onClickDelete)="onClickDelete()"
+                                 [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <div [style.height.px]="treeViewHeight" class="tree-vert-scroll">
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <div class="fix-panel">
+                                    <treeviewkendo *ngIf="treeEntity?.treeNodes" [treeNodes]="treeEntity.treeNodes" [config]="treeconfig" [(expandedNodeKeys)]="treeEntity.expandedKeys"
+                                                   [(selectedNodeKeys)]="treeEntity.selectedKeys" (onSelectNode)="onTreeNodeSelect($event)"
+                                                   [expandAllTreeNode]="treeEntity.expandAllNodes" (onExpandAllNodeClick)="onTreeNodeExpand($event)"
+                                                   [checkableSetting]="checkableSetting" (onMenuItemclicked)="onMenuItemClicked($event)"></treeviewkendo>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+            <div class="kendo-panel kendo-panel-default">
+                <div class="kendo-panel-heading">
+                    <b>Product Tree View Grouping</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="close();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                </div>
+                <div class="kendo-panel-body">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridviewcomplex *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" [selectAll]="'true'" tooltipRequired="'true'" [(mySelection)]="mySelection" (onMultiSelect)="onMultiselect($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)"
+                                             (onClickContextMenu)="onMenuItemClicked($event)" [isContextMenu]="true" [menuItems]="menuItems" [amtFieldsIds]="amtFieldsIds" (onRightClick)="onRightClick($event)"></gridviewcomplex>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+
+<kendo-dialog [title]="dialogTitle" *ngIf="entity.calledFrom=='Reject' || entity.calledFrom=='Validate' || entity.calledFrom=='Batch Files - Next Day'|| entity.calledFrom=='Batch Files - Immediate'
+               || entity.calledFrom=='Defer' || entity.calledFrom=='Un-Defer'
+              || entity.calledFrom=='Approve' || entity.calledFrom=='Return to Analyst' || entity.calledFrom=='Certify'
+              || entity.calledFrom=='Release' || entity.calledFrom=='Guild Report'" (close)="closeDlg()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <monitoractions (onClickClose)="closeDlg($event)" [(calledFrom)]="entity.calledFrom" [viewType]="searchModel.ViewType" [mySelection]="mySelection"></monitoractions>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

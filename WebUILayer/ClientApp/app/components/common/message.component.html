@@ -1,0 +1,21 @@
+﻿<kendo-dialog-titlebar [ngClass]="{'info-box': templateType =='info','error-box': templateType =='error'}">
+    <div>
+        <span [ngClass]="{'k-i-information': templateType =='info','k-i-close-outline': templateType =='error'}" class="k-icon"></span> {{title}}
+        <div class="dlg-draggable " #myHandle>
+        </div>
+    </div>
+</kendo-dialog-titlebar>
+
+<div class="cust-modal-dlg modal-dialog modal-sm">
+    <strong><p [innerHTML]="message"></p></strong>
+    <span class="detail-error text-primary" *ngIf="userMessages?.length > 0" (click)="toggleState()">{{ this.state === 'active' ? 'Hide Error Log' : 'Show Error Log' }}  <i [ngClass]="this.state === 'active' ? 'k-icon k-i-arrow-chevron-up' : 'k-icon k-i-arrow-chevron-down' "> </i></span>
+    <div *ngIf="userMessages?.length > 0" [@slideToggle]="state">
+        <ul>
+            <li *ngFor="let msg of userMessages;let i">
+                {{ msg }}
+            </li>
+        </ul>
+    </div>
+</div>
+
+

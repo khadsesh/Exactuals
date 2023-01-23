@@ -1,0 +1,316 @@
+﻿import { Component, ViewContainerRef, Router, ViewChild, NgZone } from '../../angular.component';
+import { DialogService } from '../../kendo.component';
+import { BaseComponent, ItemData, ItemDataInteger } from '../../common/base.component';
+import { ParisDBService, AuthenticationService, AutocompleteService, FlyOffSearchService, GlobalProdSearch } from '../../../../providers/providers.component';
+import { GlobalSettings } from '../../../config/global-settings';
+import { ToastsManager, ToastOptions } from 'ng2-toastr/ng2-toastr';
+import { ApiActionName, UserMessages, Formats, ActionFlags, ToasterType } from '../../common/constants';
+import { forkJoin } from 'rxjs/observable/forkJoin';
+
+@Component({
+    selector: 'bat-req-list-queue',
+    templateUrl: './batchrequestlistqueue.component.html',
+    host: { '(window:resize)': 'onWindowResize($event)' }
+})
+
+export class BatchRequestListQueueComponent extends BaseComponent {
+    private flyOffMode: string = '';
+    private tempFlyoffRow: any;
+    private autoDataSource: AutoDataSource;
+
+    constructor(public _router: Router, public aservice: AuthenticationService, public _message: DialogService, public toastr: ToastsManager, public vcr: ViewContainerRef, public toastrOptions: ToastOptions, private globalSettings: GlobalSettings, public service: ParisDBService, private autoservice: AutocompleteService, public fservice: FlyOffSearchService, private zone: NgZone, private globalProdSearch: GlobalProdSearch) {
+        super(_router, aservice, _message, toastr, vcr, toastrOptions, service);
+        this.isLoading = true;
+        this.autoDataSource = new AutoDataSource();
+        this.entity = new Entity();
+        this.searchModel = new SearchModel();
+        this.globalProdSearch.singleClickRowSelected.subscribe(row => {
+            this.tempFlyoffRow = { dataItem: row };
+            this.onFlyOffOk();
+        });
+        this.globalProdSearch.doubleClickRowSelected.subscribe(row => {
+            this.ondblClickflyoff(row);
+        });
+    }
+
+    ngOnInit() {
+        this.overrideActualAccessControl(true, true, true);
+        this.setWindowAccessId(this.globalSettings);
+        this.SetSpliterHeight(window.innerHeight);
+        this.fillAutoComplete();
+        localStorage.removeItem("batchReqListQueueMetaData");
+    }
+
+    ngDoCheck() {
+        this.config.height = this.setGridViewHeight(50);
+    }
+
+    private fillAutoComplete() {
+        this.autoDataSource = new AutoDataSource();
+        this.isLoading = true;
+        forkJoin([
+            this.autoservice.GetListItemData({ ItemData: 'DEPT', ItemValue: 1 }, ApiActionName.GetSystemCodeListCommonCode),
+            this.autoservice.GetListItemData({ itemData: 'PART_BATCH_STATUS', ItemValue: 1, SortOrder: 1 }, ApiActionName.GetSystemCodeListCommonCode),
+            this.fservice.SearchSupervisor({ FirstName: '%', DepartmentId: 0 })
+        ]
+        ).subscribe(results => {
+            this.autoDataSource.department.push({ itemValue: null, itemData: 'All' });
+            this.autoDataSource.processingStatus.push({ itemValue: null, itemData: 'All' });
+            this.autoDataSource.user.push({ itemValue: null, itemData: 'All' });
+            this.autoDataSource.processMode.push({ itemValue: null, itemData: 'All' });
+
+            let depData = results[0].json();
+            depData.forEach(d => { if (d.itemData.indexOf("PARTICIPATIONS") > -1) this.autoDataSource.department.push(d); });
+            results[1].json().forEach(d => { this.autoDataSource.processingStatus.push(d); });
+            let userData = results[2].json().entityList;
+            userData.forEach(d => this.autoDataSource.user.push({ itemValue: d.userId, itemData: d.userId }));
+            this.autoDataSource.processMode.push({ itemValue: 0, itemData: 'Immediate' });
+            this.autoDataSource.processMode.push({ itemValue: 1, itemData: 'Overnight' });
+            this.autoDataSource.processMode.push({ itemValue: 2, itemData: 'Weekend' });
+            this.searchModel.deptartmentCode = this.getItemValue(this.autoDataSource.department, this.searchModel.departmentData, null);
+            this.searchModel.userId = this.getItemValue(this.autoDataSource.user, this.searchModel.userData, null);
+            this.searchModel.processStatus = this.getItemValue(this.autoDataSource.processingStatus, this.searchModel.processingStatusData, null);
+            this.searchModel.processMode = this.getItemValue(this.autoDataSource.processMode, this.searchModel.processModeData, null);
+            this.getGridData(this.searchModel);
+        }, errData => { this.isLoading = false });
+    }
+
+    private onClickSearch() {
+        if (this.searchModel.requestDate && !this.isValidDateRange("Request Date", this.searchModel.requestDate))
+            return;
+        if (this.searchModel.periodEndDate) {
+            this.isLoading = true;
+            this.service.GetData({ IsValidDate: this.convertDateToYYYYMMDDFormat(this.searchModel.periodEndDate) }, "SharedServices", "GetDateValidationResult").subscribe(result => {
+                this.isLoading = false;
+                if (result.json().entity) {
+                    this.searchModel.displayAll = this.searchModel.displayAllIndicator == true ? 1 : 0;
+                    localStorage.removeItem("batchReqListQueueMetaData");
+                    this.getGridData(this.searchModel);
+                }
+                else {
+                    this.showMessage("Please enter a valid Period").subscribe(result => {
+                        this.setFocusAfterValidation("periodEndDate");
+                    });
+                    return;
+                }
+            }, errData => { this.isLoading = false; });
+        }
+        else {
+            this.searchModel.displayAll = this.searchModel.displayAllIndicator == true ? 1 : 0;
+            localStorage.removeItem("batchReqListQueueMetaData");
+            this.getGridData(this.searchModel);
+        }
+    }
+
+    private onClickReset() {
+        this.postClearFlyOffSearch('contractgroup');
+        this.postClearFlyOffSearch('product');
+        this.onPeriodDateClear();
+        this.onRequestDateClear();
+    }
+
+    public postClearFlyOffSearch(source) {
+        switch (source) {
+            case "contractgroup":
+                this.searchModel.groupId = this.searchModel.contractGroupName = null;
+                break;
+            case "product":
+                this.searchModel.productId = this.searchModel.productTitle = null;
+                break;
+            default: break;
+        }
+    }
+
+    private onDepartmentChange(value) {
+        this.searchModel.departmentData = this.getItemData(this.autoDataSource.department, value, null);
+        this.searchModel.deptartmentCode = value;
+    }
+
+    private onProcessingStatusChange(value) {
+        this.searchModel.processingStatusData = this.getItemData(this.autoDataSource.processingStatus, value, null);
+        this.searchModel.processStatus = value;
+        this.searchModel.displayAll = this.searchModel.processStatus == null ? 2 : 0;
+    }
+
+    private onUserChange(value) {
+        this.searchModel.userData = this.getItemData(this.autoDataSource.user, value, null);
+        this.searchModel.userId = value;
+    }
+
+    private onProcessModeChange(value) {
+        this.searchModel.processModeData = this.getItemData(this.autoDataSource.processMode, value, null);
+        this.searchModel.processMode = value;
+    }
+
+    private openFlyoffSearch(mode) {
+        this.flyOffMode = mode;
+        if (mode == 'product')
+            this.globalProdSearch.openGlobalProdSearch(true);
+    }
+
+    private closeSearch() {
+        this.flyOffMode = "";
+        this.tempFlyoffRow = null;
+    }
+
+    private onClickFlyoffRow(e) {
+        this.tempFlyoffRow = e;
+    }
+
+    private ondblClickflyoff(e) {
+        switch (this.flyOffMode) {
+            case "contractgroup":
+                this.searchModel.groupId = e.dataItem.contractGroupId;
+                this.searchModel.contractGroupName = e.dataItem.contractGroupName;
+                break;
+            case "product":
+                this.searchModel.productId = e.dataItem.productId;
+                this.searchModel.productTitle = e.dataItem.productTitle;
+                this.globalProdSearch.openGlobalProdSearch(false);
+                break;
+            default: break;
+        }
+        this.getInputfocusElem();
+        this.closeSearch();
+    }
+
+    private onFlyOffOk() {
+        if (!this.tempFlyoffRow) {
+            this.showMessage(UserMessages.okselectRecord);
+            return;
+        }
+        this.ondblClickflyoff(this.tempFlyoffRow);
+    }
+      
+
+    private onRequestDateChange(value) {
+        this.searchModel.requestDate = value;
+        this.searchModel.requestDateId = value ? this.ConvertToStringDateFormatFullLength(value) : null;
+    }
+
+    private onRequestDateClear() {
+        this.searchModel.requestDate = this.searchModel.requestDateId = null;
+    }
+
+    private onPeriodDateChange(value) {
+        this.searchModel.periodEndDate = value;
+        this.searchModel.dayId = value ? this.ConvertToStringDateFormatFullLength(value) : null;
+    }
+
+    private onPeriodDateClear() {
+        this.searchModel.periodEndDate = this.searchModel.dayId = null;
+    }
+
+    public processGridResultBeforeLoadData() {
+        if (this.GridResult)
+            this.GridResult.forEach((d) => {
+                if (d.dayDt != null)
+                    d.dayDt = new Date(this.datePipe.transform(d.dayDt, Formats.DateFormat));
+                if (d.createdDt != null)
+                    d.createdDt = new Date(this.datePipe.transform(d.createdDt, Formats.DateTimeFormat));
+                d.processTime = this.getDateDifferenceInHHHMMSS(new Date(this.datePipe.transform(d.actualSubmitDate, Formats.DateTimeFormatMS)), new Date(this.datePipe.transform(d.completedDate, Formats.DateTimeFormatMS)));
+            });
+    }
+
+    private onClickButtonAction(mode) {
+        if (!this.selectedRow) {
+            this.showMessage("Please select a batch" + (mode == "Delete Batch" ? " to delete." : "."));
+            return;
+        }
+        let routeURL = "";
+        switch (mode) {
+            case "Delete Batch":
+                if ((this.selectedRow.dataItem.createdBy == this.selectedRow.dataItem.currentUser) && (this.selectedRow.dataItem.statusDesc != "IN_PROCESS" || this.selectedRow.dataItem.statusDesc != "COMPLETED_W_ERRORS" || this.selectedRow.dataItem.statusDesc != "COMPLETED"))
+                    this.onClickSaveRecord({ Flag: ActionFlags.Update, requestListStr: this.selectedRow.dataItem.requestId, processMode: 0, holdIndicator: 2, residualsCalcIndicator: 0, hVactivityCalcIndicator: 0, childProdIndicator: 0, costReconRptIndicator: 0, drilldownRptIndicator: 0 });
+                else
+                    this.showMessage("The batch cannot be deleted.");
+                break;
+            case "View Reports":
+                if (this.selectedRow.dataItem.statusDesc == "COMPLETED" || this.selectedRow.dataItem.statusDesc == "COMPLETED_W_ERRORS")
+                    if (this.selectedRow.dataItem.groupId && this.selectedRow.dataItem.title.indexOf("G") == 0) {
+                        localStorage.setItem("batchReqListQueueAdjRptMetadata", JSON.stringify({ groupId: this.selectedRow.dataItem.groupId, contractGroupName: this.selectedRow.dataItem.title.replace("G - ", "") }));
+                        routeURL = "/participation/setup-contract-adjustment-report";
+                    }
+                    else
+                        this.showMessage("Please goto Picture Analysis tab to view product reports");
+                else if (this.selectedRow.dataItem.statusDesc == "IN_PROCESS")
+                    this.showMessage("Request is not complete. Option selected is not yet available.");
+                break;
+            case "View Status":
+                routeURL = "/participation/bat-req-list-queue-view-status";
+                break;
+            case "View Log":
+                routeURL = "/participation/bat-req-list-queue-view-log";
+                break;
+            case "View Errors":
+                routeURL = "/participation/bat-req-list-queue-view-errors";
+                break;
+            default: break;
+        }
+        if (routeURL != "") {
+            this.globalSettings.currentScreen.routelink = routeURL;
+            this.navigateToParentChildPage(this.globalSettings, this.zone);
+        }
+    }
+
+    public postonSelectGridRow(e) {
+        localStorage.setItem("batchReqListQueueMetaData", JSON.stringify({ title: this.selectedRow.dataItem.title, requestId: this.selectedRow.dataItem.requestId, dayDt: this.selectedRow.dataItem.dayDt }));
+    }
+
+    public onClickSaveRecord(updateEntity) {
+        this.service.InsertUpdateData(updateEntity, this.controllerName).subscribe(result => {
+            this.message = result.json();
+            this.disableSaveButton = false;
+            if (this.message.status)
+                this.showToastrMessage(this.message.lastUserMessage, '', ToasterType.Success);
+            else
+                this.showMessage(this.message.lastUserMessage, UserMessages.showMessageTitle, this.message.userMessages);
+            this.isLoading = false;
+        },
+            function (error) { this.isLoading = false; });
+    }
+
+    public onChangeContractGroup(value) {
+        this.searchModel.groupId = value ? value : null;
+        this.searchModel.contractGroupName = this.getItemData(this.autoDataSource.contractGroupList, value, null);
+    }
+
+    public onFilterContractGroup(value) {
+        if (value.trim().length >= 2) {
+            this.searchModel.contractGroupName = value.trim();
+            this.autoservice.GetListItemData({ itemData: this.searchModel.contractGroupName }, ApiActionName.GetPrintStmtContractGroupList).subscribe(result => {
+                this.autoDataSource.contractGroupList = result.json();
+            }, errData => { this.isLoading = false; });
+        }
+    }  
+
+    GridModel = [
+        { field: 'position1', title: 'Pos', width: 30, filterable: true },
+        { field: 'requestIdFormat', title: 'Request', width: 55, filterable: true },
+        { field: 'processMode', title: 'Mode', width: 40, filterable: true },
+        { field: 'title', title: 'Contract group or Product', width: 160, filterable: true },
+        { field: 'dayDt', title: 'Period', width: 85, filterable: true, filter: "date", format: "{0:MM/dd/yyyy}" },
+        { field: 'createdDt', title: 'Request Date/Time', width: 160, filterable: true, filter: "date", format: "{0:MM/dd/yyyy  HH:mm:ss}" },
+        { field: 'createdBy', title: 'User', width: 65, filterable: true },
+        { field: 'statusDesc', title: 'Processing Status', width: 120, filterable: true },
+        { field: 'processTime', title: 'Process Time', width: 120, filterable: true }]
+}
+
+class SearchModel {
+    departmentData = "All";
+    processingStatusData = "All";
+    userData = "All";
+    processModeData = "All";
+    displayAll: number = 0;
+    displayAllIndicator: boolean = false;
+}
+
+class Entity { }
+
+class AutoDataSource {
+    department: Array<ItemDataInteger> = [];
+    processingStatus: Array<ItemDataInteger> = [];
+    user: Array<ItemDataInteger> = [];
+    processMode: Array<ItemDataInteger> = [];
+    contractGroupList: Array<ItemData> = [];
+}

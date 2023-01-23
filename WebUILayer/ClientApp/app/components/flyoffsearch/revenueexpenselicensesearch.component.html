@@ -1,0 +1,45 @@
+﻿<div class="cust-kendo-content minHeight">
+    <section class="top-result-ctrl" #topResultCtrl>    
+        <div class="row">
+            <div class="col-xs-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text ">
+                        <autocompletelist [(AutodataSource)]="licenseSourceTypeData" [placeholderText]="'Licensee(sor) Source Code'" (onValueChange)="onLicenseSourceTypeChange($event)" [selectedValue]="localvariables.selectedLicenseSourceData" [istoggle]="'true'" class="cust-widget "></autocompletelist>
+                        <label class="control-label">Licensee(sor) Source Code </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text" *ngIf="valueTypeDataOne==null">
+                        <input type="text" name="valueTwo" #ValueOne="ngModel" inputfocus [(ngModel)]="searchModel.startLicenseCode" required />
+                        <label class="control-label" for="valueTwo">Licensee(sor) Starting Number</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text ">
+                        <autocompletelist [(AutodataSource)]="licenseSortTypeData" [placeholderText]="'Licensee(sor) Starting Number'" (onValueChange)="onLicenseSortType($event)" [selectedValue]="localvariables.selectedLicenseSortData" [istoggle]="'true'" class="cust-widget "></autocompletelist>
+                        <label class="control-label">Sort Type <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>  
+            <div class="col-xs-6 col-md-3">
+                <div class="form-group sr-notfor-ns pull-right">
+                    <searchresetbuttonpanel [AllowSearch]="validateSearch()" (onSearchClick)="onClickSearch()" (onResetClick)="onClickReset()"></searchresetbuttonpanel>
+                </div>
+            </div>
+        </div>         
+        </section>
+    <div class="clearfix"> </div>
+    <div class="row">
+        <div class="col-sm-12">
+            <gridview *ngIf="gridData" [data]="GridResult" [config]="config" [columns]="GridModel" (onSelectrow)="onSelectrow($event)" (ondblClickrow)="ondblClickrow($event)" [state]="state" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)"></gridview>
+        </div>
+    </div>
+</div>
+<loader *ngIf="isLoading"></loader>

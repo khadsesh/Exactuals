@@ -1,0 +1,35 @@
+﻿<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)" [disabled]="true">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [hidden]="globalSettings.mySelections.ProductId==undefined" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Product Related Stakeholder Result</b>
+                    <buttonpanel></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <section class="top-result-ctrl" #topResultCtrl>
+                                <productname></productname>
+                            </section>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-12" *ngIf="togglePanel.ShowPanelResult">
+                            <div *ngIf="gridData">
+                                <gridview [data]="gridData" [config]="config" [columns]="columns" [excelExportData]="GridResult" (dataStateChange)="dataStateChange($event)" [state]="state"
+                                          (resetFilter)="resetFilter()"></gridview>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </split-area>
+        <split-area [size]="100 - panSize">
+        </split-area>
+    </split>
+</div>
+
+<loader *ngIf="isLoading"></loader>
+

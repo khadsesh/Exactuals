@@ -1,0 +1,122 @@
+<stmt-search [menuData]="statementSetupMenuData" (ondblClick)="onContractGroupSelect($event)" [selectedMenuValue]="selectedMenuValue" [isOpenedSearch]="isOpenedSearch" (getNaturalSourceHeight)="getNaturalSourceHeight($event)" [(selectedContractGroup)]=selectedContractGroup [isSearchRequired]="isSearchRequired">
+    <ng-container cp-extra-control>
+        <div class="row">
+            <div class="col-xs-6 col-md-2">
+                <div class="form-group">
+                    <strong class="vp-title">Exhibit :</strong>
+                    <p class="vp-value">{{headerData?.exhibitStmtDescription}}</p>
+                </div>
+            </div>
+            <div class="col-xs-6 col-md-2" *ngIf="pageSource == 'StmtFormat'">
+                <div class="form-group">
+                    <strong class="vp-title">Row Heading :</strong>
+                    <p class="vp-value">{{rowHeading}}</p>
+                </div>
+            </div>
+            <div class="col-xs-6 col-md-2" *ngIf="pageSource == 'StmtFormat'">
+                <div class="form-group">
+                    <strong class="vp-title">Column Heading  :</strong>
+                    <p class="vp-value">{{columnHeading}}</p>
+                </div>
+            </div>
+        </div>
+    </ng-container>
+</stmt-search>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="horizontal" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <b> Item Hierarchy for Statement </b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" (onClickDelete)="onClickDelete()"
+                                 [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input type="text" name="itemDescription" inputfocus [(ngModel)]="itemDescription" />
+                                        <label class="control-label">Item description contains</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 sr-notfor-ns">
+                                <searchresetbuttonpanel [AllowSearch]="!(treeEntity?.treeNodes)" (onSearchClick)="onClickSearch()" (onResetClick)="onClickReset()"></searchresetbuttonpanel>
+                            </div>
+                        </div>
+                        <div class="clearfix"> </div>
+                        <div class="short-divider row">
+                            <hr />
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div [style.height.px]="treeViewHeight" class="tree-vert-scroll">
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <div class="fix-panel">
+                                    <treeviewkendo *ngIf="treeEntity?.treeNodes" [treeNodes]="treeEntity.treeNodes" [config]="treeconfig" [isDashed]="'true'" [(expandedNodeKeys)]="treeEntity.expandedKeys"
+                                                   [(selectedNodeKeys)]="treeEntity.selectedKeys" (onSelectNode)="onTreeNodeSelect($event)" (ondblClickNode)="ondblClickTreeNode($event)"
+                                                   [expandAllTreeNode]="treeEntity.expandAllNodes" (onExpandAllNodeClick)="onTreeNodeExpand($event)"
+                                                   [checkableSetting]="checkableSetting" [menuItems]="menuItems" (onMenuItemclicked)="onMenuItemClicked($event)"></treeviewkendo>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+            <div class="kendo-panel  kendo-panel-default">
+                <div class="kendo-panel-heading">
+                    <b>{{headerSetupContract}}</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="close();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+                <includeexclude [excludeId]="selectedNode.nodeId1" [versionId]="parentVersionId" [calledFrom]="'I'" [mode]=mode *ngIf="selectedNode.nodeType == 'EXC' || selectedNode.nodeType == 'EXC-HV'" (onclickCancel)="close()" (onSaveSuccess)="onclickSaveSuccess($event)" (onDeleteSuccess)="onclickSaveSuccess($event)" [kpScrollHeight]="kpScrollHeightSet"></includeexclude>
+                <setupstmtItemHier-contractconstant [calledFrom]="selectedNode.nodeType" [mode]=mode [itemCode]="itemCode" [versionId]="versionId" *ngIf="selectedNode.nodeType =='CONT'|| selectedNode.nodeType == 'CONS'" [header]="headerSetupContract" (onclickCancel)="close()" (onSaveSuccess)="onclickSaveSuccess($event)" (onDeleteSuccess)="onclickSaveSuccess($event)" [kpScrollHeight]="kpScrollHeightSet"></setupstmtItemHier-contractconstant>
+                <setupstmtItemHier-calcgrossparticipation [mode]=mode [itemCode]="itemCode" [versionId]="versionId" *ngIf="selectedNode.nodeType == 'GRS'" [header]="headerSetupContract" (onclickCancel)="close()" (onSaveSuccess)="onclickSaveSuccess($event)" (onDeleteSuccess)="onclickSaveSuccess($event)" [kpScrollHeight]="kpScrollHeightSet"></setupstmtItemHier-calcgrossparticipation>
+                <setupstmtItemHier-bonus [mode]=mode [itemCode]="itemCode" [versionId]="versionId" *ngIf="selectedNode.nodeType == 'BON'" [header]="headerSetupContract" (onclickCancel)="close()" (onSaveSuccess)="onclickSaveSuccess($event)" (onDeleteSuccess)="onclickSaveSuccess($event)" [kpScrollHeight]="kpScrollHeightSet"></setupstmtItemHier-bonus>
+                <setupstmtItemHier-homevideoroyalty [mode]=mode [versionId]="versionId" [itemCode]="itemCode" *ngIf="selectedNode.nodeType == 'HV'" [header]="headerSetupContract" (onclickCancel)="close()" (onSaveSuccess)="onclickSaveSuccess($event)" (onDeleteSuccess)="onclickSaveSuccess($event)" [kpScrollHeight]="kpScrollHeightSet"></setupstmtItemHier-homevideoroyalty>
+                <setupstmtItemHier-calculateresiduals [mode]=mode [versionId]="versionId" [itemCode]="itemCode" *ngIf="selectedNode.nodeType == 'RES'" [header]="headerSetupContract" (onclickCancel)="close()" (onSaveSuccess)="onclickSaveSuccess($event)" (onDeleteSuccess)="onclickSaveSuccess($event)" [kpScrollHeight]="kpScrollHeightSet"></setupstmtItemHier-calculateresiduals>
+                <setupstmtItemHier-getcell [mode]=mode [versionId]="versionId" [itemCode]="itemCode" *ngIf="selectedNode.nodeType == 'CELL'" [header]="headerSetupContract" (onclickCancel)="close()" (onSaveSuccess)="onclickSaveSuccess($event)" (onDeleteSuccess)="onclickSaveSuccess($event)" [kpScrollHeight]="kpScrollHeightSet"></setupstmtItemHier-getcell>
+                <setupstmtItemHier-calculatetermsdealshare [mode]=mode [versionId]="versionId" [itemCode]="itemCode" *ngIf="selectedNode.nodeType == 'TDS'" [header]="headerSetupContract" (onclickCancel)="close()" (onSaveSuccess)="onclickSaveSuccess($event)" (onDeleteSuccess)="onclickSaveSuccess($event)" [kpScrollHeight]="kpScrollHeightSet"></setupstmtItemHier-calculatetermsdealshare>
+                <setupstmtItemHier-calcfee [mode]=mode [versionId]="versionId" [itemCode]="itemCode" *ngIf="selectedNode.nodeType == 'FEE'" [header]="headerSetupContract" (onclickCancel)="close()" (onSaveSuccess)="onclickSaveSuccess($event)" (onDeleteSuccess)="onclickSaveSuccess($event)" [kpScrollHeight]="kpScrollHeightSet"></setupstmtItemHier-calcfee>
+                <setupstmtItemHier-due [mode]=mode [versionId]="versionId" [itemCode]="itemCode" *ngIf="selectedNode.nodeType == 'DUE'" [header]="headerSetupContract" (onclickCancel)="close()" (onSaveSuccess)="onclickSaveSuccess($event)" (onDeleteSuccess)="onclickSaveSuccess($event)" [kpScrollHeight]="kpScrollHeightSet"></setupstmtItemHier-due>
+                <setupstmtItemHier-calcproductioncostinterest [mode]=mode [versionId]="versionId" [itemCode]="itemCode" *ngIf="selectedNode.nodeType == 'INT'" [header]="headerSetupContract" (onclickCancel)="close()" (onSaveSuccess)="onclickSaveSuccess($event)" (onDeleteSuccess)="onclickSaveSuccess($event)" [kpScrollHeight]="kpScrollHeightSet"></setupstmtItemHier-calcproductioncostinterest>
+                <setupstmtItemHier-minmax [mode]=mode [parentVersionId]="parentVersionId" [itemCode]="itemCode" *ngIf="selectedNode.nodeType == 'MMX'" (onclickCancel)="close()" (onSaveSuccess)="onclickSaveSuccess($event)" (onDeleteSuccess)="onclickSaveSuccess($event)" [kpScrollHeight]="kpScrollHeightSet"></setupstmtItemHier-minmax>
+                <setupstmtItemHier-adjustmentitemdetail [calledFrom]="'setupStmtItemHierarchy'" [mode]=mode [itemCode]="itemCode" *ngIf="selectedNode.nodeType =='ADJ'" (onclickCancel)="closeDialog($event)" (onSaveSuccess)="onclickSaveSuccess($event)" (onDeleteSuccess)="onclickSaveSuccess($event)" [templateType]="'kendoPanel'" [kpScrollHeight]="kpScrollHeightSet"></setupstmtItemHier-adjustmentitemdetail>
+                <setupstmtItemHier-event [mode]=mode [eventId]="selectedNode.nodeId1" [versionId]="parentVersionId" [stmtId]="stmtId" *ngIf="selectedNode.nodeType == 'EVT'" (onclickCancel)="close()" (onSaveSuccess)="onclickSaveSuccess($event)" (onDeleteSuccess)="onclickSaveSuccess($event)" [kpScrollHeight]="kpScrollHeightSet"></setupstmtItemHier-event>
+                <setupstmtItemHier-minmaxallocations [mode]=mode [minMaxId]="minMaxId" [parentVersionId]="parentVersionId" *ngIf="selectedNode.nodeType == 'ALL'" (onclickCancel)="close()" (onSaveSuccess)="onclickSaveSuccess($event)" (onDeleteSuccess)="onclickSaveSuccess($event)" [kpScrollHeight]="kpScrollHeightSet"></setupstmtItemHier-minmaxallocations>
+                <setupstmtItemHier-advance [mode]=mode [versionId]="versionId" [itemCode]="itemCode" [header]="headerSetupContract" *ngIf="selectedNode.nodeType == 'ADV'" (onclickCancel)="close()" (onSaveSuccess)="onclickSaveSuccess($event)" (onDeleteSuccess)="onclickSaveSuccess($event)" [kpScrollHeight]="kpScrollHeightSet"></setupstmtItemHier-advance>
+                <setupstmtItemHier-total [mode]=mode [versionId]="versionId" [itemCode]="itemCode" *ngIf="selectedNode.nodeType == 'TOT'" [header]="headerSetupContract" (onclickCancel)="close()" (onSaveSuccess)="onclickSaveSuccess($event)" (onDeleteSuccess)="onclickSaveSuccess($event)" [kpScrollHeight]="kpScrollHeightSet"></setupstmtItemHier-total>
+                <setupstmtItemHier-recoupablestmt [recoupSequenceNumber]="recoupSequenceNumber" [recoupItemCode]="recoupItemCode" [recoupStatementId]="recoupStatementId" [mode]=mode [itemCode]="itemCode" *ngIf="selectedNode.nodeType == 'RCP'" (onclickCancel)="close()" (onSaveSuccess)="onclickSaveSuccess($event)" (onDeleteSuccess)="onclickSaveSuccess($event)" [kpScrollHeight]="kpScrollHeightSet"></setupstmtItemHier-recoupablestmt>
+            </div>
+        </split-area>
+    </split>
+</div>
+<kendo-dialog title="Assign Standard Item (to statement)" *ngIf="dialogTitle == 'Assign Item'" (close)="closeDlg()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <setupstmtItemHier-assignitem [stmtId]="stmtId" (onclickCancel)="closeDlg()" (onSaveSuccess)="onclickSaveSuccess($event)"></setupstmtItemHier-assignitem>
+</kendo-dialog>
+<kendo-dialog title="Item Version" *ngIf="dialogTitle == 'New Version'" (close)="closeDlg()" class="cust-kendo-dialog edit-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <setupstmtItemHier-newversion [stmtId]="stmtId" (onclickCancel)="closeDlg()" (onSaveSuccess)="onclickSaveSuccess($event)"></setupstmtItemHier-newversion>
+</kendo-dialog>
+<kendo-dialog title={{expressionDialogTitle}} *ngIf="dialogTitle == 'Expression'" (close)="closeDlg()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <setupstmtItemHier-expression [stmtId]="stmtId" [itemCode]="itemCode" [versionId]="selectedNode.nodeType == 'EVT' ? selectedNode.nodeId1 : versionId" [level]="selectedNode.nodeType == 'EVT' ? 'E' : (selectedNode.nodeType == 'MMX' ? 'M' : 'I')" (onclickCancel)="closeDlg()" (onSaveSuccess)="onclickSaveSuccess($event)" [accessControl]="actualButtonPanelMatrix?.AllowAdd" [minMaxId]="selectedNode.nodeType == 'MMX' ? selectedNode.nodeId1 : null"></setupstmtItemHier-expression>
+</kendo-dialog>
+<kendo-dialog title="Update Item" *ngIf="dialogTitle == 'Copy Attributes' || dialogTitle == 'Copy Item'" (close)="closeDlg()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <setupstmtItemHier-copyitemcopyattributes [mode]="dialogTitle" [calledFrom]="'item_hier'" [itemCode]="selectedNode.nodeParentId" [itemCopyIndictor]="dialogTitle == 'Copy Item' ? 'Yes' : 'No'" [stmtId]="stmtId" [versionId]="versionId" (onclickCancel)="closeDlg()" (onSaveSuccess)="onclickSaveSuccess($event)"></setupstmtItemHier-copyitemcopyattributes>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

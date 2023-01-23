@@ -1,0 +1,244 @@
+﻿<div class="row">
+    <div class="natural-source pdf-container" #naturalSource>
+        <div class="text-center center-block ns-all-controls lg-ns-ctrl two-lvl-ctrl">
+            <div class="row">
+                <div class="col-xs-4 col-sm-3">
+                    <div class="form-group text-left">
+                        <label class="control control-radio">
+                            Rev/Exp
+                            <input type="radio" name="sourceIndicator" (click)="onRdClickRevExp()" [(ngModel)]="localVariables.selectedTableIndicatorData" [value]="'R'" />
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-xs-4 col-sm-3">
+                    <div class="form-group text-left">
+                        <label class="control control-radio">
+                            Prod Cost
+                            <input type="radio" name="sourceIndicator" (click)="onRdClickProdCost()" disabled="disabled" [(ngModel)]="localVariables.selectedTableIndicatorData" [value]="'P'" />
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-xs-4 col-sm-3">
+                    <div class="form-group text-left">
+                        <label class="control control-radio">
+                            Home Video
+                            <input type="radio" name="sourceIndicator" (click)="onRdClickHomeVideo()" disabled="disabled" [(ngModel)]="localVariables.selectedTableIndicatorData" [value]="'H'" />
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker id="periodEndDate" [(datepickerValue)]="localVariables.periodEndDate" (onClear)="onClearPeriodEndDate()" (onChange)="onPeriodEndDateChange($event)" [(ngModel)]="localVariables.formattedPeriodEndDate" ngDefaultControl class=" cust-widget"></datepicker>
+                            <label class="control-label"> Period End <span class="k-required">*</span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-6">
+                    <div class="row coupling">
+                        <div class="col-xs-4">
+                            <div class="form-group">
+                                <div class="mask-text">
+                                    <input type="text" name="TitleId" #TitleId="ngModel" [(ngModel)]="localVariables.selectedTitleId" readonly inputfocus />
+                                    <label class="control-label">
+                                        Title ID
+                                    </label>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-8">
+                            <div class="form-group">
+                                <div class="mask-text data-clear-button">
+                                    <input type="text" name="Title" #Title="ngModel" inputfocus [(ngModel)]="localVariables.selectedTitle" readonly />
+                                    <label class="control-label" for="Title"> Title <span class="k-required">*</span></label>
+                                    <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearTitleFlyOffSearch()">
+                                    </span>
+                                    <span class="cust-side-btn" (click)="openTitleFlyoffSearch()" title="Flyoff Search">
+                                        <span class="k-icon k-i-find-and-replace"></span>
+                                    </span>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text center-block ">
+                            <input type="text" name="MPMNUmber" #MPMNUmber="ngModel" inputfocus [(ngModel)]="localVariables.mPMNumber" />
+                            <label class="control-label">MPM Number</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-md-6 col-md-offset-4  hidden-xs hidden-sm visible-lg-inline visible-md-inline ">
+                    <div class="form-group">
+                        <button (click)="onClickProduceReport()" [disabled]="!localVariables.selectedTableIndicatorData || !localVariables.periodEndDate || !localVariables.selectedTitleId" class="k-button k-primary ns-btn">Produce Report</button>
+                        <button (click)="pdf.saveAs('SourcePictureReconReport.pdf')" [disabled]="(reportData == null) || (reportData.length == 0)" class="k-button k-primary ns-btn">Save As PDF</button>
+                        <button (click)="onClickReset()" class="k-button ns-btn btn-srch-reset">Reset</button>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6  hidden-md hidden-lg visible-xs-inline visible-sm-inline form-group">
+                    <span data-tooltip-right="Produce Report">
+                        <button kendoButton (click)="onClickProduceReport()" [disabled]="!localVariables.selectedTableIndicatorData || !localVariables.periodEndDate || !localVariables.selectedTitleId" [icon]="'config'" [primary]="true" class="ns-btn float-none"></button>
+                    </span>
+                    <span data-tooltip-right="Save As PDF">
+                        <button kendoButton (click)="pdf.saveAs('SourcePictureReconReport.pdf')" [disabled]="(reportData == null) || (reportData.length == 0)" [icon]="'pdf'" [primary]="true" class="ns-btn float-none"></button>
+                    </span>
+                    <span data-tooltip-right="Reset">
+                        <button kendoButton (click)="onClickReset()" [icon]="'reset'" [primary]="true" class="ns-btn btn-srch-reset float-none"></button>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="split-widget" [style.height.px]="splitHeight" [hidden]="!reportData">
+        <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+            <split-area [size]="panSize" #spliAreaHeight>
+                <div class="kendo-panel  kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                    <div class="kendo-panel-heading" data-panel="data-panel">
+                        <b>Report Detail </b>
+                        <buttonpanel (onClickAdd)="onClickAdd()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                    </div>
+                    <div class="kendo-panel-body">
+                        <div class="cust-kendo-content minHeight">
+                            <kendo-pdf-export #pdf paperSize="legal" landscape="true" [scale]="0.9"
+                                              [margin]="{ top: '3cm', left: '0.1cm', right: '0.1cm', bottom: '0.5cm' }" [repeatHeaders]="true">
+                                <div class="export-pdf-wrapper">
+                                    <ng-template kendoPDFTemplate let-pageNum="pageNum" let-totalPages="totalPages">
+                                        <div class="pageNum">
+                                            <div class="text-center pdf-heading">
+                                                <p> <strong>P.A.R.I.S </strong></p>
+                                                <p> <strong>Data Staging Picture Recon Report </strong></p>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-xs-12">
+                                                    <div class="pull-left">
+                                                        <table class="table table-condensed pp-left-content">
+                                                            <tr>
+                                                                <td style="padding:0px; border:none;font-size:9px"> <strong> Period End Date : </strong></td>
+                                                                <td style="padding:0px; border:none;font-size:9px"> {{ localVariables.formattedPeriodEndDate}} </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td style="padding:0px; border:none;font-size:9px"> <strong> Page : </strong></td>
+                                                                <td style="padding:0px; border:none;font-size:9px"> {{ pageNum }} of {{ totalPages }} </td>
+                                                            </tr>
+                                                        </table>
+                                                    </div>
+                                                    <div class="pull-right">
+                                                        <span style="font-size:9px"> {{ today | date: 'dd/MM/yyyy hh:mm'}}</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </ng-template>
+                                    <div class="table-responsive">
+                                        <reporttemplate *ngIf="reportData" [columns]="GridModel" [data]="reportData"></reporttemplate>
+                                    </div>
+                                </div>
+                            </kendo-pdf-export>
+                        </div>
+                    </div>
+                </div>
+            </split-area>
+            <split-area [size]="100-panSize">
+                <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                    <div class="kendo-panel-heading" data-panel="data-panel">
+                        <b>Data Staging to Picture Analysis Reconciliation Report Parameters</b>
+                        <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                            <i class="glyphicon glyphicon-share-alt"> </i>
+                        </span>
+                        <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label">
+                            <small> Mode : </small>  <span class="label label-info">{{mode}}</span>
+                        </span>
+                    </div>
+                    <div class="kendo-panel-body view-panel">
+                        <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                            <div class="row">
+                                <div class="col-xs-12 col-md-8">
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-4">
+                                            <div class="form-group">
+                                                <div class="mask-text cust-text-focus">
+                                                    <datepicker id="periodEndDateAdd" [(datepickerValue)]="localVariables.periodEndDateAdd" (onClear)="onClearPeriodEndDateAdd()" (onChange)="onPeriodEndDateChangeAdd($event)" [(ngModel)]="localVariables.formattedPeriodEndDateAdd" ngDefaultControl class=" cust-widget"></datepicker>
+                                                    <label class="control-label"> Period End </label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-8">
+                                            <div class="row coupling">
+                                                <div class="col-xs-4">
+                                                    <div class="form-group">
+                                                        <div class="mask-text">
+                                                            <input type="text" name="TitleIdAdd" #TitleId="ngModel" [(ngModel)]="localVariables.selectedTitleIdAdd" readonly inputfocus />
+                                                            <label class="control-label">
+                                                                Title ID
+                                                            </label>
+                                                            <i class="bar"></i>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xs-8">
+                                                    <div class="form-group">
+                                                        <div class="mask-text data-clear-button">
+                                                            <input type="text" name="TitleAdd" #TitleAdd="ngModel" inputfocus [(ngModel)]="localVariables.selectedTitleAdd" readonly />
+                                                            <label class="control-label" for="Title"> Title </label>
+                                                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearTitleFlyOffSearchAdd()">
+                                                            </span>
+                                                            <span class="cust-side-btn" (click)="openTitleFlyoffSearchAdd()" title="Flyoff Search">
+                                                                <span class="k-icon k-i-find-and-replace"></span>
+                                                            </span>
+                                                            <i class="bar"></i>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="inline-control text-right">
+                            <div class="inline-group">
+                                <savecancelbuttonpanel (onSaveClick)="onClickSave()" [disableSaveButton]="!localVariables.periodEndDateAdd || !localVariables.selectedTitleIdAdd || this.disableSaveButton" (onCancelClick)="close()"></savecancelbuttonpanel>
+                            </div>
+                            <div class="inline-group">
+                                <button (click)="onClickResetAdd()" class="k-button ns-btn btn-srch-reset">Clear</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </split-area>
+        </split>
+    </div>
+    <loader *ngIf="isLoading"></loader>
+    <kendo-dialog title="Data Staging Product Search" *ngIf="isOpenedSearchAdd" (close)="closeSearchAdd()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+        <div class="dlg-draggable " #myHandle>
+        </div>
+        <revenueexpensetitlesearch [searchType]="'T'" (onselTitleSearchRow)="onselTitleSearchRowAdd($event)" (ondblClickTitleSearch)="ondblClickTitleSearchAdd($event)"></revenueexpensetitlesearch>
+        <div class="cust-kendo-dialog-buttons text-right">
+            <button class="k-button k-primary" (click)="flyoffOkAdd()">OK</button>
+            <button class="k-button" (click)="closeSearchAdd()">Cancel</button>
+        </div>
+    </kendo-dialog>
+    <kendo-dialog title="Data Staging to Picture Analysis Reconciliation Report Parameters" *ngIf="isOpenedSearch" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+        <div class="dlg-draggable " #myHandle>
+        </div>
+        <revenueexpensetitlesearch [searchType]="'T'" (onselTitleSearchRow)="onselTitleSearchRow($event)" (ondblClickTitleSearch)="ondblClickTitleSearch($event)"></revenueexpensetitlesearch>
+        <div class="cust-kendo-dialog-buttons text-right">
+            <button class="k-button k-primary" (click)="flyoffOk()">OK</button>
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </kendo-dialog>
+

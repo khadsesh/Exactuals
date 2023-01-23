@@ -1,0 +1,143 @@
+﻿<div class="row">
+    <div class="natural-source" #naturalSource>
+        <div class="center-block ns-all-controls two-lvl-ctrl">
+            <div class="view-panel">
+                <div class="row">
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                        <div class="form-group">
+                            <div class="mask-text center-block ">
+                                <autocompletelist name="contractgroup" [(AutodataSource)]="autoDatasource.contractGroupList" [showsuggestion]="false" [isfilterable]="'true'" [(selectedValue)]="entity.contractGroupName" (onValueChange)="onChangeContractGroup($event)" (onFilter)="onFilterContractGroup($event)" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                <label class="control-label"> Contract Group <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                        <div class="form-group">
+                            <div class="mask-text cust-text-focus">
+                                <datepicker id="periodEndDate" name="periodEndDate" [(datepickerValue)]="entity.periodEndDate" (onChange)="onSearchPeriodEndChange($event)" (onClear)="onSearchPeriodEndClear($event)" [(ngModel)]="entity.dayId" ngDefaultControl class="cust-datepicker cust-widget" required></datepicker>
+                                <label class="control-label" for="periodEndDate"> Period  <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                        <div class="form-group">
+                            <div class="mask-text">
+                                <autocompletelist [(AutodataSource)]="autoDatasource.calculationType" [(selectedValue)]="entity.calculationTypeData" (onValueChange)="onCalculationTypeChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                                <label class="control-label">Calculation Type </label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-4 col-md-3">
+                        <div class="form-group">
+                            <label class="control control-checkbox">
+                                Include Template/Statement Analysis
+                                <input type="checkbox" name="includecheckbox" [checked]="entity.templateAnalysisIndicator" [(ngModel)]="entity.templateAnalysisIndicator" [disabled]="entity.disableinclude">
+                                <div class="control-indicator"></div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-12 col-md-12">
+                        <div class="control-inline-row text-center">
+                            <label class="control control-checkbox checkbox-inline">
+                                Force Recalculate
+                                <input type="checkbox" name="forcecheckbox" [checked]="entity.forceRecalculateIndicator" [(ngModel)]="entity.forceRecalculateIndicator" [disabled]="entity.disableforce">
+                                <div class="control-indicator"></div>
+                            </label>
+                            <label class="control control-checkbox checkbox-inline">
+                                Reconciliation Report
+                                <input type="checkbox" name="reconciliationcheckbox" [checked]="entity.costReconReportIndicator" [(ngModel)]="entity.costReconReportIndicator" [disabled]="entity.disablereconciliation">
+                                <div class="control-indicator"></div>
+                            </label>
+                            <label class="control control-checkbox checkbox-inline">
+                                Statement Package Report
+                                <input type="checkbox" name="statementpackagecheckbox" [checked]="entity.preloadReportDataIndicator" [(ngModel)]="entity.preloadReportDataIndicator" [disabled]="entity.disablestatementpackage">
+                                <div class="control-indicator"></div>
+                            </label>
+                            <label class="control control-checkbox checkbox-inline">
+                                Drilldown Report
+                                <input type="checkbox" name="drilldowncheckbox" [checked]="entity.drilldownReportIndicator" [(ngModel)]="entity.drilldownReportIndicator" [disabled]="entity.disabledrilldown">
+                                <div class="control-indicator"></div>
+                            </label>
+                            <label class="control control-checkbox checkbox-inline">
+                                Calculate Residuals
+                                <input type="checkbox" name="calculatecheckbox" disabled [checked]="entity.residualsCalculateIndicator" [(ngModel)]="entity.residualsCalculateIndicator" [disabled]="entity.disablecalculate">
+                                <div class="control-indicator"></div>
+                            </label>
+                            &nbsp;
+                            &nbsp;
+                            <div class="visible-xs-block visible-sm-block">
+                            </div>
+                            <button (click)="onClickRetrieve()" [primary]="true" kendoButton class="k-button k-primary ns-btn lt-control float-none" [disabled]="!entity.periodEndDate || !entity.groupId">Search</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight" *ngIf="gridData">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <b>Calculation Request</b>
+                    <buttonpanel [PanelAccess]="buttonPanelAccess" (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdateRecord()" (onClickDelete)="onClickDeleteRecord()"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <section class="top-result-ctrl " #topResultCtrl>
+                        <div class="inline-control form-group">
+                            <div class="inline-group">
+                                <button (click)="onClickCalc()" kendoButton [primary]="true" [disabled]="checkFormValid()">Calculate</button>
+                            </div>
+                        </div>
+                        <div [class.disable-uppanel]="entity.calculationTypeData != 'CONTRACT TEST'" [style.position]="'relative'">
+                            <h5 class="h5"> <span> Statement Products to Use</span></h5>
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text data-clear-button">
+                                            <input type="text" name="product" inputfocus [(ngModel)]="entity.productTitle" readonly />
+                                            <label class="control-label" for="contractgroup"> Product </label>
+                                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="postClearFlyOffSearch('product')">
+                                            </span>
+                                            <span class="cust-side-btn" (click)="openFlyoffSearch('product')" title="Flyoff Search">
+                                                <span class="k-icon k-i-find-and-replace"></span>
+                                            </span>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text cust-text-focus">
+                                            <datepicker id="periodEndDate" name="DataFromDay" [(datepickerValue)]="entity.dataFromDay" (onChange)="onUseDataFromChange($event)" (onClear)="onUseDataFromClear($event)" [(ngModel)]="entity.dataFromDayId" ngDefaultControl class="cust-datepicker cust-widget" required></datepicker>
+                                            <label class="control-label" for="periodEndDate"> Use Data From</label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-12 form-group">
+                                    <gridview [data]="customGridData" [config]="customGridConfig" [columns]="CustomGridModel" [state]="customGridState" (onSelectrow)="onSelectGridRowCustom($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)"></gridview>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridviewcomplex *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" [selectAll]="'true'" [(mySelection)]="mySelection" (onMultiSelect)="onMultiselect($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)"></gridviewcomplex>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

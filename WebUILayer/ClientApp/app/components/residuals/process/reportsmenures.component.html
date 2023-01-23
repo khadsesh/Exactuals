@@ -1,0 +1,21 @@
+﻿<div class="row">
+    <div class="natural-source">
+        <div class="center-block ns-all-controls two-lvl-ctrl view-panel full-width cover-partial btn-txt-grp">
+            <div class="lt-control view-panel">
+                <ng-content select="[cp-extra-control]"></ng-content>
+            </div>
+            <div class="rt-control ns-rt-shadow">
+                <div class="lt-control ns-menu">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <dropdownlist [(ListdataSource)]="menuData" [(selectedValue)]="selectedMenuValue" [istoggle]="'true'"
+                                          (onValueChange)="onChangeMenuType($event)" class="cust-widget"></dropdownlist>
+                            <label class="control-label">Report <span class="k-required">*</span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

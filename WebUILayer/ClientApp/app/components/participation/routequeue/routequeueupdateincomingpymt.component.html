@@ -1,0 +1,85 @@
+﻿<div class="row">
+    <div class="natural-source" #naturalSource>
+        <div class="center-block ns-all-controls">
+            <div class="view-panel">
+                <div class="row">
+                    <div class="col-xs-6 col-md-4">
+                        <div class="form-group">
+                            <strong class="vp-title">Contract :</strong>
+                            <p class="vp-value">{{headerResult?.fullContractDesc}}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-4">
+                        <div class="form-group">
+                            <strong class="vp-title">Issuer : </strong>
+                            <p class="vp-value"> {{headerResult?.issuer}}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-4">
+                        <div class="form-group">
+                            <strong class="vp-title">Participant : </strong>
+                            <p class="vp-value"> {{headerResult?.participant }} </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="cust-kendo-content view-panel">
+    <div class="row">
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="mask-text cust-widget">
+                    <kendo-numerictextbox name="amount" [value]="entity.pymtAmount" [autoCorrect]="true" [min]="0.00" [max]="999999999999.99" [step]="0.01" [(ngModel)]="entity.pymtAmount" #pymtAmount="ngModel">
+                    </kendo-numerictextbox>
+                    <label class="control-label">Amount <span class="k-required"> * </span></label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="mask-text">
+                    <autocompletelist [(AutodataSource)]="deliveryMethodList" (onValueChange)="onPaymentDeliveryChange($event)" [(selectedValue)]="entity.selectedDeliveryMethod" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                    <label class="control-label">Payment Delivery <span class="k-required">*</span></label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="mask-text">
+                    <datepicker id="DateReceived" name="DateReceived" [(datepickerValue)]="entity.selectedDateReceived" (onChange)="onDateReceivedChange($event)" (onClear)="onClearDateReceived($event)" [(ngModel)]="entity.receivedDate" ngDefaultControl class="cust-datepicker cust-widget" required></datepicker>
+                    <label class="control-label">Date Received <span class="k-required">*</span></label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="mask-text">
+                    <input type="text" name="checkNbr" inputfocus maxlength="200" [(ngModel)]="entity.checkNumber" />
+                    <label class="control-label" for="checkNbr"> Check Number</label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12 col-sm-6 col-md-3 form-group">
+            <label class="control control-checkbox">
+                Credit
+                <input type="checkbox" name="Credit" [checked]="entity.creditInd" [(ngModel)]="entity.creditInd">
+                <div class="control-indicator"></div>
+            </label>
+        </div>
+    </div>
+</div>
+<div class="cust-kendo-dialog-buttons">
+    <auditdetail *ngIf="entity.Flag == ActionFlags.Update;" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+    <div class="inline-control text-right">
+        <savecancelbuttonpanel [disableSaveButton]="!entity.pymtAmount || !entity.selectedDeliveryMethod || !entity.selectedDateReceived || disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+    </div>
+</div>
+<loader *ngIf="isLoading"></loader>

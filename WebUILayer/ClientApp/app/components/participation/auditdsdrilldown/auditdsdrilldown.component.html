@@ -1,0 +1,107 @@
+﻿<div class="row">
+    <div class="natural-source" #naturalSource>
+        <div class="text-center center-block ns-all-controls two-lvl-ctrl full-width">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text data-clear-button">
+                            <input type="text" name="contractGroup" [(ngModel)]="entity.selectedContractGroup" inputfocus required />
+                            <label class="control-label" for="contractGroup"> Contract Group </label>
+                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'contractgroup')">
+                            </span>
+                            <span class="cust-side-btn" (click)="openFlyoffSearch()" title="Flyoff Search">
+                                <span class="k-icon k-i-find-and-replace"></span>
+                            </span>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker name="beginDate" id="beginDate" [(datepickerValue)]="entity.selectedBeginDate" (onClear)="onClearBeginDate()" (onChange)="onChangeBeginDate($event)" [(ngModel)]="entity.beginDate" ngDefaultControl class=" cust-widget" [isDisabled]="entity.itdIndicator" required></datepicker>
+                            <label class="control-label"> From Date </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker name="endDate" id="endDate" [(datepickerValue)]="entity.selectedEndDate" (onClear)="onClearEndDate()" (onChange)="onChangeEndDate($event)" [(ngModel)]="entity.endDate" ngDefaultControl class=" cust-widget" required (onClose)="getParticipantStmtList()" (onBlur)="getParticipantStmtList()"></datepicker>
+                            <label class="control-label"> To Date </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-2">
+                    <label class="control control-checkbox">
+                        ITD Run
+                        <input type="checkbox" name="itdRun" [checked]="entity.itdIndicator" [(ngModel)]="entity.itdIndicator" (click)="onITDClick()">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text focused cust-widget">
+                            <kendo-numerictextbox name="mpmNumber" [format]="'#'" [decimals]="0" [value]="entity.mpmNumber" [autoCorrect]="true" [step]="1" [(ngModel)]="entity.mpmNumber"> </kendo-numerictextbox>
+                            <label class="control-label" for="mpmNumber"> MPM Number</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">               
+                <div class="col-xs-12 col-md-4">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="participantStmtList" [(selectedValue)]="entity.selectedParticipantStmt" (onValueChange)="onParticipantStmtChange($event)" [AutoReset]="'true'" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label">
+                                Participant Stmt
+                                &nbsp;
+                                <span *ngIf="participantStmtList?.length <= 0">(Select Contract Group and To Date)</span>
+                            </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-offset-2 col-md-offset-0 col-md-8">
+                    <div class="btn-txt-grp">
+                        <button class="k-button k-primary ns-btn lt-control " (click)="onClickRequestReport()">Request Drill Down Report</button>
+                        <button class="k-button k-primary ns-btn lt-control " (click)="onClickShowReports()">Show Drill Down Reports</button>
+                        <button class="k-button ns-btn btn-srch-reset rt-control" (click)="onClickReset()">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b *ngIf="gridData">Data Staging Drill Down Requests</b>
+                    <buttonpanel [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridviewcomplex *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" (onLinkClick)="onLinkClicked($event)"></gridviewcomplex>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<kendo-dialog title="Select Contract Group" *ngIf="isOpenSearch" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <contractgroupsearch (ondblClickContractGroupRow)="ondblClickContractGroup($event)" [ContractGroup]="entity.selectedContractGroup" (onselContractGroupRow)="onClickContractGroup($event)"></contractgroupsearch>
+    <div class="cust-kendo-dialog-buttons text-right">
+        <button class="k-button k-primary" (click)="onFlyOffOk()">OK</button>
+        <button class="k-button" (click)="closeSearch()">Cancel</button>
+    </div>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

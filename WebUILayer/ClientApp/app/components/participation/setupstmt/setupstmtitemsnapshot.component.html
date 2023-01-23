@@ -1,0 +1,13 @@
+<stmt-search [menuData]="statementSetupMenuData" (ondblClick)="onStmtFlyoffSelect($event)" [selectedMenuValue]="selectedMenuValue" [isSearchRequired]="'false'" [isOpenedSearch]="isOpenedSearch" (getNaturalSourceHeight)="getNaturalSourceHeight($event)" [(selectedContractGroup)]=selectedContractGroup></stmt-search>
+<div class="split-example" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="true" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <b>Item Snapshot</b>
+                </div>
+                <itemsnapshot [stmtId]=searchModel.rootId [itemCode]='' [versionId]='' [backBtnUrl]="'/participation/setup-stmt'" [treeViewHeightItemSS]="treeViewHeightMain" [templateType]="'kendoPanel'"></itemsnapshot>
+            </div>
+        </split-area>
+    </split>
+</div>

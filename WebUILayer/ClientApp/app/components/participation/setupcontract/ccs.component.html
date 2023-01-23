@@ -1,0 +1,141 @@
+﻿<div class="kendo-panel-body view-panel" [style.height.px]="kpScrollHeight">
+    <div class="fix-panel" *ngIf="mode== 'View'|| mode== 'Delete'">
+        <div class="contract-group-detail">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <strong class="vp-title">CC Name:</strong>
+                    <p class="vp-value">{{entity.cCsEntity.ccName}}</p>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <strong class="vp-title">Address:</strong>
+                    <p class="vp-value">{{entity.cCsEntity.address}}</p>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <strong class="vp-title">Effective Date:</strong>
+                    <p class="vp-value">{{entity.cCsEntity.effectiveDate}}</p>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <strong class="vp-title">Expiration Date:</strong>
+                    <p class="vp-value">{{entity.cCsEntity.expirationDate}}</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-4">
+                    <strong class="vp-title">CC Contact:</strong>
+                    <p class="vp-value">{{entity.cCsEntity.contactName}}</p>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4">
+                    <strong class="vp-title">Contact Address:</strong>
+                    <p class="vp-value">{{entity.cCsEntity.caddrLine}}</p>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4">
+                    <strong class="vp-title">Email Address:</strong>
+                    <p class="vp-value">{{entity.cCsEntity.emailAddr}}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="ad-ed-panel" *ngIf="mode== 'Add' || mode== 'Edit'">
+        <div class="row">
+            <div class="col-xs-12 col-md-6">
+                <div class="form-group">
+                    <div class="mask-text data-clear-button">
+                        <input type="text" name="ccName" inputfocus [(ngModel)]="entity.cCsEntity.ccName" readonly required />
+                        <label class="control-label" for="ccName"> CC Name <span class="k-required">*</span></label>
+                        <span class="cust-side-btn" (click)="openFlyoffSearch('ccName')" title="Flyoff Search">
+                            <span class="k-icon k-i-find-and-replace"></span>
+                        </span>
+                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'ccName')">
+                        </span>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-6">
+                <div class="form-group">
+                    <div class="mask-text data-clear-button">
+                        <input type="text" name="address" [ngModel]="entity.cCsEntity.address" inputfocus readonly />
+                        <label class="control-label" for="address"> Address </label>
+                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'address')">
+                        </span>
+                        <span class="cust-side-btn" (click)="openFlyoffSearch('address')" title="Flyoff Search">
+                            <span class="k-icon k-i-find-and-replace"></span>
+                        </span>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker id="EffectiveDate" [(datepickerValue)]="entity.cCsEntity.effectiveDateSelected" (onChange)="onChangeEffectiveDate($event)" (onClear)="onClearEffectiveDate($event)" [(ngModel)]="entity.cCsEntity.effectiveDate" ngDefaultControl name="EffectiveDate" class="cust-widget" required></datepicker>
+                        <label class="control-label">Effective Date <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker name="expirationDate" id="expirationDate" [(datepickerValue)]="entity.cCsEntity.expirationDateSelected" (onChange)="onChangeExpirationDate($event)" (onClear)="onClearExpirationDate($event)" [(ngModel)]="entity.cCsEntity.expirationDate" ngDefaultControl class="cust-widget"></datepicker>
+                        <label class="control-label"> Expiration Date</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-md-6">
+                <div class="form-group">
+                    <div class="mask-text data-clear-button">
+                        <input type="text" name="contactName" inputfocus [(ngModel)]="entity.cCsEntity.contactName" readonly />
+                        <label class="control-label" for="contactName"> CC Contact </label>
+                        <span class="cust-side-btn" (click)="openFlyoffSearch('contactName')" title="Flyoff Search">
+                            <span class="k-icon k-i-find-and-replace"></span>
+                        </span>
+                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'contactName')">
+                        </span>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-6">
+                <div class="form-group">
+                    <div class="mask-text data-clear-button">
+                        <input type="text" name="contactAddress" [ngModel]="entity.cCsEntity.caddrLine" inputfocus readonly />
+                        <label class="control-label" for="contactAddress">Contact Address </label>
+                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'caddrline')">
+                        </span>
+                        <span class="cust-side-btn" (click)="openFlyoffSearch('caddrline')" title="Flyoff Search">
+                            <span class="k-icon k-i-find-and-replace"></span>
+                        </span>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="kendo-panel-footer" *ngIf="mode== 'View'|| mode== 'Delete'">
+    <auditdetail [CreatedBy]="entity.cCsEntity.createdby" [CreatedOn]="entity.cCsEntity.createdDate | date" [ModifiedBy]="entity.cCsEntity.revisedBy" [ModifiedOn]="entity.cCsEntity.revisedDate | date"></auditdetail>
+    <div class="text-right" *ngIf="mode== 'Delete'">
+        <deletecancelbuttonpanel (onOkClick)="onClickDelete()" (onCancelClick)="closeChild()"></deletecancelbuttonpanel>
+    </div>
+</div>
+<div class="kendo-panel-footer" *ngIf="mode== 'Add' || mode== 'Edit'">
+    <auditdetail *ngIf="mode== 'Edit'" [CreatedBy]="entity.cCsEntity.createdby" [CreatedOn]="entity.cCsEntity.createdDate | date" [ModifiedBy]="entity.cCsEntity.revisedBy" [ModifiedOn]="entity.cCsEntity.revisedDate | date"></auditdetail>
+    <savecancelbuttonpanel [disableSaveButton]="(!entity.cCsEntity.effectiveDate || !entity.cCsEntity.ccName)" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+</div>
+<kendo-dialog title="Search Detail" *ngIf="flyOffMode !=''" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <stakeholdersearch *ngIf="flyOffMode =='ccName' || flyOffMode =='contactName' " (ondblClickStakeholderRow)="ondblClickflyoff($event)" (onselStakeholderRow)="onClickflyoff($event)" [ScreenId]="'2'" [RoleCode]="(flyOffMode =='ccName'? 'CC' :'CONTACT')"></stakeholdersearch>
+    <stakeholderaddresslist *ngIf="flyOffMode =='address' || flyOffMode =='caddrline'" (ondblClickRow)="ondblClickflyoff($event)" (onselRow)="onClickflyoff($event)" [StackeholderName]=" flyOffMode =='address'? entity.cCsEntity.ccName:entity.cCsEntity.contactName" [StackeholderRoleId]="flyOffMode =='address'? entity.cCsEntity.ccStakeholderId : entity.cCsEntity.cCcontactstkroleId "></stakeholderaddresslist>
+    <div class="cust-kendo-dialog-buttons text-right">
+        <button class="k-button k-primary" (click)="onFlyOffOk()">OK</button>
+        <button class="k-button" (click)="closeSearch()">Cancel</button>
+    </div>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

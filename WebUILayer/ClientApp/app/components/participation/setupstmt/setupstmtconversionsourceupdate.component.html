@@ -1,0 +1,111 @@
+﻿<contract-search [menuData]="statementSetupMenuData" (ondblClick)="ondContractGroupSelect($event)" [selectedMenuValue]="selectedMenuValue" (getNaturalSourceHeight)="getNaturalSourceHeight($event)" [isSearchRequired]="'false'">
+    <ng-container cp-extra-control>
+        <div class="row">
+            <div class="col-xs-6 col-md-3">
+                <strong class="vp-title">Period Ending: </strong>
+                <p class="vp-value">{{conversionPeriodEnding}}</p>
+            </div>
+            <div class="col-xs-6 col-md-3">
+                <strong class="vp-title">Converted to Paris: </strong>
+                <p class="vp-value">{{parisConversionDate}}</p>
+            </div>
+        </div>
+    </ng-container>
+</contract-search>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Conversion Source List</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdateRecord()" (onClickDelete)="onClickDeleteRecord()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body " [hidden]="!togglePanel.ShowPanelResult">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="row view-panel">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="productTypeData" (onValueChange)="onProductChange($event)" [(selectedValue)]="searchModel.selectedProductData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label"> Product</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <button (click)="onClickBack()" kendoButton>Back</button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="clearfix"></div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (resetFilter)="resetFilter()" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel  kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Conversion Source Code</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <h5 class="h5"> <span>Conversion Source Code </span></h5>
+                        <div class=" row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Item:</strong>
+                                    <p class="vp-value">{{entity.itemCode}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Conversion Source Code:</strong>
+                                    <p class="vp-value">{{entity.conversionSourceCodeOld}}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <form>
+                            <h5 class="h5"> <span>Conversion Source Code</span></h5>
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <input name="itemCode" type="text" #itemCode="ngModel" [(ngModel)]="entity.itemCode" [disabled]="true" inputfocus />
+                                            <label class="control-label">Item</label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <input name="conversionSourceCodeNew" type="text" #itemCode="ngModel" [(ngModel)]="entity.conversionSourceCodeNew" maxlength="25" inputfocus required />
+                                            <label class="control-label">Conversion Source Code<span class="k-required">*</span></label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                    <savecancelbuttonpanel [disableSaveButton]="!entity.conversionSourceCodeNew" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

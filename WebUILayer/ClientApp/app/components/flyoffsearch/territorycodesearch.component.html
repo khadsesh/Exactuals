@@ -1,0 +1,53 @@
+﻿<div class="split-widget" [style.height.px]="splitHeight" #tcsInnerElem>
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="view-panel" *ngIf="selectedNode">
+                <h6 class="h6 itm-wid-val"> Source Territory Code/Name : <strong class="prs-prim-text ">{{selectedNode.territoryCode}}/{{selectedNode.territoryName}} </strong></h6>
+            </div>
+            <territorycodes (onTreeNodeClick)="onTreeNodeClick($event)" (onTerritoryTypeSelected)="onTerritoryTypeSelected($event)" [calledFromFlyOff]="calledFromFlyOff"></territorycodes>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="entity">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b> Territory Details</b>
+                </div>
+                <div class="kendo-panel-body">
+                    <div class="row">
+                        <div class="col-sm-12 view-panel">
+                            <div class="fix-panel">
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                        <strong class="vp-title">Territory Code:</strong>
+                                        <p class="vp-value">{{entity.territoryCode}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                        <strong class="vp-title">Territory Name:</strong>
+                                        <p class="vp-value">{{entity.territoryName}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                        <strong class="vp-title">Territory Type: </strong>
+                                        <p class="vp-value">{{entity.territoryTypeCode}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                        <strong class="vp-title">Territory Lang:</strong>
+                                        <p class="vp-value">{{entity.languageCode}}</p>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                        <strong class="vp-title">Begin Date:</strong>
+                                        <p class="vp-value">{{entity.validBeginingDate}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                        <strong class="vp-title">End Date:</strong>
+                                        <p class="vp-value">{{entity.validEndDate}}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>

@@ -1,0 +1,73 @@
+<div class='main-nav'>
+    <div class='navbar '>
+        <div id="accordian" *ngIf="menus; else loading;">
+            <ul (click)="selectedMenu()">
+                <li *ngFor="let menu of menus ; let i = index " [ngClass]="{'active': i == globalSettings.savedDefaultScreen.parentIndex}">
+                    <h3>
+                        <a (click)="gotoHome()">
+                            {{menu.imageFileName}} <i class='glyphicon glyphicon-menu-left pull-right'> </i>
+                            <i class='glyphicon  glyphicon-menu-down pull-right'> </i>
+                        </a>
+                    </h3>
+
+                    <ul *ngIf="!menu.hasMultiLevelSubMenu;">
+                        <li [routerLinkActive]="['link-active']" *ngFor="let childItem of menu.subMenu; let childidx = index">
+                            <i class='glyphicon pull-right' (click)="addToFavourite($event,childItem,childidx)" name="childItem.nextWindowId" [ngClass]="childItem.isFavourite ? 'glyphicon-star' : 'glyphicon-star-empty'"> </i>
+                            <a [routerLink]="childItem.routelink" (click)="setDefaultScreenParam(i,childItem.routelink,childItem.nextWindowIdEncrypted)">
+                                {{childItem.imageFileName}}
+                            </a>
+                        </li>
+                    </ul>
+
+                    <ul *ngIf="menu.hasMultiLevelSubMenu;">
+                        <li [routerLinkActive]="['link-active']" *ngFor="let childItem of menu.subMenu;let childidx = index" attr.class="sub-group-{{childidx}}">
+                            <i *ngIf="!childItem.hasMultiLevelSubMenu;" class='glyphicon pull-right' (click)="addToFavourite($event,childItem,childidx)" name="childItem.nextWindowId" [ngClass]="childItem.isFavourite ? 'glyphicon-star' : 'glyphicon-star-empty'"> </i>
+                            <a *ngIf="!childItem.hasMultiLevelSubMenu;" [routerLink]="childItem.routelink" (click)="setDefaultScreenParam(i,childItem.routelink,childItem.nextWindowIdEncrypted)">
+                                {{childItem.imageFileName}}
+                            </a>
+
+                            <h3 *ngIf="childItem.hasMultiLevelSubMenu;">
+                                <a>
+                                    {{childItem.imageFileName}} <i class='glyphicon glyphicon-menu-left pull-right'> </i>
+                                    <i class='glyphicon glyphicon-menu-down pull-right'> </i>
+                                </a>
+                            </h3>
+                            <ul *ngIf="childItem.hasMultiLevelSubMenu;">
+                                <li [routerLinkActive]="['link-active']" *ngFor="let subchildItem of childItem.subMenu;let subChildidx = index" attr.class="sub-sub-group-{{subChildidx}}">
+                                    <i class='glyphicon pull-right' (click)="addToFavourite($event,subchildItem,subChildidx)" name="subchildItem.nextWindowId" [ngClass]="subchildItem.isFavourite ? 'glyphicon-star' : 'glyphicon-star-empty'"> </i>
+                                    <a [routerLink]="subchildItem.routelink" (click)="setDefaultScreenParam(i,subchildItem.routelink,subchildItem.nextWindowIdEncrypted)">
+                                        {{subchildItem.imageFileName}}
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+            <ul class="cls-favourite" (click)="selectedMenu()">
+                <li class="active">
+                    <h3>
+                        <a>
+                            <span class='glyphicon glyphicon-star'> </span> My Favorites <sup *ngIf="favouriteList?.length > 0"> ({{favouriteList?.length}}) </sup> <i class='glyphicon glyphicon-menu-down pull-right'> </i>
+                            <i class='glyphicon glyphicon-menu-left pull-right'> </i>
+                        </a>
+                        <walkthrough [id]="'walkt-2'" [positioning]="{align:'right',value:30}" [helpContent]="helpContent"></walkthrough>
+                    </h3>
+                    <ul>
+                        <li *ngFor="let fav of favouriteList;">
+                            <a [routerLink]="fav.routelink" (click)="setDefaultScreenParam(0,fav.routelink,fav.nextWindowIdEncrypted)">
+                                {{fav.customTitle}}
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+            
+        </div>
+    </div>
+</div>
+<div class="menu-overlay" (click)="toggleMenuOverLay()">
+</div>
+<ng-template #loading>
+    <loader></loader>
+</ng-template>

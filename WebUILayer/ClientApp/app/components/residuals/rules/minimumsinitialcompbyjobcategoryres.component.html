@@ -1,0 +1,177 @@
+﻿<div #naturalSource class="row">
+    <minimums-menu (onContractSelect)="fillAutocompletesAndGrid()" [enableSearch]="true" [selectedMenuValue]="selectedMenuValue"></minimums-menu>
+    <div class="clearfix"></div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <b> Initial Compensation by Job Category</b>
+                    <buttonpanel [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <section class="top-result-ctrl">
+                        <div class="inline-control">
+                            <div class="inline-group">
+                                <div class="form-group">
+                                    <div class="mask-text ">
+                                        <label class="control control-radio">
+                                            View Mode
+                                            <input type="radio" name="mode" [(ngModel)]="searchModel.mode" [value]="'View'" (click)="onClickRadioButton('view')" />
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            &nbsp;
+                            <div class="inline-group">
+                                <div class="form-group">
+                                    <div class="mask-text ">
+                                        <label class="control control-radio">
+                                            Add/Edit/Delete Mode
+                                            <input type="radio" name="mode" [(ngModel)]="searchModel.mode" [value]="'AUD'" (click)="onClickRadioButton('add/edit/delete')" />
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            &nbsp;
+                            <div *ngIf="searchModel.mode == 'View'" class="inline-group">
+                                <div class="form-group"><button (click)="onClickHistory()" [primary]="true" kendoButton class="k-button">History</button></div>
+                            </div>
+                            <div class="inline-group vertical-divider" *ngIf="searchModel.mode == 'AUD'">
+                                <i class="k-icon k-i-more-vertical"></i>
+                                <i class="k-icon k-i-more-vertical"></i>
+                            </div>
+                            <div *ngIf="searchModel.mode == 'AUD'" class="inline-group col-xs-3 col-md-2 float-none">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <combobox [(dataSource)]="numberOfRowsToAddList" [textFieldName]="'itemData'" [valueFieldName]="'itemValue'" [(selectedItem)]="searchModel.rowCount"
+                                                  (onValueChange)="onChangeAutocomplete($event,null,'numberOfRowsToAdd')" class="cust-widget"></combobox>
+                                        <label class="control-label">No.of rows to add <span *ngIf="!(searchModel.rowCount)" class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <ng-container *ngIf="searchModel.mode == 'AUD'">
+                                <div class="inline-group">
+                                    <div class="form-group"><button (click)="onClickAddNewRows()" [primary]="true" kendoButton class="k-button" [disabled]="(!(searchModel.rowCount) || actualButtonPanelMatrix?.AllowAdd != true)">Add {{searchModel.rowCount}} Row(s)</button></div>
+                                </div>
+                                <div class="inline-group">
+                                    <div class="form-group"> <button [disabled]="(!(GridResult?.length) || actualButtonPanelMatrix?.AllowEdit!= true )" (click)="onClickSave()" [primary]="true" kendoButton class="k-button">Save </button></div>
+                                </div>
+                            </ng-container>
+                        </div>
+                    </section>
+                    <div class="clearfix"></div>
+                    <div *ngIf="searchModel.mode == 'View'" class="row">
+                        <div class="col-xs-12">
+                            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows" [amtFieldsIds]="amtFieldsIds" tooltipRequired="'true'"></gridview>
+                        </div>
+                    </div>
+                    <div *ngIf="searchModel.mode == 'AUD' && gridData">
+                        <div [class.toolbarDisable]="(gridData && gridData.total==0) || !gridData" class="tool-wrapper k-header k-grid-toolbar pad0">
+                            <span (click)="onClickExcelExport()" data-tooltip-right="Export To Excel">
+                                <span class="prs-excel k-button k-grid-excel"></span>
+                            </span>
+                            <span class="grid-total-record">(Total Records: {{gridData ? gridData.total : 0}})</span>
+                        </div>
+                        <div class="table-responsive">
+                            <div class="tbl-header" #tblHeader>
+                                <table cellpadding="0" cellspacing="0" border="0" class="table-bordered table resetMarg prime-table table-condensed">
+                                    <thead>
+                                        <tr>
+                                            <th [style.width.px]="50" align="center"><b>Error</b></th>
+                                            <th [style.width.px]="50" align="center"><b>Delete</b></th>
+                                            <th [style.width.%]="300" align="center"><b>Contract Type</b></th>
+                                            <th [style.width.%]="240" align="center"><b>Made For Market</b></th>
+                                            <th [style.width.%]="120" align="center"><b>Media</b></th>
+                                            <th [style.width.%]="150" align="center"><b>Product Length</b></th>
+                                            <th [style.width.%]="170" align="center"><b>Amount</b></th>
+                                        </tr>
+                                    </thead>
+                                </table>
+                            </div>
+                            <div class="tbl-content" [style.height.px]="newDynamicHeight" #tblContent>
+                                <table cellpadding="0" cellspacing="0" border="0" class="table-bordered table table-condensed" #tblMain>
+                                    <tbody *ngIf="!(GridResult && GridResult.length==0) || GridResult">
+                                        <tr *ngFor="let dataItem of GridResult;">
+                                            <td [style.width.px]="50" align="center">
+                                                <ng-container *ngIf="dataItem.error">
+                                                    <div class="grid-editable-popover">
+                                                        <span class="k-icon k-i-warning text-danger" (mouseenter)="showError($event)" (mouseleave)="showError($event)"></span>
+                                                        <div class="popover" role="tooltip">
+                                                            <div class="arrow" style="top: 50%;"></div>
+                                                            <div class="popover-content">
+                                                                <ul class="text-danger">
+                                                                    <li *ngFor="let error of dataItem.errorList">{{error}}</li>
+                                                                </ul>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </ng-container>
+                                            </td>
+                                            <td [style.width.px]="50">
+                                                <label class="control control-checkbox">
+                                                    <input type="checkbox" attr.name="deleteIndicator{{dataItem.myIndex}}" [(ngModel)]="dataItem.deleteIndicator" [checked]="dataItem.deleteIndicator" />
+                                                    <div class="control-indicator"></div>
+                                                </label>
+                                            </td>
+                                            <td [style.width.%]="300">
+                                                <div class="form-group resetMarg">
+                                                    <div class="mask-text">
+                                                        <autocompletelist attr.name="contractType{{dataItem.myIndex}}" [(AutodataSource)]="contractTypeList" (onValueChange)="onChangeAutocomplete($event,dataItem,'contractTypeList')" [(selectedValue)]="dataItem.selectedContractType" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                                        <i class="bar"></i>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td [style.width.%]="240">
+                                                <div class="form-group resetMarg">
+                                                    <div class="mask-text">
+                                                        <autocompletelist attr.name="mfm{{dataItem.myIndex}}" [(AutodataSource)]="mfmList" (onValueChange)="onChangeAutocomplete($event,dataItem,'mfmList')" [(selectedValue)]="dataItem.selectedMFM" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                                        <i class="bar"></i>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td [style.width.%]="120">
+                                                <div class="form-group resetMarg">
+                                                    <div class="mask-text">
+                                                        <autocompletelist attr.name="media{{dataItem.myIndex}}" [(AutodataSource)]="mediaList" (onValueChange)="onChangeAutocomplete($event,dataItem,'mediaList')" [(selectedValue)]="dataItem.selectedMedia" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                                        <i class="bar"></i>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td [style.width.%]="150">
+                                                <div class="form-group resetMarg">
+                                                    <div class="mask-text">
+                                                        <autocompletelist attr.name="productLength{{dataItem.myIndex}}" [(AutodataSource)]="productLengthList" (onValueChange)="onChangeAutocomplete($event,dataItem,'productLengthList')" [(selectedValue)]="dataItem.selectedProductLength" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                                        <i class="bar"></i>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td [style.width.%]="170">
+                                                <div class="form-group resetMarg">
+                                                    <div class="mask-text cust-widget cust-text-focus">
+                                                        <kendo-numerictextbox attr.name="Amount{{dataItem.myIndex}}" [value]="dataItem.minimumAmount" [format]="'n2'" [step]="1" [(ngModel)]="dataItem.minimumAmount"> </kendo-numerictextbox>
+                                                        <i class="bar"></i>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                    <tbody *ngIf="(GridResult && GridResult.length==0) || !GridResult"><tr><td>No records available.</td></tr></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<kendo-excelexport [data]="excelData" fileName="InitialCompensationByMadeForMarket.xlsx" #excelexport>
+    <kendo-excelexport-column *ngFor="let column of ExcelExportModel" [field]="column.field" [title]="column.title" [cellOptions]="column.options">
+    </kendo-excelexport-column>
+</kendo-excelexport>
+<loader *ngIf="isLoading" (loaderActivator)="loaderActivator($event)"></loader>

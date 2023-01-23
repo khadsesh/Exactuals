@@ -1,0 +1,33 @@
+﻿<div class="row" *ngIf="menus; else loading;" [style.minHeight.px]="calHeight" >
+    <div class="col-xs-6 col-sm-4 col-md-2 col-lg-2" *ngFor="let menu of menus; ">
+        <div class={{menu.cssClassName}}>
+            <h4 class="h4"> <span class="glyphicon glyphicon-play-circle"> </span> {{menu.applicationDescription}} </h4>
+            <div class="pm-listwrapper">
+                <ul class="paris-menu-list">
+                    <li *ngFor=" let childItem of menu.childMenu">
+                        <div *ngIf="childItem.pageName == 'reports'; then ssrsreport else localmodule"> </div>
+                        <ng-template #localmodule>
+                            <a (click)="updateSelection(childItem)" title="{{childItem.windowDescription }}">
+                                <p class="menu-text">{{childItem.windowDescription }}</p>
+                            </a>
+                        </ng-template>
+                        <ng-template #ssrsreport>
+                            <a title="{{childItem.windowDescription }}" target="_blank" href="{{ reportServerBaseUrl  + childItem.applicationDescription + '&ViewMode=List' }}" >
+                                <p class="menu-text">{{childItem.windowDescription }}</p>
+                            </a>
+                        </ng-template>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="app-footer">
+    <div class="text-center">
+        <strong>Copyright </strong> &copy; 2017 - {{ currentDate | date:'yyyy'  }} <span> <img src="../../../assets/paramount_logo_dark.png" /> </span>
+    </div>
+</div>
+<ng-template #loading>
+    <loader></loader>
+</ng-template>
+<loader *ngIf="isLoading"></loader>

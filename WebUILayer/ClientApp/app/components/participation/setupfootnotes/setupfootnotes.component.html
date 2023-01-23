@@ -1,0 +1,189 @@
+﻿<contract-search [isSearchRequired]="'false'" (getNaturalSourceHeight)="getNaturalSourceHeight($event)">
+    <ng-container cp-extra-control>
+        <div class="row form-group-reverse">
+            <div class="col-xs-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Obligation Number : </strong>
+                    <p class="vp-value">{{searchModel.obligationNumber}}</p>
+                </div>
+            </div>                <div class="col-xs-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text center-block">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.periodEndingData" [(selectedValue)]="searchModel.dayIdData" (onValueChange)="onPeriodEndingChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label">Period Ending</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </ng-container>
+</contract-search>
+
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>List Footnotes</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdateRecord()" (onClickDelete)="onClickDelete()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <section class="top-result-ctrl " #topResultCtrl>
+                        <div class="form-group">
+                            <button (click)="onClickReseq()" kendoButton [primary]="true" [disabled]="(GridResult == null) || (GridResult.length == 0) || disableSaveButton">Resequence</button>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridviewdraggable *ngIf="gridData" [data]="gridData" [IsDraggable]="'true'" [config]="config" [columns]="GridModel" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows"></gridviewdraggable>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Footnote Maintenance </b>  <b *ngIf="entity.obligationExists=='Y'">: Obligation Statement Exists</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn()">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">{{mode}}</span>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <h5 class="h5"> <span> Period Ending </span></h5>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">From:</strong>
+                                    <p class="vp-value">{{entity.fromDayDate}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">To :</strong>
+                                    <p class="vp-value">{{entity.toDayDate }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <h5 class="h5"> <span> Place Footnote Indicator </span></h5>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">After Column Heading :</strong>
+                                    <p class="vp-value">{{entity.columnLabel }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row form-group">
+                            <div class="col-xs-12 col-sm-2 ">
+                                <strong class="vp-title">After Row Description :</strong>
+                            </div>
+                            <div class="col-xs-12 col-sm-6">
+                                <fieldset [disabled]="'true'">
+                                    <gridviewcomplex [name]="'Row-Detail'" *ngIf="customGridDataRowDesc" [data]="customGridDataRowDesc" [config]="customGridConfigRowDesc" [columns]="CustomGridModelRowDesc" [state]="customGridStateRowDesc" [selectAll]="'true'" [(mySelection)]="customMySelectionRowDesc" (onMultiSelect)="onMultiSelectRowDesc($event)" (resetFilter)="resetFilterCustomRowDesc()" (dataStateChange)="dataStateChangeCustomRowDesc($event)" [disableSelectAll]="'false'"></gridviewcomplex>
+                                </fieldset>
+                            </div>
+                        </div>
+                        <div class="row form-group">
+                            <div class="col-xs-12 col-sm-2">
+                                <strong class="vp-title">After Product Heading:</strong>
+                            </div>
+                            <div class="col-xs-12 col-sm-6">
+                                <fieldset [disabled]="'true'">
+                                    <gridviewcomplex [name]="'Product-Detail'" *ngIf="customGridDataProdHeading" [data]="customGridDataProdHeading" [config]="customGridConfigProdHeading" [columns]="CustomGridModelProdHeading" [state]="customGridStateProdHeading" [selectAll]="'true'" [(mySelection)]="customMySelectionProdHeading" (onMultiSelect)="onMultiSelectProdHeading($event)" (resetFilter)="resetFilterCustomProdHeading()" (dataStateChange)="dataStateChangeCustomProdHeading($event)" [disableSelectAll]="'false'"></gridviewcomplex>
+                                </fieldset>
+                            </div>
+                        </div>
+                        <h5 class="h5"> <span> Note Description </span></h5>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Note Description:</strong>
+                                    <p class="vp-value" [innerHTML]="entity.footnoteDesc"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <h5 class="h5"> <span> Period Ending </span></h5>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <datepicker id="From" [(datepickerValue)]="entity.selectedFromDayDate" (onChange)="onChangeFromDate($event)" (onClear)="onClearFromDate($event)"
+                                                    [(ngModel)]="entity.fromDayDate" ngDefaultControl name="fromDayDate" [isDisabled]="mode == 'Edit'" class=" cust-widget" required></datepicker>
+                                        <label class="control-label"> From  <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <datepicker id="To" [(datepickerValue)]="entity.selectedToDayDate" (onChange)="onChangeToDate($event)" (onClear)="onClearToDate($event)"
+                                                    [(ngModel)]="entity.toDayDate" ngDefaultControl name="toDayDate" class=" cust-widget"></datepicker>
+                                        <label class="control-label"> To  </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <h5 class="h5"> <span> Place Footnote Indicator </span></h5>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text center-block ">
+                                        <autocompletelist [(AutodataSource)]="autoDataSource.columnHeadingData" [Disabled]="mode=='View'" [(selectedValue)]="entity.columnLabel" (onValueChange)="onColumnHeadingChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label">After Column Heading </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row form-group">
+                            <div class="col-xs-12 col-sm-2">
+                                <strong class="vp-title">After Row Description :</strong>
+                            </div>
+                            <div class="col-xs-12 col-sm-6">
+                                <gridviewcomplex [name]="'Row-AUD'" *ngIf="customGridDataRowDesc" [data]="customGridDataRowDesc" [config]="customGridConfigRowDesc" [columns]="CustomGridModelRowDesc" [state]="customGridStateRowDesc" [selectAll]="'true'" [(mySelection)]="customMySelectionRowDesc" (onMultiSelect)="onMultiSelectRowDesc($event)" (resetFilter)="resetFilterCustomRowDesc()" (dataStateChange)="dataStateChangeCustomRowDesc($event)"></gridviewcomplex>
+                            </div>
+                        </div>
+                        <div class="row form-group">
+                            <div class="col-xs-12 col-sm-2">
+                                <strong class="vp-title">After Product Heading:</strong>
+                            </div>
+                            <div class="col-xs-12 col-sm-6">
+                                <gridviewcomplex [name]="'Product-AUD'" *ngIf="customGridDataProdHeading" [data]="customGridDataProdHeading" [config]="customGridConfigProdHeading" [columns]="CustomGridModelProdHeading" [state]="customGridStateProdHeading" [selectAll]="'true'" [(mySelection)]="customMySelectionProdHeading" (onMultiSelect)="onMultiSelectProdHeading($event)" (resetFilter)="resetFilterCustomProdHeading()" (dataStateChange)="dataStateChangeCustomProdHeading($event)" [disableSelectAll]="entity.multiProductIndicator == 'N'"></gridviewcomplex>
+                            </div>
+                        </div>
+
+                        <h5 class="h5"> <span> Note Description </span></h5>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group dynamic-textarea">
+                                    <div class="mask-text">
+                                        <textarea rows="8" cols="70" id="noteDesc" [innerHTML]="entity.footnoteDesc" [(ngModel)]="entity.footnoteDesc" name="footNoteDesc" inputfocus></textarea>
+                                        <label class="control-label"> Note Description <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                    <auditdetail *ngIf="mode==='Edit'" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate | date" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate | date"></auditdetail>
+                    <savecancelbuttonpanel [disableSaveButton]="!entity.footnoteDesc || !entity.selectedFromDayDate || disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

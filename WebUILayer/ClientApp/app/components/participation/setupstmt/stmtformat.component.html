@@ -1,0 +1,69 @@
+﻿<stmt-search [menuData]="statementSetupMenuData" (ondblClick)="onContractGroupSelect($event)" [selectedMenuValue]="selectedMenuValue" [isOpenedSearch]="isOpenedSearch" (getNaturalSourceHeight)="getNaturalSourceHeight($event)" [(selectedContractGroup)]=selectedContractGroup [isSearchRequired]="isSearchRequired"></stmt-search>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default">
+                <div class="kendo-panel-heading">
+                    <b>Statement Format</b>
+                    <buttonpanel [PanelAccess]="buttonPanelAccess" (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" (onClickDelete)="onClickDelete()"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="form-group">
+                            <button (click)="onRowReOrder()" kendoButton [primary]="true">Row Resequence</button>
+                            <button (click)="onColumnReSequence()" kendoButton [primary]="true">Column Resequence</button>
+                        </div>
+                    </section>
+                    <div class="clearfix"></div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <div class="fix-panel">
+                                <gridviewdraggable *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state"
+                                          [IsDraggable]="'true'" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)"
+                                          (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" (onClickContextMenu)="onMenuItemClicked($event)"
+                                          [isContextMenu]="true" [menuItems]="menuItems" [selectOnlyCell]="true" preserveWHiteSpace="true" (onColumnReorder)="onColumnReOrder($event)" (onColumnHeaderClick)="onColumnHeaderClick($event)" (onColumnHeaderDblClick)="onColumnHeaderDblClick($event)" 
+                                          [calledFrom] ="'stmtFormat'" (onMultiselectCellData) ="onMultiselectCellData($event)"></gridviewdraggable>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<kendo-dialog title="Statement Line Detail" *ngIf="isOpenedAddRowDlg" (close)="closeDlg()" class="cust-kendo-dialog edit-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <addrow (onclickCancel)="closeDlg()" (onSaveSuccess)="onclickSaveSuccess($event)" [windoFlag]="windoFlag" [rowNumber]="entity.row_nbr" [mode]=mode [rowSeqNbr]="rowNumber" (onDeleteSuccess)="onclickSaveSuccess($event)"></addrow>
+</kendo-dialog>
+
+<kendo-dialog title="Statement Column Detail" *ngIf="isOpenedAddColDlg" (close)="closeDlg()" class="cust-kendo-dialog edit-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <addcolumn (onclickCancel)="closeDlg()" (onSaveSuccess)="onclickSaveSuccess($event)" [windoFlag]="windoFlag" [columnSeqNbr]="columnSeqNbr" [mode]=mode (onDeleteSuccess)="onclickSaveSuccess($event)"></addcolumn>
+</kendo-dialog>
+
+<kendo-dialog title="Cell Format" *ngIf="isOpenedAddFormatDlg" (close)="closeDlg()" class="cust-kendo-dialog edit-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <addformat (onclickCancel)="closeDlg()" (onSaveSuccess)="onclickSaveSuccess($event)" [windoFlag]="windoFlag" [rowNumber]="rowNumber" [columnSeqNbr]="columnSeqNbr" [rowSeqNbr]="rowSeqNbr" [toRowNumber]="toRowNumber" [toColumnSeqNbr]="toColumnSeqNbr"></addformat>
+</kendo-dialog>
+
+<kendo-dialog title="Assign Item List" *ngIf="isOpenedAssignItemDlg" (close)="closeDlg()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <assignitem (onclickCancel)="closeDlg()" (onSaveSuccess)="onclickSaveSuccess($event)" [windoFlag]="windoFlag" [rowNumber]="entity.row_nbr" [columnSeqNbr]="columnSeqNbr" [levelIndicator]="levelIndicator"></assignitem>
+</kendo-dialog>
+
+<kendo-dialog title="Preview Statement Setup" *ngIf="isOpenedPreviewDlg" (close)="closeDlg()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <stmtformatpreview (onclickCancel)="closeDlg()"></stmtformatpreview>
+</kendo-dialog>
+
+<kendo-dialog title="Reference External Item" *ngIf="isOpenedItemRefDlg" (close)="closeDlg()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <itemref (onclickCancel)="closeDlg()" (onSaveSuccess)="onclickSaveSuccess($event)" [windoFlag]="windoFlag" [rowNumber]="entity.row_nbr" [columnSeqNbr]="columnSeqNbr" [itemCode]="itemCode"></itemref>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

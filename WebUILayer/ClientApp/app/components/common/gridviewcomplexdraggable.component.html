@@ -1,0 +1,81 @@
+﻿<kendo-grid #grid [data]="data"
+            [skip]="state.skip"
+            [sort]="state.sort"
+            [filter]="state.filter"
+            [groupable]="isGroupable"
+            [group]="group"
+            [sortable]="config.sortable"
+            [pageable]="config.pageable"
+            [filterable]="config.filterable"
+            [selectable]="config.selectable"
+            (selectedKeysChange)="select($event)"
+            [kendoGridSelectBy]="selectItem"
+            [selectedKeys]="mySelection"
+            [height]="config.height"
+            [resizable]="config.resizable"
+            [scrollable]=" config.pageable == true ? 'scrollable' : 'virtual'"
+            (cellClick)="onSelectedrow($event)" (dblclick)="onSelectedrow($event)" (dataStateChange)="dataStateChanged($event)"
+            (mouseover)="mouseOver($event, grid)"
+            [rowClass]="config.rowCallback"
+            (mouseout)="show = false"
+            [pageSize]="config.pageable == true ? config.pageSize : data?.total">
+    <ng-template kendoGridToolbarTemplate>
+        <div [class.toolbarDisable]="(data && data.total==0) || !data" class="tool-wrapper">
+            <span data-tooltip-right="Export To PDF">
+                <span class='prs-pdf' kendoGridPDFCommand></span>
+            </span>
+            <span data-tooltip-right="Export To Excel">
+                <span class="prs-excel" kendoGridExcelCommand></span>
+            </span>
+            <span class="grid-total-record">(Total Records: {{data ? data.total : 0}})</span>
+            <span data-tooltip-left="Toggle column filter" class="pull-right btn-tggl-filter">
+                <span class="tggle-filtr-btn icon-enble-filter " data-rwfilter-btn="data-rwfilter-btn" (click)="toggleFilter($event)"></span>
+            </span>
+            <span data-tooltip-left="Reset Filter" class="pull-right btn-rst-filter"><span class=" k-icon k-i-filter-clear" (click)="resetFilters()"></span></span>
+        </div>
+    </ng-template>
+
+    <div *ngIf="selectAll">
+        <kendo-grid-checkbox-column [width]="30" showSelectAll="true">
+            <ng-template kendoGridHeaderTemplate>
+                <input class="k-checkbox" [id]="name" kendoGridSelectAllCheckbox
+                       [state]="selectAllState"
+                       (selectAllChange)="onSelectAllChange($event)" [disabled]="disableSelectAll">
+                <label class="k-checkbox-label" [for]="name"></label>
+            </ng-template>
+        </kendo-grid-checkbox-column>
+    </div>
+
+    <kendo-grid-column *ngFor="let col of columns"
+                       [field]="col.field"
+                       [title]="col.title"
+                       [width]="col.width"
+                       [filterable]="col.filterable"
+                       [hidden]="col.hidden"
+                       [filter]="col.filter"
+                       [format]="col.format"
+                       [class]="col.alignment"
+                       [headerClass]="'text-center'"
+                       [media]="col.media ? col.media : ''">
+        <ng-template kendoGridCellTemplate *ngIf="col.template" let-dataItem>
+            <itemtemplate-html-component [column]="col.field" [dataItem]="dataItem" (onCheckBoxClicked)="onCheckBoxItemClicked($event)" (onLinkClicked)="onLinkItemClicked($event)">
+            </itemtemplate-html-component>
+        </ng-template>
+    </kendo-grid-column>
+    <ng-container *ngIf="config.subGrid?.isSubgrid">
+        <div *kendoGridDetailTemplate="let dataItem">
+            <subgrid [detailsource]="dataItem" [columns]="config.subGrid?.subGridModel" [hideheader]="config.subGrid?.hideHeader" [isStatic]="config.subGrid?.isStatic"></subgrid>
+        </div>
+    </ng-container>
+    <kendo-grid-pdf fileName="GridPDFData.pdf" [allPages]="config.allPagespdfExport">
+        <kendo-grid-pdf-margin top="1cm" left="1cm" right="1cm" bottom="1cm"></kendo-grid-pdf-margin>
+    </kendo-grid-pdf>
+    <kendo-grid-excel fileName="GridExcelData.xlsx"></kendo-grid-excel>
+</kendo-grid>
+
+<kendo-popup [anchor]="popupAnchor" popupClass="content popup table-popover popover-wrapper" [class.hide]="!show">
+    {{popupText}}
+</kendo-popup>
+
+<context-menu *ngIf="isContextMenu" [for]="grid" [menuItems]="menuItems" (onClickContextMenu)="onClickedContextMenu($event)" (onRightClick)="onCellRightClick($event)" [screenName]="config.screenName">
+</context-menu>

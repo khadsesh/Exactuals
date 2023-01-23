@@ -1,0 +1,446 @@
+﻿<aside class="shorcutkeys-meta" [class.toggle-skeyspanel]="enviOptions.toggleShortCutKeyPanel">
+    <h6>
+        <b>Shortcut Keys </b> <span class="pull-right">
+            <i class="k-icon k-i-close" (click)="closeSKPanel()"></i>
+        </span>
+    </h6>
+    <ul *ngIf="globalSettings.selectedModuleAppIdFromLandingPage == applicationIdList.Participation">
+        <li class="shorcutkeys-list">
+            <input type="checkbox" id="sk-list-item1" class="hide" [attr.checked]="screenName == 'Setup Contract' ? null : 'checked'" />
+            <label class="sk-header" for="sk-list-item1">
+                <strong> Setup Contract </strong>
+                <span class="pull-right">
+                    <i class="glyphicon glyphicon-menu-down"></i>
+                    <i class="glyphicon glyphicon-menu-left"></i>
+                </span>
+            </label>
+            <ul>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        History <mark class="pull-right">Alt + H</mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Statement Wizard <mark class="pull-right">Alt + W</mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Statement Copy <mark class="pull-right">Alt + C</mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        View <mark class="pull-right">Alt + V</mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Snapshot <mark class="pull-right">Alt + S</mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Contract Hold <mark class="pull-right">Alt + B</mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Copy Contract <mark class="pull-right">Alt + F</mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Comments <mark class="pull-right">Alt + M</mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Abstract <mark class="pull-right">Alt + A</mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Override Route <mark class="pull-right">Alt + D</mark>
+                    </div>
+                </li>
+
+            </ul>
+        </li>
+        <li class="shorcutkeys-list">
+            <input type="checkbox" id="sk-list-item2" class="hide" [attr.checked]="screenName == 'Setup Statement' ? null : 'checked'" />
+            <label class="sk-header" for="sk-list-item2">
+                <strong> Setup Statement </strong>
+                <span class="pull-right">
+                    <i class="glyphicon glyphicon-menu-down"></i>
+                    <i class="glyphicon glyphicon-menu-left"></i>
+                </span>
+            </label>
+            <ul>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Format <mark class="pull-right">Alt + R</mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Conversion <mark class="pull-right">Alt + N</mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Statement Copy<mark class="pull-right">Alt + C</mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Item Snapshot <mark class="pull-right">Alt + X</mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        View <mark class="pull-right">Alt + V</mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Copy Inc/Excl <mark class="pull-right">Alt + I</mark>
+                    </div>
+                </li>
+            </ul>
+        </li>
+        <li class="shorcutkeys-list">
+            <input type="checkbox" id="sk-list-item3" class="hide" [attr.checked]="screenName == 'Item Hierarchy' ? null : 'checked'" />
+            <label class="sk-header" for="sk-list-item3">
+                <strong> Item Hierarchy </strong>
+                <span class="pull-right">
+                    <i class="glyphicon glyphicon-menu-down"></i>
+                    <i class="glyphicon glyphicon-menu-left"></i>
+                </span>
+            </label>
+            <ul>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Assign Item <mark class="pull-right">Alt + G </mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        New Version <mark class="pull-right">Alt + J</mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Expression <mark class="pull-right"> Alt + E </mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Royalty Rates <mark class="pull-right"> Alt + K </mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Fees <mark class="pull-right"> Alt + L</mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Drill Down <mark class="pull-right"> Alt + O</mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        View <mark class="pull-right"> Alt + V</mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Copy Attributes <mark class="pull-right"> Alt + P</mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Copy Item <mark class="pull-right"> Alt + Q</mark>
+                    </div>
+                </li>
+            </ul>
+        </li>
+        <li class="shorcutkeys-list">
+            <input type="checkbox" id="sk-list-item4" class="hide" [attr.checked]="screenName == 'Statement Format' ? null : 'checked'" />
+            <label class="sk-header" for="sk-list-item4">
+                <strong> Statement Format </strong>
+                <span class="pull-right">
+                    <i class="glyphicon glyphicon-menu-down"></i>
+                    <i class="glyphicon glyphicon-menu-left"></i>
+                </span>
+            </label>
+            <ul>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Add Row <mark class="pull-right"> Alt + R </mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Add Column <mark class="pull-right"> Alt + C </mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Format <mark class="pull-right"> Alt + F </mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Assign Item <mark class="pull-right"> Alt + A </mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        UnAssign Item <mark class="pull-right"> Alt + U </mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Item Hierarchy <mark class="pull-right"> Alt + I </mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Item Ref <mark class="pull-right"> Alt + E </mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Fees <mark class="pull-right"> Alt + Q </mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Preview <mark class="pull-right"> Alt + P </mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Exclude <mark class="pull-right"> Alt + X </mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        View <mark class="pull-right"> Alt + V </mark>
+                    </div>
+                </li>
+            </ul>
+        </li>
+        <li class="shorcutkeys-list">
+            <input type="checkbox" id="sk-list-item5" class="hide" [attr.checked]="screenName == 'Statement Conversion' ? null : 'checked'" />
+            <label class="sk-header" for="sk-list-item5">
+                <strong> Statement Conversion </strong>
+                <span class="pull-right">
+                    <i class="glyphicon glyphicon-menu-down"></i>
+                    <i class="glyphicon glyphicon-menu-left"></i>
+                </span>
+            </label>
+            <ul>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Back <mark class="pull-right"> Alt + B </mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Source Update <mark class="pull-right"> Alt + S </mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Report <mark class="pull-right"> Alt + H </mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Conversion Dates <mark class="pull-right"> Alt + D </mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Interest <mark class="pull-right"> Alt + L </mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        N / P Breakeven <mark class="pull-right"> Alt + Z </mark>
+                    </div>
+                </li>
+            </ul>
+        </li>
+        <li class="shorcutkeys-list">
+            <input type="checkbox" id="sk-list-item6" class="hide" [attr.checked]="screenName == 'Adjustment Report' ? null : 'checked'" />
+            <label class="sk-header" for="sk-list-item6">
+                <strong> Adjustment Report </strong>
+                <span class="pull-right">
+                    <i class="glyphicon glyphicon-menu-down"></i>
+                    <i class="glyphicon glyphicon-menu-left"></i>
+                </span>
+            </label>
+            <ul>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Recreate Excel <mark class="pull-right"> Alt + G </mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Drill Down <mark class="pull-right"> Alt + O </mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Comments <mark class="pull-right"> Alt + M </mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Abstract <mark class="pull-right"> Alt + Y </mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Document Selection <mark class="pull-right"> Alt + K </mark>
+                    </div>
+                </li>
+            </ul>
+        </li>
+        <li class="shorcutkeys-list">
+            <input type="checkbox" id="sk-list-item7" class="hide" [attr.checked]="screenName == 'Route Queue' ? null : 'checked'" />
+            <label class="sk-header" for="sk-list-item7">
+                <strong> Route Queue</strong>
+                <span class="pull-right">
+                    <i class="glyphicon glyphicon-menu-down"></i>
+                    <i class="glyphicon glyphicon-menu-left"></i>
+                </span>
+            </label>
+            <ul>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Done <mark class="pull-right"> Alt + D </mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Process <mark class="pull-right"> Alt + P </mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Approve <mark class="pull-right"> Alt + A </mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Re-Work <mark class="pull-right"> Alt + W </mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Route to Setup <mark class="pull-right"> Alt + S </mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Contract Hold <mark class="pull-right"> Alt + O </mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Report Hierarchy <mark class="pull-right"> Alt + R </mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Comments <mark class="pull-right"> Alt + C </mark>
+                    </div>
+                </li>
+            </ul>
+        </li>
+        <li class="shorcutkeys-list">
+            <input type="checkbox" id="sk-list-item8" class="hide" [attr.checked]="screenName == 'Route Contract' ? null : 'checked'" />
+            <label class="sk-header" for="sk-list-item8">
+                <strong> Route Contract </strong>
+                <span class="pull-right">
+                    <i class="glyphicon glyphicon-menu-down"></i>
+                    <i class="glyphicon glyphicon-menu-left"></i>
+                </span>
+            </label>
+            <ul>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Reaasign <mark class="pull-right"> Alt + E </mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Route <mark class="pull-right"> Alt + R </mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        History <mark class="pull-right"> Alt + H </mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Contract Onhold  <mark class="pull-right"> Alt + O </mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Comments  <mark class="pull-right"> Alt + C </mark>
+                    </div>
+                </li>
+            </ul>
+        </li>
+    </ul>
+
+    <ul *ngIf="globalSettings.selectedModuleAppIdFromLandingPage==applicationIdList.RESIDUALS">
+        <li class="shorcutkeys-list">
+            <input type="checkbox" id="sk-list-item1" class="hide" [attr.checked]="screenName == 'Process Payments' ? null : 'checked'" />
+            <label class="sk-header" for="sk-list-item1">
+                <strong>Process Payments </strong>
+                <span class="pull-right">
+                    <i class="glyphicon glyphicon-menu-down"></i>
+                    <i class="glyphicon glyphicon-menu-left"></i>
+                </span>
+            </label>
+            <ul>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Hold <mark class="pull-right"> Alt + H </mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Un-Hold <mark class="pull-right"> Alt + U </mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Re-release <mark class="pull-right"> Alt + R </mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        Detail  <mark class="pull-right"> Alt + D </mark>
+                    </div>
+                </li>
+                <li class="shorcutkeys-list">
+                    <div class="key-code">
+                        View  <mark class="pull-right"> Alt + V </mark>
+                    </div>
+                </li>
+            </ul>
+        </li>
+    </ul>
+</aside>

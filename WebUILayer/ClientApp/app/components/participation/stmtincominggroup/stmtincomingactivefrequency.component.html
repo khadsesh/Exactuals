@@ -1,0 +1,129 @@
+﻿<div class="row">
+    <div class="natural-source" #naturalSource>
+        <div class="center-block ns-all-controls">
+            <div class="view-panel">
+                <div class="row">
+                    <div class="col-xs-6 col-md-4">
+                        <div class="form-group">
+                            <strong class="vp-title">Contract :</strong>
+                            <p class="vp-value">{{headerResult?.fullContractDesc}}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-4">
+                        <div class="form-group">
+                            <strong class="vp-title">Issuer : </strong>
+                            <p class="vp-value"> {{headerResult?.issuer}}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-4">
+                        <div class="form-group">
+                            <strong class="vp-title">Participant : </strong>
+                            <p class="vp-value"> {{headerResult?.participant }} </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <b>Active Frequency</b>
+                    <buttonpanel [PanelAccess]="buttonPanelAccess" (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdateRecord()"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <stmtincominggroupmenus [(selectedMenuData)]="selectedMenuData" [(selectedIncomingGroup)]="selectedIncomingGroup"></stmtincominggroupmenus>
+                    </section>
+                    <div class="clearfix"></div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Active Frequency Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">{{mode}}</span>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Frequency :</strong>
+                                    <p class="vp-value">{{entity.selectedFrequencyCodeData}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Period Ending:</strong>
+                                    <p class="vp-value">{{entity.periodEndDate}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Number of Periods :</strong>
+                                    <p class="vp-value">{{entity.nbrOfPeriods }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="frequencyCodeList" (onValueChange)="onFrequencyCodeChange($event)"
+                                                          [(selectedValue)]="entity.selectedFrequencyCodeData" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                                        <label class="control-label">Frequency <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <datepicker id="periodEndDate" name="periodEndDate" [(datepickerValue)]="entity.selectedPeriodEndDate" (onChange)="onPeriodEndDateChange($event)" (onClear)="onClearPeriodEndDate($event)" [(ngModel)]="entity.periodEndDate" ngDefaultControl class="cust-datepicker cust-widget" [isDisabled]="entity.beginIndicator == 'Y'"></datepicker>
+                                        <label class="control-label">Period Ending </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget">
+                                        <kendo-numerictextbox name="nbrOfPeriods" [format]="'#'" [value]="entity.nbrOfPeriods" [autoCorrect]="true" [min]="1" [max]="999" [step]="1" maxlength="3" [(ngModel)]="entity.nbrOfPeriods" #nunberofPeriods="ngModel">
+                                        </kendo-numerictextbox>
+                                        <label class="control-label">Nunber of Periods <span class="k-required"> * </span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="!togglePanel.showPanelUpdate">
+                    <auditdetail [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                    <auditdetail *ngIf="entity.Flag == ActionFlags.Update;" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                    <savecancelbuttonpanel [disableSaveButton]="!entity.selectedFrequencyCodeData || !entity.periodEndDate || !entity.nbrOfPeriods || disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="onClickCancel()"></savecancelbuttonpanel>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

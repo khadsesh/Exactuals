@@ -1,0 +1,124 @@
+﻿<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Feeder System Result</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" (onClickDelete)="onClickDelete()"
+                                 [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="col-xs-10 col-sm-3">
+                            <div class="form-group">
+                                <div class="mask-text">
+                                    <autocompletelist [(AutodataSource)]="feederSystemTypeData" (onValueChange)="onFeederSystemTypeChange($event)" [(selectedValue)]="localVariables.selectFeederSystemTypeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                    <label class="control-label" for="glsource">Feeder System</label>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-2 col-sm-3">
+                            <div class="form-group">
+                                <button (click)="onClickR2MMaint()" kendoButton [primary]="true">Back</button>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview *ngIf="gridData" [data]="gridData" [excelExportData]="GridResult" [config]="config" [columns]="GridModel" [state]="state"
+                                      (resetFilter)="resetFilter()" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (dataStateChange)="dataStateChange($event)" tooltipRequired="'true'" [(highlightedRow)]="highlightedRows"></gridview>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Feeder System R2M</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">{{mode}}</span>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">R2M Code :</strong>
+                                <p class="vp-value">{{entity.r2MCode}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">R2M Description :</strong>
+                                <p class="vp-value">{{entity.r2MDescription}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Begin Date :</strong>
+                                <p class="vp-value">{{entity.effectiveDate}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <label class="control control-checkbox">
+                                    Used for Homevideo
+                                    <input type="checkbox" name="UsedHomevideo" disabled="disabled">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <auditdetail [CreatedBy]="entity.createdby" [CreatedOn]="entity.noColumnName2" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.noColumnName3"></auditdetail>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="R2MCode" type="text" #R2MCode="ngModel" [(ngModel)]="entity.r2MCode" inputfocus required />
+                                        <label class="control-label" for="R2MCode">R2M Code <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="R2MDescription" type="text" #R2MDescription="ngModel" [(ngModel)]="entity.r2MDescription" inputfocus required />
+                                        <label class="control-label" for="R2MDescription">R2M Description <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <datepicker id="BeginDate" [(datepickerValue)]="localVariables.selectedBeginDate" (onChange)="onChangeBeginDate($event)" (onClear)="onClearBeginDate($event)"
+                                                    [(ngModel)]="entity.effectiveDate" ngDefaultControl name="BeginDate" class=" cust-widget"></datepicker>
+                                        <label class="control-label"> Begin Date <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <label class="control control-checkbox">
+                                    <label class="control-label"> Used for Homevideo </label>
+                                    <input type="checkbox" name="UsedHomevideo" >
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                    <auditdetail *ngIf="entity.Flag == ActionFlags.Update" [CreatedBy]="entity.createdby" [CreatedOn]="entity.noColumnName2" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.noColumnName3"></auditdetail>
+                    <savecancelbuttonpanel [disableSaveButton]="!localVariables.selectedBeginDate || !entity.r2MCode || !entity.r2MDescription || disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

@@ -1,0 +1,115 @@
+﻿<div class="kendo-panel-body view-panel" [style.height.px]="kpScrollHeight">
+    <ng-content select="[cp-menu]"></ng-content>
+    <h5 class="h5"> <span> Release to Market Maintenance </span></h5>
+    <div class="row hidden-xs cameo-tbl-header no-wrap">
+        <div class="col-xs-1 cmo-fxd-width">
+        </div>
+        <div class="col-xs-12 col-sm-3">
+            <strong class="vp-title">Release To Market </strong>
+        </div>
+        <div class="col-xs-12 col-sm-2">
+            <strong class="vp-title">Allocation Percent  </strong>
+        </div>
+        <div class="col-xs-12 col-sm-1">
+            <strong class="vp-title float-none">Pay  </strong>
+        </div>
+        <div class="col-xs-12 col-sm-1">
+            <strong class="vp-title float-none">Allocate  </strong>
+        </div>
+    </div>
+    <ng-container *ngFor=" let item of entity.setupTalentR2MUpdateEntity.r2m; let rowIndex = index">
+        <div class="row divtable-marg0 no-wrap">
+            <div class="col-xs-1 cmo-fxd-width">
+                <div class="form-group">
+                    <p class="row-count">{{rowIndex+1}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 visible-xs">
+                <div class="form-group">
+                    <strong class="vp-title">Release To Market: </strong>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="r2mList" (onValueChange)="onChangeAutoComplete($event,'r2mList',rowIndex)" [(selectedValue)]="item.selectedr2mListData" [istoggle]="'true'" class="cust-widget" attr.name="r2mList{{rowIndex}}" [Disabled]="mode== 'View'|| mode== 'Delete'"></autocompletelist>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 visible-xs">
+                <div class="form-group">
+                    <strong class="vp-title"> Allocation Percent: </strong>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-2">
+                <div class="form-group">
+                    <div class="mask-text cust-widget cust-text-focus">
+                        <kendo-numerictextbox attr.name="overridePercentage{{rowIndex}}" #overridePercentage="ngModel" [format]="'n4'" [value]="item.overridePercentage" [(ngModel)]="item.overridePercentage" [step]="1" [disabled]="mode== 'View'|| mode== 'Delete'">
+                        </kendo-numerictextbox>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-2 visible-xs">
+                <div class="form-group">
+                    <strong class="vp-title"> Pay: </strong>
+                </div>
+            </div>
+            <div class="col-xs-1">
+                <div class="form-group">
+                    <label class="control control-checkbox">
+                        <input type="checkbox" name="payIndicator" [checked]="item.payIndicator" [(ngModel)]="item.payIndicator" [disabled]="mode== 'View'|| mode== 'Delete'">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-2 visible-xs">
+                <div class="form-group">
+                    <strong class="vp-title"> Allocate: </strong>
+                </div>
+            </div>
+            <div class="col-xs-1">
+                <div class="form-group">
+                    <label class="control control-checkbox">
+                        <input type="checkbox" name="marketIncludeIndicator" [checked]="item.marketIncludeIndicator" [(ngModel)]="item.marketIncludeIndicator" [disabled]="mode== 'View'|| mode== 'Delete'">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="row">
+                <div class="short-divider visible-xs rwo">
+                    <hr />
+                </div>
+            </div>
+        </div>
+    </ng-container>
+</div>
+
+<div class="kendo-panel-footer" *ngIf="mode== 'Add' || mode== 'Edit'">
+    <div class="pull-left label label-default">
+        <i style="font-size:13px"> Page <strong> {{ currentPage }}</strong> of <strong>{{ pageCount }} </strong></i>
+    </div>
+    <div class="inline-control text-right">
+        <div class="inline-group form-group"> <button (click)="onClickPreviousNextTalent('PreviousTalent',$event)" [primary]="true" kendoButton [disabled]="false">Prev Talent</button></div>
+        <div class="inline-group form-group"><savecancelbuttonpanel [disableSaveButton]="false" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel></div>
+        <div class="inline-group form-group"><button (click)="onClickPreviousNextR2M('Previous')" [primary]="true" kendoButton [disabled]="disablePrevButton">Previous</button></div>
+        <div class="inline-group form-group"><button (click)="onClickPreviousNextR2M('Next')" [primary]="true" kendoButton [disabled]="disableNextButton">Next</button></div>
+        <div class="inline-group form-group"><button (click)="onClickR2MUpdate()" [primary]="true" kendoButton>Update</button></div>
+        <div class="inline-group form-group"><button (click)="onClickPreviousNextTalent('NextTalent',$event)" [primary]="true" kendoButton [disabled]="false">Next Talent</button></div>
+    </div>
+</div>
+<div class="kendo-panel-footer" *ngIf="mode== 'View'">
+    <div class="pull-left label label-default">
+        <i style="font-size:13px"> Page <strong> {{ currentPage }}</strong> of <strong>{{ pageCount }} </strong></i>
+    </div>
+    <div class="inline-control text-right">
+        <div class="inline-group"> <button (click)="onClickPreviousNextTalent('PreviousTalent',$event)" [primary]="true" kendoButton [disabled]="false">Prev Talent</button></div>
+        <div class="inline-group"><savecancelbuttonpanel [disableSaveButton]="false" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel></div>
+        <div class="inline-group"><button (click)="onClickPreviousNextR2MDetail('Previous')" [primary]="true" kendoButton [disabled]="disablePrevButton">Previous</button></div>
+        <div class="inline-group"> <button (click)="onClickPreviousNextR2MDetail('Next')" [primary]="true" kendoButton [disabled]="disableNextButton">Next</button></div>
+        <div class="inline-group"><button (click)="onClickR2MUpdate()" [primary]="true" kendoButton>Update</button></div>
+        <div class="inline-group"> <button (click)="onClickPreviousNextTalent('NextTalent',$event)" [primary]="true" kendoButton [disabled]="false">Next Talent</button></div>
+    </div>
+</div>
+<loader *ngIf="isLoading" (loaderActivator)="loaderActivator($event)"></loader>

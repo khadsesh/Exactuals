@@ -1,0 +1,268 @@
+﻿<div #naturalSource>
+    <product-search (ondblClick)="onProductFlyoffSelect($event)" [isOpenedSearch]="isOpenedSearch" [isSearchRequired]="true" [isDisabled]="true">
+        <ng-container cp-extra-control-1>
+            <div class="inline-group">
+                <div class="form-group">
+                    <strong class="vp-title">Made For:</strong>
+                    <p class="vp-value">{{selectedProduct?.madeForDescription}}</p>
+                </div>
+            </div>
+            <div class="inline-group" *ngIf="selectedProduct.lowestLevelIndicator =='Y'">
+                <div class="form-group">
+                    <strong class="vp-title">Principal Photo Date:</strong>
+                    <p class="vp-value">{{selectedProduct?.principalPhotography}}</p>
+                </div>
+            </div>
+        </ng-container>        
+    </product-search>
+    <div class="clearfix"></div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="40">
+            <div class="kendo-panel kendo-panel-default">
+                <div class="kendo-panel-heading">
+                    <b>Guild Percentage</b>
+                </div>
+                <div class="kendo-panel-body">
+                    <div *ngIf="searchModel.actionType == 'Mgr'">
+                        <div class="row hidden-xs cameo-tbl-header">
+                            <div class="col-xs-1 cmo-fxd-width">
+                            </div>
+                            <div class="col-xs-12 col-sm-1">
+                                <strong class="vp-title">Guild </strong>
+                            </div>
+                            <div class="col-xs-12 col-sm-4">
+                                <strong class="vp-title">Contract</strong>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <strong class="vp-title">Percent   </strong>
+                            </div>
+                            <div class="col-xs-12 col-sm-1">
+                                <strong class="vp-title">No Obligation  </strong>
+                            </div>
+                            <div class="col-xs-12 col-sm-1">
+                                <strong class="vp-title">Complete  </strong>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <strong class="vp-title">Completion Date</strong>
+                            </div>
+                        </div>
+                        <ng-container *ngFor=" let item of entity.guildPercentageEntity; let rowIndex = index">
+                            <div class="row">
+                                <div class="col-xs-1 cmo-fxd-width">
+                                    <div class="form-group">
+                                        <p class="control row-count" attr.data-count="{{rowIndex+1}}">{{rowIndex+1}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 visible-xs">
+                                    <div class="form-group">
+                                        <strong class="vp-title"> Guild:</strong>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-1">
+                                    <div class="form-group">
+                                        <p class="vp-value float-none">{{item.guildName}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 visible-xs">
+                                    <div class="form-group">
+                                        <strong class="vp-title"> Contract:</strong>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-4">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <autocompletelist attr.name="contractList{{rowIndex}}" [Disabled]="searchModel.screenAccess == 'Y' || item.disableControls || item.setupCompleteDate || item.completeIndicator" [(AutodataSource)]="item.contractList" (onValueChange)="onChangeAutocomplete($event,'mgrContractList',rowIndex)" [(selectedValue)]="item.selectedContract" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 visible-xs">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Percent: </strong>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-2">
+                                    <div class="form-group">
+                                        <div class="mask-text cust-widget cust-text-focus">
+                                            <kendo-numerictextbox #guildPercent attr.name="guildPercent{{rowIndex}}" [disabled]="searchModel.screenAccess == 'Y' ||item.disableGuildPercent" [format]="'n4'" [value]="item.guildPercent" [step]="1" [(ngModel)]="item.guildPercent"> </kendo-numerictextbox>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-4 visible-xs">
+                                    <div class="form-group">
+                                        <strong class="vp-title">No Obligation: </strong>
+                                    </div>
+                                </div>
+                                <div class="col-xs-2 col-sm-1">
+                                    <div class="form-group">
+                                        <label class="control control-checkbox">
+                                            <input type="checkbox" attr.name="noObligationIndicator{{rowIndex}}" [disabled]="searchModel.screenAccess == 'Y' || item.disableControls" [(ngModel)]="item.noObligationIndicator" [checked]="item.noObligationIndicator" />
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 visible-xs">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Complete: </strong>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-1">
+                                    <div class="form-group">
+                                        <label class="control control-checkbox">
+                                            <input type="checkbox" attr.name="completeIndicator{{rowIndex}}" [disabled]="searchModel.screenAccess == 'Y' || !item.selectedContract || item.selectedContract == 'None'" [(ngModel)]="item.completeIndicator" [checked]="item.completeIndicator" (change)="onClickCheckBox(rowIndex, 'complete')" />
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 visible-xs">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Completion Date: </strong>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-2">
+                                    <div class="form-group">
+                                        <p class="vp-value float-none">{{item.setupCompleteDate}}</p>
+                                    </div>
+                                </div>
+                                <div class="short-divider visible-xs">
+                                    <hr />
+                                </div>
+                            </div>
+                        </ng-container>
+                    </div>
+                    <div *ngIf="searchModel.actionType == 'Prep'">
+                        <div class="row hidden-xs cameo-tbl-header">
+                            <div class="col-xs-1 cmo-fxd-width">
+                            </div>
+                            <div class="col-xs-12 col-sm-1">
+                                <strong class="vp-title">Guild </strong>
+                            </div>
+                            <div class="col-xs-12 col-sm-1">
+                                <strong class="vp-title">Include  </strong>
+                            </div>
+                            <div class="col-xs-12 col-sm-4">
+                                <strong class="vp-title">Contract</strong>
+                            </div>
+                            <div class="col-xs-12 col-sm-1">
+                                <strong class="vp-title">No Obligation  </strong>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <strong class="vp-title">Percent  </strong>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <strong class="vp-title float-none">Completed</strong>
+                            </div>
+                        </div>
+                        <ng-container *ngFor=" let item of entity.guildPercentageEntity; let rowIndex = index">
+                            <div class="row">
+                                <div class="col-xs-1 cmo-fxd-width">
+                                    <div class="form-group">
+                                        <p class="control row-count" attr.data-count="{{rowIndex+1}}">{{rowIndex+1}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 visible-xs">
+                                    <div class="form-group">
+                                        <strong class="vp-title"> Guild:</strong>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-1">
+                                    <div class="form-group">
+                                        <p class="vp-value">{{item.guildName}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-2 visible-xs">
+                                    <div class="form-group">
+                                        <strong class="vp-title"> Include:</strong>
+                                    </div>
+                                </div>
+                                <div class="col-xs-2 col-sm-1">
+                                    <div class="form-group">
+                                        <label class="control control-checkbox">
+                                            <input type="checkbox" attr.name="includeIndicator{{rowIndex}}" [disabled]="searchModel.screenAccess == 'Y' || item.disableControls || item.lockIncludeIndicator=='Y'" [(ngModel)]="item.includeIndicator" [checked]="item.includeIndicator" (change)="onClickCheckBox(rowIndex, 'include')" />
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 visible-xs">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Contract: </strong>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-4">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <autocompletelist attr.name="contractList{{rowIndex}}" [Disabled]="searchModel.screenAccess == 'Y' || item.disableControls || item.setupCompleteDate" [(AutodataSource)]="item.contractList" (onValueChange)="onChangeAutocomplete($event,'prepContractList',rowIndex)" [(selectedValue)]="item.selectedContract" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-4 visible-xs">
+                                    <div class="form-group">
+                                        <strong class="vp-title">No Obligation  : </strong>
+                                    </div>
+                                </div>
+                                <div class="col-xs-2 col-sm-1">
+                                    <div class="form-group">
+                                        <label class="control control-checkbox">
+                                            <input type="checkbox" attr.name="noObligationIndicator{{rowIndex}}" [disabled]="searchModel.screenAccess == 'Y' || item.disableControls" [(ngModel)]="item.noObligationIndicator" [checked]="item.noObligationIndicator" />
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 visible-xs">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Complete: </strong>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-2">
+                                    <div class="form-group">
+                                        <div class="mask-text cust-widget cust-text-focus">
+                                            <kendo-numerictextbox #guildPercent attr.name="guildPercent{{rowIndex}}" [disabled]="searchModel.screenAccess == 'Y' || item.disableGuildPercent" [format]="'n4'" [value]="item.guildPercent" [step]="1" [(ngModel)]="item.guildPercent"> </kendo-numerictextbox>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 visible-xs">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Completed: </strong>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-2">
+                                    <div class="form-group">
+                                        <p class="vp-value">{{item.setupCompleteDate}}</p>
+                                    </div>
+                                </div>
+                                <div class="short-divider visible-xs">
+                                    <hr />
+                                </div>
+                            </div>
+                        </ng-container>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="60" #secondSplitArea>
+            <div class="kendo-panel kendo-panel-default">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Calculation Options</b>
+                </div>
+                <div class="kendo-panel-body">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows" tooltipRequired="'true'"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="kendo-panel-footer">
+                <div class="inline-control text-right">
+                    <div class="inline-group"><savecancelbuttonpanel [disableSaveButton]="!entity.guildPercentageEntity || disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="onClickCancel()"></savecancelbuttonpanel></div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

@@ -1,0 +1,12 @@
+﻿<div class="example-wrapper">
+    <kendo-combobox [data]="dataSource"
+                    [textField]="textFieldName"
+                    [valueField]="valueFieldName"
+                    [valuePrimitive]="true"
+                    [disabled]="disabled"
+                    [(ngModel)]="selectedItem"
+                    (valueChange)="handleValueChange($event)"
+                    (click)="handleClick($event)"
+                    (open)="onOpen($event)">
+    </kendo-combobox>
+</div>

@@ -1,0 +1,20 @@
+﻿<div class="cust-kendo-content minHeight view-panel">
+    <section class="top-result-ctrl" #topResultCtrl> </section>
+    <span>Contract Group : {{contractGroupDesc}}</span>
+    <h5 class="h5"><span>Assign OTS Group</span></h5>
+    <div class="row">
+        <div class="col-xs-12 col-md-3">
+            <div class="form-group">
+                <div class="mask-text">
+                    <autocompletelist [(AutodataSource)]="otsUserList" [(selectedValue)]="entity.selectedOtsUser" (onValueChange)="onUserDataChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget" [Disabled]="entity.disableControls" required></autocompletelist>
+                    <label class="control-label"> Route To:<span class="k-required"> * </span></label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="cust-kendo-dialog-buttons text-right">
+    <savecancelbuttonpanel [disableSaveButton]="!entity.selectedOtsUser" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+</div>
+<loader *ngIf="isLoading"></loader>

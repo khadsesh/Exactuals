@@ -1,0 +1,63 @@
+﻿<div class="kendo-panel-body view-panel" [style.height.px]="kpScrollHeight">
+    <div class="fix-panel" *ngIf="mode== 'View'  || mode== 'Delete'">
+        <div class="contract-group-detail">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <strong class="vp-title">Revision Date:</strong>
+                    <p class="vp-value">{{entity.revisionEntity.revisionDate}}</p>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <strong class="vp-title">Revision Source :</strong>
+                    <p class="vp-value">{{entity.revisionEntity.revisionSource}}</p>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <strong class="vp-title">Revision Description:</strong>
+                    <p class="vp-value">{{entity.revisionEntity.revisionDesc}}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="ad-ed-panel" *ngIf="mode== 'Add' || mode== 'Edit'">
+        <div class="contract-revision">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker id="revisionDate" [(datepickerValue)]="entity.revisionEntity.selectedRevisedDate" (onChange)="onChangeRevisedDate($event)" (onClear)="onClearRevisedDate($event)"
+                                        [(ngModel)]="entity.revisionEntity.revisionDate" ngDefaultControl name="revisionDate" class=" cust-widget" [isDisabled]="mode=='Edit'" required></datepicker>
+                            <label class="control-label"> Date Revised <span class="k-required">*</span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <input name="revisionSource" type="text" #revisionSource="ngModel" [(ngModel)]="entity.revisionEntity.revisionSource" maxlength="20" inputfocus required />
+                            <label class="control-label">Revision Source <span class="k-required"> * </span> </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <textarea rows="4" cols="70" id="revisionDescription" [(ngModel)]="entity.revisionEntity.revisionDesc" name="revisionDescription" inputfocus class="txtarea-noresize"></textarea>
+                            <label class="control-label">Revision Description <span class="k-required"> * </span> </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="kendo-panel-footer" *ngIf="mode== 'View'  || mode== 'Delete'">
+    <div class="text-right" *ngIf="mode == 'Delete'">
+        <deletecancelbuttonpanel (onOkClick)="onClickDelete()" (onCancelClick)="closeChild()"></deletecancelbuttonpanel>
+    </div>
+</div>
+<div class="kendo-panel-footer" *ngIf="mode== 'Add' || mode== 'Edit'">
+    <savecancelbuttonpanel [disableSaveButton]="checkFormValid()" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+</div>
+<loader *ngIf="isLoading"></loader>

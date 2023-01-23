@@ -1,0 +1,22 @@
+﻿<small class="k-icon k-i-information" attr.data-id="{{id}}" (click)="openPopover($event)"></small>
+<div class="popover" role="tooltip" attr.id="{{id}}">
+    <h3 class="popover-title">
+        <strong>{{helpContent.title}}</strong>
+        <i class="glyphicon glyphicon-remove pull-right" (click)="closePopOver($event)"></i>
+    </h3>
+    <div class="popover-content">
+        <div class="" [@slideToggle]="state">
+            <video controls autoplay #videoPlayer>
+                <source src="" type="video/mp4"/>
+            </video>
+        </div>
+        <ul>
+            <li *ngFor="let itemContent of helpContent.content">{{itemContent}}</li>
+        </ul>
+    </div>
+    <div class="text-center">
+        <button class="btn btn-primary btn-link" (click)="toggleState()">
+            <i [ngClass]="state =='active'?'glyphicon glyphicon-menu-up':'glyphicon glyphicon-facetime-video'"></i>
+        </button>
+    </div>
+</div>

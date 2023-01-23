@@ -1,0 +1,750 @@
+[
+  {
+    "imagefilename": "1_product",
+    "name": "Product",
+    "routelink": "/admin/admin-product"
+  },
+  {
+    "imagefilename": "2_stakeholder",
+    "name": "Stakeholder",
+    "routelink": "/admin/admin-stakeholder"
+  },
+  {
+    "imagefilename": "3_codes",
+    "name": "Codes",
+    "routelink": "/admin/admin-codes"
+  },
+  {
+    "imagefilename": "4_security",
+    "name": "Security",
+    "routelink": "/admin/admin-security"
+  },
+  {
+    "imagefilename": "6_financial_tbls",
+    "name": "Financial Tables",
+    "routelink": "/admin/admin-financial-tables"
+  },
+  {
+    "imagefilename": "7_approval_queue",
+    "name": "Approval Queue",
+    "routelink": "/admin/admin-approval-queue"
+  },
+  {
+    "imagefilename": "product_1_detail",
+    "name": "Detail",
+    "routelink": "/admin/admin-product-detail"
+  },
+  {
+    "imagefilename": "product_2_budget",
+    "name": "Budget",
+    "routelink": "/admin/admin-product-budget"
+  },
+  {
+    "imagefilename": "product_4_prod_loc",
+    "name": "Product Location",
+    "routelink": "/admin/admin-product-location"
+  },
+  {
+    "imagefilename": "product_6_xref",
+    "name": "Xref",
+    "routelink": "/admin/admin-product-xref"
+  },
+  {
+    "imagefilename": "product_7_rel_stkhol",
+    "name": "Rel Stakeholder",
+    "routelink": "/admin/admin-product-rel-stkhol"
+  },
+  {
+    "imagefilename": "stk_1_detail",
+    "name": "Detail",
+    "routelink": "/admin/admin-stk-detail"
+  },
+  {
+    "imagefilename": "stk_2_role",
+    "name": "Role",
+    "routelink": "/admin/admin-stk-role"
+  },
+  {
+    "imagefilename": "stk_3_address",
+    "name": "Address",
+    "routelink": "/admin/admin-stk-address"
+  },
+  {
+    "imagefilename": "stk_4_phone",
+    "name": "Phone",
+    "routelink": "/admin/admin-stk-phone"
+  },
+  {
+    "imagefilename": "stk_5_email",
+    "name": "Email",
+    "routelink": "/admin/admin-stk-email"
+  },
+  {
+    "imagefilename": "stk_6_ref_prod",
+    "name": "Rel Product",
+    "routelink": "/admin/admin-stk-prod"
+  },
+  {
+    "imagefilename": "stk_7_on_hold",
+    "name": "On Hold",
+    "routelink": "/admin/admin-stk-on-hold"
+  },
+  {
+    "imagefilename": "codes_1_mkt_list",
+    "name": "Mkt List",
+    "routelink": "/admin/admin-codes-mkt-list"
+  },
+  {
+    "imagefilename": "codes_2_mkt_group",
+    "name": "Mkt Group",
+    "routelink": "/admin/admin-codes-mkt-group"
+  },
+  {
+    "imagefilename": "codes_3_mkt_grp_mat",
+    "name": "Mkt Grp Matrix",
+    "routelink": "/admin/admin-codes-mkt-grp-mat"
+  },
+  {
+    "imagefilename": "codes_4_gl_item",
+    "name": "GL Item",
+    "routelink": "/admin/admin-codes-gl-item"
+  },
+  {
+    "imagefilename": "codes_5_other_item",
+    "name": "Other Item",
+    "routelink": "/admin/admin-codes-other-item"
+  },
+  {
+    "imagefilename": "codes_6_sys_code",
+    "name": "System Code",
+    "routelink": "/admin/admin-codes-sys-code"
+  },
+  {
+    "imagefilename": "security_1_appl",
+    "name": "Application",
+    "routelink": "/admin/admin-security-appl"
+  },
+  {
+    "imagefilename": "security_2_role",
+    "name": "Role",
+    "routelink": "/admin/admin-security-role"
+  },
+  {
+    "imagefilename": "security_3_window",
+    "name": "Window",
+    "routelink": "/admin/admin-security-window"
+  },
+  {
+    "imagefilename": "security_4_tab_band",
+    "name": "Tab / Band",
+    "routelink": "/admin/admin-security-tab-band"
+  },
+  {
+    "imagefilename": "security_5_user",
+    "name": "User",
+    "routelink": "/admin/admin-security-user"
+  },
+  {
+    "imagefilename": "fintbl_1_terr_cd",
+    "name": "Territory Codes",
+    "routelink": "/admin/admin-fintbl-terr-cd"
+  },
+  {
+    "imagefilename": "fintbl_2_terr_type",
+    "name": "Terr Type Codes",
+    "routelink": "/admin/admin-fintbl-terr-type"
+  },
+  {
+    "imagefilename": "fintbl_3_lang_cd",
+    "name": "Lang Codes",
+    "routelink": "/admin/admin-fintbl-lang-cd"
+  },
+  {
+    "imagefilename": "fintbl_4_db_loc",
+    "name": "DB Location",
+    "routelink": "/admin/admin-fintbl-db-loc"
+  },
+  {
+    "imagefilename": "fintbl_5_gl_src",
+    "name": "G/L Source",
+    "routelink": "/admin/admin-fintbl-gl-src"
+  },
+  {
+    "imagefilename": "fintbl_6_gl_cd",
+    "name": "G/L Codes",
+    "routelink": "/admin/admin-fintbl-gl-cd"
+  },
+  {
+    "imagefilename": "fintbl_7_int_rate",
+    "name": "Interest Rate",
+    "routelink": "/admin/admin-fintbl-int-rate"
+  },
+  {
+    "imagefilename": "fintbl_8_curr_rate",
+    "name": "Currency Rate",
+    "routelink": "/admin/admin-fintbl-curr-rate"
+  },
+  {
+    "imagefilename": "appq_3_route",
+    "name": "Setup Route",
+    "routelink": "/admin/admin-appq-route"
+  },
+
+  //Data stagging
+  {
+    "imagefilename": "1_scheduling",
+    "name": "Scheduling",
+    "routelink": "/datastaging/datastg-scheduling"
+  },
+  {
+    "imagefilename": "2_tmp_data_stging",
+    "name": "Temp Data Staging",
+    "routelink": "/datastaging/datastg-tmp-data-stging"
+  },
+  {
+    "imagefilename": "3_data_staging",
+    "name": "Data Staging",
+    "routelink": "/datastaging/datastg-data-staging"
+  },
+  {
+    "imagefilename": "4_reports",
+    "name": "Reports",
+    "routelink": "/datastaging/datastg-reports"
+  },
+  {
+    "imagefilename": "5_source_tables",
+    "name": "Source Tables",
+    "routelink": "/datastaging/datastg-source-tables"
+  },
+  {
+    "imagefilename": "6_mapping_tables",
+    "name": "Mapping Tables",
+    "routelink": "/datastaging/datastg-mapping-tables"
+  },
+  {
+    "imagefilename": "scd_1_source",
+    "name": "Source",
+    "routelink": "/datastaging/datastg-scd-source"
+  },
+  {
+    "imagefilename": "scd_2_source_status",
+    "name": "Source Status",
+    "routelink": "/datastaging/datastg-scd-source_status"
+  },
+  {
+    "imagefilename": "scd_3_fdr_sys_status",
+    "name": "Feeder System Status",
+    "routelink": "/datastaging/datastg-scd-fdr-sys-status"
+  },
+  {
+    "imagefilename": "scd_5_feeder_system",
+    "name": "Feeder System",
+    "routelink": "/datastaging/datastg-scd-feeder-system"
+  },
+  {
+    "imagefilename": "scd_6_suspended_src",
+    "name": "Suspended Source",
+    "routelink": "/datastaging/datastg-scd-suspended-src"
+  },
+  {
+    "imagefilename": "scd_7_Calc Master",
+    "name": "Calc Master",
+    "routelink": "/datastaging/datastg-scd-Calc-Master"
+  },
+  {
+    "imagefilename": "calc_1_GLCode",
+    "name": "GL Code",
+    "routelink": "/datastaging/datastg-calc-GLCode"
+  },
+  {
+    "imagefilename": "calc_2_r2m",
+    "name": "R2M",
+    "routelink": "/datastaging/datastg-calc-r2m"
+  },
+  {
+    "imagefilename": "calc_3_territory",
+    "name": "Territory",
+    "routelink": "/datastaging/datastg-calc-territory"
+  },
+  {
+    "imagefilename": "calc_4_rates",
+    "name": "Rates",
+    "routelink": "/datastaging/datastg-calc-rates"
+  },
+  {
+    "imagefilename": "calc_5_product",
+    "name": "Product",
+    "routelink": "/datastaging/datastg-calc-product"
+  },
+  {
+    "imagefilename": "calc_6_source",
+    "name": "Source",
+    "routelink": "/datastaging/datastg-calc-source"
+  },
+  {
+    "imagefilename": "tds_1_revenue_exp",
+    "name": "Revenue Expense",
+    "routelink": "/datastaging/datastg-tmp-revexp"
+  },
+
+  {
+    "imagefilename": "tds_4_upload",
+    "name": "Upload",
+    "routelink": "/datastaging/datastg-tds-upload"
+  },
+  {
+    "imagefilename": "ds_2_revenue_exp",
+    "name": "Revenue Expense",
+    "routelink": "/datastaging/datastg-ds-revenue-exp"
+  },
+  {
+    "imagefilename": "ds_5_adjustment",
+    "name": "Adjustments",
+    "routelink": "/datastaging/datastg-ds-adjustment"
+  },
+  {
+    "imagefilename": "ds_7_console",
+    "name": "Console",
+    "routelink": "/datastaging/datastg-ds-console"
+  },
+  {
+    "imagefilename": "ds_8_request_status",
+    "name": "Request Status",
+    "routelink": "/datastaging/datastg-ds-request-status"
+  },
+  {
+    "imagefilename": "sum_3_picture_recon",
+    "name": "Picture Recon",
+    "routelink": "/datastaging/datastg-rpt-picture-recon"
+  },
+  {
+    "imagefilename": "sum_4_summary_recon",
+    "name": "Summary Recon",
+    "routelink": "/datastaging/datastg-rpt-summary-recon"
+  },
+  {
+    "imagefilename": "sum_5_unmapped",
+    "name": "Unmapped",
+    "routelink": "/datastaging/datastg-rpt-unmapped"
+  },
+  {
+    "imagefilename": "sum_6_feed_status",
+    "name": "Feed Status",
+    "routelink": "/datastaging/datastg-rpt-feed-status"
+  },
+  {
+    "imagefilename": "sum_7_hvar_report",
+    "name": "Hvar Report",
+    "routelink": "/datastaging/datastg-rpt-hvar-report"
+  },
+  {
+    "imagefilename": "src_1_calendar",
+    "name": "Calendar",
+    "routelink": "/datastaging/datastg-src-calendar"
+  },
+  {
+    "imagefilename": "src_2_data_org_src",
+    "name": "Data Origin Source",
+    "routelink": "/datastaging/datastg-src-data-org-src"
+  },
+  {
+    "imagefilename": "src_3_data_origin",
+    "name": "Data Origin",
+    "routelink": "/datastaging/datastg-src-data-origin"
+  },
+  {
+    "imagefilename": "src_4_call_letter",
+    "name": "Call Letter",
+    "routelink": "/datastaging/datastg-src-call-letter"
+  },
+  {
+    "imagefilename": "src_6_licensee_sor",
+    "name": "Licensee(sor)",
+    "routelink": "/datastaging/datastg-src-licensee-sor"
+  },
+  {
+    "imagefilename": "src_7_licensee_ctrct",
+    "name": "Licensee / Contract",
+    "routelink": "/datastaging/datastg-src-licensee-ctrct"
+  },
+  {
+    "imagefilename": "map_1_territory",
+    "name": "Territory",
+    "routelink": "/datastaging/datastg-map-territory"
+  },
+  {
+    "imagefilename": "map_2_r2m",
+    "name": "R2M",
+    "routelink": "/datastaging/datastg-map-r2m"
+  },
+  {
+    "imagefilename": "map_5_customer",
+    "name": "Customer",
+    "routelink": "/datastaging/datastg-map-customer"
+  },
+  {
+    "imagefilename": "map_6_label",
+    "name": "Label",
+    "routelink": "/datastaging/datastg-map-label"
+  },
+  {
+    "imagefilename": "map_7_HVMarket",
+    "name": "HV Market",
+    "routelink": "/datastaging/datastg-map-HVMarket"
+  },
+  {
+    "imagefilename": "map_8_licensor",
+    "name": "Licensor",
+    "routelink": "/datastaging/datastg-map-licensor"
+  },
+  {
+    "imagefilename": "1_route",
+    "name": "Route",
+    "routelink": "/participation/route"
+  },
+  {
+    "imagefilename": "2_setup",
+    "name": "Setup",
+    "routelink": "/participation/setup"
+  },
+  {
+    "imagefilename": "3_statements",
+    "name": "Statements",
+    "routelink": "/participation/statements"
+  },
+  {
+    "imagefilename": "4_payment",
+    "name": "Payment",
+    "routelink": "/participation/payment"
+  },
+  {
+    "imagefilename": "5_picture_analysis",
+    "name": "Picture Analysis",
+    "routelink": "/participation/picture-analysis"
+  },
+  {
+    "imagefilename": "6_batch_requests",
+    "name": "Batch Requests",
+    "routelink": "/participation/batch-requests"
+  },
+  {
+    "imagefilename": "7_audit",
+    "name": "Audit",
+    "routelink": "/participation/audit"
+  },
+  {
+    "imagefilename": "8_OPSC",
+    "name": "OPSC",
+    "routelink": "/participation/opsc"
+  },
+  {
+    "imagefilename": "9_ASR",
+    "name": "Auto Stmt Review",
+    "routelink": "/participation/asr"
+  },
+  {
+    "imagefilename": "queue_1_route",
+    "name": "Queue",
+    "routelink": "/participation/route-queue"
+  },
+  {
+    "imagefilename": "queue_2_contract",
+    "name": "Contract",
+    "routelink": "/participation/route-contract"
+  },
+  {
+    "imagefilename": "queue_4_history",
+    "name": "History",
+    "routelink": "/participation/route-history"
+  },
+  {
+    "imagefilename": "queue_5_on_hold",
+    "name": "On Hold",
+    "routelink": "/participation/route-onhold"
+  },
+  {
+    "imagefilename": "queue_6_comments",
+    "name": "Comments",
+    "routelink": "/participation/route-comments"
+  },
+  {
+    "imagefilename": "Setup_1_contract",
+    "name": "Contract",
+    "routelink": "/participation/setup-contract"
+  },
+  {
+    "imagefilename": "Setup_2_statement",
+    "name": "Statement",
+    "routelink": "/participation/setup-stmt"
+  },
+  {
+    "imagefilename": "Setup_3_templates",
+    "name": "Templates",
+    "routelink": "/participation/setup-templates"
+  },
+  {
+    "imagefilename": "setup_2a_adjustments",
+    "name": "Adjustments",
+    "routelink": "/participation/setup-adjustments"
+  },
+  {
+    "imagefilename": "setup_4_pic_analysis",
+    "name": "Picture Analysis",
+    "routelink": "/participation/setup-picture-analysis"
+  },
+  {
+    "imagefilename": "setup_5_footnotes",
+    "name": "Footnotes",
+    "routelink": "/participation/setup-footnotes"
+  },
+  {
+    "imagefilename": "stmt_5_process",
+    "name": "Process Statements",
+    "routelink": "/participation/statements-process-statements"
+  },
+  {
+    "imagefilename": "stmt_6_view_print",
+    "name": "View / Print",
+    "routelink": "/participation/stmt-view-print"
+  },
+  {
+    "imagefilename": "stmt_7_chng_calc_rsn",
+    "name": "Change Calc RSN",
+    "routelink": "/participation/stmt-chng-calc-reason"
+  },
+  {
+    "imagefilename": "stmt_8_incoming_grp",
+    "name": "Incoming Group",
+    "routelink": "/participation/stmt-incoming-group"
+  },
+  {
+    "imagefilename": "stmt_9_incoming_pymt",
+    "name": "Incoming Payment",
+    "routelink": "/participation/stmt-incoming-payment"
+  },
+  {
+    "imagefilename": "payment_2_templates",
+    "name": "Letter Templates",
+    "routelink": "/participation/payment-lettertemplates"
+  },
+  {
+    "imagefilename": "pa_1_product_report",
+    "name": "Product Report",
+    "routelink": "/participation/pict-analysis-product-report"
+  },
+  {
+    "imagefilename": "Setup_8_residual",
+    "name": "Residuals",
+    "routelink": "/participation/pict-analysis-residuals"
+  },
+  {
+    "imagefilename": "setup_9a_filters",
+    "name": "Filters",
+    "routelink": "/participation/pict-analysis-filters"
+  },
+  {
+    "imagefilename": "bat_req_1_req",
+    "name": "Request",
+    "routelink": "/participation/bat-req-request"
+  },
+  {
+    "imagefilename": "bat_req_2_list_queue",
+    "name": "List Queue",
+    "routelink": "/participation/bat-req-list-queue"
+  },
+  {
+    "imagefilename": "bat_req_3_mod_que",
+    "name": "Modify Queue",
+    "routelink": "/participation/bat-req-modify-queue"
+  },
+  {
+    "imagefilename": "auditmapping",
+    "name": "Mapping",
+    "routelink": "/participation/audit-mapping"
+  },
+  {
+    "imagefilename": "auditsubmit",
+    "name": "DS Drill Down",
+    "routelink": "/participation/audit-ds-drilldown"
+  },
+  {
+    "imagefilename": "1_statementqueue",
+    "name": "Statement Queue",
+    "routelink": "/participation/opsc-statements"
+  },
+  {
+    "imagefilename": "2_opsccontracts",
+    "name": "Contracts",
+    "routelink": "/participation/opsc-contracts"
+  },
+  {
+    "imagefilename": "3_opscconthist",
+    "name": "Payment History",
+    "routelink": "/participation/opsc-contract-hist"
+  },
+  {
+    "imagefilename": "1_asr_rules",
+    "name": "Rules",
+    "routelink": "/participation/asr-rules"
+  },
+  {
+    "imagefilename": "2_asr_exceptions",
+    "name": "Exceptions",
+    "routelink": "/participation/asr-exceptions"
+  },
+  {
+    "imagefilename": "3_asr_cont_groups",
+    "name": "Exclusions",
+    "routelink": "/participation/asr-exclusions"
+  },
+  {
+    "imagefilename": "4_asr_list_queue",
+    "name": "List Queue",
+    "routelink": "/participation/asr-list-queue"
+  },
+  {
+    "imagefilename": "NPRS0001",
+    "name": "Setup",
+    "routelink": "/residuals/setup"
+  },
+  {
+    "imagefilename": "NPRS0010",
+    "name": "Availability",
+    "routelink": "/residuals/availability"
+  },
+  {
+    "imagefilename": "NPRS0005",
+    "name": "Queue",
+    "routelink": "/residuals/queue"
+  },
+  {
+    "imagefilename": "NPRS0008",
+    "name": "Process",
+    "routelink": "/residuals/process"
+  },
+  {
+    "imagefilename": "NPRS0009",
+    "name": "Revenue Matrix",
+    "routelink": "/residuals/revenue-matrix"
+  },
+  {
+    "imagefilename": "NPRS0007",
+    "name": "Rules",
+    "routelink": "/residuals/rules"
+  },
+  {
+    "imagefilename": "NPRS2000",
+    "name": "Product Detail",
+    "routelink": "/residuals/setup/product-detail"
+  },
+  {
+    "imagefilename": "NPRS2300",
+    "name": "Talent",
+    "routelink": "/residuals/setup/talent"
+  },
+  {
+    "imagefilename": "NPRS2326",
+    "name": "Status",
+    "routelink": "/residuals/setup/status"
+  },
+  {
+    "imagefilename": "NPRS2400",
+    "name": "Talent Lookup",
+    "routelink": "/residuals/setup/talentlookup-product-list"
+  },
+  {
+    "imagefilename": "NPRS8300",
+    "name": "Dates",
+    "routelink": "/residuals/availability/dates"
+  },
+  {
+    "imagefilename": "NPRS5030",
+    "name": "Usage",
+    "routelink": "/residuals/queue/usage"
+  },
+  {
+    "imagefilename": "NPRS3001",
+    "name": "Initiate",
+    "routelink": "/residuals/process/initiate"
+  },
+  {
+    "imagefilename": "NPRS8050",
+    "name": "Monitor",
+    "routelink": "/residuals/process/monitor"
+  },
+  {
+    "imagefilename": "NPRS8051",
+    "name": "Monitor Offline",
+    "routelink": "/residuals/process/monitor-offline"
+  },
+  {
+    "imagefilename": "NPRS5070",
+    "name": "Payments",
+    "routelink": "/residuals/process/payments"
+  },
+  {
+    "imagefilename": "NPRS2901",
+    "name": "Advances Earned",
+    "routelink": "/residuals/process/advances-earned"
+  },
+  {
+    "imagefilename": "NPRS5075",
+    "name": "Payment Adjustments",
+    "routelink": "/residuals/process/pymt-adjustment"
+  },
+  {
+    "imagefilename": "NPRS8200",
+    "name": "HV Allocation",
+    "routelink": "/residuals/process/hv-allocation"
+  },
+  {
+    "imagefilename": "NPRS5079",
+    "name": "Reports",
+    "routelink": "/residuals/process/reports"
+  },
+  {
+    "imagefilename": "NPRS2900",
+    "name": "Pay TV",
+    "routelink": "/residuals/process/pay-tv"
+  },
+  {
+    "imagefilename": "NPRS8203",
+    "name": "Extract Report",
+    "routelink": "/residuals/revenue-matrix/extract-report"
+  },
+  {
+    "imagefilename": "NPRS2505",
+    "name": "Contract",
+    "routelink": "/residuals/rules/contract"
+  },
+  {
+    "imagefilename": "NPRS2600",
+    "name": "Guild Obligation",
+    "routelink": "/residuals/rules/guild-obligation"
+  },
+  {
+    "imagefilename": "NPRS2650",
+    "name": "Minimums",
+    "routelink": "/residuals/rules/minimums"
+  },
+  {
+    "imagefilename": "NPRS2680",
+    "name": "Pension",
+    "routelink": "/residuals/rules/pension"
+  },
+  {
+    "imagefilename": "NPRS2800",
+    "name": "Filter",
+    "routelink": "/residuals/rules/filter"
+  },
+  {
+    "imagefilename": "NPRS2710",
+    "name": "Tables",
+    "routelink": "/residuals/rules/tables"
+  },
+  {
+    "imagefilename": "NPRS2750",
+    "name": "Templates",
+    "routelink": "/residuals/rules/templates-territory-percentage-templates"
+  }
+]

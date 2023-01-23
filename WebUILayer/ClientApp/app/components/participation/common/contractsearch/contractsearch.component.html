@@ -1,0 +1,73 @@
+﻿<div class="row">
+    <div class="natural-source" #naturalSource>
+        <div class="center-block ns-all-controls two-lvl-ctrl">
+            <div class="view-panel">
+                <div class="row">
+                    <div class="col-xs-6 col-md-3">
+                        <div class="form-group">
+                            <strong class="vp-title">Contract Group Name:  </strong>
+                            <p class="vp-value">{{selectedContractGroup?.contractGroupName}}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-3">
+                        <div class="form-group">
+                            <strong class="vp-title">Contract Number: </strong>
+                            <p class="vp-value"> {{selectedContractGroup?.contractNumber}}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-3">
+                        <div class="form-group">
+                            <strong class="vp-title">Participant(s) : </strong>
+                            <p class="vp-value"> {{ (selectedContractGroup?.stakeHolderName ? selectedContractGroup.stakeHolderName : '' ) + '      '  + (selectedContractGroup?.parJobCategoryDesc ? selectedContractGroup.parJobCategoryDesc : '') }} </p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-3" *ngIf="isSearchRequired==true">
+                        <div class="row">
+                            <div class="col-xs-10">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <combobox [(dataSource)]="menuData" [textFieldName]="'itemData'" [valueFieldName]="'itemValue'" [(selectedItem)]="selectedMenuValue"
+                                                  (onValueChange)="onMenuTypeChange($event)" class="cust-widget"></combobox>
+                                        <label class="control-label">Menu <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-2">
+                                <button kendoButton [icon]="'find-and-replace'" [primary]="true" (click)="!isContractDisabled && openContractFlyoffSearch()" class="ns-btn align-mc"> </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" *ngIf="selectedContractGroup?.contractType">
+                    <div class="col-xs-6 col-md-3">
+                        <div class="form-group">
+                            <strong class="vp-title">Contract Type: </strong>
+                            <p class="vp-value"> {{selectedContractGroup.contractType}}</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <button class="k-button k-primary ns-btn lt-control " (click)="onGetProductReportClick($event)">
+                                Group Products Excel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <ng-content select="[cp-extra-control]"></ng-content>
+            </div>
+        </div>
+    </div>
+</div>
+
+<kendo-dialog title="Search Detail" *ngIf="isOpenedSearch" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <contractsearch (ondblClickContractRow)="ondblClickContract($event)" (onselContractRow)="selectContract($event)"></contractsearch>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="onclickOk()">OK</button>
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>

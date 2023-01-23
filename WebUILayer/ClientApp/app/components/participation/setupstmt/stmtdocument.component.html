@@ -1,0 +1,65 @@
+﻿<div [ngClass]="{'kendo-panel-body': templateType =='kendoPanel','cust-kendo-content': templateType =='kendoPopup'}" [ngStyle]="setScrollHeight()">
+    <div class="view-panel" *ngIf="isAdjustmentReport">
+        <div class="row">
+            <div class="col-xs-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Contract Group Name:  </strong>
+                    <p class="vp-value">{{selectedContractGroup?.contractGroupName}}</p>
+                </div>
+            </div>
+            <div class="col-xs-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Obligation  Number: </strong>
+                    <p class="vp-value"> {{selectedContractGroup?.obligationNumber}}</p>
+                </div>
+            </div>
+            <div class="col-xs-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Participant(s) : </strong>
+                    <p class="vp-value"> {{selectedContractGroup?.participantName + ' '  + selectedContractGroup?.parJobCategoryDesc}} </p>
+                </div>
+            </div>
+            <div class="col-xs-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Period End : </strong>
+                    <p class="vp-value">{{periodEnddate}} </p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-6 col-md-3">
+                <div class="form-group">
+                    <label class="control control-checkbox">
+                        Overridden
+                        <input type="checkbox" name="inLitigation" [checked]="setupDocumentSelectionEntity.overRiddenIndicator" [(ngModel)]="setupDocumentSelectionEntity.overRiddenIndicator">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-6 col-md-3">
+                <div class="form-group">
+                    <label class="control control-checkbox">
+                        Use documents from statement setup
+                        <input type="checkbox" name="inLitigation" [checked]="setupDocumentSelectionEntity.resetIndicator" [(ngModel)]="setupDocumentSelectionEntity.resetIndicator">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-6 view-panel">
+            <h5 class="h5"> <span> UnAssigned Documents </span></h5>
+        </div>
+        <div class="col-xs-6 view-panel">
+            <h5 class="h5"> <span> Assigned Documents </span></h5>
+        </div>
+    </div>
+    <duallistview [dataSource]="unMappedDocumentList" name="assignremovelist" [filter]="'true'" [(selectedDataSource)]="mappedDocumentList"></duallistview>
+</div>
+
+<div [ngClass]="{'kendo-panel-footer': templateType =='kendoPanel','cust-kendo-dialog-buttons': templateType =='kendoPopup'}">
+    <savecancelbuttonpanel [disableSaveButton]="false" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+</div>
+
+<loader *ngIf="isLoading"></loader>

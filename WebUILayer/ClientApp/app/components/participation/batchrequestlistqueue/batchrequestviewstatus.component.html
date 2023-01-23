@@ -1,0 +1,179 @@
+﻿<div class="row">
+    <div class="natural-source" #naturalSource>
+        <div class="center-block ns-all-controls view-panel">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Contract Group:</strong>
+                        <p class="vp-value">{{searchModel?.title}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Date:</strong>
+                        <p class="vp-value">{{searchModel?.dayId}}</p>
+                    </div>
+                </div>
+            </div>
+            <h6 class="ns-legend-wrapper">
+                <span class="ns-lw-text">Active</span>
+                <span class="ns-lw-line"> <i> </i> </span>
+            </h6>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Request:</strong>
+                        <p class="vp-value">{{entity?.actualSubmitDate}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Processing Time:</strong>
+                        <p class="vp-value">{{entity?.processingTime}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Statement:</strong>
+                        <p class="vp-value">{{entity?.statementDescription}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Processing Time:</strong>
+                        <p class="vp-value">{{entity?.stmtProcessingTime}}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Item:</strong>
+                        <p class="vp-value">{{entity?.currentItemCode}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Processing Time:</strong>
+                        <p class="vp-value">{{entity?.itemProcessingTime}}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <b>Statement Processing Status</b>
+                    <buttonpanel [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <section class="top-result-ctrl " #topResultCtrl>
+                        <div class="inline-control form-group">
+                            <div class="inline-group">
+                                <button (click)="onClickButtonAction('Back')" kendoButton>Back</button>
+                            </div>
+                            <div class="inline-group">
+                                <button (click)="onClickButtonAction('View Log')" kendoButton [primary]="true">View Log</button>
+                            </div>
+                            <div class="inline-group">
+                                <button (click)="onClickButtonAction('Refresh')" kendoButton [primary]="true">Refresh</button>
+                            </div>
+                            <div class="inline-group">
+                                <button (click)="onClickButtonAction('Report')" kendoButton [primary]="true" [disabled]="(GridResult == null) || (GridResult.length == 0)">Report</button>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="clearfix"></div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<kendo-pdf-export #pdf paperSize="legal" landscape="true" [scale]="0.8"
+                  [margin]="{ top: '0.1cm', left: '0.1cm', right: '0.1cm', bottom: '0.5cm' }" [repeatHeaders]="true">
+    <div class="export-pdf-wrapper">
+        <ng-template kendoPDFTemplate let-pageNum="pageNum" let-totalPages="totalPages">
+            <div class="text-center pdf-heading">
+                <p> <strong>P.A.R.I.S. </strong></p>
+                <p> <strong>Status Report </strong></p>
+                <p> <strong>Period Ending: {{ searchModel?.dayId}}  </strong></p>
+            </div>
+            <div class="row">
+                <div class="col-xs-12">
+                    <div class="pull-left">
+                        <table class="table table-condensed pp-left-content">
+                            <tr>
+                                <td style="padding:0px; border:none;font-size:9px"> <strong> Contract Group : </strong></td>
+                                <td style="padding:0px; border:none;font-size:9px"> {{ searchModel?.title}} </td>
+                            </tr>
+                            <tr>
+                                <td style="padding:0px; border:none;font-size:9px"> <strong> Run Date/Time : </strong></td>
+                                <td style="padding:0px; border:none;font-size:9px"> {{ searchModel?.dayId}} </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12">
+
+                    <table class="table table-condensed pp-left-content">
+                        <tr>
+                            <td style="padding:0px; border:none;font-size:9px"> <strong>Request:</strong></td>
+                            <td style="padding:0px; border:none;font-size:9px"> {{entity?.actualSubmitDate}}</td>
+                            <td style="padding:0px; border:none;font-size:9px"> <strong>Processing Time:</strong></td>
+                            <td style="padding:0px; border:none;font-size:9px"> {{entity?.processingTime}}</td>
+
+                        </tr>
+                        <tr>
+                            <td style="padding:0px; border:none;font-size:9px"> <strong>Statement:</strong></td>
+                            <td style="padding:0px; border:none;font-size:9px"> {{entity?.statementDescription}}</td>
+                            <td style="padding:0px; border:none;font-size:9px"> <strong>Processing Time:</strong></td>
+                            <td style="padding:0px; border:none;font-size:9px"> {{entity?.stmtProcessingTime}}</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:0px; border:none;font-size:9px"> <strong>Item:</strong></td>
+                            <td style="padding:0px; border:none;font-size:9px"> {{entity?.currentItemCode}}</td>
+                            <td style="padding:0px; border:none;font-size:9px"> <strong>Processing Time:</strong></td>
+                            <td style="padding:0px; border:none;font-size:9px"> {{entity?.itemProcessingTime}}</td>
+                        </tr>
+                    </table>
+
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12">
+                    <table class="table table-condensed table-no-border">
+                        <tbody>
+                            <tr class="rpt-header">
+                            <tr>
+                                <td style="font-size: 9px; color: black; font-family: Arial; border-bottom: black 1px solid; text-align: left;" valign=bottom>Contract</td>
+                                <td style="font-size: 9px; color: black; font-family: Arial; border-bottom: black 1px solid; text-align: left;" valign=bottom>Statement</td>
+                                <td style="font-size: 9px; color: black; font-family: Arial; border-bottom: black 1px solid; text-align:left;" valign=bottom>Iteration</td>
+                                <td style="font-size: 9px; color: black; font-family: Arial; border-bottom: black 1px solid; text-align:left;" valign=bottom>Status</td>
+                                <td style="font-size: 9px; color: black; font-family: Arial; border-bottom: black 1px solid; text-align:left;" valign=bottom>Process Time</td>
+                            </tr>
+                            <tr *ngFor="let record of GridResult">
+                                <td style="font-size: 9px; color: black; font-family: Arial; text-align:left;">{{record["contractDescription"]}}</td>
+                                <td style="font-size: 9px; color: black; font-family: Arial; text-align:left;">{{record["statementDescription"]}}</td>
+                                <td style="font-size: 9px; color: black; font-family: Arial; text-align:left;">{{record["iterationCount"]}}</td>
+                                <td style="font-size: 9px; color: black; font-family: Arial; text-align:left;">{{record["currentStatus"]}}</td>
+                                <td style="font-size: 9px; color: black; font-family: Arial; text-align:left;">{{record["processTime"]}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </ng-template>
+    </div>
+</kendo-pdf-export>
+<loader *ngIf="isLoading"></loader>

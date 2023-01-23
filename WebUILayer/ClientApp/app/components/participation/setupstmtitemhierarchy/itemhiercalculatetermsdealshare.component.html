@@ -1,0 +1,216 @@
+﻿<div class="kendo-panel-body view-panel" [style.height.px]="kpScrollHeight">
+    <div class="fix-panel" *ngIf="mode== 'View'  || mode== 'Delete'">
+        <div class="Payee Detail">
+            <h5 class="h5"> <span>Item Detail</span></h5>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Item:</strong>
+                        <p class="vp-value">{{entity.itemHierCalculateTermDealShareEntity.stmtItemCode}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Description:</strong>
+                        <p class="vp-value">{{entity.itemHierCalculateTermDealShareEntity.stmtItemDescription}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Effective Date:</strong>
+                        <p class="vp-value">{{entity.itemHierCalculateTermDealShareEntity.effectiveDateFormatted}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Expiration Date:</strong>
+                        <p class="vp-value">{{entity.itemHierCalculateTermDealShareEntity.expirationDateFormatted}}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Unit Of Measurement:</strong>
+                        <p class="vp-value">{{entity.itemHierCalculateTermDealShareEntity.selectedDbLoc}}</p>
+                    </div>
+                </div>
+            </div>
+            <h5 class="h5"> <span>Item Options</span></h5>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <label class="control pad0">
+                            Exclude from Calculate:
+                        </label>
+                        <label class="control control-checkbox">
+                            Yes
+                            <input type="checkbox" name="excludefromcalculatecheckbox" [checked]="entity.itemHierCalculateTermDealShareEntity.excludeFromCalcIndicator" [(ngModel)]="entity.itemHierCalculateTermDealShareEntity.excludeFromCalcIndicator" [disabled]="true">
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group control-inline-row">
+                        <label class="control radio-inline pad0">
+                            Results:
+                        </label>
+                        <label class="control control-radio radio-inline">
+                            Totals
+                            <input type="radio" name="resultsradio" [(ngModel)]="entity.itemHierCalculateTermDealShareEntity.totalOnlyIndicator" [value]="true" [disabled]="true" />
+                            <div class="control-indicator"></div>
+                        </label>
+                        <label class="control control-radio radio-inline">
+                            Detail
+                            <input type="radio" name="resultsradio" [(ngModel)]="entity.itemHierCalculateTermDealShareEntity.totalOnlyIndicator" [value]="false" [disabled]="true" />
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <label class="control pad0">
+                            Wizard Item:
+                        </label>
+                        <label class="control control-checkbox">
+                            Yes
+                            <input type="checkbox" name="wizarditemcheckbox" [checked]="entity.itemHierCalculateTermDealShareEntity.wizardIndicator" [(ngModel)]="entity.itemHierCalculateTermDealShareEntity.wizardIndicator" [disabled]="true">
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <strong class="vp-title">Report in Schedule A column :</strong>
+                    <p class="vp-value">{{entity.itemHierCalculateTermDealShareEntity.selectedSchedA}}</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12">
+                    <gridview *ngIf="gridData" [config]="config" [columns]="GridModel" [state]="state" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)"></gridview>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="ad-ed-panel" *ngIf="mode== 'Add' || mode== 'Edit'">
+        <h5 class="h5"> <span>Item Detail</span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input type="text" name="itemCode" [(ngModel)]="entity.itemHierCalculateTermDealShareEntity.stmtItemCode" [disabled]="mode=='Edit'" class="input-text" maxlength="20" inputfocus required />
+                        <label class="control-label" for="itemtxt">Item <span class="k-required"> * </span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input type="text" name="descriptiontxt" [(ngModel)]="entity.itemHierCalculateTermDealShareEntity.stmtItemDescription" class="input-text" maxlength="40" inputfocus required />
+                        <label class="control-label" for="descriptiontxt"> Description <span class="k-required"> * </span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker id="effDatePicker" [(datepickerValue)]="entity.itemHierCalculateTermDealShareEntity.effectiveDate" (onClear)="onEffectiveDateClear()" (onChange)="onEffectiveDateChange($event)" [(ngModel)]="entity.itemHierCalculateTermDealShareEntity.effectiveDateFormatted" ngDefaultControl class=" cust-widget" [isDisabled]="mode=='Edit'" required></datepicker>
+                        <label class="control-label"> Effective Date <span class="k-required"> * </span> </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker name="expirationDate" id="expDatePicker" [(datepickerValue)]="entity.itemHierCalculateTermDealShareEntity.expirationDate" (onClear)="onExpirationDateClear()" (onChange)="onExpirationDateChange($event)" [(ngModel)]="entity.itemHierCalculateTermDealShareEntity.expirationDateFormatted" ngDefaultControl class=" cust-widget"></datepicker>
+                        <label class="control-label"> Expiration Date </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.DbLocData" [(selectedValue)]="entity.itemHierCalculateTermDealShareEntity.selectedDbLoc" (onValueChange)="DbLocDataDataChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget" required></autocompletelist>
+                        <label class="control-label">Unit Of Measurement <span class="k-required"> * </span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <h5 class="h5"> <span>Item Options</span></h5>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <label class="control pad0">
+                        Exclude from Calculate:
+                    </label>
+                    <label class="control control-checkbox">
+                        Yes
+                        <input type="checkbox" name="excludeFromCalculateCheckbox" [checked]="entity.itemHierCalculateTermDealShareEntity.excludeFromCalcIndicator" [(ngModel)]="entity.itemHierCalculateTermDealShareEntity.excludeFromCalcIndicator">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group control-inline-row">
+                    <label class="control radio-inline pad0">
+                        Results:
+                    </label>
+                    <label class="control control-radio radio-inline">
+                        Totals
+                        <input type="radio" name="resultsupdradio" [(ngModel)]="entity.itemHierCalculateTermDealShareEntity.totalOnlyIndicator" [value]="true" />
+                        <div class="control-indicator"></div>
+                    </label>
+                    <label class="control control-radio radio-inline">
+                        Detail
+                        <input type="radio" name="resultsradio" [(ngModel)]="entity.itemHierCalculateTermDealShareEntity.totalOnlyIndicator" [value]="false" />
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <label class="control pad0">
+                        Wizard Item :
+                    </label>
+                    <label class="control control-checkbox">
+                        Yes
+                        <input type="checkbox" name="wizardItemCheckbox" [checked]="entity.itemHierCalculateTermDealShareEntity.wizardIndicator" [(ngModel)]="entity.itemHierCalculateTermDealShareEntity.wizardIndicator" [disabled]="entity.contractId>10">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.SchedATypeData" [(selectedValue)]="entity.itemHierCalculateTermDealShareEntity.selectedSchedA" (onValueChange)="onSchedAtypeDataChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget" [Disabled]="true"></autocompletelist>
+                        <label class="control-label">Report in Schedule A column </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <gridviewcomplex *ngIf="gridData" [config]="config" [columns]="GridModel" [state]="state" [selectAll]="'true'" [(mySelection)]="mySelection" (onMultiSelect)="onMultiselect($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)"></gridviewcomplex>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="kendo-panel-footer text-right" *ngIf="mode== 'View'  || mode== 'Delete'">
+    <deletecancelbuttonpanel *ngIf="mode== 'Delete'" (onOkClick)="onClickDelete()" (onCancelClick)="closeChild()"></deletecancelbuttonpanel>
+</div>
+<div class="kendo-panel-footer text-right" *ngIf="mode== 'Add' || mode== 'Edit'">
+    <savecancelbuttonpanel [disableSaveButton]="(!entity.itemHierCalculateTermDealShareEntity.stmtItemCode || !entity.itemHierCalculateTermDealShareEntity.stmtItemDescription|| !entity.itemHierCalculateTermDealShareEntity.effectiveDateFormatted|| !entity.itemHierCalculateTermDealShareEntity.selectedDbLoc)" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+</div>
+<kendo-dialog title="Item Deletion - Dependency List" *ngIf="showDependency" (close)="onClickClose()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <setupstmtItemHier-deletiondependency [itemCode]="itemCode" [stmtItemCode]="entity.itemHierCalculateTermDealShareEntity.stmtItemCode" [header]="header" [statementId]="entity.statementId" (onclickClose)="onClickClose($event)"></setupstmtItemHier-deletiondependency>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

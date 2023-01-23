@@ -1,0 +1,33 @@
+﻿<div class="cust-kendo-content">
+    <div class="row">
+        <div class="col-xs-12 col-sm-6">
+            <div class="form-group">
+                <div class="mask-text">
+                    <input type="text" name="descriptiontxt" [(ngModel)]="entity.itemHierNewVersionEntity.itemDescription" class="input-text" inputfocus required />
+                    <label class="control-label" for="descriptiontxt">Item Description  <span class="k-required"> * </span></label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6">
+            <div class="form-group">
+                <div class="mask-text cust-text-focus">
+                    <datepicker id="periodEndDate" [(datepickerValue)]="entity.itemHierNewVersionEntity.effectiveDate" (onClear)="onEffectiveDateClear()" (onChange)="onEffectiveDateChange($event)" [(ngModel)]="entity.itemHierNewVersionEntity.effectiveDateFormatted" ngDefaultControl class=" cust-widget" required></datepicker>
+                    <label class="control-label"> Effective Date <span class="k-required"> * </span> </label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="cust-kendo-dialog-buttons">
+    <div class="inline-control text-right">
+        <div class="inline-group">
+            <button class="k-button" type="button" (click)="onClickReset()">Reset</button>
+        </div>
+        <div class="inline-group">
+            <savecancelbuttonpanel [disableSaveButton]="!entity.itemHierNewVersionEntity.itemDescription || !this.entity.itemHierNewVersionEntity.effectiveDate || this.disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+        </div>
+    </div>
+</div>
+<loader *ngIf="isLoading"></loader>

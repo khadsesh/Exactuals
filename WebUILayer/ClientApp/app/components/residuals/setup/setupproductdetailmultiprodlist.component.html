@@ -1,0 +1,106 @@
+﻿<div #naturalSource>
+    <product-search (ondblClick)="onProductFlyoffSelect($event)" [isOpenedSearch]="isOpenedSearch" [isSearchRequired]="'true'" [isDisabled]="togglePanel?.showPanelUpdate">
+        <ng-container cp-extra-control-1>
+            <div class="inline-group">
+                <div class="form-group">
+                    <strong class="vp-title">Made For:</strong>
+                    <p class="vp-value">{{searchModel?.madeForDescription}}</p>
+                </div>
+            </div>
+            <div class="inline-group" *ngIf="searchModel.lowestLevelIndicator =='Y'">
+                <div class="form-group">
+                    <strong class="vp-title">Principal Photo Date:</strong>
+                    <p class="vp-value">{{searchModel?.principalPhotography}}</p>
+                </div>
+            </div>
+        </ng-container>
+        <ng-container cp-menu>
+            <div class="lt-control ns-menu">
+                <product-detail-menu [selectedMenuValue]="selectedMenuValue" [isDisabled]="togglePanel?.showPanelUpdate"></product-detail-menu>
+            </div>
+        </ng-container>
+    </product-search>
+    <div class="clearfix"></div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <b>Multiple Product List</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" (onClickDelete)="onClickDelete()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <div class="clearfix"></div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows" tooltipRequired="'true'"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Multiple Product Association Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class="pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">{{mode}}</span>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-8">
+                                <div class="form-group">
+                                    <strong class="vp-title">Title:</strong>
+                                    <p class="vp-value">{{entity.productTitle}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-4">
+                                <div class="form-group">
+                                    <strong class="vp-title">Allocation Percentage:</strong>
+                                    <p class="vp-value">{{entity.allocationPercentageFormatted | number:'0.2'}}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text data-clear-button">
+                                        <input type="text" name="product" inputfocus [(ngModel)]="entity.productTitle" readonly />
+                                        <label class="control-label" for="product"> Title <span class="k-required">*</span></label>
+                                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event)">
+                                        </span>
+                                        <span class="cust-side-btn" (click)="openFlyoffSearch('productSearch')" title="Flyoff Search">
+                                            <span class="k-icon k-i-find-and-replace"></span>
+                                        </span>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox name="allocationPercentage" [value]="entity.allocationPercentageFormatted" [(ngModel)]="entity.allocationPercentageFormatted"></kendo-numerictextbox>
+                                        <label class="control-label">Allocation Percentage <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                    <savecancelbuttonpanel [disableSaveButton]="!entity.productId||!entity.allocationPercentageFormatted||disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

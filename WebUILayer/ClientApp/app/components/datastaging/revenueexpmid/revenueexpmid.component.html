@@ -1,0 +1,469 @@
+﻿<form class="">
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="row coupling">
+                <div class="col-xs-4 col-sm-1">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="dataContainers.titleSeriesSelectionTypeData" (onValueChange)="onTitleSeriesSelectionChange($event)" [istoggle]="'true'" [(selectedValue)]="localvariables.selectedTitleSeriesSelectionData" class="cust-widget"></autocompletelist>
+                            <label class="control-label">Title Type <span class="k-required" *ngIf="isAddMode"> * </span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-8 col-sm-2">
+                    <div class="row coupling">
+                        <div class="col-xs-12">
+                            <div class="form-group">
+                                <div class="mask-text ">
+                                    <input type="text" name="titleseries" readonly inputfocus [(ngModel)]="localvariables.selectedProductId" />
+                                    <label class="control-label">
+                                        {{ localvariables.selectedTitleSeriesSelectionData }} Id <span class="k-required" *ngIf="isAddMode"> * </span>
+                                    </label>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-3">
+                    <div class="form-group">
+                        <div class="mask-text data-clear-button">
+                            <input type="text" name="Title" #Title="ngModel" inputfocus [(ngModel)]="localvariables.selectedTitle" readonly />
+                            <label class="control-label" for="Title"> {{ localvariables.selectedTitleSeriesSelectionData }} <span class="k-required" *ngIf="isAddMode"> * </span></label>
+                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearTitleFlyOffSearch($event)">
+                            </span>
+                            <span class="cust-side-btn" (click)="openTitleFlyoffSearch()" title="Flyoff Search">
+                                <span class="k-icon k-i-find-and-replace"></span>
+                            </span>
+                            <i class="bar"></i>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-2" *ngIf="showFiscalDaySelection && !isAddMode">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="dataContainers.calendarSourceTypeData" (onValueChange)="onCalenderSourceChange($event)" [istoggle]="'true'" [(selectedValue)]="localvariables.selectedcalendarSourceData" class="cust-widget"></autocompletelist>
+                            <label class="control-label">
+                                Calender Source
+                            </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-2" *ngIf="showFiscalDaySelection && !isAddMode">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="dataContainers.sourceFrequencyTypeData" (onValueChange)="onSourceFrequencyChange($event)" [istoggle]="'true'" [(selectedValue)]="localvariables.selectedSourceFrequencyData" class="cust-widget"></autocompletelist>
+                            <label class="control-label">
+                                Source Frequency
+                            </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-2" *ngIf="showFiscalDaySelection && !isAddMode">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker id="effectiveDate" [(datepickerValue)]="localvariables.selectedFiscalDate" (onChange)="onChangeFiscalDate($event)" (onClear)="onClearFiscalDate($event)"
+                                        [(ngModel)]="localvariables.fiscalDay" ngDefaultControl name="effectiveDate" class=" cust-widget"></datepicker>
+                            <label class="control-label"> Fiscal Day  </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-6 ">
+            <div class="row coupling" *ngIf="!controls.disableSeason">
+                <div class="col-xs-4">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <input type="text" name="Season" readonly inputfocus [(ngModel)]="localvariables.seasonProductId" />
+                            <label class="control-label">
+                                Season Id <span class="k-required" *ngIf="isAddMode"> * </span>
+                            </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-8">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <input type="text" name="SeasonName" readonly inputfocus [(ngModel)]="localvariables.seasonTitle" />
+                            <label class="control-label">
+                                Season <span class="k-required" *ngIf="isAddMode"> * </span>
+                            </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-6 coupling">
+            <div class="row" *ngIf="!controls.disableEpisode">
+                <div class="col-xs-4">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <input type="text" name="EpisodeId" readonly inputfocus [(ngModel)]="localvariables.episodeProductId" />
+                            <label class="control-label">
+                                Episode Id <span class="k-required" *ngIf="isAddMode"> * </span>
+                            </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-8">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <input type="text" name="EpisodeName" readonly inputfocus [(ngModel)]="localvariables.episodeTitle" />
+                            <label class="control-label">
+                                Episode <span class="k-required" *ngIf="isAddMode"> * </span>
+                            </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-6 col-sm-2">
+            <div class="form-group">
+                <div class="mask-text">
+                    <input type="text" name="Sgenno" readonly inputfocus [(ngModel)]="localvariables.genNumber" />
+                    <label class="control-label">
+                        Sgenno <span class="k-required" *ngIf="isAddMode"> * </span>
+                    </label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-6 col-sm-2">
+            <div class="form-group">
+                <div class="mask-text">
+                    <input type="text" name="Sysnumid" readonly inputfocus [(ngModel)]="localvariables.systemNumberId" />
+                    <label class="control-label">
+                        Sysnumid <span class="k-required" *ngIf="isAddMode"> * </span>
+                    </label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-6 col-sm-2">
+            <div class="form-group">
+                <div class="mask-text">
+                    <input type="text" name="Sysprod" readonly inputfocus [(ngModel)]="localvariables.systemProduct" />
+                    <label class="control-label">
+                        Sysprod <span class="k-required" *ngIf="isAddMode"> * </span>
+                    </label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-6 col-sm-2">
+            <div class="form-group">
+                <div class="mask-text">
+                    <input type="text" name="Picnbr" readonly inputfocus [(ngModel)]="localvariables.pictureNumber" />
+                    <label class="control-label">
+                        Picnbr <span class="k-required" *ngIf="isAddMode"> * </span>
+                    </label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-6 col-sm-2">
+            <div class="form-group">
+                <div class="mask-text">
+                    <input type="text" name="Updnbr" readonly inputfocus [(ngModel)]="localvariables.UPDNumber" />
+                    <label class="control-label">
+                        Updnbr <span class="k-required" *ngIf="isAddMode"> * </span>
+                    </label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-6 col-sm-2" *ngIf="!isAddMode">
+            <div class="form-group">
+                <div class="mask-text center-block ">
+                    <autocompletelist [(AutodataSource)]="dataContainers.sortTypeData" (onValueChange)="onSortTypeChange($event)" [istoggle]="'true'" [(selectedValue)]="localvariables.selectedSortTypeData" class="cust-widget"></autocompletelist>
+                    <label class="control-label">Sort Type</label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-6 col-md-4">
+            <div class="row coupling">
+                <div class="col-xs-4">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <input type="text" name="glSource" #glSource="ngModel" inputfocus [(ngModel)]="localvariables.selectedGLSrc" readonly />
+                            <label class="control-label" for="Supervisor"> GL Src <span class="k-required" *ngIf="isAddMode"> * </span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-8">
+                    <div class="form-group">
+                        <div class="mask-text data-clear-button">
+                            <input type="text" name="GLDescription" #GLDescription="ngModel" inputfocus [(ngModel)]="localvariables.selectedGLDescription" readonly />
+                            <label class="control-label" for="GLDescription"> GL Description <span class="k-required" *ngIf="isAddMode"> * </span> </label>
+                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearGLFlyOffSearch($event)">
+                            </span>
+                            <span class="cust-side-btn" (click)="openGLFlyOffSearch()" title="Flyoff Search">
+                                <span class="k-icon k-i-find-and-replace"></span>
+                            </span>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-6 col-md-4">
+            <div class="row coupling">
+                <div class="col-xs-4">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <input type="text" name="TerritoryType" inputfocus [disabled]="controls.disableTerritoryType" [(ngModel)]="localvariables.selectedTerritoryType" />
+                            <label class="control-label" for="Supervisor"> Territory Type <span class="k-required" *ngIf="isAddMode"> * </span> </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-4 " *ngIf="entity.Flag == ActionFlags.Add">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <input type="text" name="TerritoryNameAdd" inputfocus [(ngModel)]="localvariables.selectedAddTerritoryName" readonly />
+                            <label class="control-label" for="Supervisor"> Territory Name <span class="k-required" *ngIf="isAddMode"> * </span>  </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-8 text-left">
+                    <div class="form-group">
+                        <div class="mask-text data-clear-button">
+                            <input type="text" name="TerritoryName" #TerritoryName="ngModel" inputfocus [disabled]="controls.disableTerritoryType" [(ngModel)]="localvariables.selectedTerritoryName" readonly />
+                            <label class="control-label" for="TerritoryName"> Territory Name <span class="k-required" *ngIf="isAddMode"> * </span> </label>
+                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearTerritoryFlyOffSearch($event)">
+                            </span>
+                            <span class="cust-side-btn" (click)="openTerritoryFlyOffSearch()" title="Flyoff Search" [class.disable-flyoff]="controls.disableTerritoryType">
+                                <span class="k-icon k-i-find-and-replace"></span>
+                            </span>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-6 col-md-4">
+            <div class="row coupling">
+                <div class="col-xs-4">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <input type="text" name="LicenseSource" inputfocus [disabled]="controls.disableLicense" [(ngModel)]="localvariables.selectedLicenseSrce" readonly />
+                            <label class="control-label"> License Srce/License  </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-4" *ngIf="entity.Flag == ActionFlags.Add">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <input type="text" name="LicenseSourceAdd" inputfocus [(ngModel)]="localvariables.selectedAddLicenseSrce" readonly />
+                            <label class="control-label" for="Supervisor"> License Src/License# </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-8">
+                    <div class="form-group">
+                        <div class="mask-text data-clear-button">
+                            <input type="text" name="Licensor" #Licensor="ngModel" inputfocus [disabled]="controls.disableLicense" [(ngModel)]="localvariables.selectedLicensorSource" readonly />
+                            <label class="control-label" for="Licensor"> License Src/License#  </label>
+                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearLicensorFlyOffSearch($event)">
+                            </span>
+                            <span class="cust-side-btn" (click)="openLicensorFlyoffSearch()" title="Flyoff Search" [class.disable-flyoff]="!controls.disableLicense">
+                                <span class="k-icon k-i-find-and-replace"></span>
+                            </span>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-6 col-md-2">
+            <div class="form-group">
+                <div class="mask-text ">
+                    <autocompletelist class="cust-widget" [Disabled]="!controls.disableDistributionChannel"></autocompletelist>
+                    <label class="control-label">Distribution Channel </label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-6 col-md-4">
+            <div class="row coupling">
+                <div class="col-xs-4">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <input type="text" name="DataSource" [disabled]="controls.disableDataSourceOrigin" inputfocus [(ngModel)]="localvariables.selectedDataSource" readonly />
+                            <label class="control-label"> Data Origin <span class="k-required" *ngIf="isAddMode"> * </span> </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-8 text-left">
+                    <div class="form-group">
+                        <div class="mask-text data-clear-button">
+                            <input type="text" name="DataSourceOrigin" #DataSource="ngModel" inputfocus [disabled]="controls.disableDataSourceOrigin" [(ngModel)]="localvariables.selectedDataSourceOrigin" readonly />
+                            <label class="control-label" for="DataSource"> Data Origin Description <span class="k-required" *ngIf="isAddMode"> * </span> </label>
+                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearDataSourceOriginFlyOffSearch($event)">
+                            </span>
+                            <span class="cust-side-btn" (click)="openDataSourceFlyoffSearch()" title="Flyoff Search" [class.disable-flyoff]="controls.disableDataSourceOrigin">
+                                <span class="k-icon k-i-find-and-replace"></span>
+                            </span>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-6 col-md-2">
+            <div class="form-group">
+                <div class="mask-text" *ngIf="entity.Flag != ActionFlags.Add">
+                    <autocompletelist [(AutodataSource)]="dataContainers.madeForMarketTypeData" [Disabled]="controls.disableMadeForMarket" (onValueChange)="onMadeForMarketTypeChange($event)" [istoggle]="'true'" [(selectedValue)]="localvariables.selectedMadeForMarketData" class="cust-widget"></autocompletelist>
+                    <label class="control-label">Made For Market <span class="k-required" *ngIf="isAddMode"> * </span> </label>
+                    <i class="bar"></i>
+                </div>
+                <div class="mask-text" *ngIf="entity.Flag == ActionFlags.Add">
+                    <input type="text" name="madeForMarket" inputfocus [(ngModel)]="localvariables.selectedAddMadeForMarketData" />
+                    <label class="control-label">Made For Market <span class="k-required" *ngIf="isAddMode"> * </span> </label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-6 col-md-2">
+            <div class="form-group">
+                <div class="mask-text ">
+                    <autocompletelist [Disabled]="controls.disableReleaseToMarket" [(AutodataSource)]="dataContainers.releaseToMarketTypeData" (onValueChange)="onReleaseToMarketTypeChange($event)" [istoggle]="'true'" [(selectedValue)]="localvariables.selectedReleaseToMarketData" class="cust-widget"></autocompletelist>
+                    <label class="control-label">Release To Market <span class="k-required" *ngIf="isAddMode"> * </span></label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-6 col-md-2">
+            <div class="form-group">
+                <div class="mask-text center-block ">
+                    <autocompletelist [(AutodataSource)]="dataContainers.measureTypeData" (onValueChange)="onMeasureTypeChange($event)" [istoggle]="'true'" [(selectedValue)]="localvariables.selectedMeasureTypeData" class="cust-widget"></autocompletelist>
+                    <label class="control-label">Measure Type <span class="k-required" *ngIf="isAddMode"> * </span></label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row" *ngIf="showFiscalDaySelection && isAddMode">
+        <div class="col-xs-6 col-md-2">
+            <div class="form-group">
+                <div class="mask-text">
+                    <autocompletelist [(AutodataSource)]="dataContainers.calendarSourceTypeData" (onValueChange)="onCalenderSourceChange($event)" [istoggle]="'true'" [(selectedValue)]="localvariables.selectedcalendarSourceData" class="cust-widget"></autocompletelist>
+                    <label class="control-label">
+                        Calender Source <span class="k-required" *ngIf="isAddMode"> * </span>
+                    </label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xs-6 col-md-2">
+            <div class="form-group">
+                <div class="mask-text">
+                    <autocompletelist [(AutodataSource)]="dataContainers.sourceFrequencyTypeData" (onValueChange)="onSourceFrequencyChange($event)" [istoggle]="'true'" [(selectedValue)]="localvariables.selectedSourceFrequencyData" class="cust-widget"></autocompletelist>
+                    <label class="control-label">
+                        Source Frequency <span class="k-required" *ngIf="isAddMode"> * </span>
+                    </label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xs-6 col-md-2">
+            <div class="form-group">
+                <div class="mask-text cust-text-focus">
+                    <datepicker id="effectiveDate" [(datepickerValue)]="localvariables.selectedFiscalDate" (onChange)="onChangeFiscalDate($event)" (onClear)="onClearFiscalDate($event)"
+                                [(ngModel)]="localvariables.fiscalDay" ngDefaultControl name="effectiveDate" class=" cust-widget"></datepicker>
+                    <label class="control-label"> Fiscal Day <span class="k-required" *ngIf="isAddMode"> * </span>  </label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xs-6 col-md-2">
+            <div class="form-group">
+                <div class="mask-text cust-text-focus">
+                    <datepicker id="ReportingDate" [(datepickerValue)]="localvariables.selectedReportingDate" (onChange)="onChangeReportingDate($event)" (onClear)="onClearReportingDate($event)"
+                                [(ngModel)]="localvariables.ReportingDate" ngDefaultControl name="ReportingDate" class="cust-widget"></datepicker>
+                    <label class="control-label"> Reporting Day <span class="k-required" *ngIf="isAddMode"> * </span> </label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xs-6 col-md-2">
+            <div class="form-group">
+                <div class="mask-text cust-text-focus">
+                    <datepicker id="OriginatingFiscalDate" [(datepickerValue)]="localvariables.selectedOriginatingFiscalDate" (onChange)="onChangeOriginatingFiscalDate($event)" (onClear)="onClearOriginatingFiscalDate($event)"
+                                [(ngModel)]="localvariables.originatingFiscalDate" ngDefaultControl name="originatingFiscalDate" class="cust-widget"></datepicker>
+                    <label class="control-label"> Originating Fiscal Day <span class="k-required" *ngIf="isAddMode"> * </span> </label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row" *ngIf="isAddMode">
+        <div class="col-xs-6 col-md-2">
+            <div class="form-group">
+                <div class="mask-text">
+                    <input type="text" name="QuantityType" #QuantityType="ngModel" inputfocus [(ngModel)]="quantityType" readonly />
+                    <label class="control-label"> Quantity Type <span class="k-required" *ngIf="isAddMode"> * </span></label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xs-6 col-md-2">
+            <div class="form-group">
+                <div class="mask-text focused cust-widget">
+                    <kendo-numerictextbox name="dollarsAmt" [value]="localvariables.dollars" [min]="0" [max]="999999999999999999" [format]="n9" [autoCorrect]="false" [(ngModel)]="localvariables.dollars">
+                    </kendo-numerictextbox>
+                    <label class="control-label"> Dollars <span class="k-required" *ngIf="isAddMode"> * </span></label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row" *ngIf="showFiscalDaySelection">
+    </div>
+</form>
+<kendo-dialog title="{{flyOffTitle}}" *ngIf="isOpenedSearch" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <revenueexpensetitlesearch *ngIf="openTitleSearch" [searchType]="localvariables.selectedTitleSeriesSelectionValue" (onselTitleSearchRow)="onselTitleSearchRow($event)" (ondblClickTitleSearch)="ondblClickTitleSearch($event)"></revenueexpensetitlesearch>
+    <datasourceoriginsearch *ngIf="openDataOriginSourceSearch" (ondblClickDataSourceSearch)="ondblClickflyoffDataSource($event)" (onselDataSourceRow)="onSelectClickflyoffDataSource($event)"></datasourceoriginsearch>
+    <revenueexpenselicensesearch *ngIf="openLicenseSearch" (ondblClickLicenseSearchSearch)="ondblClickLicenseSearchSearch($event)" (onselLicenseSearchRow)="onselLicenseSearchRow($event)"></revenueexpenselicensesearch>
+    <div class="cust-kendo-content minHeight" *ngIf="openTerritorySearch">
+        <territorycodesearch *ngIf="openTerritorySearch" [selectedNode]="selectedNode" (onDestinationNodeClick)="onDestinationNodeClick($event)" (onDestinationRootNodeSelected)="onDestinationRootNodeSelected($event)"></territorycodesearch>
+    </div>
+    <glsearch *ngIf="openGlSearch" (ondblClickGlCodeFlyOffRow)="ondblClickflyoffGlCode($event)" (onSelGlCodeFlyOffItemRow)="onSelectClickflyoffGlCode($event)"></glsearch>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="flyoffOk()">OK</button>
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>

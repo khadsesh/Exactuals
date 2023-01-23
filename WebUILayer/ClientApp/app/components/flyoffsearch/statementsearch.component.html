@@ -1,0 +1,100 @@
+﻿<div class="cust-kendo-content minHeight">
+    <section class="top-result-ctrl" #topResultCtrl>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                <div class="form-group">
+                    <div class="mask-text ">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.participationDepartment" [placeholderText]="'Participation Dept'" (onValueChange)="onParticipationDepartmentChange($event)" [selectedValue]="entity.participantDepartmentCodeData" [istoggle]="'true'" class="cust-widget "></autocompletelist>
+                        <label class="control-label">Participation Dept</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                <div class="form-group">
+                    <div class="mask-text center-block ">
+                        <autocompletelist name="contractgroup" [(AutodataSource)]="autoDataSource.contractGroupList" [manupulateValueOnChange]="false" [showsuggestion]="false" [isfilterable]="'true'" [(selectedValue)]="entity.contractGroupDescription" (onValueChange)="onChangeContractGroup($event)" (onFilter)="onFilterContractGroup($event)" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label">Contract Group <span class="k-required"> * </span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                <div class="form-group">
+                    <div class="form-group">
+                        <div class="mask-text data-clear-button">
+                            <input type="text" name="stmtCO" [ngModel]="entity.stakeholderName" inputfocus readonly />
+                            <label class="control-label" for="stmtco"> Stakeholder</label>
+                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'Stakeholder')">
+                            </span>
+                            <span class="cust-side-btn" (click)="openFlyoffSearch('Stakeholder')" title="Flyoff Search">
+                                <span class="k-icon k-i-find-and-replace"></span>
+                            </span>
+                            <i class="bar"></i>
+                        </div>
+                    </div>                    
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                <div class="form-group">
+                    <div class="mask-text ">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.jobCategory" [placeholderText]="'Job Category'" (onValueChange)="onJobCategoryChange($event)" [selectedValue]="entity.jobCategoryCodeData" [istoggle]="'true'" class="cust-widget "></autocompletelist>
+                        <label class="control-label"> Job Category</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="row">           
+            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3  ">
+                <div class="form-group">
+                    <div class="mask-text ">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.dealType" [placeholderText]="'Deal Type'" (onValueChange)="onDealTypeChange($event)" [selectedValue]="entity.dealTypeCodeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label">Deal Type</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3  ">
+                <div class="form-group">
+                    <div class="mask-text ">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.statementType" [placeholderText]="'Statement Type'" (onValueChange)="onStatementTypeChange($event)" [selectedValue]="entity.statementTypeCodeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label">Statement Type</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                <div class="form-group">
+                    <div class="mask-text ">
+                        <input type="text" name="contractnumber" [(ngModel)]="entity.contractNumberDescription" class="input-text" inputfocus />
+                        <label class="control-label"> Exact Contract Number</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>    
+            <div class="col-xs-12 col-md-3">
+                <button class="k-button k-primary" (click)="onClickSearch()" [disabled]="!entity.contractGroupDescription">Search</button>
+            </div>
+        </div>
+    </section>
+    <div class="row">
+        <div class="col-sm-12">
+            <gridview [data]="gridData" [config]="gridConfig" [columns]="columns" [state]="state" (dataStateChange)="dataStateChange($event)" (onSelectrow)="onSelectrow($event)" (ondblClickrow)="ondblClickrow($event)"></gridview>
+        </div>
+    </div>
+</div>
+
+<kendo-dialog title="Stackholder Search" *ngIf="flyOffMode !=''" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <stakeholdersearch (ondblClickStakeholderRow)="ondblClickflyoff($event)" (onselStakeholderRow)="onClickflyoff($event)" [ScreenId]="'2'" [RoleCode]="''"></stakeholdersearch>    
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="onFlyOffOk()">OK</button>
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

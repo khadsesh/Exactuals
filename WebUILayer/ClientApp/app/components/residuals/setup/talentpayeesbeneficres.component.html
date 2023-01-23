@@ -1,0 +1,207 @@
+﻿<div #naturalSource>
+    <product-search [isSearchRequired]="false">
+        <ng-container cp-extra-control-1>
+            <div class="inline-group">
+                <div class="form-group">
+                    <strong class="vp-title">Made For: </strong>
+                    <p class="vp-value">{{selectedProduct?.madeForDescription}}</p>
+                </div>
+            </div>
+            <div class="inline-group">
+                <div class="form-group">
+                    <strong class="vp-title">Principal Photo Date: </strong>
+                    <p class="vp-value">{{selectedProduct?.principalPhotography}}</p>
+                </div>
+            </div>
+        </ng-container>
+    </product-search>
+    <div class="clearfix"></div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <b>Payee  List</b>
+                    <buttonpanel [PanelAccess]="buttonPanelAccess" (onClickUpdate)="onClickUpdateRecord()" (onClickDelete)="onClickDeleteRecord()"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="inline-control view-panel ex-marg">
+                            <div class="inline-group">
+                                <div class="form-group">
+                                    <button (click)="onClickBack()" kendoButton [disabled]="togglePanel.showPanelUpdate" [primary]="true">Back</button>
+                                </div>
+                            </div>
+                            <div class="inline-group vertical-divider">
+                                <i class="k-icon k-i-more-vertical"></i>
+                                <i class="k-icon k-i-more-vertical"></i>
+                            </div>
+                            <div class="inline-group align-top">
+                                <div class="form-group">
+                                    <strong class="vp-title">Talent:</strong>
+                                    <p class="vp-value">{{searchModel?.talentName}}</p>
+                                </div>
+                            </div>
+                            <div class="inline-group align-top">
+                                <div class="form-group">
+                                    <strong class="vp-title">Guild:</strong>
+                                    <p class="vp-value">{{searchModel?.guildName}}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <div class="fix-panel">
+                                <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows" [amtFieldsIds]="amtFieldsIds" tooltipRequired="'true'"></gridview>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading">
+                    <b>Payee Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">{{mode}}</span>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Existing Payee :</strong>
+                                    <p class="vp-value">{{entity?.selectedPayeeData}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Effective Date :</strong>
+                                    <p class="vp-value">{{entity?.payeeEffectiveDateFormatted}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Expiration Date :</strong>
+                                    <p class="vp-value">{{entity?.payeeExpirationDateFormatted}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Payment Pct :</strong>
+                                    <p class="vp-value">{{entity?.allocationPercentage | number:'0.2' }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Payment Method :</strong>
+                                    <p class="vp-value">{{entity?.selectedPymtMethodData}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Payment Delivery :</strong>
+                                    <p class="vp-value">{{entity?.selectedPymtDeliveryData}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Description :</strong>
+                                    <p class="vp-value">{{entity?.description}}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="payeeList" (onValueChange)="onChangeAutoComplete($event,'payeeList')" [(selectedValue)]="entity.selectedPayeeData" [istoggle]="'true'" class="cust-widget" [AutoReset]="'true'" [Disabled]="mode== 'Edit'"></autocompletelist>
+                                        <label class="control-label">Existing Payee <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <datepicker id="payeeEffectiveDate" [(datepickerValue)]="entity.payeeEffectiveDate" (onChange)="onChangeDatepicker($event , 'payeeEffectiveDate')" (onClear)="onClearDatepicker($event,'payeeEffectiveDate')" [(ngModel)]="entity.payeeEffectiveDateFormatted" ngDefaultControl name="payeeEffectiveDate" class="cust-widget"></datepicker>
+                                        <label class="control-label"> Effective Date <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <datepicker id="ContractDate" [(datepickerValue)]="entity.payeeExpirationDate" (onChange)="onChangeDatepicker($event , 'payeeExpirationDate')" (onClear)="onClearDatepicker($event,'payeeExpirationDate')" [(ngModel)]="entity.payeeExpirationDateFormatted" ngDefaultControl name="payeeExpirationDate" class="cust-widget"></datepicker>
+                                        <label class="control-label"> Expiration Date</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group cust-widget">
+                                    <div class="mask-text">
+                                        <kendo-numerictextbox name="allocationPercentage" #allocationPercentage [format]="'n2'" [value]="entity.allocationPercentage" [(ngModel)]="entity.allocationPercentage" [step]="1" required>
+                                        </kendo-numerictextbox>
+                                        <label class="control-label">Payment Pct <span class="k-required"> * </span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="pymtMethodList" (onValueChange)="onChangeAutoComplete($event,'pymtMethodList')" [(selectedValue)]="entity.selectedPymtMethodData" [istoggle]="'true'" class="cust-widget" [AutoReset]="'true'"></autocompletelist>
+                                        <label class="control-label">Payment Method <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="pymtDeliveryList" (onValueChange)="onChangeAutoComplete($event,'pymtDeliveryList')" [(selectedValue)]="entity.selectedPymtDeliveryData" [istoggle]="'true'" class="cust-widget" [AutoReset]="'true'"></autocompletelist>
+                                        <label class="control-label">Payment Delivery <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="description" type="text" #description="ngModel" [(ngModel)]="entity.description" inputfocus maxlength="40" />
+                                        <label class="control-label" for="Description"> Description  </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" [hidden]="togglePanel.showPanelUpdate">
+                    <auditdetail [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                    <auditdetail *ngIf="mode=='Edit'" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                    <savecancelbuttonpanel [disableSaveButton]="(!entity.selectedPayeeData || !entity.selectedPymtDeliveryData || !entity.selectedPymtMethodData  || !(entity.allocationPercentage !=null) || !entity.payeeEffectiveDate || disableSaveButton)" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

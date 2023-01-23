@@ -1,0 +1,141 @@
+﻿<div class="split-widget" [style.height.px]="splitHeight" [hidden]="globalSettings.mySelections.StakeHolderId==undefined">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Stakeholder Phone Result</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" (onClickDelete)="onClickDelete()"
+                                 (onClickSearch)="onClickSearch()" (onClickReset)="onClickReset()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-12">
+                                <stackholdername></stackholdername>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="stakeHolderRoleTypeData" (onValueChange)="onStakeHolderRoleChange($event)" [selectedValue]="localvariables.selectedStakeHolderRoleData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label">Role</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="row">
+                        <div class="col-sm-12 view-panel">
+                            <div class="fix-panel">
+                                <gridview [data]="gridData" [config]="config" [excelExportData]="GridResult" [columns]="columns" [state]="state"
+                                          (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" (onSelectrow)="onSelectrow($event)" (ondblClickrow)="onDoubleClick($event)" [(highlightedRow)]="highlightedRows"></gridview>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Stakeholder Phone Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class="pull-right mode-label"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" *ngIf="!togglePanel.showPanelUpdate && togglePanel.showPanelDetail">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <label class="control control-checkbox">
+                                    Domestic
+                                    <input type="checkbox" disabled="disabled" [checked]="entity.domesticIndicator" [(ngModel)]="entity.domesticIndicator" name="residualsForecast">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Phone Type:</strong>
+                                <p class="vp-value">{{entity.phoneType}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Domestic Phone Number:</strong>
+                                <p class="vp-value">{{ maskInd=='true' ? maskPhoneNo(entity.domesticPhoneNumber) : entity.domesticPhoneNumber }}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Foreign Phone Number:</strong>
+                                <p class="vp-value">{{ maskInd=='true' ? maskPhoneNo(entity.foreignPhoneNumber) : entity.foreignPhoneNumber }}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <label class="control control-checkbox">
+                                    Default
+                                    <input type="checkbox" disabled="disabled" [checked]="entity.defaultIndicator" [(ngModel)]="entity.defaultIndicator" name="residualsForecast">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>
+                        <auditdetail [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-2 col-lg-2 ">
+                                <div class="form-group">
+                                    <label class="control control-checkbox">
+                                        Domestic
+                                        <input type="checkbox" [checked]="true" (change)="onChkDomesticChange(domesticIndicator.value)" [(ngModel)]="entity.domesticIndicator" name="domesticIndicator" #domesticIndicator="ngModel">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-2 col-lg-2 ">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="phoneTypeData" (onValueChange)="onPhoneTypeChange($event)" [selectedValue]="localvariables.selectedPhoneTypeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label">Phone Type <span class="k-required"> * </span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3 ">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="DomesticPhNumber" [disabled]="!entity.domesticIndicator" type="text" #DomesticPhNumber="ngModel" inputfocus [(ngModel)]="entity.domesticPhoneNumber" required maxlength="20" />
+                                        <label class="control-label" for="ApplicationDesc"> Domestic Phone Number <span *ngIf="entity.domesticIndicator" class="k-required"> * </span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3 ">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="ForeignPhNumber" [disabled]="entity.domesticIndicator" type="text" #ForeignPhNumber="ngModel" inputfocus [(ngModel)]="entity.foreignPhoneNumber" required maxlength="20" />
+                                        <label class="control-label" for="ApplicationDesc"> Foreign Phone Number <span *ngIf="!entity.domesticIndicator" class="k-required"> * </span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-2 col-lg-2 ">
+                                <label class="control control-checkbox">
+                                    Default
+                                    <input type="checkbox" [checked]="entity.defaultIndicator" [(ngModel)]="entity.defaultIndicator" name="defaultIndicator">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="cust-kendo-dialog-buttons">
+                            <auditdetail *ngIf="entity.flag == ActionFlags.Update;" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                            <div class="text-right">
+                                <savecancelbuttonpanel [disableSaveButton]="(!DomesticPhNumber.valid &&!ForeignPhNumber.valid) ||!localvariables.selectedPhoneTypeValue || disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

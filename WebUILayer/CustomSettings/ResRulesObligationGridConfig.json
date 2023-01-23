@@ -1,0 +1,1127 @@
+[
+  //RES02
+  {
+    "RuleName": "RES02",
+    "GridModel": [
+      {
+        "field": "beginAmount",
+        "title": "Beginning Amount",
+        "width": 110,
+        "filterable": true,
+        "format": "{0:n2}",
+        "filter": "numeric",
+        "alignment": "text-right"
+      },
+      {
+        "field": "endAmount",
+        "title": "Ending Amount",
+        "width": 110,
+        "filterable": true,
+        "format": "{0:n2}",
+        "filter": "numeric",
+        "alignment": "text-right"
+      },
+      {
+        "field": "incrementalAmount",
+        "title": "Incremental Amount",
+        "width": 115,
+        "filterable": true,
+        "format": "{0:n2}",
+        "filter": "numeric",
+        "alignment": "text-right"
+      },
+      {
+        "field": "applMinPCT",
+        "title": "Percent",
+        "width": 65,
+        "filterable": true,
+        "format": "{0:n4}",
+        "filter": "numeric"
+      }
+    ],
+    "GridModelSecond": [
+      {
+        "field": "productLengthCode",
+        "title": "Product Length",
+        "width": 100,
+        "filterable": true
+      },
+      {
+        "field": "beginDay",
+        "title": "Begin Day",
+        "width": 80,
+        "filterable": true,
+        "filter": "numeric"
+      },
+      {
+        "field": "endDay",
+        "title": "End Day",
+        "width": 90,
+        "filterable": true,
+        "filter": "numeric"
+      },
+      {
+        "field": "baseAmount",
+        "title": "Base Amount",
+        "width": 105,
+        "filterable": true,
+        "format": "{0:n2}",
+        "filter": "numeric",
+        "alignment": "text-right"
+      }
+    ]
+  },
+
+  //RES03
+  {
+    "RuleName": "RES03",
+    "GridModel": [
+      {
+        "field": "fromReleaseDate",
+        "title": "Released From",
+        "width": 135,
+        "filterable": true,
+        "filter": "date",
+        "format": "{0:MM/dd/yyyy}"
+      },
+      {
+        "field": "toReleaseDate",
+        "title": "Released To",
+        "width": 135,
+        "filterable": true,
+        "filter": "date",
+        "format": "{0:MM/dd/yyyy}"
+      },
+      {
+        "field": "grossReceiptsOutrightPCT",
+        "title": "Percent",
+        "width": 120,
+        "filterable": true,
+        "format": "{0:n4}",
+        "filter": "numeric"
+      },
+      {
+        "field": "inclusiveIndicatorFormatted",
+        "title": "Pension Inclusive",
+        "width": 115,
+        "filterable": true
+      }
+    ]
+  },
+
+  //RES04
+  {
+    "RuleName": "RES04",
+    "GridModel": [
+      {
+        "field": "beginReleaseDate",
+        "title": "Begin Date",
+        "width": 75,
+        "filterable": true,
+        "filter": "date",
+        "format": "{0:MM/dd/yyyy}"
+      },
+      {
+        "field": "endReleaseDate",
+        "title": "End Date",
+        "width": 75,
+        "filterable": true,
+        "filter": "date",
+        "format": "{0:MM/dd/yyyy}"
+      },
+      {
+        "field": "beginAmount",
+        "title": "Begin Amount",
+        "width": 105,
+        "filterable": true,
+        "format": "{0:n2}",
+        "filter": "numeric",
+        "alignment": "text-right"
+      },
+      {
+        "field": "endAmount",
+        "title": "End Amount",
+        "width": 105,
+        "filterable": true,
+        "format": "{0:n2}",
+        "filter": "numeric",
+        "alignment": "text-right"
+      },
+      {
+        "field": "applMinPCT",
+        "title": "Percent",
+        "width": 65,
+        "format": "{0:n4}",
+        "filter": "numeric",
+        "filterable": true
+      },
+      {
+        "field": "inclusiveIndicatorFormatted",
+        "title": "Inclusive",
+        "width": 60,
+        "filterable": true
+      }
+    ]
+  },
+
+  //RES05
+  {
+    "RuleName": "RES05",
+    "GridModel": [
+      {
+        "field": "starIndicator",
+        "title": "Star",
+        "width": 40,
+        "filterable": true
+      },
+      {
+        "field": "showTypeCode",
+        "title": "Show Type",
+        "width": 110,
+        "filterable": true
+      },
+      {
+        "field": "fromRunNumber",
+        "title": "Run From",
+        "width": 80,
+        "filter": "numeric",
+        "filterable": true
+      },
+      {
+        "field": "toRunNumber",
+        "title": "Run To",
+        "width": 80,
+        "filter": "numeric",
+        "filterable": true
+      },
+      {
+        "field": "applMinPCT",
+        "title": "Percent",
+        "width": 80,
+        "format": "{0:n4}",
+        "filter": "numeric",
+        "filterable": true
+      },
+      {
+        "field": "additionalFeesPCT",
+        "title": "Additional Fees %",
+        "width": 110,
+        "format": "{0:n4}",
+        "filterable": true
+      }
+    ]
+  },
+
+  //RES06
+  {
+    "RuleName": "RES06",
+    "GridModel": [
+      {
+        "field": "productLength",
+        "title": "Product Length",
+        "width": 120,
+        "filterable": true
+      },
+      {
+        "field": "levelNbr",
+        "title": "Level",
+        "width": 60,
+        "filter": "numeric",
+        "filterable": true
+      },
+      {
+        "field": "beginAmount",
+        "title": "Threshold Amount",
+        "width": 160,
+        "filterable": true,
+        "format": "{0:n2}",
+        "filter": "numeric",
+        "alignment": "text-right"
+      },
+      {
+        "field": "applMinPCT",
+        "title": "Percent",
+        "width": 145,
+        "filter": "numeric",
+        "format": "{0:n4}",
+        "filterable": true
+      }
+    ]
+  },
+
+  //RES07
+  {
+    "RuleName": "RES07",
+    "GridModel": [
+      {
+        "field": "dramaIndicator",
+        "title": "Drama",
+        "width": 75,
+        "filterable": true
+      },
+      {
+        "field": "productLength",
+        "title": "Product Length",
+        "width": 120,
+        "filterable": true
+      },
+      {
+        "field": "beginAmount",
+        "title": "Threshold Amount",
+        "width": 120,
+        "filterable": true,
+        "format": "{0:n2}",
+        "filter": "numeric",
+        "alignment": "text-right"
+      }
+    ]
+  },
+
+  //RES08
+  {
+    "RuleName": "RES08",
+    "GridModel": [
+      {
+        "field": "productLength",
+        "title": "Product Length",
+        "width": 135,
+        "filterable": true
+      },
+      {
+        "field": "fromRunNumber",
+        "title": "Run From",
+        "width": 90,
+        "filter": "numeric",
+        "filterable": true
+      },
+      {
+        "field": "toRunNumber",
+        "title": "Run To",
+        "width": 90,
+        "filter": "numeric",
+        "filterable": true
+      },
+      {
+        "field": "applMinPCT",
+        "title": "Percent",
+        "width": 65,
+        "filter": "numeric",
+        "format": "{0:n4}",
+        "filterable": true
+      }
+    ],
+    "GridModelSecond": [
+      {
+        "field": "work3Weeks",
+        "title": "3 weeks Work",
+        "width": 150,
+        "filterable": true
+      },
+      {
+        "field": "productLength",
+        "title": "Product Length",
+        "width": 120,
+        "filterable": true
+      },
+      {
+        "field": "ceilingAmount",
+        "title": "Ceiling Amount",
+        "width": 120,
+        "filterable": true,
+        "format": "{0:n2}",
+        "filter": "numeric",
+        "alignment": "text-right"
+      }
+    ]
+  },
+
+  //RES10
+  {
+    "RuleName": "RES10",
+    "GridModel": [
+      {
+        "field": "fromRunNumber",
+        "title": "Run From",
+        "width": 100,
+        "filterable": true,
+        "format": "{0:d}",
+        "filter": "numeric"
+      },
+      {
+        "field": "toRunNumber",
+        "title": "Run To",
+        "width": 100,
+        "filterable": true,
+        "format": "{0:d}",
+        "filter": "numeric"
+      },
+      {
+        "field": "applMinPCT",
+        "title": "Percent",
+        "width": 150,
+        "filterable": true,
+        "format": "{0:n4}",
+        "filter": "numeric",
+        "alignment": "text-right"
+      }
+    ]
+  },
+
+  //RES11
+  {
+    "RuleName": "RES11",
+    "GridModel": [
+      {
+        "field": "fromRunNumber",
+        "title": "Run From",
+        "width": 100,
+        "filterable": true,
+        "format": "{0:d}",
+        "filter": "numeric"
+      },
+      {
+        "field": "toRunNumber",
+        "title": "Run To",
+        "width": 100,
+        "filterable": true,
+        "format": "{0:d}",
+        "filter": "numeric"
+      },
+      {
+        "field": "applMinPCT",
+        "title": "Percent",
+        "width": 150,
+        "filterable": true,
+        "format": "{0:n4}",
+        "filter": "numeric",
+        "alignment": "text-right"
+      }
+    ]
+  },
+  //RES12
+  {
+    "RuleName": "RES12",
+    "GridModel": [
+      {
+        "field": "fromRunNumber",
+        "title": "Run From",
+        "width": 100,
+        "filterable": true,
+        "format": "{0:d}",
+        "filter": "numeric"
+      },
+      {
+        "field": "toRunNumber",
+        "title": "Run To",
+        "width": 100,
+        "filterable": true,
+        "format": "{0:d}",
+        "filter": "numeric"
+      },
+      {
+        "field": "applMinPCT",
+        "title": "Percent",
+        "width": 150,
+        "filterable": true,
+        "format": "{0:n4}",
+        "filter": "numeric",
+        "alignment": "text-right"
+      }
+    ]
+  },
+  //RES13
+  {
+    "RuleName": "RES13",
+    "GridModel": [
+      {
+        "field": "talentCount",
+        "title": "Talent",
+        "width": 150,
+        "filter": "numeric",
+        "filterable": true
+      },
+      {
+        "field": "distGrossPCT",
+        "title": "Percent",
+        "width": 200,
+        "filterable": true,
+        "format": "{0:n4}",
+        "filter": "numeric"
+      }
+    ]
+  },
+
+  //RES15
+  {
+    "RuleName": "RES15",
+    "GridModel": [
+      {
+        "field": "productLength",
+        "title": "Product Length",
+        "width": 120,
+        "filterable": true
+      },
+      {
+        "field": "dramaIndicator",
+        "title": "Drama",
+        "width": 100,
+        "filterable": true
+      },
+      {
+        "field": "baseAmount",
+        "title": "Base Amount",
+        "width": 200,
+        "filterable": true,
+        "format": "{0:n2}",
+        "filter": "numeric",
+        "alignment": "text-right"
+      }
+    ]
+  },
+
+  //RES16
+  {
+    "RuleName": "RES16",
+    "GridModel": [
+      {
+        "field": "beginAmount",
+        "title": "Beginning Amount",
+        "width": 110,
+        "filterable": true,
+        "format": "{0:n2}",
+        "filter": "numeric",
+        "alignment": "text-right"
+      },
+      {
+        "field": "endAmount",
+        "title": "Ending Amount",
+        "width": 110,
+        "filterable": true,
+        "format": "{0:n2}",
+        "filter": "numeric",
+        "alignment": "text-right"
+      },
+      {
+        "field": "applMinPCT",
+        "title": "Percent",
+        "width": 65,
+        "format": "{0:n4}",
+        "filter": "numeric",
+        "alignment": "text-right",
+        "filterable": true
+      }
+    ],
+    "GridModelSecond": [
+      {
+        "field": "fromRunNumber",
+        "title": "Run From",
+        "width": 100,
+        "filterable": true
+      },
+      {
+        "field": "toRunNumber",
+        "title": "Run To",
+        "width": 100,
+        "filterable": true
+      },
+      {
+        "field": "applMinPCT",
+        "title": "Percent",
+        "width": 110,
+        "format": "{0:n4}",
+        "filter": "numeric",
+        "filterable": true
+      }
+    ]
+  },
+
+  //RES17
+  {
+    "RuleName": "RES17",
+    "GridModel": [
+      {
+        "field": "productLength",
+        "title": "Product Length",
+        "width": 100,
+        "filterable": true
+      },
+      {
+        "field": "fromRunNumber",
+        "title": "Run From",
+        "width": 100,
+        "filterable": true
+      },
+      {
+        "field": "toRunNumber",
+        "title": "Run To",
+        "width": 100,
+        "filterable": true
+      },
+      {
+        "field": "applMinPCT",
+        "title": "Percent",
+        "width": 110,
+        "filterable": true
+      }
+    ],
+    "GridModelSecond": [
+      {
+        "field": "highBudgetInd",
+        "title": "High Budget",
+        "width": 75,
+        "filterable": true
+      },
+      {
+        "field": "productLength",
+        "title": "Product Length",
+        "width": 120,
+        "filterable": true
+      },
+      {
+        "field": "plateauAmount",
+        "title": "Plateau Amount",
+        "width": 135,
+        "filterable": true,
+        "format": "{0:n2}",
+        "filter": "numeric",
+        "alignment": "text-right"
+      },
+      {
+        "field": "additionalFeesAmount",
+        "title": "Additional Amount",
+        "width": 160,
+        "filterable": true,
+        "format": "{0:n2}",
+        "filter": "numeric",
+        "alignment": "text-right"
+      }
+    ]
+  },
+
+  //Res18
+  {
+    "RuleName": "RES18",
+    "GridModel": [
+      {
+        "field": "year",
+        "title": "Year",
+        "width": 80,
+        "filterable": true
+      },
+      {
+        "field": "gSubscriber",
+        "title": "> Subscriber",
+        "width": 100,
+        "filterable": true,
+        "format": "{0:n2}",
+        "filter": "numeric",
+        "alignment": "text-right"
+
+      },
+      {
+        "field": "gRatePCT",
+        "title": "> Rate%",
+        "width": 100,
+        "filterable": true,
+        "format": "{0:n4}",
+        "filter": "numeric"
+      },
+      {
+        "field": "lSubscriber",
+        "title": "< Subscriber",
+        "width": 100,
+        "filterable": true,
+        "format": "{0:n2}",
+        "filter": "numeric",
+        "alignment": "text-right"
+
+      },
+      {
+        "field": "lRatePCT",
+        "title": "< Rate%",
+        "width": 100,
+        "filterable": true,
+        "format": "{0:n4}",
+        "filter": "numeric"
+      }
+    ],
+    "GridModelSecond": [
+      {
+        "field": "highBudgetInd",
+        "title": "High",
+        "width": 75,
+        "filterable": true
+      },
+      {
+        "field": "productLength",
+        "title": "Product Length",
+        "width": 120,
+        "filterable": true
+      },
+      {
+        "field": "plateauAmount",
+        "title": "Plateau Amount",
+        "width": 135,
+        "filterable": true,
+        "format": "{0:n2}",
+        "filter": "numeric",
+        "alignment": "text-right"
+      },
+      {
+        "field": "additionalFeesAmount",
+        "title": "Additional Amount",
+        "width": 160,
+        "filterable": true,
+        "format": "{0:n2}",
+        "filter": "numeric",
+        "alignment": "text-right"
+      }
+    ]
+  },
+
+  //RES19
+  {
+    "RuleName": "RES19",
+    "GridModel": [
+      {
+        "field": "highBudgetInd",
+        "title": "High Budget",
+        "width": 75,
+        "filterable": true
+      },
+      {
+        "field": "productLength",
+        "title": "Product Length",
+        "width": 120,
+        "filterable": true
+      },
+      {
+        "field": "plateauAmount",
+        "title": "Plateau Amount",
+        "width": 135,
+        "filterable": true,
+        "format": "{0:n2}",
+        "filter": "numeric",
+        "alignment": "text-right"
+      },
+      {
+        "field": "additionalFeesAmount",
+        "title": "Additional Amount",
+        "width": 160,
+        "filterable": true,
+        "format": "{0:n2}",
+        "filter": "numeric",
+        "alignment": "text-right"
+      }
+    ]
+  },
+
+  //RES22
+  {
+    "RuleName": "RES22",
+    "GridModel": [
+      {
+        "field": "jobCategoryDesc",
+        "title": "Job Category",
+        "width": 150,
+        "filterable": true
+      },
+      {
+        "field": "productLength",
+        "title": "Product Length",
+        "width": 100,
+        "filterable": true
+      },
+      {
+        "field": "baseAmount",
+        "title": "Base Amount",
+        "width": 150,
+        "filterable": true,
+        "format": "{0:n2}",
+        "filter": "numeric",
+        "alignment": "text-right"
+      }
+    ]
+  },
+
+  //RES23
+  {
+    "RuleName": "RES23",
+    "GridModel": [
+      {
+        "field": "fromRunNumber",
+        "title": "Run From",
+        "width": 100,
+        "filterable": true,
+        "format": "{0:n2}",
+        "filter": "numeric",
+        "alignment": "text-right"
+
+      },
+      {
+        "field": "toRunNumber",
+        "title": "Run To",
+        "width": 100,
+        "filterable": true,
+        "format": "{0:n2}",
+        "filter": "numeric",
+        "alignment": "text-right"
+
+      },
+      {
+        "field": "applMinPCT",
+        "title": "Percent",
+        "width": 150,
+        "filterable": true,
+        "format": "{0:n4}",
+        "filter": "numeric",
+        "alignment": "text-right"
+
+      }
+    ]
+  },
+
+  //RES24
+  {
+    "RuleName": "RES24",
+    "GridModel": [
+      {
+        "field": "productLength",
+        "title": "Product Length",
+        "width": 120,
+        "filterable": true
+      },
+      {
+        "field": "baseAmount",
+        "title": "Break Amount",
+        "width": 120,
+        "filterable": true,
+        "format": "{0:n2}",
+        "filter": "numeric",
+        "alignment": "text-right"
+      }
+    ]
+  },
+
+  //RES25
+  {
+    "RuleName": "RES25",
+    "GridModel": [
+      {
+        "field": "productLength",
+        "title": "Product Length",
+        "width": 120,
+        "filterable": true
+      },
+      {
+        "field": "fromRunNumber",
+        "title": "Year From",
+        "width": 90,
+        "filterable": true,
+        "format": "{0:d}",
+        "filter": "numeric"
+      },
+      {
+        "field": "toRunNumber",
+        "title": "Year To",
+        "width": 90,
+        "filterable": true,
+        "format": "{0:d}",
+        "filter": "numeric"
+      },
+      {
+        "field": "baseAmount",
+        "title": "Amount",
+        "width": 160,
+        "filterable": true,
+        "format": "{0:n2}",
+        "filter": "numeric",
+        "alignment": "text-right"
+      }
+    ]
+  },
+
+  //RES26
+  {
+    "RuleName": "RES26",
+    "GridModel": [
+      {
+        "field": "showTypeCode",
+        "title": "Show Type",
+        "width": 150,
+        "filterable": true
+      },
+      {
+        "field": "zoneTerrCode",
+        "title": "Aftra Zone",
+        "width": 150,
+        "filterable": true
+      },
+      {
+        "field": "zonePCT",
+        "title": "Percent",
+        "width": 180,
+        "filterable": true,
+        "format": "{0:n4}",
+        "filter": "numeric"
+      }
+    ]
+  },
+
+  //RES27
+  {
+    "RuleName": "RES27",
+    "GridModel": [
+      {
+        "field": "beginAmount",
+        "title": "Begin Amount",
+        "width": 145,
+        "filterable": true,
+        "format": "{0:n2}",
+        "filter": "numeric",
+        "alignment": "text-right"
+      },
+      {
+        "field": "endAmount",
+        "title": "End Amt",
+        "width": 145,
+        "filterable": true,
+        "format": "{0:n2}",
+        "filter": "numeric",
+        "alignment": "text-right"
+      },
+      {
+        "field": "incrementalAmount",
+        "title": "Incremental Amount",
+        "width": 125,
+        "filterable": true,
+        "format": "{0:n2}",
+        "filter": "numeric",
+        "alignment": "text-right"
+      },
+      {
+        "field": "applMinPCT",
+        "title": "Percent",
+        "width": 80,
+        "filterable": true,
+        "format": "{0:n4}",
+        "filter": "numeric"
+      }
+    ]
+  },
+  //Res28
+  {
+    "RuleName": "RES28",
+    "GridModel": [
+      {
+        "field": "beginUnit",
+        "title": "Begin Unit",
+        "width": 105,
+        "filterable": true
+      },
+      {
+        "field": "endUnit",
+        "title": "End Unit",
+        "width": 105,
+        "filterable": true
+
+      },
+      {
+        "field": "applMinPCT",
+        "title": "Percent",
+        "width": 65,
+        "filterable": true,
+        "format": "{0:n4}",
+        "filter": "numeric"
+      },
+      {
+        "field": "inclusiveIndicatorFormatted",
+        "title": "Inclusive",
+        "width": 60,
+        "filterable": true
+      }
+    ],
+    "GridModelSecond": [
+      {
+        "field": "contractType",
+        "title": "Contract Type",
+        "width": 200,
+        "filterable": true
+      },
+      {
+        "field": "capPCT",
+        "title": "Percent",
+        "width": 100,
+        "filterable": true,
+        "format": "{0:n2}",
+        "filter": "numeric"
+      }
+    ]
+  },
+
+  //RES29
+  {
+    "RuleName": "RES29",
+    "GridModel": [
+      {
+        "field": "windowNo",
+        "title": "Window No",
+        "width": 75,
+        "filter": "numeric",
+        "filterable": true
+      },
+      {
+        "field": "numberOfMonths",
+        "title": "Months",
+        "width": 75,
+        "filter": "numeric",
+        "filterable": true
+      },
+      {
+        "field": "numberOfWeeks",
+        "title": "Weeks",
+        "width": 80,
+        "filterable": true,
+        "format": "{0:d}",
+        "filter": "numeric"
+      },
+      {
+        "field": "systemCodeDesc",
+        "title": "Apply % to",
+        "width": 80,
+        "filterable": true
+      },
+      {
+        "field": "windowPCT",
+        "title": "Percent",
+        "width": 75,
+        "filterable": true,
+        "format": "{0:n2}",
+        "filter": "numeric"
+      }
+    ],
+    "GridModelSecond": [
+      {
+        "field": "systemCodeDesc",
+        "title": "Free Window Type",
+        "width": 200,
+        "filterable": true
+      },
+      {
+        "field": "days",
+        "title": "Days",
+        "width": 120,
+        "filterable": true,
+        "format": "{0:d}",
+        "filter": "numeric"
+      }
+    ]
+  },
+
+  //RES30
+  {
+    "RuleName": "RES30",
+    "GridModel": [
+      {
+        "field": "placeHolderVal",
+        "title": "",
+        "width": 200,
+        "filterable": true,
+        "format": "{0:d}",
+        "filter": "numeric"
+      },
+      {
+        "field": "exhibitionMinPCT",
+        "title": "Percent",
+        "width": 100,
+        "filterable": true,
+        "format": "{0:n4}",
+        "alignment": "text-right",
+        "filter": "numeric"
+      }
+    ]
+  },
+
+  //RES31
+  {
+    "RuleName": "RES31",
+    "GridModel": [
+      {
+        "field": "exhibitionYearFrom",
+        "title": "Exhibition Year From",
+        "width": 100,
+        "filterable": true,
+        "format": "{0:d}",
+        "filter": "numeric"
+      },
+      {
+        "field": "exhibitionYearTo",
+        "title": "Exhibition Year To",
+        "width": 100,
+        "format": "{0:d}",
+        "filterable": true,
+        "filter": "numeric"
+      },
+      {
+        "field": "exhibitionMinPCT",
+        "title": "Percent",
+        "width": 80,
+        "format": "{0:n4}",
+        "filter": "numeric",
+        "filterable": true
+      },
+      {
+        "field": "addlDaysDue",
+        "title": "Grace Percent",
+        "width": 100,
+        "format": "{0:d}",
+        "filter": "numeric",
+        "filterable": true
+      }
+    ],
+    "GridModelSecond": [
+      {
+        "field": "domSubscribersFrom",
+        "title": "Dom Subscribers From",
+        "width": 100,
+        "filterable": true,
+        "format": "{0:n0}",
+        "filter": "numeric"
+      },
+      {
+        "field": "domSubscribersTo",
+        "title": "Dom Subscribers To",
+        "width": 100,
+        "filterable": true,
+        "format": "{0:n0}",
+        "filter": "numeric"
+      },
+      {
+        "field": "factor",
+        "title": "Factor",
+        "width": 120,
+        "filterable": true,
+        "format": "{0:n2}",
+        "filter": "numeric"
+      }
+    ],
+    "GridModelThird": [
+      {
+        "field": "productLength",
+        "title": "Product Length",
+        "width": 120,
+        "filterable": true,
+        "format": "{0:n2}",
+        "filter": "numeric"
+      },
+      {
+        "field": "ceilingAmount",
+        "title": "Ceiling Amount",
+        "width": 250,
+        "filterable": true,
+        "format": "{0:n2}",
+        "filter": "numeric"
+      }
+    ]
+  }
+]

@@ -1,0 +1,372 @@
+﻿<div class="row">
+    <div class="natural-source " #naturalSource>
+        <div class="text-center center-block ns-all-controls">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3 col-md-offset-2">
+                    <div class="form-group">
+                        <div class="mask-text ">
+                            <autocompletelist [(AutodataSource)]="applicationAutoData" name="applicationname" (onValueChange)="onApplicationChange($event)" (onFilter)="onApplicationFilter($event)" [selectedValue]="localvariables.selectedApplicationData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label"> Application</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4">
+                    <div class="form-group">
+                        <div class="mask-text center-block ">
+                            <autocompletelist [(AutodataSource)]="roleAutoData" name="rolename" (onValueChange)="onRoleChange($event)" (onFilter)="onRoleFilter($event)" [selectedValue]="localvariables.selectedRoleData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label">Role</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-xs-offset-5 col-md-3 col-md-offset-0">
+                    <div class="form-group">
+                        <button class="k-button ns-btn " (click)="onClickSearch()">Search</button>
+                        <div class="clearfix"> </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" *ngIf="gridData;" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Window</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" (onClickDelete)="onClickDelete()"
+                                 (onClickSearch)="onClickSearch()" (onClickReset)="onClickReset()" [PanelAccess]="buttonPanelAccess" *ngIf="!pageIsInAddEditMode"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <div class="row">
+                        <div class="col-sm-12 view-panel">
+                            <div class="fix-panel">
+                                <section class="top-result-ctrl" #topResultCtrl>
+                                    <div class="inline-control form-group">
+                                        <div *ngIf="showAssignRemove" class="inline-group">
+                                            <button (click)="onAssignRemoveClick()" kendoButton [primary]="true" class="k-button">Assign / Remove</button>
+                                        </div>
+                                    </div>
+                                </section>
+                                <div *ngIf="showGrid">
+                                    <gridview [data]="gridData" [config]="config" [columns]="columns" [excelExportData]="GridResult" (resetFilter)="resetFilter()" [state]="state"
+                                              (dataStateChange)="dataStateChange($event)" (onSelectrow)="onSelectrow($event)" (ondblClickrow)="onDoubleClick($event)" [(highlightedRow)]="highlightedRows"></gridview>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </split-area>
+
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Window Security Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class="pull-right mode-label"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" *ngIf="!togglePanel.showPanelUpdate && togglePanel.showPanelDetail">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Window Tag:</strong>
+                                <p class="vp-value">{{entity.windowTag}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Window Description:</strong>
+                                <p class="vp-value">{{entity.windowDescription}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Window Type:</strong>
+                                <p class="vp-value">{{entity.windowTypeDesc}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Reporting Description:</strong>
+                                <p class="vp-value">{{entity.reportDescription}}</p>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Image File Name:</strong>
+                                <p class="vp-value">{{entity.imageFileName}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Page Resides At:</strong>
+                                <p class="vp-value">{{entity.pageName}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Associated Detail Window :</strong>
+                                <p class="vp-value">{{entity.detailWindowName}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Associated Search Window :</strong>
+                                <p class="vp-value">{{entity.searchWindowName}}</p>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-2 col-lg-2">
+                                <label class="control control-checkbox">
+                                    Window Entry Has Tabs
+                                    <input type="checkbox" disabled="disabled" [checked]="entity.tabIndicator" [(ngModel)]="entity.tabIndicator">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-2 col-lg-2">
+                                <label class="control control-checkbox">
+                                    Insert
+                                    <input type="checkbox" disabled="disabled" [checked]="entity.insertIndicator" [(ngModel)]="entity.insertIndicator" />
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-2 col-lg-2">
+                                <label class="control control-checkbox">
+                                    View
+                                    <input type="checkbox" disabled="disabled" [checked]="entity.viewIndicator" [(ngModel)]="entity.viewIndicator" />
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-2 col-lg-2">
+                                <label class="control control-checkbox">
+                                    Update
+                                    <input type="checkbox" disabled="disabled" [checked]="entity.updateIndicator" [(ngModel)]="entity.updateIndicator" />
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-2 col-lg-2">
+                                <label class="control control-checkbox">
+                                    Copy
+                                    <input type="checkbox" disabled="disabled" [checked]="entity.copyIndicator" [(ngModel)]="entity.copyIndicator" />
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-2 col-lg-2">
+                                <label class="control control-checkbox">
+                                    Delete
+                                    <input type="checkbox" disabled="disabled" [checked]="entity.deleteIndicator" [(ngModel)]="entity.deleteIndicator">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <form>
+                            <fieldset [disabled]="(entity.Flag == ActionFlags.Delete ? 'disabled':null)">
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3 ">
+                                        <div class="form-group">
+                                            <div class="mask-text">
+                                                <input type="text" inputfocus name="WindowTag" #WindowTag="ngModel" [(ngModel)]="entity.windowTag" required maxlength="8" />
+                                                <label class="control-label" for="WindowTag">Window Tag <span class="k-required">*</span> <i class="max-length-controller text-info"> (max length 8) </i></label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                        <div class="form-group">
+                                            <div class="mask-text">
+                                                <input type="text" inputfocus name="WindowDescription" #WindowDescription="ngModel" [(ngModel)]="entity.windowDescription" maxlength="40" />
+                                                <label class="control-label" for="WindowDescription">Window Description <span class="k-required">*</span> <i class="max-length-controller text-info"> (max length 40) </i></label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                        <div class="form-group">
+                                            <div class="mask-text">
+                                                <autocompletelist [(AutodataSource)]="windowTypeData" (onValueChange)="onWindowTypeChange($event)" [selectedValue]="localvariables.selectedWindowTypeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                                <label class="control-label" for="WindowType">Window Type <span class="k-required">*</span></label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                        <div class="form-group">
+                                            <div class="mask-text">
+                                                <input type="text" name="ReportDescription" inputfocus [(ngModel)]="entity.reportDescription" maxlength="255" />
+                                                <label class="control-label" for="UserId">Reporting Description <i class="max-length-controller text-info"> (max length 255) </i></label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                        <div class="form-group">
+                                            <div class="mask-text">
+                                                <input name="PageName" [disabled]="inputFieldAccessMetrix.pageResidesAtDisable" inputfocus [(ngModel)]="entity.pageName" />
+                                                <label class="control-label" for="PageName">Page Resides At</label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                        <div class="form-group">
+                                            <div class="mask-text data-clear-button ">
+                                                <input type="text" name="detailWindowName" inputfocus [(ngModel)]="entity.detailWindowName" readonly />
+                                                <label class="control-label">Associated Detail Window</label>
+                                                <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'detailWindowName')">
+                                                </span>
+                                                <span class="cust-side-btn" (click)="openAssociatedDetailWindowFlyoffSearch()" title="Flyoff Search">
+                                                    <span class="k-icon k-i-find-and-replace"></span>
+                                                </span>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                        <div class="form-group">
+                                            <div class="mask-text data-clear-button">
+                                                <input type="text" name="searchWindowName" inputfocus [(ngModel)]="entity.searchWindowName" readonly />
+                                                <label class="control-label">Associated Search Window</label>
+                                                <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'searchWindowName')">
+                                                </span>
+                                                <span class="cust-side-btn" (click)="openAssociatedSearchWindowFlyoffSearch()" title="Flyoff Search">
+                                                    <span class="k-icon k-i-find-and-replace"></span>
+                                                </span>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                        <div class="form-group">
+                                            <div class="mask-text">
+                                                <input type="text" name="imageFileName" [disabled]="inputFieldAccessMetrix.imageFileNameDisable" class="k-textbox" inputfocus [(ngModel)]="entity.imageFileName" #ImageFileName="ngModel" required />
+                                                <label class="control-label" for="UserId">Image File Name <span *ngIf="localvariables.selectedWindowTypeValue == WindowType.PrimaryTab || localvariables.selectedWindowTypeValue == WindowType.SecondaryTab" class="k-required"> * </span></label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-6 col-md-2 col-lg-2 ">
+                                        <div class="form-group">
+                                            <label class="control control-checkbox">
+                                                Window Entry Has Tabs
+                                                <input type="checkbox" name="tabIndicator" [disabled]="inputFieldAccessMetrix.winTagCheckBoxDisable" [checked]="entity.tabIndicator" [(ngModel)]="entity.tabIndicator">
+                                                <div class="control-indicator"></div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-2 col-lg-2  ">
+                                        <div class="form-group">
+                                            <label class="control control-checkbox">
+                                                Insert
+                                                <input type="checkbox" name="insertIndicator" [disabled]="inputFieldAccessMetrix.otherCheckBoxDisable" [checked]="entity.insertIndicator" [(ngModel)]="entity.insertIndicator" />
+                                                <div class="control-indicator"></div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-2 col-lg-2  ">
+                                        <div class="form-group">
+                                            <label class="control control-checkbox">
+                                                View
+                                                <input type="checkbox" name="viewIndicator" [checked]="entity.viewIndicator" [(ngModel)]="entity.viewIndicator" />
+                                                <div class="control-indicator"></div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-2 col-lg-2 ">
+                                        <div class="form-group">
+                                            <label class="control control-checkbox">
+                                                Update
+                                                <input type="checkbox" name="updateIndicator" [disabled]="inputFieldAccessMetrix.otherCheckBoxDisable" [checked]="entity.updateIndicator" [(ngModel)]="entity.updateIndicator" />
+                                                <div class="control-indicator"></div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-2 col-lg-2  ">
+                                        <div class="form-group">
+                                            <label class="control control-checkbox">
+                                                Copy
+                                                <input type="checkbox" name="copyIndicator" [disabled]="inputFieldAccessMetrix.otherCheckBoxDisable" [checked]="entity.copyIndicator" [(ngModel)]="entity.copyIndicator" />
+                                                <div class="control-indicator"></div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-2 col-lg-2  ">
+                                        <div class="form-group">
+                                            <label class="control control-checkbox">
+                                                Delete
+                                                <input type="checkbox" name="deleteIndicator" [disabled]="inputFieldAccessMetrix.otherCheckBoxDisable" [checked]="entity.deleteIndicator" [(ngModel)]="entity.deleteIndicator">
+                                                <div class="control-indicator"></div>
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-xs-12 col-sm-6 col-md-2 col-lg-2" [hidden]="entity.Flag == ActionFlags.Update">
+                                        <div class="form-group">
+                                            <label class="control control-checkbox">
+                                                Assign To Current Role
+                                                <input type="checkbox" name="assignToCurrentRole" [checked]="entity.assignToCurrentRole" [(ngModel)]="entity.assignToCurrentRole">
+                                                <div class="control-indicator"></div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </fieldset>
+                            <div class="cust-kendo-dialog-buttons">
+                                <auditdetail *ngIf="entity.Flag == ActionFlags.Update;" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                                <div class="text-right">
+                                    <savecancelbuttonpanel [disableSaveButton]=" ( (localvariables.selectedWindowTypeValue == WindowType.PrimaryTab || localvariables.selectedWindowTypeValue == WindowType.SecondaryTab) && !ImageFileName.valid) || !WindowTag.valid || !WindowDescription.valid || !localvariables.selectedWindowTypeValue || disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild();"></savecancelbuttonpanel>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>
+
+<kendo-dialog title="Assign User" *ngIf="showAssignWindow" (close)="onCloseAssignUnassignedWindow()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+
+    <div class="cust-kendo-content">
+        <div class="row">
+            <div class="col-md-6 view-panel">
+                <h5 class="h5"> <span> Unassigned Items </span></h5>
+            </div>
+            <div class="col-md-6 view-panel">
+                <h5 class="h5"> <span> Assigned Items </span>  </h5>
+            </div>
+        </div>
+
+        <duallistview [dataSource]="dualDataSource"
+                      [filter]="'true'"
+                      [(selectedDataSource)]="dualSelectedDataSource">
+        </duallistview>
+
+    </div>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button  k-primary" (click)="onOkAssignUnassignedWindow()">Save</button>
+            <button class="k-button" (click)="onCloseAssignUnassignedWindow()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+
+<kendo-dialog title="Search Detail" *ngIf="isOpenedSearch" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <securitywindowsearch (ondblClickSecurityWindowSearch)="ondblClickflyoffSearchWindow($event)" (onselSecurityWindowRow)="onSelectClickflyoffSearchWindow($event)"></securitywindowsearch>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="flyoffSearchWindowItemSelect()">OK</button>
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>

@@ -1,0 +1,127 @@
+﻿<div class="row" #naturalSource>
+    <minimums-menu [enableSearch]="false" [showHeader]="false" [selectedMenuValue]="selectedMenuValue" [isDisabled]="togglePanel?.showPanelUpdate">
+        <ng-container cp-extra-control>
+            <div class="col-xs-12 col-md-3 col-lg-2">
+                <div class="form-group" [class.disable-uppanel]="togglePanel?.showPanelUpdate">
+                    <div class="mask-text cust-text-focus">
+                        <dropdownlist [(ListdataSource)]="guildList" [(selectedValue)]="searchModel.selectedGuildData" [istoggle]="'true'"
+                                      (onValueChange)="onChangeAutocomplete($event,'guild')" class="cust-widget" [Disabled]="togglePanel?.showPanelUpdate"></dropdownlist>
+                        <label class="control-label">Guild <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </ng-container>
+    </minimums-menu>
+    <div class="clearfix"></div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <b> Contract Type List</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdateRecord()" (onClickDelete)="onClickDeleteRecord()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows" tooltipRequired="'true'"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Contract Type Maintenance</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">{{mode}}</span>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel ctrl-align-nrml">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Code:</strong>
+                                    <p class="vp-value">{{entity.newContractTypeCode}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Description:</strong>
+                                    <p class="vp-value">{{entity.newContractTypeDescription}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">TH Job Category:</strong>
+                                    <p class="vp-value">{{entity.selectedJobCategoryData}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">TH Contract Type:</strong>
+                                    <p class="vp-value">{{entity.selectedContractTypeData}}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="code" type="text" #code="ngModel" [(ngModel)]="entity.newContractTypeCode" maxlength="60" inputfocus required />
+                                        <label class="control-label" for="code"> Code <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="description" type="text" #description="ngModel" [(ngModel)]="entity.newContractTypeDescription" maxlength="60" inputfocus required />
+                                        <label class="control-label" for="description"> Description <span class="k-required">*</span> </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text ">
+                                        <autocompletelist [(AutodataSource)]="jobCategoryList" (onValueChange)="onChangeAutocomplete($event,'jobCategory')" [(selectedValue)]="entity.selectedJobCategoryData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label"> TH Job Category </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text ">
+                                        <autocompletelist [(AutodataSource)]="contractTypeList" (onValueChange)="onChangeAutocomplete($event,'contractType')" [(selectedValue)]="entity.selectedContractTypeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label"> TH Contract Type </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" [hidden]="togglePanel.showPanelUpdate">
+                    <auditdetail [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                    <auditdetail *ngIf="mode== 'Edit'" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                    <savecancelbuttonpanel [disableSaveButton]="!entity.newContractTypeCode || !entity.newContractTypeDescription || disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

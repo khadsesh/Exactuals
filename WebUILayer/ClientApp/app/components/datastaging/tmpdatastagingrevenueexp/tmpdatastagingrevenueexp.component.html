@@ -1,0 +1,158 @@
+﻿<div class="row">
+    <div class="natural-source" #naturalSource>
+        <div class="text-center center-block ns-all-controls two-lvl-ctrl">
+            <div class="row">
+                <div class="col-xs-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <combobox [(dataSource)]="dataContainers.tableIndicatorTypeData" [textFieldName]="'itemData'" [valueFieldName]="'itemValue'" [(selectedItem)]="localvariables.selectedTableIndicatorValue"
+                                      (onValueChange)="onTableIndicatorTypeChange($event)" class="cust-widget" disableItem="true" [(itemListForCustomColor)]="dataContainers.reportTypeDisableItemData"></combobox>
+                            <label class="control-label">Type <span class="k-required">*</span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-4">
+                    <div class="form-group">
+                        <div class="mask-text center-block ">
+                            <combobox [(dataSource)]="dataContainers.sourceCodeTypeData" [textFieldName]="'itemData'" [valueFieldName]="'itemValue'" [(selectedItem)]="localvariables.selectedSourceCodeValue"
+                                      (onValueChange)="onSourceCodeTypeChange($event)" class="cust-widget"></combobox>
+                            <label class="control-label">Source Code <span class="k-required">*</span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text center-block">
+                            <combobox [(dataSource)]="dataContainers.scheduleDateTypeData" [textFieldName]="'itemData'" [valueFieldName]="'itemValue'" [(selectedItem)]="localvariables.selectedScheduledDateValue"
+                                      (onValueChange)="onScheduleDateTypeChange($event)" class="cust-widget" changeItemColour="true" [(itemListForCustomColor)]="dataContainers.scheduleDateDisableItemData"></combobox>
+                            <label class="control-label">Scheduled Date <span class="k-required">*</span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text center-block">
+                            <combobox [(dataSource)]="dataContainers.scheduleDateTimeTypeData" [textFieldName]="'itemData'" [valueFieldName]="'itemValue'" [(selectedItem)]="localvariables.selectedScheduleDateTimeValue"
+                                      (onValueChange)="onSourceDateTimeTypeChange($event)" class="cust-widget" changeItemColour="true" [(itemListForCustomColor)]="dataContainers.scheduleDateTimeDisableItemData"></combobox>
+                            <label class="control-label"> Date Time</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-md-7 col-md-offset-2">
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-7">
+                            <div class="form-group">
+                                <searchresetbuttonpanel [AllowSearch]="!localvariables.selectedScheduledDateValue || !localvariables.selectedTableIndicatorValue" (onSearchClick)="onClickSearch()" (onResetClick)="onClickReset()"></searchresetbuttonpanel>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-5">
+                            <div class="form-group">
+                                <span class="ad-search"> Advance Search </span>
+                                <kendo-switch [(ngModel)]="togglePanel.showAdvancedSearch" (click)="toggleAdvanceSearch()"></kendo-switch>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<div class="kendo-panel kendo-panel-default" [hidden]="!togglePanel.showAdvancedSearch" #advanceSearchElm>
+    <div class="kendo-panel-heading" data-panel="data-panel">
+        <b> Advance Search</b>
+    </div>
+    <div class="kendo-panel-body">
+        <revenueexpmid [tableIndicator]="localvariables.selectedTableIndicatorValue"></revenueexpmid>
+    </div>
+</div>
+<div class="split-widget " [style.height.px]="splitHeight" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b><strong class="prs-prim-text">{{entity?.revenueExpenseHeadingDetailEntity?.sourceCode+', '+entity?.revenueExpenseHeadingDetailEntity?.frequencyDesc+', '+ entity?.revenueExpenseHeadingDetailEntity?.sourceTypeDescription +', '+ localvariables?.selectedScheduledDateData}}</strong> </b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" (onClickDelete)="onClickDelete()" (onClickReset)="onClickReset()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                    <span *ngIf="togglePanel.showPanelUpdate" class="pull-right mode-label"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                        <div *ngIf="togglePanel.showPanelDetail">
+                            <revenueexpensedetail [data]="entity" [tableHeading]="localvariables.selectedScheduledDateData ?  localvariables.selectedScheduledDateData +' Schedule Date Totals': 'Schedule Date Totals'"></revenueexpensedetail>
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-3">
+                                    <div class="form-group">
+                                        <div class="mask-text data-clear-button">
+                                            <input type="text" name="Title" #Title="ngModel" inputfocus [(ngModel)]="localvariables.selectedSourceStatusData" readonly />
+                                            <label class="control-label" for="Title"> Current Status </label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-3">
+                                    <div class="form-group">
+                                        <div class="mask-text data-clear-button">
+                                            <input type="text" name="Title2" #Title2="ngModel" inputfocus [(ngModel)]="localvariables.selectedSourceStatusDataTwo" readonly />
+                                            <label class="control-label" for="Title"> Current Status Date</label>
+                                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearCurrentStatusFlyOffSearch()">
+                                            </span>
+                                            <span class="cust-side-btn" (click)="openCloseCurrentStatusFlyoffSearch()" title="Flyoff Search">
+                                                <span class="k-icon k-i-find-and-replace"></span>
+                                            </span>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <revenueexpensedetail [data]="entity" [tableHeading]="localvariables.selectedScheduleDateTimeData ? localvariables.selectedScheduleDateTimeData + 'Schedule Date/Time Totals' : 'Schedule Date/Time Totals'"></revenueexpensedetail>
+                            <div class="text-right">
+                                <button (click)="onClickViewSearchDetails()" kendoButton [primary]="true">View Search Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Revenue/Expense Detail</b>
+                    <span data-tooltip-left="Return" *ngIf="togglePanel.showPanelUpdate" class="pull-right p-btn-return" (click)="closeCustom();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class="pull-right mode-label"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+                <div class="kendo-panel-body">
+                    <div class="row">                        
+                        <div class="col-xs-12">
+                            <revenueexpmid [tableIndicator]="localvariables.selectedTableIndicatorValue" [showFiscalDaySelection]="'true'" [isAddMode]="'true'" [quantityType]="entity.revenueExpenseHeadingDetailEntity.quantityTypeDescription"></revenueexpmid>
+                        </div>                       
+                    </div>
+                </div>
+                <div class="kendo-panel-footer">
+                    <auditdetail *ngIf="entity.Flag == ActionFlags.Update;" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                    <savecancelbuttonpanel (onCancelClick)="closeCustom()"></savecancelbuttonpanel>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+
+<loader *ngIf="isLoading"></loader>
+<kendo-dialog title="Source Status Detail" *ngIf="isOpenedSearch" (close)="openCloseCurrentStatusFlyoffSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <sourcestatusdetailsearch [dayId]="localvariables.selectedScheduledDateValue" [sourceCode]="localvariables.selectedSourceCodeValue" (onselSourceStatusDetail)="onselSourceStatusDetail($event)" (ondblClickSourceStatusDetail)="ondblClickSourceStatusDetailSearch($event)"></sourcestatusdetailsearch>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="flyoffOk()">OK</button>
+            <button class="k-button" (click)="openCloseCurrentStatusFlyoffSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>

@@ -1,0 +1,93 @@
+[
+
+  {
+    "windowDesc": "Data Staging",
+    "windowDescImage": "DS",
+    "routelink": "/datastaging",
+    "cssClassName": "paris-menu  cls-data-stagging"
+  },
+  {
+    "windowDesc": "Residuals",
+    "windowDescImage": "RD",
+    "routelink": "/residuals",
+    "cssClassName": "paris-menu  cls-residuals"
+  },
+  {
+    "windowDesc": "Participations",
+    "windowDescImage": "P",
+    "routelink": "/participation",
+    "cssClassName": "paris-menu  cls-participations"
+  },
+  {
+    "windowDesc": "Administration",
+    "windowDescImage": "A",
+    "routelink": "/admin",
+    "cssClassName": "paris-menu  cls-administration"
+  },
+  {
+    "windowDesc": "Processing Manager",
+    "windowDescImage": "PM",
+    "routelink": "/home",
+    "cssClassName": "paris-menu  cls-processing-manager"
+  },
+  {
+    "windowDesc": "Mgmt Reports",
+    "windowDescImage": "MR",
+    "routelink": "/home",
+    "cssClassName": "paris-menu  cls-mgmt-reports menu-disable"
+  },
+  {
+    "windowDesc": "Reports",
+    "windowDescImage": "R",
+    "routelink": "/home",
+    "cssClassName": "paris-menu  cls-data-stagging "
+  },
+  {
+    "windowDesc": "Print E-Statements",
+    "windowDescImage": "PS",
+    "routelink": "/processingmanager/print-e-statements",
+    "cssClassName": "paris-menu  cls-data-stagging"
+  },
+  {
+    "windowDesc": "Delivery Manager",
+    "windowDescImage": "DM",
+    "routelink": "/processingmanager/delivery-manager",
+    "cssClassName": "paris-menu  cls-data-stagging"
+  },
+  {
+    "windowDesc": "Route/Approval",
+    "windowDescImage": "RA",
+    "routelink": "/processingmanager/promgr-route-approval",
+    "cssClassName": "paris-menu  cls-data-stagging"
+  },
+  {
+    "windowDesc": "Processing Queue",
+    "windowDescImage": "PQ",
+    "routelink": "/processingmanager/promgr-processing-queue",
+    "cssClassName": "paris-menu  cls-data-stagging"
+  },
+  {
+    "windowDesc": "Processing Queue History",
+    "windowDescImage": "PH",
+    "routelink": "/processingmanager/promgr-processing-queue-history",
+    "cssClassName": "paris-menu  cls-data-stagging"
+  },
+  {
+    "windowDesc": "Blackout Windows",
+    "windowDescImage": "BW",
+    "routelink": "/processingmanager/promgr-blackout-windows",
+    "cssClassName": "paris-menu  cls-data-stagging"
+  },
+  {
+    "windowDesc": "Contract Group Priority",
+    "windowDescImage": "CP",
+    "routelink": "/processingmanager/promgr-contract-group-priority",
+    "cssClassName": "paris-menu  cls-data-stagging"
+  },
+  {
+    "windowDesc": "Payment Jobs",
+    "windowDescImage": "CP",
+    "routelink": "/processingmanager/payment-jobs",
+    "cssClassName": "paris-menu  cls-data-stagging"
+  }
+]

@@ -1,0 +1,421 @@
+﻿<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="row">
+                            <div class="col-md-8" *ngIf="toggleSearchPanel">
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-6">
+                                        <div class="full-width">
+                                            <div class="fls-fieldset default">
+                                                <span class="ff-legend">Select Product Types</span>
+                                                <div class="clearfix">
+                                                    <div class="col-xs-12 form-group">
+                                                        <duallistview [dataSource]="this.localVariables.dualDataSourceProductTypes"
+                                                                      name="DualListViewProduct"
+                                                                      id="DualListViewProduct"
+                                                                      [filter]="'false'"
+                                                                      [(selectedDataSource)]="this.localVariables.dualDataSourceSelectedProductTypes">
+                                                        </duallistview>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6">
+                                        <div class="full-width">
+                                            <div class="fls-fieldset default">
+                                                <span class="ff-legend">Select Levels</span>
+                                                <div class="clearfix">
+                                                    <div class="col-xs-12 form-group">
+                                                        <duallistview [dataSource]="this.localVariables.dualDataSourceLevels"
+                                                                      [keepSorted]="'false'"
+                                                                      name="DualListViewLevels"
+                                                                      id="DualListViewLevels"
+                                                                      [filter]="'false'"
+                                                                      [(selectedDataSource)]="this.localVariables.dualDataSourceLevelsSelected">
+                                                        </duallistview>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4" [class.col-md-offset-4]="!toggleSearchPanel">
+                                <ng-container *ngIf="toggleSearchPanel">
+                                    <div class="row">
+                                        <div class="col-xs-6">
+                                            <div class="form-group">
+                                                <div class="mask-text cust-text-focus">
+                                                    <datepicker id="fromDate" (onClear)="onClearStartDate()" [(datepickerValue)]="this.localVariables.STARTDATE" (onChange)="onStartDateChange($event)" ngDefaultControl class=" cust-widget"></datepicker>
+                                                    <label class="control-label"> Start Date </label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-6">
+                                            <div class="form-group">
+                                                <div class="mask-text cust-text-focus">
+                                                    <datepicker id="toDate" (onClear)="onClearEndDate()" [(datepickerValue)]="this.localVariables.ENDDATE" (onChange)="onToDateChange($event)" ngDefaultControl class=" cust-widget"></datepicker>
+                                                    <label class="control-label"> End Date </label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-xs-12">
+                                            <div class="form-group">
+                                                <div class="mask-text cust-text-focus">
+                                                    <multiselect name="FILTERPRODUCTOWNER" [(dataSource)]="autoDataSource.ownerList" [(selectedValues)]="this.localVariables.ProductOwnerSearch" class="cust-widget" (OnValueChange)="onChangeMultiselect($event,'productOwner')"></multiselect>
+                                                    <label class="control-label" for="FILTERPRODUCTOWNER">Filter Product Owner</label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <div class="mask-text cust-text-focus">
+                                                    <autocompletelist name="FILTERMANAGERASSIGNMENT" [(AutodataSource)]="localVariables.opscUsers" (onClear)="onClearFilterManagerAssignment()" [istoggle]="'true'" [(selectedValue)]="localVariables.FilterManagerAssignment" class="cust-widget" (onValueChange)="onManagerFilterChange($event)"></autocompletelist>
+                                                    <label class="control-label" for="FILTERMANAGERASSIGNMENT">Filter Manager Assignment</label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <div class="mask-text cust-text-focus">
+                                                    <autocompletelist name="FILTERPREPARATIONASSIGNMENT" [(AutodataSource)]="this.localVariables.opscUsers" (onClear)="onClearFilterPreparationAssignment()" [istoggle]="'true'" [(selectedValue)]="this.localVariables.FilterPreparationAssignment" class="cust-widget" (onValueChange)="onPreparationFilterChange($event)"></autocompletelist>
+                                                    <label class="control-label" for="FILTERPREPARATIONASSIGNMENT">Filter Preparation Assignment</label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <div class="mask-text cust-text-focus">
+                                                    <autocompletelist name="FILTERCURRENTASSIGNMENT" [(AutodataSource)]="this.localVariables.opscUsers" (onClear)="onClearFilterCurrentAssignment()" [istoggle]="'true'" [(selectedValue)]="this.localVariables.FilterCurrentAssignment" class="cust-widget" (onValueChange)="onCurrentAssignmentFilterChange($event)"></autocompletelist>
+                                                    <label class="control-label" for="FILTERCURRENTASSIGNMENT">Filter Current Assignment</label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ng-container>
+                                <div class="row">
+                                    <div class="col-xs-12" [class.col-md-offset-12]="!toggleSearchPanel">
+
+                                        <div class="inline-control text-right">
+
+                                            <!--<div class="inline-group">
+
+                                                <div class="inline-group align-itm">
+
+                                                    <div class="form-group">
+                                                        <label class="control control-checkbox">
+
+                                                            <span>EBSC Imported Only</span>
+
+                                                            <input type="checkbox" id="is_international" name="is_international" [checked]="entity.is_international" [(ngModel)]="entity.is_international">
+
+                                                            <div class="control-indicator"></div>
+
+                                                        </label>
+
+                                                    </div>
+
+
+                                                </div>
+
+                                            </div>-->
+
+                                            <div class="inline-group">
+                                                <button class="k-button k-primary" (click)="performSearch()">Search</button>
+                                            </div>
+                                            <div class="inline-group">
+                                                <button class="k-button k-primary" (click)="clearCriteria()">Reset</button>
+                                            </div>
+                                            <div class="inline-group align-itm">
+                                                <span> Toggle Search Panel </span>
+                                                <kendo-switch [(ngModel)]="toggleSearchPanel"></kendo-switch>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div class="row mt-10" id="resultsgridrow">
+                        <div class="col-xs-12">
+                            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickStatementRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <!--<split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>OPSC Statement Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">{{mode}}</span>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-5 col-sm-4 col-md-3 col-md-offset-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Product :</strong>
+                                    <p class="vp-value">{{entity.productname}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-5 col-sm-4 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Participant :</strong>
+                                    <p class="vp-value">{{entity.payee}}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="tab col-xs-12  col-sm-8 col-md-6 col-md-offset-3">
+                                <button class="tablinks" (click)="switchTab($event,'Specification')">Specification</button>
+                                <button class="tablinks" (click)="switchTab($event,'Checks')">Checks</button>
+                                <button class="tablinks" (click)="switchTab($event,'Notes')">Notes</button>
+                                <button class="tablinks" (click)="switchTab($event,'Transactions')">Transactions</button>
+                            </div>
+                        </div>
+                        <div id="Specification" class="tabcontent mt-10">
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-4 col-md-3 col-md-offset-3">
+                                    <div class="form-group">
+                                        <div class="mask-text cust-text-focus">
+                                            <datepicker id="STATEMENTDATE" [(datepickerValue)]="localVariables.PERIODEND" (onClear)="onClearEffectiveDate($event)" [(ngModel)]="localVariables.PERIODEND" ngDefaultControl name="STATEMENTDATE" class="cust-widget" [isDisabled]="mode=='Edit'" required></datepicker>
+                                            <label class="control-label" for="STATEMENTDATE"> Statement Date  </label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-4 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text cust-text-focus">
+                                            <datepicker id="MAILEDDATE" [(datepickerValue)]="localVariables.MAILEDDATE" (onClear)="onClearEffectiveDate($event)" [(ngModel)]="localVariables.MAILEDDATE" ngDefaultControl name="MAILEDDATE" class="cust-widget" [isDisabled]="mode=='Edit'" required></datepicker>
+                                            <label class="control-label" for="MAILEDDATE"> Mailed Date:  <i class="max-length-controller text-info">  </i></label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-4 col-md-3 col-md-offset-3">
+                                    <div class="form-group">
+                                        <div class="mask-text cust-text-focus">
+                                            <datepicker id="DUEDATE" [(datepickerValue)]="localVariables.DUEDATE" (onClear)="onClearEffectiveDate($event)" [(ngModel)]="localVariables.DUEDATE" ngDefaultControl name="DUEDATE" class="cust-widget" [isDisabled]="mode=='Edit'" required></datepicker>
+                                            <label class="control-label" for="DUEDATE"> Due Date:  <i class="max-length-controller text-info">  </i></label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-4 col-md-3 col-md-offset-3">
+                                    <div class="form-group">
+                                        <div class="mask-text cust-widget">
+                                            <kendo-numerictextbox name="GROSSAMOUNT" [value]="entity.grossamount" [format]="'n2'" [autoCorrect]="true" [min]="0.00" [max]="999999999999.99" [step]="0.01" [(ngModel)]="entity.grossamount" #Description="ngModel"> </kendo-numerictextbox>
+                                            <label class="control-label" for="GROSSAMOUNT"> Gross Amount:  <i class="max-length-controller text-info">  </i></label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-4 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text cust-text-focus">
+                                            <input name="CYCLE" type="text" #SourceCode="ngModel" [(ngModel)]="entity.cycle" maxlength="8" [disabled]="mode==='Edit'" required />
+                                            <label class="control-label" for="CYCLE"> Cycle  <i class="max-length-controller text-info">  </i></label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-4 col-md-3 col-md-offset-3">
+                                    <div class="form-group" style="display: none;">
+                                        <div class="mask-text cust-text-focus">
+                                            <!--
+                                            <kendo-numerictextbox name="CURR" [value]="entity.curr" [format]="'n2'" [autoCorrect]="true" [min]="0.00" [max]="999999999999.99" [step]="0.01" [(ngModel)]="entity.curr" #Description="ngModel"> </kendo-numerictextbox>
+                                            <label class="control-label" for="CURR"> Current Charge  <i class="max-length-controller text-info">  </i></label>
+                                            <i class="bar"></i>
+                                                -->
+        <!--</div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-4 col-md-3 col-md-offset-3">
+                    <div class="form-group" style="display: none;">
+                        <div class="mask-text cust-text-focus">
+                            <kendo-numerictextbox name="FORECAST" [value]="entity.forecast" [format]="'n2'" [autoCorrect]="true" [min]="0.00" [max]="999999999999.99" [step]="0.01" [(ngModel)]="entity.forecast" #Description="ngModel"> </kendo-numerictextbox>
+                            <label class="control-label" for="FORECAST"> Forecast  <i class="max-length-controller text-info">  </i></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="Checks" class="tabcontent  mt-10">
+
+
+            <div class="row">
+                <div class="col-xs-12 col-md-6 col-sm-8 col-md-offset-3">
+                    <div class="inline-group">
+                        <button class="k-button k-primary" (click)="displayAddCheckDialog()">Add Check</button>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="row">
+                <div class="col-xs-12 col-md-6 col-sm-8 col-md-offset-3">
+                    <gridview [data]="opscCheckData" [config]="opscCheckConfig" [columns]="GridModelChecks" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows"></gridview>
+                </div>
+            </div>
+        </div>
+        <div id="Notes" class="tabcontent  mt-10">
+            <div class="row">
+                <div class="col-xs-12 col-md-6 col-sm-8 col-md-offset-3">
+                    <div class="form-group dynamic-textarea">
+                        <textarea kendoTextArea rows="5" cols="50" id="NOTES" [innerHTML]="entity.notes" [(ngModel)]="entity.notes" name="NOTES" inputfocus></textarea>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="Transactions" class="tabcontent  mt-10">
+            <div class="row">
+                <div class="col-xs-12 col-md-6 col-sm-8 col-md-offset-3">
+                    <gridview [data]="opscTransactionData" [config]="opscTransactionConfig" [columns]="GridModelTransactions" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows"></gridview>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-10">
+            <div class="row">-->
+        <!--
+        <div class="col-xs-12 col-sm-4 col-md-3 col-md-offset-3">
+
+            <div class="form-group">
+                <label class="control control-checkbox">
+                    EBSC Imported
+                    <input type="checkbox" disabled name="is_international" [checked]="entity.is_international" [(ngModel)]="entity.is_international">
+                    <div class="control-indicator"></div>
+                </label>
+            </div>
+
+        </div>
+        -->
+        <!--<div class="col-xs-12 col-sm-4 col-md-3 col-md-offset-3">
+
+                                    <button class="k-button k-primary" (click)="showForwardDialog()" [disabled]="!this.bCanForward"> Forward </button>
+                                    <button class="k-button k-primary" (click)="cycleStatement()" [disabled]="!this.bCanCycle"> CycleStatement </button>
+
+                                </div>
+
+                            </div>
+                        </div>
+
+
+
+
+
+                   </div>
+                </div>
+            </div>
+        </split-area>-->
+    </split>
+</div>
+
+<kendo-dialog title="Add Manual Payment Check" *ngIf="isOpenedAddCheckDlg"
+              (close)="closeDlg()" class="cust-kendo-dialog "
+              [ngDraggable]="draggable" [handle]="myHandle">
+
+    <div class="dlg-draggable " #myHandle>
+
+    </div>
+
+
+
+
+    <opsc-addcheck (onclickCancel)="closeDlg()"
+                   (onSaveSuccess)="onclickSaveCheckSuccess($event)"
+                   [windoFlag]="windoFlag"
+                   [rowNumber]="entity.row_nbr"
+                   [mode]=mode
+                   [statementkey]="this.fetchDetailEntity.STATEMENTKEY"
+                   [payee_id]="this.fetchDetailEntity.PAYEE_ID"
+                   [paris_contract_id]="this.fetchDetailEntity.PARIS_CONTRACT_ID"
+                   [statement_day_id]="this.fetchDetailEntity.STATEMENT_DAY_ID"
+                   [opscstatmentdetailentity]="this.entity"
+                   (onDeleteSuccess)="onclickSaveSuccess($event)">
+
+    </opsc-addcheck>
+
+
+
+</kendo-dialog>
+
+
+
+<kendo-dialog title="Forward Statement" *ngIf="bShowForwardDialog"
+              (close)="closeDlg()" class="cust-kendo-dialog sm-dialog"
+              [ngDraggable]="draggable" [handle]="myHandle">
+
+    <div class="dlg-draggable " #myHandle>
+
+    </div>
+
+    <opsc-forwardstatement (onclickCancel)="closeDlg()"
+                           (onSaveSuccess)="onForwardStatementSuccess($event)"
+                           [windoFlag]="windoFlag"
+                           [rowNumber]="entity.row_nbr"
+                           [mode]=mode
+                           [statementkey]="this.fetchDetailEntity.STATEMENTKEY"
+                           [payee_id]="this.fetchDetailEntity.PAYEE_ID"
+                           [paris_contract_id]="this.fetchDetailEntity.PARIS_CONTRACT_ID"
+                           [statement_day_id]="this.fetchDetailEntity.STATEMENT_DAY_ID"
+                           [opscstatmentdetailentity]="this.entity"
+                           [levels]="this.localVariables.opscLevels"
+                           [users]="this.localVariables.opscUsers"
+                           (onDeleteSuccess)="onclickSaveSuccess($event)">
+    </opsc-forwardstatement>
+
+
+
+</kendo-dialog>
+
+
+
+
+<kendo-dialog title="View OPSC Statement" *ngIf="isOpenViewStatement"
+              (close)="closeViewStatementDialog()" class="cust-kendo-dialog lg-dialog"
+              [ngDraggable]="draggable" [handle]="myHandle">
+
+    <div class="dlg-draggable " #myHandle>
+    </div>
+
+    <opsc-viewstatementmodal (onclickCancel)="closeViewStatementDialog()"
+                             (onSuccessfulCycle)="emitSuccessfulCycle()"
+                             [statement_entity]="this.statement_entity">
+    </opsc-viewstatementmodal>
+
+</kendo-dialog>
+
+
+
+
+
+<loader *ngIf="isLoading"></loader>
+

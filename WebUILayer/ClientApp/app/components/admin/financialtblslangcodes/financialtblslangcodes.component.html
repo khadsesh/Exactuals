@@ -1,0 +1,84 @@
+﻿<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Language Codes</b>
+
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" (onClickDelete)="onClickDelete()"
+                                 [PanelAccess]="buttonPanelAccess"></buttonpanel>
+
+                </div>
+                <div class="kendo-panel-body" *ngIf="togglePanel.ShowPanelResult ">
+                    <div class="row">
+                        <div class="col-sm-12 view-panel">
+                            <div class="fix-panel">
+                                <div *ngIf="gridData">
+                                    <gridview [data]="gridData" [config]="config" [columns]="columns" [excelExportData]="GridResult" [state]="state"
+                                              (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" (onSelectrow)="onSelectrow($event)"
+                                              (ondblClickrow)="onDoubleClick($event)" [(highlightedRow)]="highlightedRows"></gridview>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Language Code Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return" (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class="pull-right mode-label"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" *ngIf="!togglePanel.showPanelUpdate && togglePanel.showPanelDetail">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Language Code:</strong>
+                                <p class="vp-value">{{entity.langCd}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Language Description:</strong>
+                                <p class="vp-value">{{entity.langNm}}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6 example-col">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="LangCd" type="text" #LangCd="ngModel" [(ngModel)]="entity.langCd" [disabled]="mode == 'Edit'? 'true' : 'false'" required inputfocus maxlength="5" />
+                                        <label class="control-label" for="LangCd"> Language Code <span class="k-required">*</span> <i class="max-length-controller text-info"> (max length 5) </i></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6 example-col">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="LangNm" #LangNm="ngModel" type="text" [(ngModel)]="entity.langNm" required inputfocus maxlength="40" />
+                                        <label class="control-label" for="LangNm"> Language Description <span class="k-required">*</span> <i class="max-length-controller text-info"> (max length 40) </i></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <auditdetail *ngIf="entity.Flag == ActionFlags.Update;" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+
+                        <div class="cust-kendo-dialog-buttons">
+                            <div class="text-right">
+                                <savecancelbuttonpanel [disableSaveButton]="!LangNm.valid || (entity.Flag == ActionFlags.Add && !entity.langCd) ||  disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild();"></savecancelbuttonpanel>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

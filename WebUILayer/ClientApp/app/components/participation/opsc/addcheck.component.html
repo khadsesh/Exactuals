@@ -1,0 +1,78 @@
+﻿<div class="cust-kendo-content view-panel">
+
+
+    <!-- Tab content -->
+    <div id="addcheck" >
+
+        <!-- -->
+        <div class="">
+
+            <!-- -->
+            <div class="row">
+
+                <!-- Check Date -->
+                <div class="col-xs-12 col-md-12">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+
+                            <datepicker id="fromDate" (onClear)="onClearEndDate()" [(datepickerValue)]="this.myLocalVariables.CHECKDATE" (onChange)="onCheckDateChange($event)" ngDefaultControl class=" cust-widget" ></datepicker>
+                            <label class="control-label"> Check Date: <span class="k-required"> * </span> </label>
+                            <i class="bar"></i>
+
+                        </div>
+                    </div>
+                </div>
+
+           </div>
+            <div class="row">
+                <!-- Check Number -->
+                <div class="col-xs-12 col-md-12">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+
+                            <input name="CHECKNUMBER" type="text" #SourceCode="ngModel" [(ngModel)]="this.myCheckDetailEntity.CHECKNUMBER" [disabled]="mode==='Edit'" required (change)="checkValueChange($event)"  />
+                            <!--<input name="STATEMENTDATE" type="text" #SourceCode="ngModel" [(ngModel)]="entity.periodend" maxlength="8" [disabled]="mode==='Edit'" required />-->
+                            <label class="control-label" for="CHECKNUMBER"> Check Number: <span class="k-required"> * </span> </label>
+                            <i class="bar"></i>
+
+
+                        </div>
+                    </div>
+                </div>
+           </div>
+           <div class="row">
+
+               <!-- Check Amount -->
+               <div class="col-xs-12 col-md-12">
+                   <div class="form-group">
+                       <div class="mask-text cust-widget">
+
+                           <kendo-numerictextbox name="CHECKAMOUNT" [value]="this.myCheckDetailEntity.CHECKAMOUNT" [format]="'n2'" [autoCorrect]="true" [min]="-999999999999.99" [max]="999999999999.99" [step]="0.01" [(ngModel)]="this.myCheckDetailEntity.CHECKAMOUNT" #Description="ngModel" (change)="checkValueChange($event)" (keypress)="checkValueChange($event)" > </kendo-numerictextbox>
+                           <label class="control-label" for="CHECKAMOUNT"> Check Amount:  <span class="k-required"> * </span> </label>
+                           <i class="bar"></i>
+
+                       </div>
+                   </div>
+               </div>
+                
+
+            </div>
+
+
+
+        </div>
+
+
+    </div>
+
+
+    <br/>
+
+    <div class="inline-group">
+        <button class="k-button k-primary" (click)="onClickSave()" [disabled]="!this.bSaveEnabled" >Save</button>
+    </div>
+
+    <br/>
+
+
+</div>

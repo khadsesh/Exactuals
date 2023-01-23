@@ -1,0 +1,76 @@
+﻿<div class="row">
+    <div class="natural-source pdf-container" #naturalSource>
+        <div class="text-center center-block ns-all-controls two-lvl-ctrl lg-ns-ctrl">
+            <div class="row">
+                <div class="col-xs-12 col-sm-3" [ngClass]="searchModel.SourceIndicator === radioselection.Detail ? 'col-lg-offset-0' : 'col-md-offset-1'">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker id="periodEndDate" [(datepickerValue)]="searchModel.PeriodEndDate" (onChange)="onPeriodEndDateChange($event)" (onClear)="onPeriodEndDateClear()" [(ngModel)]="searchModel.FormattedPeriodEndDate" ngDefaultControl name="periodEndDate" class=" cust-widget"></datepicker>
+                            <label class="control-label"> Period End <span class="k-required"> * </span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-5 col-md-3">
+                    <div class="row">
+                        <div class="col-xs-6">
+                            <div class="form-group">
+                                <label class="control control-radio">
+                                    Summary
+                                    <input type="radio" name="sourceIndicator" (click)="onRdClickSummary()" [(ngModel)]="searchModel.SourceIndicator" [value]="'S'" />
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-xs-6">
+                            <div class="form-group">
+                                <label class="control control-radio">
+                                    Detail
+                                    <input type="radio" name="sourceIndicator" (click)="onRdClickDetail()" [(ngModel)]="searchModel.SourceIndicator" [value]="'D'" />
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-3 " *ngIf="searchModel.SourceIndicator == radioselection.Detail">
+                    <div class="form-group">
+                        <div class="mask-text data-clear-button">
+                            <input type="text" name="Product" inputfocus [(ngModel)]="searchModel.ProductName" readonly />
+                            <label class="control-label" for="Product"> Product </label>
+                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearProductFlyOffSearch($event)">
+                            </span>
+                            <span class="cust-side-btn" (click)="openProductFlyoffSearch()" title="Flyoff Search">
+                                <span class="k-icon k-i-find-and-replace"></span>
+                            </span>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-3 col-md-4 col-lg-3 hidden-xs hidden-sm visible-lg-inline visible-md-inline" [ngClass]="{'col-md-offset-4 col-lg-offset-0': searchModel.SourceIndicator === radioselection.Detail}">
+                    <div class="form-group">
+                        <span data-tooltip-right="Produce Report">
+                            <button (click)="onProduceReportClick()" [disabled]="checkFormValid()" class="k-button k-primary ns-btn">Produce Report</button>
+                        </span>
+                        <span data-tooltip-right="Produce Report">
+                            <button (click)="onPeriodEndDateClear()" class="k-button ns-btn btn-srch-reset">Reset</button>
+                        </span>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-4  hidden-md hidden-lg visible-xs-inline visible-sm-inline form-group text-center" [ngClass]="{
+  'col-sm-offset-4': searchModel.SourceIndicator === radioselection.Detail
+}">
+                    <div class="visible-xs-inline visible-sm-inline">
+                        <span data-tooltip-right="Produce Report">
+                            <button kendoButton (click)="onProduceReportClick()" [disabled]="checkFormValid()" [icon]="'config'" [primary]="true" class="ns-btn float-none"></button>
+                        </span>
+                        <span data-tooltip-right="Reset">
+                            <button kendoButton (click)="onPeriodEndDateClear()" [icon]="'reset'" [primary]="true" class="ns-btn btn-srch-reset float-none"></button>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>    
+</div>
+<loader *ngIf="isLoading"></loader>

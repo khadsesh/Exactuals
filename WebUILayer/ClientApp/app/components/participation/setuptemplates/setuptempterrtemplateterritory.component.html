@@ -1,0 +1,152 @@
+﻿<div #naturalSource>
+    <setup-templates [selectedMenuValue]="selectedMenuValue"></setup-templates>
+    <div class="clearfix"></div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <b class="badge badge-highlight">{{searchModel.territoryTemplateDescription}}</b>
+                    <buttonpanel [PanelAccess]="buttonPanelAccess" (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" (onClickDelete)="onClickDelete()"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="inline-control">
+                            <div class="inline-group form-group">
+                                <button (click)="onClickButtonAction('Back')" kendoButton>Back</button>
+                            </div>
+                            <div class="inline-group form-group">
+                                <button (click)="onClickButtonAction('Move To')" kendoButton [primary]="true">Move To</button>
+                            </div>
+                            <div class="inline-group form-group">
+                                <button (click)="onClickButtonAction('Identify New')" kendoButton [primary]="true">Identify New</button>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <template-territory (onTreeNodeClick)="onTreeNodeClick($event)" [treeViewHeight]="treeViewHeightCal"></template-territory>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+            <div class="kendo-panel  kendo-panel-default">
+                <div class="kendo-panel-heading">
+                    <b>{{headerSetupContract}}</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="close();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" *ngIf="mode== 'View'  || mode== 'Delete'">
+                        <div class="Statement Region Detail">
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Region Code:</strong>
+                                        <p class="vp-value">{{entity.territoryCode}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Language Code:</strong>
+                                        <p class="vp-value">{{entity.languageCodeData}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Short Name:</strong>
+                                        <p class="vp-value">{{entity.shortName}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Long Name:</strong>
+                                        <p class="vp-value">{{entity.longName}}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="mode== 'Add' || mode== 'Edit'">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="regionCode" [disabled]="mode != 'Add'" type="text" #regionCode="ngModel" [(ngModel)]="entity.territoryCode" inputfocus maxLength="6" required />
+                                        <label class="control-label">Region Code <span class="k-required"> * </span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="autoDataSource.languageCode" [(selectedValue)]="entity.languageCodeData" (onValueChange)="onlanguageCodeChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label">Language Code </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="shortName" type="text" #shortName="ngModel" [(ngModel)]="entity.shortName" inputfocus maxlength="15" required />
+                                        <label class="control-label">Short Name <span class="k-required"> * </span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="longName" type="text" #longName="ngModel" [(ngModel)]="entity.longName" inputfocus maxlength="40" required />
+                                        <label class="control-label">Long Name<span class="k-required"> * </span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="mode== 'View'  || mode== 'Delete'">
+                    <auditdetail [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate | date" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate | date"></auditdetail>
+                    <div class="text-right" *ngIf="mode == 'Delete'">
+                        <deletecancelbuttonpanel (onOkClick)="onClickDeleteOk()" (onCancelClick)="close()"></deletecancelbuttonpanel>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="mode== 'Add' || mode== 'Edit'">
+                    <auditdetail *ngIf="mode== 'Edit'" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate | date" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate | date"></auditdetail>
+                    <div class="text-right">
+                        <savecancelbuttonpanel [disableSaveButton]="checkFormValid()" (onSaveClick)="onClickSave()" (onCancelClick)="close()"></savecancelbuttonpanel>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<kendo-dialog title="{{dialogMode}}" *ngIf="dialogMode != ''" (close)="closeDialog()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <div class="cust-kendo-content minHeight">
+        <section class="top-result-ctrl" #topResultCtrlDlgElementView></section>
+        <template-territory [mode]="dialogMode" (onTreeNodeClick)="onDialogTreeNodeClick($event)" (onIdentifyNewGridRowSelect)="onIdentifyNewGridRowSelect($event)" (onToRegionSelect)="onToRegionSelect($event)" [treeViewHeight]="treeViewHeightDlgCal" [gridViewHeight]="gridViewHeightDlgCal"></template-territory>
+    </div>
+    <div class="row">
+        <div class="cust-kendo-dialog-buttons text-right">
+            <div class="inline-control">
+                <div class="inline-group">
+                    <button class="k-button k-primary" (click)="dialogOk()">OK</button>
+                </div>
+                <div class="inline-group">
+                    <button class="k-button" (click)="closeDialog()">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

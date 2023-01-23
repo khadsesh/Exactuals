@@ -1,0 +1,49 @@
+﻿<div class="cust-kendo-content minHeight">
+    <section class="top-result-ctrl" #topResultDlgCtrl>
+        <div class="view-panel">
+            <div class="row">
+                <div class="col-xs-6 col-md-3" *ngIf="searchModel?.type=='TITLE'">
+                    <div class="form-group">
+                        <strong class="vp-title">Title:  </strong>
+                        <p class="vp-value">{{searchModel?.productTitle}}</p>
+                    </div>
+                </div>
+                <ng-container *ngIf="searchModel?.type!='TITLE'">
+                    <div class="col-xs-6 col-md-3">
+                        <div class="form-group">
+                            <strong class="vp-title">Series:  </strong>
+                            <p class="vp-value">{{searchModel?.seriesTitle}}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-3">
+                        <div class="form-group">
+                            <strong class="vp-title">Season:</strong>
+                            <p class="vp-value"> {{searchModel?.seasonTitle}} </p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-3">
+                        <div class="form-group">
+                            <strong class="vp-title">Episode:  </strong>
+                            <p class="vp-value">{{searchModel?.episodeTitle}}</p>
+                        </div>
+                    </div>
+                </ng-container>
+            </div>
+        </div>
+    </section>
+    <div class="row view-panel">
+        <div class="col-xs-4">
+            <h5 class="h5"> <span> Guild/Stakeholder </span></h5>
+            <gridviewcomplex *ngIf="customGridData" [name]="'Guild'" [data]="customGridData" [config]="customGridConfig" [columns]="CustomGridModel" [state]="customGridState" [selectAll]="true" [(mySelection)]="customMySelection" (onMultiSelect)="onMultiselectGuild($event)" (resetFilter)="resetFilterCustom()" (dataStateChange)="dataStateChangeCustom($event)" tooltipRequired="'true'"></gridviewcomplex>
+        </div>
+        <div class="col-xs-8">
+            <h5 class="h5"> <span> Products </span></h5>
+            <gridviewcomplex *ngIf="gridData" [name]="'Products'" [data]="gridData" [config]="config" [columns]="searchModel.type == 'TITLE'? TitleGridModel : SeriesGridModel" [state]="state" [selectAll]="true" [(mySelection)]="mySelection" (onMultiSelect)="onMultiselectProduct($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" tooltipRequired="'true'"></gridviewcomplex>
+        </div>
+    </div>
+</div>
+<div class="cust-kendo-dialog-buttons text-right">
+    <button (click)="onClickOk()" [primary]="true" kendoButton [disabled]="!gridData?.total>0">Ok</button>
+    <button (click)="onClickCancel()" kendoButton>Cancel</button>
+</div>
+<loader *ngIf="isLoading"></loader>

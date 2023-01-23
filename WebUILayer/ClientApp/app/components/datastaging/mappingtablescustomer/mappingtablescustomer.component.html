@@ -1,0 +1,204 @@
+﻿<div class="row">
+    <div class="natural-source" #naturalSource>
+        <div class="text-center center-block ns-all-controls two-lvl-ctrl">
+            <div class="row">
+                <div class="col-xs-4 col-sm-2 col-md-offset-2">
+                    <div class="form-group">
+                            <label class="control control-radio">
+                                SAP/CDR
+                                <input type="radio" name="sapcdr" checked [value]="SAP" />
+                                <div class="control-indicator"></div>
+                            </label>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-sm-4 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker id="inputDate" [(datepickerValue)]="searchModel.FormatedEffectiveDate" (onClear)="onEffectiveDateClear()" (onChange)="onEffectiveDateChange($event)" [(ngModel)]="searchModel.EffectiveDate" ngDefaultControl class=" cust-widget"></datepicker>
+                            <label class="control-label">Effective Date <span class="k-required">*</span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-offset-4 col-xs-12 col-sm-6 col-sm-offset-0 col-md-4">
+                        <searchresetbuttonpanel [AllowSearch]="!searchModel.FormatedEffectiveDate" (onSearchClick)="onClickSearch()" (onResetClick)="onClickReset()"></searchresetbuttonpanel>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight" *ngIf="gridData">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Mapping Tables Customer Result</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-6">
+                            <div class="form-group view-panel" *ngIf="gridData || customGridData">
+                                <h5 class="h5"> <span>  Feeder System - Customer </span></h5>
+                            </div>
+                            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRowsFeeder"></gridview>
+                        </div>
+                        <div class="col-xs-12 col-sm-6">
+                            <div class="form-group view-panel" *ngIf="gridData || customGridData">
+                                <h5 class="h5"> <span>   PARIS System - Revenue Source </span></h5>
+                            </div>
+                            <gridview *ngIf="customGridData" [data]="customGridData" (onSelectrow)="onSelectGridRowCustom($event)"  [config]="customGridConfig" [columns]="CustomGridModel" [state]="customGridState" (resetFilter)="resetFilterCustom()" (dataStateChange)="dataStateChangeCustom($event)" [(highlightedRow)]="highlightedRows"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel  kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Mapping Tables Customer Detail <span class="prs-prim-text"></span></b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn()">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span class=" pull-right mode-label" *ngIf="togglePanel.showPanelUpdate"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <div class="form-group">
+                            <h5 class="h5"> <span>Feeder System </span></h5>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Customer Name:</strong>
+                                <p class="vp-value">{{entity?.customerName}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Customer Number:</strong>
+                                <p class="vp-value">{{entity?.customerNumber}}</p>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <h5 class="h5"> <span>Paris System </span></h5>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Origin Source:</strong>
+                                <p class="vp-value">{{entity?.dataOriginSourceCode}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Origin Description:</strong>
+                                <p class="vp-value">{{entity?.dataOriginDescription}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Origin Code:</strong>
+                                <p class="vp-value">{{entity?.dataOriginCode}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Origin Type:</strong>
+                                <p class="vp-value">{{entity?.originType}}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-12 form-group">
+                                <h5 class="h5"> <span>Feeder System - Customer</span></h5>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="CustomerNumber" type="text" #CustomerNumber="ngModel" [(ngModel)]="entity.customerNumber" [disabled]="true" inputfocus required />
+                                        <label class="control-label" for="R2MCode"> Customer Number <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="CustomerName" type="text" #CustomerName="ngModel" [(ngModel)]="entity.customerName" [disabled]="true" inputfocus required />
+                                        <label class="control-label" for="R2MDescription"> Customer Name  <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 form-group">
+                                <h5 class="h5"> <span> Paris System - Revenue Origin Source</span></h5>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="OriginSource" type="text" #OriginSource="ngModel" [(ngModel)]="entity.dataOriginSourceCode" [disabled]="true" inputfocus required />
+                                        <label class="control-label" for="ParisR2M"> Origin Source <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="OriginDescription" type="text" #OriginDescription="ngModel" [(ngModel)]="entity.dataOriginDescription" [disabled]="true" inputfocus required />
+                                        <label class="control-label" for="R2MDescription"> Origin Description  <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="OriginCode" type="text" #OriginCode="ngModel" [(ngModel)]="entity.dataOriginCode" [disabled]="true" inputfocus required />
+                                        <label class="control-label" for="R2MDescription"> Origin Code  <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="OriginType" type="text" #OriginType="ngModel" [(ngModel)]="entity.originType" [disabled]="true" inputfocus required />
+                                        <label class="control-label" for="R2MDescription"> Origin Type  <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 form-group">
+                                <h5 class="h5"> <span> Mapping Information</span></h5>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <datepicker id="BeginDate" [(datepickerValue)]="localVariables.selectedBeginDate" (onChange)="onChangeBeginDate($event)" (onClear)="onClearBeginDate($event)"
+                                                    [(ngModel)]="entity.xrefEffectiveDate" ngDefaultControl name="BeginDate" class=" cust-widget" [isDisabled]="entity.Flag == ActionFlags.Update"></datepicker>
+                                        <label class="control-label"> Begin Date <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <datepicker id="EndDate" [(datepickerValue)]="localVariables.selectedEndDate" (onChange)="onChangeEndDate($event)" (onClear)="onClearEndDate($event)"
+                                                    [(ngModel)]="entity.xrefExpireDate" ngDefaultControl name="EndDate" class=" cust-widget"></datepicker>
+                                        <label class="control-label"> End Date  </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                    <auditdetail *ngIf="entity.Flag == ActionFlags.Update" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                    <savecancelbuttonpanel [disableSaveButton]="!localVariables.selectedBeginDate || disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="onReturn()"></savecancelbuttonpanel>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

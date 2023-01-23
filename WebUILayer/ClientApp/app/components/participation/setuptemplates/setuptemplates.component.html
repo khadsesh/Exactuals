@@ -1,0 +1,37 @@
+<div class="row">
+    <div class="natural-source" #naturalSource>
+        <div class="center-block ns-all-controls">          
+            <div class="view-panel">
+                <div class="row">
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                        <div class="form-group">
+                            <label class="control control-radio radio-inline">
+                                Territory Template
+                                <input type="radio" name="templatesOption" [value]="'/participation/setup-templates-terr-template'" [(ngModel)]="selectedMenuValue" (change)="onTemplatesOptionChange('/participation/setup-templates-terr-template')">
+                                <div class="control-indicator"></div>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                        <div class="form-group">
+                            <label class="control control-radio radio-inline">
+                                Fee Template
+                                <input type="radio" name="templatesOption" [value]="'/participation/setup-templates-fee-template'" [(ngModel)]="selectedMenuValue" (change)="onTemplatesOptionChange('/participation/setup-templates-fee-template')">
+                                <div class="control-indicator"></div>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                        <div class="form-group">
+                            <label class="control control-radio radio-inline">
+                                Statement Template
+                                <input type="radio" name="templatesOption" [value]="'/participation/setup-stmt'" [(ngModel)]="selectedMenuValue" (change)="onTemplatesOptionChange('/participation/setup-stmt')">
+                                <div class="control-indicator"></div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

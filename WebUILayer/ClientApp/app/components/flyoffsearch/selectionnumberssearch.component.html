@@ -1,0 +1,19 @@
+﻿<section class="top-result-ctrl" #topResultCtrl>
+    <div class="row">
+        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3  ">
+            <div class="form-group">
+                <div class="mask-text ">
+                    <multiselect [(dataSource)]="labelListData" (OnValueChange)="onLabelListChange($event)" class="cust-widget"></multiselect>
+                    <label class="control-label"> Labels</label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<div class="row">
+    <div class="col-sm-12">
+        <gridviewcomplex *ngIf="gridData" [data]="gridData" [config]="config" [columns]="SelectionNumbersSearchGridModel" [state]="state" [selectAll]="'true'" [(mySelection)]="mySelection" (dataStateChange)="dataStateChange($event)" (onMultiSelect)="onMultiselectRecord($event)" (resetFilter)="resetFilter()"></gridviewcomplex>
+    </div>
+</div>
+<loader *ngIf="isLoading"></loader>

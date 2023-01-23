@@ -1,0 +1,307 @@
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <b> Cover Letter Templates</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdateRecord()" (onClickDelete)="onClickDeleteRecord()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="form-group">
+                            <div class="inline-control">
+                                <div class="inline-group">
+                                    <button (click)="onClickListClauses()" kendoButton [primary]="true" [disabled]="(GridResult == null) || (GridResult.length == 0)">List Clauses</button>
+                                </div>
+                                <div class="inline-group">
+                                    <button (click)="onClickMaintainClauses()" kendoButton [primary]="true">Maintain Clauses</button>
+                                </div>
+                                <div class="inline-group">
+                                    <button (click)="onClickPreview()" kendoButton [primary]="true" [disabled]="(GridResult == null) || (GridResult.length == 0)">Preview</button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Letter Template Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">{{mode}}</span>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel ctrl-align-nrml">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Template:</strong>
+                                    <p class="vp-value">{{entity.template}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Description:</strong>
+                                    <p class="vp-value">{{entity.description}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Logo:</strong>
+                                    <p class="vp-value">{{entity.logo ? entity.logo : 'None'}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Salutation:</strong>
+                                    <p class="vp-value">{{entity.salutation}}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Closing:</strong>
+                                    <p class="vp-value">{{entity.closing}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Signature:</strong>
+                                    <p class="vp-value">{{entity.signature}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Financial Pay:</strong>
+                                    <p class="vp-value">{{entity.financialPay}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Payment Method:</strong>
+                                    <p class="vp-value">{{entity.paymentMethod}}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Deal Type:</strong>
+                                    <p class="vp-value">{{entity.dealType}}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="Template" type="text" #Template="ngModel" [(ngModel)]="entity.template" maxlength="40" inputfocus required />
+                                        <label class="control-label" for="Template"> Template <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="Description" type="text" #Description="ngModel" [(ngModel)]="entity.description" inputfocus required />
+                                        <label class="control-label" for="Description"> Description <span class="k-required">*</span> </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text ">
+                                        <autocompletelist [(AutodataSource)]="autoDataSource.logoTypeData" (onValueChange)="onLogoChange($event)" [(selectedValue)]="entity.logo" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label"> Logo </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text ">
+                                        <autocompletelist [(AutodataSource)]="autoDataSource.salutationTypeData" (onValueChange)="onSalutationChange($event)" [(selectedValue)]="entity.salutation" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                                        <label class="control-label"> Salutation <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text ">
+                                        <autocompletelist [(AutodataSource)]="autoDataSource.closingTypeData" (onValueChange)="onClosingChange($event)" [(selectedValue)]="entity.closing" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                                        <label class="control-label"> Closing <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text ">
+                                        <autocompletelist [(AutodataSource)]="autoDataSource.signatureTypeData" (onValueChange)="onSignatureChange($event)" [(selectedValue)]="entity.signature" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                                        <label class="control-label"> Signature <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text ">
+                                        <autocompletelist [(AutodataSource)]="autoDataSource.financialPayTypeData" (onValueChange)="onFinancialPayChange($event)" [(selectedValue)]="entity.financialPay" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label"> Financial Pay </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text ">
+                                        <autocompletelist [(AutodataSource)]="autoDataSource.paymentMethodTypeData" (onValueChange)="onPaymentMethodChange($event)" [(selectedValue)]="entity.paymentMethod" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label"> Payment Method </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text ">
+                                        <autocompletelist [(AutodataSource)]="autoDataSource.dealTypeData" (onValueChange)="onDealTypeChange($event)" [(selectedValue)]="entity.dealType" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label"> Deal Type </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" [hidden]="togglePanel.showPanelUpdate">
+                    <auditdetail [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                    <auditdetail *ngIf="mode=='Edit'" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                    <savecancelbuttonpanel [disableSaveButton]="!entity.template || !entity.description || !entity.salutation || !entity.closing || !entity.signature || disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>
+<kendo-pdf-export #pdf paperSize="legal" landscape="true" [scale]="0.8" [margin]="{ top: '0.5cm', left: '0.5cm', right: '0.5cm', bottom: '0.5cm' }" [repeatHeaders]="true">
+    <div id="rptMain" class="full-width">
+        <ng-template kendoPDFTemplate>
+            <div id="rptHead">
+                <table cellpadding="0" cellspacing="0" border="0" align="center" id="tblHead" class="full-width">
+                    <tr>
+                        <td align="Center" class="Textlable1">
+                            <!-- <img  *ngIf="!logo" name="logo" src="../commonfiles/images/littlelogo.jpg" border="0">-->
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <br>
+            <br><br><br>
+            <div id="rptHead2">
+                <table cellpadding="0" cellspacing="0" border="0" id="tblHead2" class="full-width">
+                    <tr>
+                        <td class="textlable1" align="left">{{paymentPreviewEntity?.currentDate }}</td>
+                        <td class="textlable1" align="right">818-111-2345</td>
+                    </tr>
+                </table>
+                <br>
+                <br>
+                <br>
+                <table cellpadding="0" cellspacing="0" border="0" id="tblHead6" class="full-width">
+                    <tr>
+                        <td class="Textlable1"> XXXXX Productions Inc. <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> F-1234-08 </td>
+                    </tr>
+                    <tr>
+                        <td class="Textlable1"> 123 Main street, </td>
+                    </tr>
+                    <tr>
+                        <td class="Textlable1"> Beverly Hills  , CA - 90212-1825. </td>
+                    </tr>
+                </table>
+                <br>
+                <br>
+                <table cellpadding="0" cellspacing="0" border="0" id="tblHead3" class="full-width">
+                    <tr>
+                        <td class="textlable1" align="center"><b> Re: Contract Group </b></td>
+                    </tr>
+                </table>
+            </div><br>
+            <div id="rptBody">
+                <table cellpadding="0" cellspacing="0" border="0" id="tblBody" class="full-width">
+                    <tr>
+                        <td class="textlable1">{{paymentPreviewEntity?.salutation}}</td>
+                    </tr>
+                    <tr>
+                        <td>&nbsp;</td>
+                    </tr>
+                    <tr>
+                        <td class="textlable1" [innerHTML]="paymentPreviewEntity?.clauseText"></td>
+                    </tr>
+                    <tr>
+                        <td>&nbsp;</td>
+                    </tr>
+                    <tr>
+                        <td>&nbsp;</td>
+                    </tr>
+                    <tr>
+                        <td class="textlable1">{{paymentPreviewEntity?.closing}}</td>
+                    </tr>
+                    <tr>
+                        <td class="textlable1">&nbsp;</td>
+                    </tr>
+                    <tr>
+                        <td class="textlable1">&nbsp;</td>
+                    </tr>
+                    <tr>
+                        <td class="textlable1">&nbsp;</td>
+                    </tr>
+                    <tr>
+                        <td class="textlable1"></td>
+                    </tr>
+                    <tr>
+                        <td class="textlable1">{{paymentPreviewEntity?.signee}}</td>
+                    </tr>
+                    <tr>
+                        <td class="textlable1">{{paymentPreviewEntity?.letterTitle1}}</td>
+                    </tr>
+                    <tr>
+                        <td class="textlable1">{{paymentPreviewEntity?.letterTitle2}}</td>
+                    </tr>
+                    <tr>
+                        <td class="textlable1">&nbsp;</td>
+                    </tr>
+                    <tr>
+                        <td class="textlable1">&nbsp;</td>
+                    </tr>
+                    <tr>
+                        <td class="textlable1">CC:</td>
+                    </tr>
+                </table>
+            </div>
+        </ng-template>
+    </div>
+</kendo-pdf-export>

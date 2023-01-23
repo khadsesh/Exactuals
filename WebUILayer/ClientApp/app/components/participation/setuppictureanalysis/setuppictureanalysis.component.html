@@ -1,0 +1,46 @@
+﻿<div class="row">
+    <div class="natural-source" >
+        <div class="center-block ns-all-controls">
+            <div class="view-panel">
+                <div class="row">
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                        <div class="form-group">
+                            <label class="control control-radio radio-inline">
+                                Schedule 1A
+                                <input type="radio" name="pictureAnalysisOption" [value]="'/participation/setup-picture-analysis-schedule1A'" [(ngModel)]="selectedMenuValue" (change)="onPictureAnalysisOptionChange('/participation/setup-picture-analysis-schedule1A','Schedule 1A')">
+                                <div class="control-indicator"></div>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                        <div class="form-group">
+                            <label class="control control-radio radio-inline">
+                                Schedule 1B
+                                <input type="radio" name="pictureAnalysisOption" [value]="'/participation/setup-picture-analysis-schedule1B'" [(ngModel)]="selectedMenuValue" (change)="onPictureAnalysisOptionChange('/participation/setup-picture-analysis-schedule1B','Schedule 1B')">
+                                <div class="control-indicator"></div>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                        <div class="form-group">
+                            <label class="control control-radio radio-inline">
+                                Schedule 1
+                                <input type="radio" name="pictureAnalysisOption" [value]="'/participation/setup-picture-analysis-schedule1'" [(ngModel)]="selectedMenuValue" (change)="onPictureAnalysisOptionChange('/participation/setup-picture-analysis-schedule1','Schedule 1')">
+                                <div class="control-indicator"></div>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                        <div class="form-group">
+                            <label class="control control-radio radio-inline">
+                                Profitability Analysis
+                                <input type="radio" name="pictureAnalysisOption" [value]="'/participation/setup-picture-analysis-prof-analysis'" [(ngModel)]="selectedMenuValue" (change)="onPictureAnalysisOptionChange('/participation/setup-picture-analysis-prof-analysis','Profitability Analysis')">
+                                <div class="control-indicator"></div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

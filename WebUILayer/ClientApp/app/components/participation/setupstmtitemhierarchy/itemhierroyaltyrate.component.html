@@ -1,0 +1,381 @@
+﻿<stmt-search [menuData]="statementSetupMenuData" [selectedMenuValue]="selectedMenuValue" [isSearchRequired]="false" (getNaturalSourceHeight)="getNaturalSourceHeight($event)" [(selectedContractGroup)]=selectedContractGroup></stmt-search>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <b>Royalty Rate</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdateRecord()" (onClickDelete)="onClickDeleteRecord()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="form-group">
+                            <button (click)="onClickBack()" kendoButton class="k-button">Back </button>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows" [amtFieldsIds]="amtFieldsIds"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Royalty Rates Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">{{mode}}</span>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <div class="form-group control-inline-row">
+                                    <label class="control control-checkbox checkbox-inline">
+                                        Break out by Territory <input type="checkbox" name="breakoutbyTerritoryIndicator" [checked]="entity.breakoutbyTerritoryIndicator" [(ngModel)]="entity.breakoutbyTerritoryIndicator" [disabled]="'true'">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                    <label class="control control-checkbox checkbox-inline">
+                                        Break out by Licensee <input type="checkbox" name="breakoutbyLicenseeIndicator" [checked]="entity.breakoutbyLicenseeIndicator" [(ngModel)]="entity.breakoutbyLicenseeIndicator" [disabled]="'true'">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <div class="table-responsive">
+                                    <table border="0" CLASS="table table-no-border">
+                                        <tr>
+                                            <th class="baseBdrBtmThick text-center" colspan=5>
+                                                Direct Distribution
+                                            </th>
+                                        </tr>
+                                        <tr>
+                                            <th class="baseBdrBtmThick text-center" colspan=3>
+                                                VHS
+                                            </th>
+                                            <th class="baseBdrBtmThick text-center" colspan=2>
+                                                DVD/Disc
+                                            </th>
+                                            <th class="baseBdrBtmThick text-center" colspan=4>
+                                                Net Licensing Receipts
+                                            </th>
+                                        </tr>
+                                        <tr>
+                                            <th class="baseBdrBtmThick text-center" colspan=2>
+                                                Sales-Priced for:
+                                            </th>
+                                            <th></th>
+                                            <th class="baseBdrBtmThick text-center" colspan=2>
+                                                Sales-Priced for:
+                                            </th>
+                                            <th class="baseBdrBtmThick text-center" colspan=3 align=center>
+                                                Sales-Priced for:
+                                            </th>
+                                            <th *ngIf="isPOLYGRAM"></th>
+                                            <th *ngIf="isPOLYGRAM"></th>
+                                            <th *ngIf="isPOLYGRAM"></th>
+                                        </tr>
+                                        <tr>
+                                            <th class="baseBdrBtmThick">
+                                                Sell <br /> Through
+                                            </th>
+                                            <th class="baseBdrBtmThick" VALIGN="BOTTOM">
+                                                Rental
+                                            </th>
+                                            <th class="baseBdrBtmThick" VALIGN="BOTTOM">
+                                                Rental <br>Revenue
+                                            </th>
+                                            <th class="baseBdrBtmThick" VALIGN="BOTTOM">
+                                                Sell <br>Through
+                                            </th>
+                                            <th class="baseBdrBtmThick" VALIGN="BOTTOM">
+                                                Rental
+                                            </th>
+                                            <th class="baseBdrBtmThick">
+                                                Sell <br>Through
+                                            </th>
+                                            <th class="baseBdrBtmThick" VALIGN="BOTTOM">
+                                                Rental
+                                            </th>
+                                            <th class="baseBdrBtmThick" VALIGN="BOTTOM">
+                                                Unalloc.
+                                            </th>
+                                            <th class="baseBdrBtmThick" VALIGN="BOTTOM">
+                                                Rental <br>Revenue
+                                            </th>
+                                            <th class="baseBdrBtmThick" VALIGN="BOTTOM" *ngIf="isPOLYGRAM">
+                                                Poly01
+                                            </th>
+                                            <th class="baseBdrBtmThick" VALIGN="BOTTOM" *ngIf="isPOLYGRAM">
+                                                Poly02
+                                            </th>
+                                            <th class="baseBdrBtmThick" VALIGN="BOTTOM" *ngIf="isPOLYGRAM">
+                                                Poly03
+                                            </th>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                {{entity.vhsSellThrough}}
+                                            </td>
+                                            <td>
+                                                {{entity.vhsRental}}
+                                            </td>
+                                            <td>
+                                                {{entity.vhsRentalRevenue}}
+                                            </td>
+                                            <td>
+                                                {{entity.dvdDiscSellThrough}}
+                                            </td>
+                                            <td>
+                                                {{entity.dvdDiscRental}}
+                                            </td>
+                                            <td>
+                                                {{entity.netLicensingReceiptsSellThrough}}
+                                            </td>
+                                            <td>
+                                                {{entity.netLicensingReceiptsRental}}
+                                            </td>
+                                            <td>
+                                                {{entity.netLicensingReceiptsUnalloc}}
+                                            </td>
+                                            <td>
+                                                {{entity.netLicensingReceiptsRentalRevenue}}
+                                            </td>
+                                            <td *ngIf="isPOLYGRAM">
+                                                {{entity.noColumnName10}}
+                                            </td>
+                                            <td *ngIf="isPOLYGRAM">
+                                                {{entity.noColumnName11}}
+                                            </td>
+                                            <td *ngIf="isPOLYGRAM">
+                                                {{entity.noColumnName12}}
+                                            </td>
+                                        </tr>
+                                    </table>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <div class="form-group control-inline-row">
+                                    <label class="control control-checkbox checkbox-inline">
+                                        Break out by Territory <input type="checkbox" name="breakoutbyTerritoryIndicator" [checked]="entity.breakoutbyTerritoryIndicator" [(ngModel)]="entity.breakoutbyTerritoryIndicator">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                    <label class="control control-checkbox checkbox-inline">
+                                        Break out by Licensee <input type="checkbox" name="breakoutbyLicenseeIndicator" [checked]="entity.breakoutbyLicenseeIndicator" [(ngModel)]="entity.breakoutbyLicenseeIndicator">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <div class="table-responsive">
+                                    <table border="0" CLASS="table table-no-border">
+                                        <tr>
+                                            <th class="baseBdrBtmThick text-center" colspan=5>
+                                                Direct Distribution
+                                            </th>
+                                        </tr>
+                                        <tr>
+                                            <th class="baseBdrBtmThick text-center" colspan=3>
+                                                VHS
+                                            </th>
+                                            <th class="baseBdrBtmThick text-center" colspan=2>
+                                                DVD/Disc
+                                            </th>
+                                            <th class="baseBdrBtmThick text-center" colspan=4>
+                                                Net Licensing Receipts
+                                            </th>
+                                        </tr>
+                                        <tr>
+                                            <th class="baseBdrBtmThick text-center" colspan=2>
+                                                Sales-Priced for:
+                                            </th>
+                                            <th></th>
+                                            <th class="baseBdrBtmThick text-center" colspan=2>
+                                                Sales-Priced for:
+                                            </th>
+                                            <th class="baseBdrBtmThick text-center" colspan=3 align=center>
+                                                Sales-Priced for:
+                                            </th>
+                                            <th *ngIf="isPOLYGRAM"></th>
+                                            <th *ngIf="isPOLYGRAM"></th>
+                                            <th *ngIf="isPOLYGRAM"></th>
+                                        </tr>
+                                        <tr>
+                                            <th class="baseBdrBtmThick">
+                                                Sell <br>Through
+                                            </th>
+                                            <th class="baseBdrBtmThick" VALIGN="BOTTOM">
+                                                Rental
+                                            </th>
+                                            <th class="baseBdrBtmThick" VALIGN="BOTTOM">
+                                                Rental <br>Revenue
+                                            </th>
+                                            <th class="baseBdrBtmThick" VALIGN="BOTTOM">
+                                                Sell <br>Through
+                                            </th>
+                                            <th class="baseBdrBtmThick" VALIGN="BOTTOM">
+                                                Rental
+                                            </th>
+                                            <th class="baseBdrBtmThick">
+                                                Sell <br>Through
+                                            </th>
+                                            <th class="baseBdrBtmThick" VALIGN="BOTTOM">
+                                                Rental
+                                            </th>
+                                            <th class="baseBdrBtmThick" VALIGN="BOTTOM">
+                                                Unalloc.
+                                            </th>
+                                            <th class="baseBdrBtmThick" VALIGN="BOTTOM">
+                                                Rental <br>Revenue
+                                            </th>
+                                            <th class="baseBdrBtmThick" VALIGN="BOTTOM" *ngIf="isPOLYGRAM">
+                                                Poly01
+                                            </th>
+                                            <th class="baseBdrBtmThick" VALIGN="BOTTOM" *ngIf="isPOLYGRAM">
+                                                Poly02
+                                            </th>
+                                            <th class="baseBdrBtmThick" VALIGN="BOTTOM" *ngIf="isPOLYGRAM">
+                                                Poly03
+                                            </th>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="form-group">
+                                                    <div class="mask-text focused cust-widget">
+                                                        <kendo-numerictextbox [value]="entity.vhsSellThrough" [(ngModel)]="entity.vhsSellThrough" [format]="'n2'"></kendo-numerictextbox>
+                                                        <label class="control-label">Sell Through </label>
+                                                        <i class="bar"></i>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="form-group">
+                                                    <div class="mask-text focused cust-widget">
+                                                        <kendo-numerictextbox [value]="entity.vhsRental" [(ngModel)]="entity.vhsRental" [format]="'n2'"></kendo-numerictextbox>
+                                                        <label class="control-label">Rental</label>
+                                                        <i class="bar"></i>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="form-group">
+                                                    <div class="mask-text focused cust-widget">
+                                                        <kendo-numerictextbox [value]="entity.vhsRentalRevenue" [(ngModel)]="entity.vhsRentalRevenue" [format]="'n2'"></kendo-numerictextbox>
+                                                        <label class="control-label">Rental Revenue</label>
+                                                        <i class="bar"></i>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="form-group">
+                                                    <div class="mask-text focused cust-widget">
+                                                        <kendo-numerictextbox [value]="entity.dvdDiscSellThrough" [(ngModel)]="entity.dvdDiscSellThrough" [format]="'n2'"></kendo-numerictextbox>
+                                                        <label class="control-label">Sell Through </label>
+                                                        <i class="bar"></i>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="form-group">
+                                                    <div class="mask-text focused cust-widget">
+                                                        <kendo-numerictextbox [value]="entity.dvdDiscRental" [(ngModel)]="entity.dvdDiscRental" [format]="'n2'"></kendo-numerictextbox>
+                                                        <label class="control-label">Rental </label>
+                                                        <i class="bar"></i>
+                                                    </div>
+                                                </div>
+
+                                            </td>
+                                            <td>
+                                                <div class="form-group">
+                                                    <div class="mask-text focused cust-widget">
+                                                        <kendo-numerictextbox [value]="entity.netLicensingReceiptsSellThrough" [(ngModel)]="entity.netLicensingReceiptsSellThrough" [format]="'n2'"></kendo-numerictextbox>
+                                                        <label class="control-label">Sell Through </label>
+                                                        <i class="bar"></i>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="form-group">
+                                                    <div class="mask-text focused cust-widget">
+                                                        <kendo-numerictextbox [value]="entity.netLicensingReceiptsRental" [(ngModel)]="entity.netLicensingReceiptsRental" [format]="'n2'"></kendo-numerictextbox>
+                                                        <label class="control-label">Rental</label>
+                                                        <i class="bar"></i>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="form-group">
+                                                    <div class="mask-text focused cust-widget">
+                                                        <kendo-numerictextbox [value]="entity.netLicensingReceiptsUnalloc" [(ngModel)]="entity.netLicensingReceiptsUnalloc" [format]="'n2'"></kendo-numerictextbox>
+                                                        <label class="control-label">Unalloc </label>
+                                                        <i class="bar"></i>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="form-group">
+                                                    <div class="mask-text focused cust-widget">
+                                                        <kendo-numerictextbox [value]="entity.netLicensingReceiptsRentalRevenue" [(ngModel)]="entity.netLicensingReceiptsRentalRevenue" [format]="'n2'"></kendo-numerictextbox>
+                                                        <label class="control-label">Rental Revenue</label>
+                                                        <i class="bar"></i>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td *ngIf="isPOLYGRAM">
+                                                <div class="form-group">
+                                                    <div class="mask-text focused cust-widget">
+                                                        <kendo-numerictextbox [value]="entity.noColumnName10" [(ngModel)]="entity.noColumnName10" [format]="'n2'"></kendo-numerictextbox>
+                                                        <label class="control-label">Poly 1 </label>
+                                                        <i class="bar"></i>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td *ngIf="isPOLYGRAM">
+                                                <div class="form-group">
+                                                    <div class="mask-text focused cust-widget">
+                                                        <kendo-numerictextbox [value]="entity.noColumnName11" [(ngModel)]="entity.noColumnName11" [format]="'n2'"></kendo-numerictextbox>
+                                                        <label class="control-label">poly 2 </label>
+                                                        <i class="bar"></i>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td *ngIf="isPOLYGRAM">
+                                                <div class="form-group">
+                                                    <div class="mask-text focused cust-widget">
+                                                        <kendo-numerictextbox [value]="entity.noColumnName12" [(ngModel)]="entity.noColumnName12" [format]="'n2'"></kendo-numerictextbox>
+                                                        <label class="control-label">Poly 3 </label>
+                                                        <i class="bar"></i>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                <savecancelbuttonpanel [disableSaveButton]="disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

@@ -1,0 +1,488 @@
+﻿<div class="row">
+    <div class="natural-source " #naturalSource>
+        <div class="text-center center-block ns-all-controls">
+            <div class="row">
+                <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
+                    <div class="form-group">
+                        <div class="mask-text ">
+                            <autocompletelist [(AutodataSource)]="applicationTypeData" name="applicationname" (onValueChange)="onApplicationChange($event)" (onFilter)="onApplicationFilter($event)" [selectedValue]="localvariables.appSelectedValue" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label"> Application Name</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
+                    <div class="form-group">
+                        <div class="mask-text center-block ">
+                            <autocompletelist [(AutodataSource)]="roleTypeData" name="rolename" (onValueChange)="onRoleChange($event)" (onFilter)="onRoleFilter($event)" [selectedValue]="localvariables.roleSelectedData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label">Role Name</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5 col-md-5 col-sm-12 col-xs-12 ">
+                    <div class="row">
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+                            <div class="form-group">
+                                <span class="ad-search"> Unassigned </span>
+                                <kendo-switch [(ngModel)]="checked"></kendo-switch>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12 text-left">
+                            <div class="form-group">
+                                <button class="k-button ns-btn " (click)="onClickSearch()">Search</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [hidden]="gridData == undefined" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>User Details</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" (onClickDelete)="onClickDelete()"
+                                 (onClickSearch)="onClickSearch()" (onClickReset)="onClickReset()" [PanelAccess]="buttonPanelAccess" *ngIf="!pageIsInAddEditMode"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <div class="row">
+                        <div class="col-sm-12 view-panel">
+                            <div class="fix-panel" *ngIf="!pageIsInAddEditMode ||togglePanel.ShowPanelResult">
+                                <section class="top-result-ctrl" #topResultCtrl>
+                                    <div class="inline-control form-group">
+                                        <div [hidden]="!showAssignRemove" class="inline-group">
+                                            <button (click)="onAssignRemoveClick()" kendoButton [primary]="true" class="k-button" [disabled]="!buttonPanelAccess.AllowEdit">Assign / Remove</button>
+                                        </div>
+                                        <div class="inline-group" [hidden]="!showReassignContracts">
+                                            <button (click)="onReAssignContractsClick()" kendoButton [primary]="true" class="k-button">Re-Assign Contracts</button>
+                                        </div>
+                                    </div>
+                                </section>
+                                <div>
+                                    <gridview [data]="gridData" [config]="config" [columns]="columns" [excelExportData]="GridResult" (resetFilter)="resetFilter()" [state]="state"
+                                              (dataStateChange)="dataStateChange($event)" (onSelectrow)="onSelectrow($event)" (ondblClickrow)="ondblClickrow($event)" [(highlightedRow)]="highlightedRows"></gridview>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>User Security Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class="pull-right mode-label"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" *ngIf="!togglePanel.showPanelUpdate && togglePanel.showPanelDetail">
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Last Name:</strong>
+                                <p class="vp-value">{{entity.lastName}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">First Name:</strong>
+                                <p class="vp-value">{{entity.firstName}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Middle Name:</strong>
+                                <p class="vp-value">{{entity.middleName}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">User Id:</strong>
+                                <p class="vp-value">{{entity.userId}}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">SSO Id:</strong>
+                                <p class="vp-value">{{entity.ssoId}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Hourly Rate:</strong>
+                                <p class="vp-value">{{entity.userBill | number : decimalFormatingForPipe}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Department Name:</strong>
+                                <p class="vp-value">{{localvariables.selectedDepartmentData}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Job Title:</strong>
+                                <p class="vp-value">{{localvariables.selectedJobData}}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Approval Limit Amount:</strong>
+                                <p class="vp-value">{{entity.approvalLimitAmount | number : decimalFormatingForPipe}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Phone Extension:</strong>
+                                <p class="vp-value">{{entity.phonNo}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Email Id:</strong>
+                                <p class="vp-value">{{entity.emailId}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Minimum Hours:</strong>
+                                <p class="vp-value">{{entity.minDailyHours}}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Supervisor:</strong>
+                                <p class="vp-value">{{entity.supervisorUserName}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Backup User:</strong>
+                                <p class="vp-value">{{entity.backupUserName}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Termination Date:</strong>
+                                <p class="vp-value">{{entity.termDate | date}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Authorized Signee:</strong>
+                                <p class="vp-value">{{entity.authorizedSigneeIndex}}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Letter Title 1:</strong>
+                                <p class="vp-value">{{entity.letterTitle1}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Letter Title 2:</strong>
+                                <p class="vp-value">{{entity.letterTitle2}}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <form>
+                            <fieldset>
+                                <div class="row">
+                                    <div class="col-xs-6 col-md-3">
+                                        <div class="form-group">
+                                            <div class="mask-text">
+                                                <input type="text" name="lastName" #Lastname="ngModel" inputfocus [(ngModel)]="entity.lastName" required />
+                                                <label class="control-label" for="lastName"> Last Name <span class="k-required">*</span></label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-6 col-md-3">
+                                        <div class="form-group">
+                                            <div class="mask-text">
+                                                <input type="text" name="firstName" inputfocus [(ngModel)]="entity.firstName" />
+                                                <label class="control-label" for="firstName">First Name</label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-6 col-md-3">
+                                        <div class="form-group">
+                                            <div class="mask-text">
+                                                <input type="text" name="middleName" inputfocus [(ngModel)]="entity.middleName" />
+                                                <label class="control-label" for="middleName"> Middle Name</label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-6 col-md-3">
+                                        <div class="form-group">
+                                            <div class="mask-text">
+                                                <input type="text" name="UserId" #Userid="ngModel" inputfocus [(ngModel)]="entity.userId" required [disabled]="mode == 'Edit'" />
+                                                <label class="control-label" for="UserId"> User Id <span class="k-required">*</span> </label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-xs-6 col-md-3">
+                                        <div class="form-group">
+                                            <div class="mask-text">
+                                                <input type="number" name="SsoId" #Ssoid="ngModel" inputfocus [(ngModel)]="entity.ssoId" required />
+                                                <label class="control-label" for="SsoId"> SSO Id <span class="k-required">*</span> </label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-6 col-md-3">
+                                        <div class="form-group">
+                                            <div class="mask-text ">
+                                                <autocompletelist [(AutodataSource)]="departmentTypeData" (onValueChange)="onDepChange($event)" [selectedValue]="localvariables.selectedDepartmentData" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                                                <label class="control-label"> Department Name <span class="k-required">*</span></label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-6 col-md-3">
+                                        <div class="form-group">
+                                            <div class="mask-text ">
+                                                <autocompletelist [(AutodataSource)]="jobTypeData" (onValueChange)="onJobChange($event)" [selectedValue]="localvariables.selectedJobData" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                                                <label class="control-label"> Job Title <span class="k-required">*</span></label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-6 col-md-3">
+                                        <div class="form-group">
+                                            <div class="mask-text focused cust-widget">
+                                                <kendo-numerictextbox name="HourlyRate" [value]="entity.userBill" [autoCorrect]="false" [min]="0.01" [max]="999.99" [step]="0.01" [(ngModel)]="entity.userBill" #Hourlyrate="ngModel" required> </kendo-numerictextbox>
+                                                <label class="control-label" for="UserId"> Hourly Rate <span class="k-required">*</span></label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-xs-6 col-md-3">
+                                        <div class="form-group">
+                                            <div class="mask-text focused cust-widget">
+                                                <kendo-numerictextbox name="ApprovalLimitAmt" [value]="entity.approvalLimitAmount" [autoCorrect]="false" [min]="0" [step]="0.01" [(ngModel)]="entity.approvalLimitAmount" #Approvallimitamt="ngModel" required> </kendo-numerictextbox>
+                                                <label class="control-label" for="ApprovalLimitAmt">Approval Limit Amt <span class="k-required">*</span></label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-6 col-md-3">
+                                        <div class="form-group">
+                                            <div class="mask-text">
+                                                <input type="text" name="PhoneExt" #PhoneExt="ngModel" inputfocus [(ngModel)]="entity.phonNo" />
+                                                <label class="control-label" for="PhoneExt"> Phone Extension</label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-6 col-md-3">
+                                        <div class="form-group">
+                                            <div class="mask-text">
+                                                <input type="text" name="emailId" #email="ngModel" inputfocus [(ngModel)]="entity.emailId" />
+                                                <label class="control-label" for="emailId"> Email </label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-6 col-md-3">
+                                        <div class="form-group">
+                                            <div class="mask-text">
+                                                <input type="text" name="MinimumHours" [(ngModel)]="entity.minDailyHours" inputfocus step="0.01" min="0" />
+                                                <label class="control-label" for="MinimumHours"> Minimum Hours </label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-xs-6 col-md-3">
+                                        <div class="form-group">
+                                            <div class="mask-text data-clear-button">
+                                                <input type="text" name="Supervisor" #Supervisor="ngModel" inputfocus [(ngModel)]="entity.supervisorUserName" readonly />
+                                                <label class="control-label" for="Supervisor"> Supervisor </label>
+                                                <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'Supervisor')">
+                                                </span>
+                                                <span class="cust-side-btn" (click)="openSupervisorFlyoffSearch()" title="Flyoff Search">
+                                                    <span class="k-icon k-i-find-and-replace"></span>
+                                                </span>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-6 col-md-3">
+                                        <div class="form-group">
+                                            <div class="mask-text data-clear-button">
+                                                <input type="text" name="BackupUser" #BackupUser="ngModel" inputfocus [(ngModel)]="entity.backupUserName" readonly />
+                                                <label class="control-label" for="BackupUser">Backup User</label>
+                                                <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'BackupUser')">
+                                                </span>
+                                                <span class="cust-side-btn" (click)="openBackupUserFlyoffSearch()" title="Flyoff Search">
+                                                    <span class="k-icon k-i-find-and-replace"></span>
+                                                </span>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-xs-6 col-md-3">
+                                        <div class="form-group">
+                                            <div class="mask-text cust-text-focus">
+                                                <datepicker id="TermDate" name="TermDate" [(datepickerValue)]="terminationDate" [(ngModel)]="entity.TermDate" ngDefaultControl class="cust-datepicker cust-widget" (onClear)="clearTerminationDate($event)" (onChange)="onTerminationDateChange($event)"></datepicker>
+                                                <label class="control-label" for="TermDate"> Termination Date</label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-xs-6 col-md-3">
+                                        <div class="form-group">
+                                            <div class="mask-text">
+                                                <input type="text" name="LatterTitleLine1" inputfocus [(ngModel)]="entity.letterTitle1" />
+                                                <label class="control-label" for="LatterTitleLine1"> Letter Title Line 1</label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-xs-6 col-md-3">
+                                        <div class="form-group">
+                                            <div class="mask-text">
+                                                <input type="text" name="LatterTitleLine2" inputfocus [(ngModel)]="entity.letterTitle2" />
+                                                <label class="control-label" for="LatterTitleLine2"> Letter Title Line 2  </label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-6 col-md-3">
+                                        <div class="form-group">
+                                            <div class="mask-text">
+                                                <input type="text" name="SignatureFile" inputfocus [(ngModel)]="entity.signatureFileName" />
+                                                <label class="control-label" for="SignatureFile"> Signature File </label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-6 col-md-3">
+                                        <div class="form-group">
+                                            <label class="control control-checkbox">
+                                                Authorized Signee
+                                                <input type="checkbox" name="authorizedSignee" checked="checked" [(ngModel)]="entity.authorizedSigneeIndex">
+                                                <div class="control-indicator"></div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-6 col-md-3">
+                                        <div class="form-group">
+                                            <label class="control control-checkbox">
+                                                Default Signee
+                                                <input type="checkbox" class="k-checkbox-label" name="DefaultSignee" [(ngModel)]="entity.defaultSigneeIndex" />
+                                                <div class="control-indicator"></div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-6 col-md-3" *ngIf="mode == 'Add'">
+                                        <div class="form-group">
+                                            <label class="control control-checkbox">
+                                                Assign To Current Role
+                                                <input type="checkbox" name="currRole" checked="checked">
+                                                <div class="control-indicator"></div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+                            <div class="cust-kendo-dialog-buttons">
+                                <auditdetail *ngIf="entity.flag == ActionFlags.Update;" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                                <div class="text-right">
+                                    <savecancelbuttonpanel [disableSaveButton]="!Lastname.valid || (mode !='Edit' && !Userid.valid) || !Ssoid.valid || !Hourlyrate.valid || !Approvallimitamt.valid  || !localvariables.selectedJobData || !localvariables.selectedDepartmentData" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild();"></savecancelbuttonpanel>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading" ></loader>
+<kendo-dialog title="Search Detail" *ngIf="isOpenedSearch" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <supervisorsearch (ondblClickSupervisorRow)="ondblClickflyoffSearchUser($event)" (onSelSupervisorItemRow)="onSelectClickflyoffSearchUser($event)"></supervisorsearch>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="flyoffSearchUserOk()">OK</button>
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+
+<kendo-dialog title="Assign User" *ngIf="showAssignUser" (close)="onCloseAssignUser()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <div class="cust-kendo-content">
+        <div class="row">
+            <div class="col-md-6 view-panel">
+                <h5 class="h5"> <span> Unassigned Items </span> </h5>
+            </div>
+            <div class="col-md-6 view-panel">
+                <h5 class="h5"> <span> Assigned Items </span> </h5>
+            </div>
+        </div>
+        <duallistview [dataSource]="dualDataSource"
+                      name="DualListView"
+                      [filter]="'true'"
+                      [(selectedDataSource)]="dualSelectedDataSource">
+        </duallistview>
+    </div>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button  k-primary" (click)="onOkAssignUser()">Save</button>
+            <button class="k-button" (click)="onCloseAssignUser()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+<kendo-dialog title="Re-assign Contracts" *ngIf="showContract" (close)="onCloseReAssignContract()" class="cust-kendo-dialog edit-dialog " [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <form>
+        <div class="cust-kendo-content">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+                    <div class="form-group">
+                        <div class="mask-text ">
+                            <autocompletelist [(AutodataSource)]="reassignFromTypeData" (onValueChange)="onReassignFromValuechange($event)" [istoggle]="'true'" [selectedValue]="localvariables.reassignFromSelectedData" class="cust-widget"></autocompletelist>
+                            <label class="control-label"> From <span class="k-required">*</span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+                    <div class="form-group">
+                        <div class="mask-text ">
+                            <autocompletelist [(AutodataSource)]="reassignToTypeData" (onValueChange)="onReassignToValuechange($event)" [selectedValue]="localvariables.reassignToSelectedData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label"> To <span class="k-required">*</span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row" *ngIf="showrdPeriod">
+                <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+                    <div class="form-group">
+                        <label class="control control-radio">
+                            Current and Future Periods
+                            <input type="radio" name="period" [(ngModel)]="rdPeriod" value="current_and_future_periods" />
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+                    <div class="form-group">
+                        <label class="control control-radio">
+                            Current Period Only (Re-assign groups that are in ACR:)
+                            <input type="radio" name="period" [(ngModel)]="rdPeriod" value="current_period_only" />
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cust-kendo-dialog-buttons">
+            <div class="text-right">
+                <button class="k-button  k-primary" (click)="onOkReAssignContract()" [disabled]="! (localvariables.reassignFromSelectedValue && localvariables.reassignToSelectedValue && rdPeriod)">Save</button>
+                <button class="k-button" (click)="onCloseReAssignContract()">Cancel</button>
+            </div>
+        </div>
+    </form>
+</kendo-dialog>

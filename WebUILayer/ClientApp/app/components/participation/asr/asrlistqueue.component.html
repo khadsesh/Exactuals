@@ -1,0 +1,121 @@
+﻿<div class="row">
+    <div class="natural-source" #naturalSource>
+        <div class="text-center center-block ns-all-controls two-lvl-ctrl full-width">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text center-block ">
+                            <autocompletelist name="contractgroup" [(AutodataSource)]="autoDataSource.contractGroupList" [showsuggestion]="false"
+                                              [isfilterable]="'true'" [(selectedValue)]="searchModel.contractGroupName"
+                                              (onValueChange)="onChangeContractGroup($event)" (onFilter)="onFilterContractGroup($event)"
+                                              [istoggle]="'true'" class="cust-widget">
+                            </autocompletelist>
+                            <label class="control-label"> Contract Group </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker id="periodStartDatePicker" name="periodStartDate" [(datepickerValue)]="searchModel.periodStartDate"
+                                        (onClear)="onPeriodStartDateClear()" (onChange)="onPeriodStartDateChange($event)"
+                                        [(ngModel)]="searchModel.periodStartDateFormatted" ngDefaultControl class=" cust-widget">
+                            </datepicker>
+                            <label class="control-label"> Start Period </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker id="periodEndDatePicker" name="periodEndDate" [(datepickerValue)]="searchModel.periodEndDate"
+                                        (onClear)="onPeriodEndDateClear()" (onChange)="onPeriodEndDateChange($event)"
+                                        [(ngModel)]="searchModel.periodEndDateFormatted" ngDefaultControl class=" cust-widget">
+                            </datepicker>
+                            <label class="control-label"> End Period </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]=" autoDataSource.processingStatusList" (onValueChange)="onProcessingStatusChange($event)"
+                                              [(selectedValue)]="searchModel.processingStatusData" [istoggle]="'true'" class="cust-widget">
+                            </autocompletelist>
+                            <label class="control-label">ASR Processing Status</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker id="dueDatePicker" name="dueDate" [(datepickerValue)]="searchModel.dueDate"
+                                        (onClear)="onDueDateClear()" (onChange)="onDueDateChange($event)"
+                                        [(ngModel)]="searchModel.dueDateFormatted" ngDefaultControl class=" cust-widget">
+                            </datepicker>
+                            <label class="control-label">Due Date </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <dropdownlist [(ListdataSource)]="autoDataSource.flaggedForASRList" [(selectedValue)]="searchModel.selectedFlaggedForASRType"
+                                          (onValueChange)="onChangeFlaggedForASRType($event)" [istoggle]="'false'" class="cust-widget">
+                            </dropdownlist>
+                            <label class="control-label"> Flagged for ASR </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <searchresetbuttonpanel (onSearchClick)="onClickSearch()" (onResetClick)="onClickReset()">
+                        </searchresetbuttonpanel>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <b>ASR List Queue</b>
+                    <buttonpanel [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <div class="clearfix">
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridviewcomplex *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state"
+                                             (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)"
+                                             (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" (onLinkClick)="onLinkClicked($event)">
+                            </gridviewcomplex>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+
+<loader *ngIf="isLoading"></loader>

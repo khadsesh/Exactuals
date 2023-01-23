@@ -1,0 +1,108 @@
+﻿<div class="kendo-panel-body view-panel" [style.height.px]="kpHeight">
+    <div class="fix-panel" *ngIf="mode== 'View'|| mode== 'Delete'">
+        <h5 class="h5"> <span> Guild Maintenance </span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Name:</strong>
+                    <p class="vp-value">{{entity?.rulesContractGuildEntity?.reportingName}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Initial Residuals Contract:</strong>
+                    <p class="vp-value">{{entity?.rulesContractGuildEntity?.guildEffectiveDate}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Payment Minimum:</strong>
+                    <p class="vp-value">{{entity?.rulesContractGuildEntity?.pymtMinThresholdAmount | number:'0.2'}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Test Payments:</strong>
+                    <p class="vp-value">{{entity?.rulesContractGuildEntity?.testPymtDesc}}</p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Comments:</strong>
+                    <p class="vp-value">{{entity?.rulesContractGuildEntity?.comment}}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="ad-ed-panel" *ngIf="mode== 'Add'|| mode== 'Edit'">
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Guild:</strong>
+                    <p class="vp-value">{{entity?.guildName}}</p>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Guild Maintenance </span></h5>
+        <div class="row">
+            <div class="col-xs-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input name="ReportingName" type="text" #ReportingName="ngModel" [(ngModel)]="entity.rulesContractGuildEntity.reportingName" inputfocus maxlength="100" />
+                        <label class="control-label" for="Description"> Reporting Name  </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker id="GuildEffectiveDate" [(datepickerValue)]="entity.rulesContractGuildEntity.guildEffectiveDateSelected" (onChange)="onChangeDatepicker($event)" (onClear)="onClearDatepicker($event)" [(ngModel)]="entity.rulesContractGuildEntity.guildEffectiveDate" ngDefaultControl name="GuildEffectiveDate" class="cust-widget"></datepicker>
+                        <label class="control-label">First Residuals Agreement </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group cust-widget">
+                    <div class="mask-text">
+                        <kendo-numerictextbox name="PymtMinThresholdAmount" #PymtMinThresholdAmount="ngModel" [format]="'n2'" [value]="entity.rulesContractGuildEntity.pymtMinThresholdAmount" [(ngModel)]="entity.rulesContractGuildEntity.pymtMinThresholdAmount" [step]="1">
+                        </kendo-numerictextbox>
+                        <label class="control-label">Guild Payment Minimum </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="testPymtList" (onValueChange)="onChangeAutoComplete($event)" [(selectedValue)]="entity.rulesContractGuildEntity.selectedTestPymtData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label"> Test Payments </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <textarea rows="2" id="Comments" [(ngModel)]="entity.rulesContractGuildEntity.comment" name="Comments" maxlength="255" inputfocus></textarea>
+                        <label class="control-label">Comments</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="kendo-panel-footer text-right" *ngIf="mode== 'Delete'">
+    <deletecancelbuttonpanel *ngIf="mode== 'Delete'" (onOkClick)="onClickDelete()" (onCancelClick)="closeChild()"></deletecancelbuttonpanel>
+</div>
+<div class="kendo-panel-footer" *ngIf="mode== 'Add' || mode== 'Edit'">
+    <auditdetail *ngIf="mode=='Edit'" [CreatedBy]="entity.rulesContractGuildEntity.createdby" [CreatedOn]="entity.rulesContractGuildEntity.createdDate" [ModifiedBy]="entity.rulesContractGuildEntity.revisedBy" [ModifiedOn]="entity.rulesContractGuildEntity.revisedDate"></auditdetail>
+    <savecancelbuttonpanel [disableSaveButton]="disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+</div>
+<loader *ngIf="isLoading"></loader>

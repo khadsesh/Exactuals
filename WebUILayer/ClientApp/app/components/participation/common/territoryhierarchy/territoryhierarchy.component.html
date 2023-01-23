@@ -1,0 +1,134 @@
+﻿<div class="row">
+    <div class="col-xs-6" *ngIf="mode == 'Identify New'">
+        <gridview [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (resetFilter)="resetFilter()" (onSelectrow)="onGridRowSelect($event)" (ondblClickrow)="onGridRowSelect($event)" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows"></gridview>
+    </div>
+    <div [ngClass]="mode == 'Identify New' ? 'col-xs-6 col-sm-6 col-md-6 col-lg-6' : 'col-xs-12 col-sm-12 col-md-12 col-lg-12'">
+        <div class="kendo-panel kendo-panel-default ">
+            <div class="kendo-panel-heading" data-panel="data-panel">
+                <b> Tree View Territory Grouping</b>
+                <span data-tooltip-left="Territory Codes Filter" class="pull-right">
+                    <span class="icon-enble-filter trigger-dropdwn" (click)="tDropdwnActiveFunc($event)"> </span>
+                    <div class="trigger-dropdwn-body view-panel">
+                        <h5 class="h5"> <span>Territory Codes Filter </span> </h5>
+                        <div class="row">
+                            <div class="col-xs-12 col-md-6">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="territoryTypeData" (onValueChange)="onTerritoryTypeChange($event)" [(selectedValue)]="localvariables.selectedTerritoryTypeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label">Territory Type</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-md-6">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input type="text" name="TerritoryCode" inputfocus [(ngModel)]="localvariables.territoryCode" />
+                                        <label class="control-label">Territory Code</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-md-6">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input type="text" name="TerritoryName" inputfocus [(ngModel)]="localvariables.territoryName" />
+                                        <label class="control-label">Territory Name</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-md-6">
+                                <div class="form-group">
+                                    <div class="mask-text center-block ">
+                                        <autocompletelist [(AutodataSource)]="territoryLanguageTypeData" (onValueChange)="onTerritoryLanguageTypeChange($event)" [(selectedValue)]="localvariables.selectedTerritoryLanguageTypeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label">Territory Language</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <searchresetbuttonpanel [AllowSearch]="!entity.treeNodes" (onSearchClick)="onClickSearch()" (onResetClick)="onClickReset()" class="pull-right"></searchresetbuttonpanel>
+                            </div>
+                        </div>
+                    </div>
+                </span>
+            </div>
+            <div class="kendo-panel-body view-panel">
+                <div class="row" *ngIf="mode != 'Mass Move'">
+                    <div class="col-xs-12 col-md-3">
+                        <div class="form-group">
+                            <div class="mask-text center-block">
+                                <autocompletelist [(AutodataSource)]="autoDataSource.territoryGroupTypeData" (onValueChange)="onTerritoryGroupChange($event)" [(selectedValue)]="localvariables.selectedTerritoryGroupData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                <label class="control-label">Territory Group</label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="clearfix"></div>
+                <ng-template [ngIf]="mode == 'Mass Move'" [ngIfElse]="second">
+                </ng-template>
+                <ng-template #second>
+                    <ng-template [ngIf]="entity.treeNodes"><div class="short-divider row"><hr /></div></ng-template>
+                </ng-template>
+                <div [style.max-height.px]="treeViewHeight" class="tree-vert-scroll">
+                    <div class="row" *ngIf="entity.treeNodes">
+                        <div class="col-xs-6">
+                            <treeviewkendo *ngIf="entity.treeNodes" [treeNodes]="entity.treeNodes" [config]="treeConfig"
+                                           [(expandedNodeKeys)]="entity.expandedKeys" [expandAllTreeNode]="entity.expandAllNodes" (onExpandAllNodeClick)="onClickExpandTree($event)"
+                                           (onSelectNode)="onTreeNodeSelect($event)" [(selectedNodeKeys)]="entity.selectedKeys" [checkableSetting]="checkableSetting"
+                                           (oncheckedKeysChange)="handelOncheckedKeysChange($event)"></treeviewkendo>
+                        </div>
+                        <div class="col-xs-6 tree-node-details" *ngIf="currentNode">
+                            <div class="kendo-panel kendo-panel-default">
+                                <div class="kendo-panel-body">
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-6">
+                                            <div class="form-group">
+                                                <strong class="vp-title">Territory Code:</strong>
+                                                <p class="vp-value">{{currentNode?.nodeId}}</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6">
+                                            <div class="form-group">
+                                                <strong class="vp-title">Territory Name:</strong>
+                                                <p class="vp-value">{{currentNode?.nodeDescription}}</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6">
+                                            <div class="form-group">
+                                                <strong class="vp-title">Territory Type: </strong>
+                                                <p class="vp-value">{{currentNode?.territoryTypeCode}}</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6">
+                                            <div class="form-group">
+                                                <strong class="vp-title">Territory Lang: </strong>
+                                                <p class="vp-value">{{currentNode?.languageCode}}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="clearfix"></div>
+                <div *ngIf="mode == 'Mass Move'" class="short-divider row"><hr /></div>
+                <div class="row" *ngIf="mode == 'Mass Move'">
+                    <div class="col-xs-6 col-md-3 form-group-reverse">
+                        <div class="form-group">
+                            <div class="mask-text center-block">
+                                <autocompletelist [(AutodataSource)]="autoDataSource.toRegionData" (onValueChange)="onToRegionDataChange($event)" [(selectedValue)]="entity.selectedToRegionData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                <label class="control-label">To Region </label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<loader *ngIf="isLoading"></loader>

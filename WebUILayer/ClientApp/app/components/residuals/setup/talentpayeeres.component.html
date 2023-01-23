@@ -1,0 +1,102 @@
+﻿<div class="kendo-panel-body view-panel" [style.height.px]="kpScrollHeight">
+    <div class="ad-ed-panel">
+        <ng-content select="[cp-menu]"></ng-content>
+        <h5 class="h5"> <span> Payee Maintenance </span></h5>
+        <ng-container *ngFor=" let item of entity.setupTalentPayeeListUpdateEntity.payee; let rowIndex = index">
+            <div class="short-divider row-count" attr.data-count="{{rowIndex+1}}">
+                <hr />
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist attr.name="Payee{{rowIndex}}" [(AutodataSource)]="autoDataSource.payeeList" (onValueChange)="onChangeAutoComplete($event,'payeeList'+rowIndex)" [(selectedValue)]="item.selectedPayeeListData" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                            <label class="control-label"> Payee <span class="k-required"> * </span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker id="EffectiveDate" [(datepickerValue)]="item.effectiveDateSelected" (onChange)="onChangeDatepicker($event,'effectiveDate'+rowIndex)" (onClear)="onClearDatepicker($event,'effectiveDate'+rowIndex)" [(ngModel)]="item.effectiveDate" ngDefaultControl name="EffectiveDate" class="cust-widget" required></datepicker>
+                            <label class="control-label"> Effective <span class="k-required"> * </span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker id="ExpirationDate" [(datepickerValue)]="item.expirationDateSelected" (onChange)="onChangeDatepicker($event,'expirationDate'+rowIndex)" (onClear)="onClearDatepicker($event,'expirationDate'+rowIndex)" [(ngModel)]="item.expirationDate" ngDefaultControl attr.name="ExpirationDate{{rowIndex}}" class="cust-widget"></datepicker>
+                            <label class="control-label"> Expires</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group cust-widget">
+                        <div class="mask-text">
+                            <kendo-numerictextbox attr.name="pymtPercent{{rowIndex}}" #pymtPercent [format]="'n4'" [value]="item.pymtPercent" [(ngModel)]="item.pymtPercent" [step]="1" required>
+                            </kendo-numerictextbox>
+                            <label class="control-label">Payment Percent <span class="k-required"> * </span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="autoDataSource.payeeListPymtMethodList" (onValueChange)="onChangeAutoComplete($event,'payeeListPymtMethod'+rowIndex)" [(selectedValue)]="item.selectedPymtMethodData" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                            <label class="control-label"> Payment Method <span class="k-required"> * </span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="autoDataSource.payeeListPymtDeliveryList" (onValueChange)="onChangeAutoComplete($event,'payeeListPymtDelivery'+rowIndex)" [(selectedValue)]="item.selectedPymtDeliveryData" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                            <label class="control-label"> Payment Delivery <span class="k-required"> * </span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <input type="text" name="description" inputfocus maxlength="40" [(ngModel)]="item.description">
+                            <label class="control-label"> Description </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-2">
+                    <div class="form-group">
+                        <label class="control control-checkbox">                            
+                            <input type="checkbox" name="holdPymt" [checked]="item.holdPymtIndicator" [(ngModel)]="item.holdPymtIndicator" [disabled]="item.disableHoldPymt">
+                            <span>Hold Payment</span>
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </ng-container>
+    </div>
+</div>
+<div class="kendo-panel-footer">
+    <div class="pull-left label label-default">
+        <i style="font-size:13px"> Page <strong> {{ currentPage }}</strong> of <strong>{{ pageCount }} </strong></i>
+    </div>
+    <div class="inline-control text-right">
+        <div class="inline-group"> <button (click)="onClickPreviousNextTalent('PreviousTalent',$event)" [primary]="true" kendoButton [disabled]="checkFormValidPayeeList()">Prev Talent</button></div>
+        <div class="inline-group"><savecancelbuttonpanel [disableSaveButton]="checkFormValidPayeeList()" (onSaveClick)="onClickSavePayeeList('Save')" (onCancelClick)="closeChild()"></savecancelbuttonpanel></div>
+        <div class="inline-group"> <button (click)="onClickPreviousNextPayee('Previous')" [primary]="true" kendoButton [disabled]="disablePrevButton">Previous</button></div>
+        <div class="inline-group"> <button (click)="onClickPreviousNextPayee('Next')" [primary]="true" kendoButton [disabled]="disableNextButton">Next</button></div>
+        <div class="inline-group"> <button (click)="onClickPayeeUpdate()" [primary]="true" kendoButton [disabled]="checkFormValidPayeeList()">Update</button></div>
+        <div class="inline-group"> <button (click)="onClickPreviousNextTalent('NextTalent',$event)" [primary]="true" kendoButton [disabled]="checkFormValidPayeeList()">Next Talent</button></div>
+    </div>
+</div>
+<loader *ngIf="isLoading" (loaderActivator)="loaderActivator($event)"></loader>

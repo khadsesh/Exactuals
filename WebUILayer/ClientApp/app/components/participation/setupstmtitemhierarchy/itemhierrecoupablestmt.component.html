@@ -1,0 +1,105 @@
+﻿<div class="kendo-panel-body view-panel" [style.height.px]="kpScrollHeight">
+    <div class="fix-panel" *ngIf="mode== 'View'  || mode== 'Delete'">
+        <h5 class="h5"> <span>Recoup From...</span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Statement :</strong>
+                    <p class="vp-value">{{entity.itemHierRecoupableStmtEntity.obligationNumber}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Item : </strong>
+                    <p class="vp-value">{{entity.itemHierRecoupableStmtEntity.recoupDescription}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Recoupment Pct : </strong>
+                    <p class="vp-value">{{entity.itemHierRecoupableStmtEntity.recoupPercent}}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="ad-ed-panel" *ngIf="mode== 'Edit'">
+        <h5 class="h5"> <span>Recoup From...</span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input type="text" name="statementtxt" [(ngModel)]="entity.itemHierRecoupableStmtEntity.obligationNumber" [disabled]="mode=='Edit'" class="input-text" inputfocus />
+                        <label class="control-label" for="itemtxt">Statement </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input type="text" name="itemtxt" [(ngModel)]="entity.itemHierRecoupableStmtEntity.recoupDescription" [disabled]="mode=='Edit'" class="input-text" inputfocus />
+                        <label class="control-label" for="descriptiontxt">Item </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-3 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-widget cust-text-focus">
+                        <kendo-numerictextbox name="recoupmentpct" [format]="'n2'" [value]="entity.itemHierRecoupableStmtEntity.recoupPercent" [autoCorrect]="true" [(ngModel)]="entity.itemHierRecoupableStmtEntity.recoupPercent" [min]="-100" [max]="100" inputfocus>
+                        </kendo-numerictextbox>
+                        <label class="control-label" for="recoupmentpct"> Recoupment Pct <span class="k-required"> * </span> </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="ad-ed-panel" *ngIf="mode== 'Add'">
+        <h5 class="h5"> <span>Recoup From...</span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text data-clear-button">
+                        <input type="text" name="contract" [ngModel]="entity.itemHierRecoupableStmtEntity.obligationNumber" readonly inputfocus required />
+                        <label class="control-label" for="contract"> Obligation Nbr  <span class="k-required">*</span></label>
+                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event)">
+                        </span>
+                        <span class="cust-side-btn" (click)="openFlyoffSearch()" title="Flyoff Search">
+                            <span class="k-icon k-i-find-and-replace"></span>
+                        </span>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <button (click)="onClickSearch()" [disabled]="!entity.itemHierRecoupableStmtEntity.obligationNumber" class="k-button" [primary]="true" kendoButton>Search</button>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [selectOnlyCell]="true" preserveWHiteSpace="true" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onSelectGridRow($event)"></gridview>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="kendo-panel-footer text-right" *ngIf="mode== 'View' || mode== 'Delete'">
+    <deletecancelbuttonpanel *ngIf="mode== 'Delete'" (onOkClick)="onClickDelete()" (onCancelClick)="closeChild()"></deletecancelbuttonpanel>
+</div>
+<div class="kendo-panel-footer" *ngIf="mode== 'Add' || mode== 'Edit'">
+    <div class="inline-control text-right">
+        <div class="inline-group">
+            <savecancelbuttonpanel [disableSaveButton]="(mode== 'Edit' && !entity.itemHierRecoupableStmtEntity.recoupPercent) ||(mode== 'Add' &&(GridResult == null || GridResult.length == 0))" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+        </div>
+    </div>
+</div>
+<kendo-dialog title="Statement Search" *ngIf="flyOffMode !=''" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <statementsearch (ondblClickRow)="ondblClickflyoff($event)" (onselRow)="onClickFlyoff($event)"></statementsearch>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="onFlyOffOk()">OK</button>
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

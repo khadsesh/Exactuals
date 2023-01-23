@@ -1,0 +1,82 @@
+﻿<div class="split-example" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize">
+        <split-area [size]="50" #spliAreaHeight >
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Market Group Matrix</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" (onClickDelete)="onClickDelete()"
+                                 (onClickSearch)="onClickSearch()" (onClickReset)="onClickReset()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="row">
+                            <div class="col-xs-6 col-sm-6 col-md-2 col-lg-2">
+                                <div class="form-group">
+                                    <div class="mask-text ">
+                                        <label class="control control-radio">
+                                            Participations
+                                            <input type="radio" name="application" (click)="onRdParticipationsClick()" [value]="P" />
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-sm-6 col-md-2 col-lg-2">
+                                <div class="form-group">
+                                    <div class="mask-text ">
+                                        <label class="control control-radio">
+                                            Residuals
+                                            <input type="radio" name="application" (click)="onRdResidualsClick()" [value]="R" />
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-12 col-md-2 col-lg-2">
+                                <div class="inline-control">
+                                    <div *ngIf="gridData;" class="inline-group">
+                                        <div class="form-group">
+                                            <button (click)="onClickApply()" kendoButton [primary]="true" class="k-button">Apply</button>
+                                        </div>
+                                    </div>
+                                    <div *ngIf="gridData;" class="inline-group">
+                                        <div class="form-group">
+                                            <button (click)="onClickRemove()" kendoButton [primary]="true" class="k-button">Remove</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="row">
+                        <div class="col-sm-6 ">
+                            <gridview *ngIf="customMarketGridData;" [data]="customMarketGridData" [config]="config" [columns]="madeForMarketColumns" [state]="stateMadeForMarket" (onSelectrow)="onGridMadeForMarketSelectrow($event)" (resetFilter)="resetFilterMadeForMarket()" tooltipRequired="'true'" (dataStateChange)="dataStateChangeMadeForMarket($event)"></gridview>
+                        </div>
+                        <div class="col-sm-6 ">
+                            <gridview *ngIf="customParticipationGridData;" [data]="customParticipationGridData" [config]="config" [columns]="participationColumns" [state]="stateParticipation" (onSelectrow)="onGridParticipationSelectrow($event)" (resetFilter)="resetFilterParticipation()" tooltipRequired="'true'" (dataStateChange)="dataStateChangeParticipation($event)"></gridview>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="50" [visible]="gridData">
+            <div class="kendo-panel kendo-panel-default">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Market Group Result</b>
+                </div>
+                <div class="kendo-panel-body view-panel" *ngIf="togglePanel.ShowPanelResult">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="fix-panel">
+                                <gridview *ngIf="gridData;" [data]="gridData" [config]="config" [columns]="columns" [excelExportData]="GridResult" [state]="state" (onSelectrow)="onSelectrow($event)" (resetFilter)="resetFilter()" tooltipRequired="'true'" (dataStateChange)="dataStateChange($event)"></gridview>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

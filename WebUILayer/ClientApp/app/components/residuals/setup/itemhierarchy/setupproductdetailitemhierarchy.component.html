@@ -1,0 +1,78 @@
+<div #naturalSource>
+    <ng-content select="[for-product-search]">
+    </ng-content>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="horizontal" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" (onClickDelete)="onClickDelete()"
+                                 [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <section class="top-result-ctrl" #topResultCtrl [class.hide]="true">
+                        <div class="inline-control form-group">
+                            <div class="inline-group"><button *ngIf="productId && lowestLevelIndicator=='Y' && checkAccess=='N'" (click)="onClickProductVersion()" kendoButton [primary]="true" class="k-button">Product Version</button></div>
+                            <div class="inline-group"><button *ngIf="productId && lowestLevelIndicator=='Y' && checkAccess=='N' && selectedNode.type!='TITLE'" (click)="onClickCopyProduct()" kendoButton [primary]="true" class="k-button"> Copy Product</button></div>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div [style.height.px]="treeViewHeight" class="tree-vert-scroll">
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <treeviewkendo *ngIf="treeEntity?.treeNodes" [treeNodes]="treeEntity.treeNodes" [config]="treeconfig" [isDashed]="'true'" [(expandedNodeKeys)]="treeEntity.expandedKeys"
+                                               [(selectedNodeKeys)]="treeEntity.selectedKeys" (onSelectNode)="onTreeNodeSelect($event)" (ondblClickNode)="ondblClickTreeNode($event)"
+                                               [expandAllTreeNode]="treeEntity.expandAllNodes" (onExpandAllNodeClick)="onTreeNodeExpand($event)"
+                                               [checkableSetting]="checkableSetting" [menuItems]="menuItems" (onMenuItemclicked)="onMenuItemClicked($event)" (onsetNodeColor)="setNodeColor($event)"></treeviewkendo>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+            <div class="kendo-panel  kendo-panel-default">
+                <div class="kendo-panel-heading">
+                    <b>{{headerForMode}}</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="close();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+                <includeexcluderes [mode]=mode [productId]="productId" [excludeId]="selectedNode.nodeId1" [calledFrom]="selectedNode.nodeType" *ngIf="selectedNode.nodeType == 'INCEXC'||selectedNode.nodeType == 'INCEXCSUB'||selectedNode.nodeType == 'ITMINCEXC'||selectedNode.nodeType == 'TINCEXC'||selectedNode.nodeType == 'TINCEXCSUB'||selectedNode.nodeType == 'TITMINCEXC'" (onclickCancel)="close()" (onSaveSuccess)="onclickSaveSuccess($event)" (onDeleteSuccess)="onclickSaveSuccess($event)" [kpScrollHeight]="kpScrollHeightSet"></includeexcluderes>
+                <itemhieradjustmentdetailres [mode]="mode" [productId]="productId" [itemAdjustmentId]="selectedNode.nodeId1" [calledFrom]="selectedNode.nodeType" *ngIf="productId && (selectedNode.nodeType == 'IADJSUB'||selectedNode.nodeType == 'DADJSUB'|| selectedNode.nodeType == 'IADJ' || selectedNode.nodeType == 'DADJ')" (onclickCancel)="close()" (onSaveSuccess)="onclickSaveSuccess($event)" [kpScrollHeight]="kpScrollHeightSet"></itemhieradjustmentdetailres>
+                <itemhieritemdetailres [mode]="mode" [productId]="productId" [productItemId]="selectedNode.nodeId1" [calledFrom]="selectedNode.nodeType" *ngIf="selectedNode.nodeType == 'TITMSUB'||selectedNode.nodeType == 'ITM' ||selectedNode.nodeType == 'ITMSUB'" (onclickCancel)="close()" (onSaveSuccess)="onclickSaveSuccess($event)" [kpScrollHeight]="kpScrollHeightSet" (onDeleteSuccess)="onclickSaveSuccess($event)"></itemhieritemdetailres>
+                <definition [mode]="mode" [productId]="productId" [nodeId]="selectedNode.nodeId" [nodeId1]="selectedNode.nodeId1" [calledFrom]="selectedNode.nodeType" *ngIf="selectedNode.nodeType == 'ITMDEF'||selectedNode.nodeType == 'ITMDEFSUB'||selectedNode.nodeType == 'TITMDEF'||selectedNode.nodeType == 'TITMDEFSUB'" (onclickCancel)="close()" (onSaveSuccess)="onclickSaveSuccess($event)" (onDeleteSuccess)="onclickSaveSuccess($event)" [kpScrollHeight]="kpScrollHeightSet"></definition>
+            </div>
+        </split-area>
+    </split>
+</div>
+<kendo-dialog title="NPRS2121 - Copy Product" *ngIf="openCopyProduct" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <div class="cust-kendo-content minHeight">
+        <section class="top-result-ctrl" #topResultDlgCtrl>
+            <div class="view-panel">
+                <div class="row">
+                    <div class="col-xs-6 col-md-3">
+                        <div class="form-group">
+                            <strong class="vp-title">Title:  </strong>
+                            <p class="vp-value">{{mpmNumber + productTitle}}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="row">
+            <div class="col-xs-12">
+                <gridviewcomplex *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" [selectAll]="'true'" [(mySelection)]="mySelection" (onMultiSelect)="onMultiselect($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" tooltipRequired="'true'"></gridviewcomplex>
+            </div>
+        </div>
+    </div>
+    <div class="cust-kendo-dialog-buttons text-right">
+        <button (click)="onClickOk()" [primary]="true" kendoButton>Ok</button>
+        <button (click)="onClickCancel()" [primary]="true" kendoButton>Cancel</button>
+    </div>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

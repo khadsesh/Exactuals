@@ -1,0 +1,64 @@
+﻿<div class="cust-kendo-content view-panel">
+
+
+    <!-- Tab content -->
+    <div id="addcheck">
+
+        <!-- -->
+        <div class="">
+
+            <!-- -->
+            <div class="row">
+
+                <!-- Check Date -->
+                <div class="col-xs-12 col-md-12">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+
+                            <autocompletelist name="FORWARDTOLEVEL" [(AutodataSource)]="this.mLevels" [(selectedValue)]="this.localVariables.AssignToLevel" [istoggle]="'true'" class="cust-widget" (onValueChange)="onAssignLevelChange($event)" ></autocompletelist>
+                            <label class="control-label" for="FORWARDTOLEVEL">Forward To Level</label>
+                            <i class="bar"></i>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="row">
+                <!-- Check Number -->
+                <div class="col-xs-12 col-md-12">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+
+
+                            <autocompletelist name="FORWARDTOUSER" [(AutodataSource)]="this.users" [(selectedValue)]="this.localVariables.AssignToUser" [istoggle]="'true'" class="cust-widget"  (onValueChange)="onAssignUserChange($event)"></autocompletelist>
+                            <label class="control-label" for="FORWARDTOUSER">Forward To User</label>
+                            <i class="bar"></i>
+
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+        </div>
+
+
+    </div>
+
+
+    <br />
+
+    <div class="inline-group">
+
+        <button class="k-button k-primary" (click)="onClickSave()" [disabled]="!this.blnCanSave"  >Save</button>
+
+    </div>
+
+    <br />
+
+
+</div>

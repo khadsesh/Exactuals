@@ -1,0 +1,55 @@
+﻿<stmt-search [menuData]="statementSetupMenuData" (ondblClick)="onContractGroupSelect($event)" [selectedMenuValue]="selectedMenuValue" [isSearchRequired]="true" (getNaturalSourceHeight)="getNaturalSourceHeight($event)" [(selectedContractGroup)]=selectedContractGroup [isOpenedSearch]="isOpenedSearch"></stmt-search>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <b> Setup Adjustments </b>
+                    <buttonpanel (onClickAdd)="onClickAddRecord()" (onClickUpdate)="onClickUpdateRecord()" (onClickDelete)="onClickDeleteRecord()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="displayThroughTypeData" (onValueChange)="onDisplayThroughChange($event)" [AutoReset]="'true'" [istoggle]="'true'" [(selectedValue)]="entity.dayDateData" class="cust-widget"></autocompletelist>
+                                        <label class="control-label">Display Through</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3 ">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <button (click)="onClickDrillDown()" kendoButton [primary]="true" [disabled]="!gridData?.total>0">Drill Down</button>
+                                        <button (click)="onClickReport()" kendoButton [primary]="true" [disabled]="!gridData?.total>0">Report</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridviewdraggable *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onSelectGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows" [selectOnlyCell]="true"></gridviewdraggable>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+            <div class="kendo-panel  kendo-panel-default">
+                <div class="kendo-panel-heading">
+                    <b>Adjustment Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="close();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+                <setupstmtItemHier-adjustmentitemdetail [calledFrom]="'setupAdjustment'" [mode]=mode [dayId]="entity.dayDateValue" [itemCode]="entity.itemCode" (onclickCancel)="closeDialog($event)" (onSaveSuccess)="onclickSaveSuccess($event)" (onDeleteSuccess)="onclickSaveSuccess($event)"  [templateType]="'kendoPanel'"></setupstmtItemHier-adjustmentitemdetail>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

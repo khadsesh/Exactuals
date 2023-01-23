@@ -1,0 +1,114 @@
+﻿<div class="row">
+    <div class="natural-source" #naturalSource>
+        <div class="center-block ns-all-controls view-panel full-width">
+            <div class="row">
+                <div class="col-xs-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Territory Template:</strong>
+                        <p class="vp-value">{{searchModel?.territoryPercentageTemplateDesc}}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="horizontal" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <b>Animation Territory Percentage List</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" (onClickDelete)="onClickDeleteRecord()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="inline-control form-group">
+                            <div class="inline-group"><button (click)="onClickBack()" kendoButton class="k-button" [disabled]="togglePanel.showPanelUpdate">Back</button></div>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows" (onSelectrow)="onSelectGridRow($event)" tooltipRequired="'true'"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+            <div class="kendo-panel kendo-panel-default">
+                <div class="kendo-panel-heading">
+                    <b>Template Percentage Maintenance</b>
+                    &nbsp;&nbsp;
+                    <i>No.of rows : <b>{{entity.rulesTemplatesTerritoryPercentageDetailEntity?.length}}</b></i>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="closeChild();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">{{mode}}</span>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel">                    
+                    <div class="ad-ed-panel">
+                        <div class="row hidden-xs cameo-tbl-header no-wrap" #cameoHeader>
+                            <div class="col-xs-1 cmo-fxd-width">
+                            </div>
+                            <div class="col-xs-12 col-sm-3">
+                                <strong class="vp-title"> Country </strong>
+                            </div>
+                            <div class="col-xs-12 col-sm-3">
+                                <strong class="vp-title">Percentage </strong>
+                            </div>
+                        </div>
+                        <div class="only-vert-scroll" [style.height.px]="kpScrollHeight">
+                            <ng-container *ngFor="let item of entity.rulesTemplatesTerritoryPercentageDetailEntity; let rowIndex = index">
+                                <div class="row no-wrap" attr.id="myRowIndex{{rowIndex}}">
+                                    <div class="col-xs-1 cmo-fxd-width">
+                                        <div class="form-group">
+                                            <p class="row-count">{{rowIndex+1}}</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 visible-xs">
+                                        <div class="form-group">
+                                            <strong class="vp-title"> Country:</strong>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-3">
+                                        <div class="form-group">
+                                            <div class="mask-text">
+                                                <input name="country" type="text" #Description="ngModel" [(ngModel)]="item.territoryName" inputfocus readonly />
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 visible-xs">
+                                        <div class="form-group">
+                                            <strong class="vp-title"> Percentage:</strong>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-3">
+                                        <div class="form-group">
+                                            <div class="mask-text cust-widget">
+                                                <kendo-numerictextbox attr.name="percentage{{rowIndex}}" [value]="item.percentage" [(ngModel)]="item.percentage"></kendo-numerictextbox>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="short-divider visible-xs">
+                                        <hr />
+                                    </div>
+                                </div>
+                            </ng-container>
+                        </div>
+                        </div>
+                </div>
+                <div class="kendo-panel-footer" >
+                    <div class="inline-control text-right">
+                        <div class="inline-group"><savecancelbuttonpanel [disableSaveButton]="disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel></div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

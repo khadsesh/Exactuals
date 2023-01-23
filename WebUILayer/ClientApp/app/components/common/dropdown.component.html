@@ -1,0 +1,33 @@
+﻿<div class="example-wrapper" [title]="selectedValue?.itemData">
+    <kendo-dropdownlist *ngIf="itemDisabledReq!=true" #dropdownlist [data]="ListdataSource"
+                        [filterable]="isfilterable"
+                        (filterChange)="handleFilter($event)"
+                        (valueChange)="handleValueChange($event)"
+                        (selectionChange)="handleSelectionChange($event)"
+                        [textField]="textField"
+                        [valueField]="valueField"
+                        [value]="selectedValue"
+                        [(ngModel)]="selectedValue"
+                        (click)="handleClick($event)"
+                        (focus)="handleFocus()"
+                        (blur)="handleBlur()"
+                        [disabled]="Disabled"
+                        [listHeight]="listHeightInput" [attr.required]="required ? '' : null">
+    </kendo-dropdownlist>
+    <kendo-dropdownlist *ngIf="itemDisabledReq==true" #dropdownlist [data]="ListdataSource"
+                        [filterable]="isfilterable"
+                        (filterChange)="handleFilter($event)"
+                        (valueChange)="handleValueChange($event)"
+                        (selectionChange)="handleSelectionChange($event)"
+                        [textField]="textField"
+                        [valueField]="valueField"
+                        [value]="selectedValue"
+                        [(ngModel)]="selectedValue"
+                        (click)="handleClick($event)"
+                        (focus)="handleFocus()"
+                        (blur)="handleBlur()"
+                        [disabled]="Disabled"
+                        [listHeight]="listHeightInput" [attr.required]="required ? '' : null"
+                        [itemDisabled]="itemDisabledCallback">
+    </kendo-dropdownlist>
+</div>

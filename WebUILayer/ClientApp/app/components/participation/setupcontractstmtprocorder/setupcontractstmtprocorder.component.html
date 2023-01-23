@@ -1,0 +1,134 @@
+﻿<contract-search [menuData]="contractSetupMenuData" (ondblClick)="onContractGroupSelect($event)" [selectedMenuValue]="selectedMenuValue" (getNaturalSourceHeight)="getNaturalSourceHeight($event)"></contract-search>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Statement Processing Order</b>
+                    <buttonpanel [PanelAccess]="buttonPanelAccess" (onClickUpdate)="onClickUpdate()"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <section class="top-result-ctrl " #topResultCtrl>
+                        <div class="row">
+                            <div class="col-xs-12 form-group">
+                                <button (click)="onClickResequence()" kendoButton [primary]="true" [disabled]="(GridResult == null) || (GridResult.length == 0) || disableButtonAction">Resequence</button>
+                                <button (click)="onClickAssignRemove()" kendoButton [primary]="true" [disabled]="disableButtonAction">Assign / Remove</button>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridviewdraggable *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" [IsDraggable]="'true'" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows"></gridviewdraggable>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<kendo-dialog title="Assign Statement Processing Order" *ngIf="showAssignUnAssign" (close)="onCloseAssignUnassign()" class="cust-kendo-dialog edit-dialog lg-dialog " [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <div class="cust-kendo-content view-panel minHeight">
+        <section class="top-result-ctrl" #topResultCtrlDlg>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                    <div class="form-group">
+                        <div class="mask-text data-clear-button">
+                            <input type="text" name="contractgroup" [ngModel]="localVariables.contractGroupName" (ngModelChange)="onContractGroupChange($event)" inputfocus required />
+                            <label class="control-label" for="contractgroup"> Contract Group  <span class="k-required">*</span></label>
+                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'contractgroup')">
+                            </span>
+                            <span class="cust-side-btn" (click)="openContractGroupFlyoffSearch()" title="Flyoff Search">
+                                <span class="k-icon k-i-find-and-replace"></span>
+                            </span>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                    <div class="form-group">
+                        <div class="mask-text data-clear-button">
+                            <input type="text" name="participant" [ngModel]="searchModel.stakeHolderName" (ngModelChange)="onStakeHolderChange($event)" inputfocus readonly />
+                            <label class="control-label" for="participant"> Participant </label>
+                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'participant')">
+                            </span>
+                            <span class="cust-side-btn" (click)="openStakeHolderFlyoffSearch()" title="Flyoff Search">
+                                <span class="k-icon k-i-find-and-replace"></span>
+                            </span>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                    <div class="form-group">
+                        <div class="mask-text data-clear-button">
+                            <input type="text" name="product" [(ngModel)]="searchModel.productName" inputfocus readonly />
+                            <label class="control-label" for="product"> Product </label>
+                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event, 'product')">
+                            </span>
+                            <span class="cust-side-btn" (click)="openProductFlyoffSearch()" title="Flyoff Search">
+                                <span class="k-icon k-i-find-and-replace"></span>
+                            </span>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                    <button class="k-button  k-primary" (click)="onAssignRemoveSearch()" [disabled]="!searchModel.contractGroupName">Search</button>
+                    <button class="k-button" (click)="onCloseAssignUnassign()">Cancel</button>
+                </div>
+            </div>
+        </section>
+        <div class="row">
+            <div class="col-xs-6 view-panel">
+                <h5 class="h5"> <span> Unassigned Items </span></h5>
+                <gridviewcomplexdraggable [name]="'Unassigned'" [data]="gridUnAssignDataResult" [excelExportData]="gridUnAssignData" [selectAll]="false" [(mySelection)]="gridAssignArray" [config]="gridUnAssignConfig" [columns]="AssignUnAssignColumns" [state]="gridUnAssignState" (onMultiSelect)="onMultiselectUnAssign($event)" (onselectAllChange)="onSelectAllUnassign($event)" (dataStateChange)="dataStateChangeUnAssign($event)" (resetFilter)="resetFilterUnAssign()"></gridviewcomplexdraggable>
+            </div>
+            <div class="col-xs-6 view-panel">
+                <h5 class="h5"> <span> Assigned Items</span> </h5>
+                <gridviewcomplexdraggable [name]="'Assigned'" [data]="gridAssignDataResult" [excelExportData]="gridAssignData" [selectAll]="false" [(mySelection)]="gridUnAssignArray" [config]="gridAssignConfig" [columns]="AssignUnAssignColumns" [state]="gridAssignState" (onMultiSelect)="onMultiselectAssign($event)" (onselectAllChange)="onSelectAllAssign($event)" (dataStateChange)="dataStateChangeAssign($event)" (resetFilter)="resetFilterAssign()"></gridviewcomplexdraggable>
+            </div>
+        </div>
+    </div>
+    <div class="cust-kendo-dialog-buttons ">
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="text-left">
+                    <button class="k-button  k-primary" (click)="onClickAssign()" [disabled]="!gridAssignArray.length">Assign</button>
+                    <button class="k-button" (click)="onClickRemove()" [disabled]="!gridUnAssignArray.length">Remove</button>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="text-right">
+                    <button class="k-button k-primary" (click)="onOKAssignUnassign()">OK</button>
+                    <button class="k-button" (click)="onCloseAssignUnassign()">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</kendo-dialog>
+<kendo-dialog title="Search Detail" *ngIf="isContractGroupOpenSearch" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <contractgroupsearch (ondblClickContractGroupRow)="ondblClickContractGroup($event)" [ContractGroup]="searchModel.contractGroupName" (onselContractGroupRow)="selectContractGroup($event)"></contractgroupsearch>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="onFlyOffOk()">OK</button>
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+<kendo-dialog title="Search Detail" *ngIf="isStakeHolderOpenSearch" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <stakeholdersearch (ondblClickStakeholderRow)="ondblClickStakeHolder($event)" (onselStakeholderRow)="selectStakeHolder($event)"></stakeholdersearch>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="onFlyOffOk()">OK</button>
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

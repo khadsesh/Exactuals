@@ -1,0 +1,379 @@
+﻿<div class="cust-kendo-content minHeight">
+    <div class="row" #topResultCtrlFlyof>
+        <div class="natural-source">
+            <div class="center-block ns-all-controls two-lvl-ctrl">
+                <div class="row view-panel">
+                    <div class="col-xs-6 col-md-3">
+                        <div class="form-group">
+                            <strong class="vp-title">Contract Group Name : </strong>
+                            <p class="vp-value">{{selectedContractGroup?.contractGroupDescription}}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-3">
+                        <div class="form-group">
+                            <strong class="vp-title">Contract Number : </strong>
+                            <p class="vp-value">{{selectedContractGroup?.obligationNumber}}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-3">
+                        <div class="form-group">
+                            <strong class="vp-title">Group Type : </strong>
+                            <p class="vp-value">{{selectedContractGroup?.parGroupTypeDescr}}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-3">
+                        <div class="form-group">
+                            <strong class="vp-title">Participant(s) : </strong>
+                            <p class="vp-value">
+                                {{selectedContractGroup?.participantName + " " + selectedContractGroup?.parJobCategoryDesc }}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row view-panel">
+                    <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="withFCA=='Y'">
+                        <div class="form-group" *ngIf="periodEndingList">
+                            <div class="mask-text">
+                                <autocompletelist [(AutodataSource)]="periodEndingList" [(selectedValue)]="searchModel.periodEndingData"
+                                                  (onValueChange)="onPeriodEndingChange($event)" [istoggle]="'true'" class="cust-widget">
+                                </autocompletelist>
+                                <label class="control-label">Period Ending </label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                        <div class="form-group" *ngIf="!periodEndingList">
+                            <strong class="vp-title">Period Ending : </strong>
+                            <p class="vp-value">Not Run Yet</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-3" *ngIf="withFCA=='N'">
+                        <div class="form-group">
+                            <strong class="vp-title">Period Ending : </strong>
+                            <p class="vp-value">{{selectedContractRow?.periodEndFormatted }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="kendo-panel kendo-panel-default">
+        <div class="kendo-panel-heading">
+            <b>Approval Reason</b>
+        </div>
+        <div class="kendo-panel-body">
+            <div class="row">
+                <div class="col-xs-12">
+                    <gridview *ngIf="customGridData" [data]="customGridData" [config]="customGridConfig"
+                              [columns]="CustomGridModel" [state]="customGridState" (resetFilter)="resetFilterCustom()"
+                              (dataStateChange)="dataStateChangeCustom($event)" [amtFieldsIds]="customAmtFieldsIds">
+                    </gridview>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="kendo-panel kendo-panel-default">
+        <div class="kendo-panel-heading">
+            <b>
+                Historic Payment Check :
+                <span [ngStyle]="historicPymtCheckEntity?.participantHistoricPaymentCheck?.toUpperCase() == 'FAIL' ? {'color' : 'red'} : null">
+                    {{historicPymtCheckEntity?.participantHistoricPaymentCheck | uppercase}}
+                </span>
+            </b>
+        </div>
+
+        <div class="kendo-panel-body view-panel">
+            <div class="row dsp-flex">
+                <div class="col-xs-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Current active frequency : </strong>
+                        <p class="vp-value">{{historicPymtCheckEntity?.currentActiveFrequency}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Months since last payment : </strong>
+                        <p class="vp-value">{{historicPymtCheckEntity?.monthsSinceLastPayment}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Current payment : </strong>
+                        <p class="vp-value">
+                            {{isNumber(historicPymtCheckEntity?.currentPayment) ? (historicPymtCheckEntity?.currentPayment | currency:'USD':'symbol':'0.2-2') : ''}}
+                        </p>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Highest payment in history : </strong>
+                        <p class="vp-value">
+                            {{isNumber(historicPymtCheckEntity?.highestPaymentInHistory) ? (historicPymtCheckEntity?.highestPaymentInHistory | currency:'USD':'symbol':'0.2-2') : ''}}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="row dsp-flex">
+                <div class="col-xs-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Sum of total payments in history : </strong>
+                        <p class="vp-value">
+                            {{isNumber(historicPymtCheckEntity?.sumOfTotalPaymentsInHistory) ? (historicPymtCheckEntity?.sumOfTotalPaymentsInHistory | currency:'USD':'symbol':'0.2-2') : ''}}
+                        </p>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Cycle average (equivalent monthly payment multiplied by months in cycle) : </strong>
+                        <p class="vp-value">
+                            {{isNumber(historicPymtCheckEntity?.cycleAverage) ? (historicPymtCheckEntity?.cycleAverage | currency:'USD':'symbol':'0.2-2') : ''}}
+                        </p>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Percentage tolerance pass/fail : </strong>
+                        <p class="vp-value" [ngStyle]="historicPymtCheckEntity?.percentageTolerancePassOrFail?.toUpperCase() == 'FAIL' ? {'color' : 'red'} : null">
+                            {{historicPymtCheckEntity?.percentageTolerancePassOrFail}}
+                        </p>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Highest payment period end : </strong>
+                        <p class="vp-value">
+                            {{historicPymtCheckEntity?.highestPaymentPeriodEnd}}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="row dsp-flex">
+                <div class="col-xs-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Number of months in history (max 60 months) : </strong>
+                        <p class="vp-value">{{historicPymtCheckEntity?.numberOfMonthsInHistory}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Percentage tolerance : </strong>
+                        <p class="vp-value">
+                            {{isNumber(historicPymtCheckEntity?.percentageTolerance) ? (historicPymtCheckEntity?.percentageTolerance | number : '0.2-2') : ''}}
+                            {{historicPymtCheckEntity?.percentageTolerance != null ? '%' : ''}}
+                        </p>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Minimum payment fail override amount : </strong>
+                        <p class="vp-value">
+                            {{isNumber(historicPymtCheckEntity?.minimumPaymentFailOverrideAmount) ? (historicPymtCheckEntity?.minimumPaymentFailOverrideAmount | currency:'USD':'symbol':'0.2-2') : ''}}
+                        </p>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Payment less than highest payment pass/fail : </strong>
+                        <p class="vp-value" [ngStyle]="historicPymtCheckEntity?.paymentLessThanHighestPaymentPassOrFail?.toUpperCase() == 'FAIL' ? {'color' : 'red'} : null">
+                            {{historicPymtCheckEntity?.paymentLessThanHighestPaymentPassOrFail }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="row dsp-flex">
+                <div class="col-xs-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Equivalent monthly payment : </strong>
+                        <p class="vp-value">
+                            {{isNumber(historicPymtCheckEntity?.equivalentMonthlyPayment) ? (historicPymtCheckEntity?.equivalentMonthlyPayment | currency:'USD':'symbol':'0.2-2') : ''}}
+                        </p>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Percentage tolerance dollar amount (of cycle average) : </strong>
+                        <p class="vp-value">
+                            {{isNumber(historicPymtCheckEntity?.percentageToleranceDollarAmount) ? (historicPymtCheckEntity?.percentageToleranceDollarAmount | currency:'USD':'symbol':'0.2-2') : ''}}
+                        </p>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Minimum payment fail override pass/fail : </strong>
+                        <p class="vp-value" [ngStyle]="historicPymtCheckEntity?.minimumPaymentFailOverridePassOrFail?.toUpperCase() == 'FAIL' ? {'color' : 'red'} : null">
+                            {{historicPymtCheckEntity?.minimumPaymentFailOverridePassOrFail }}
+                        </p>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-3">
+                    <div class="form-group" [ngStyle]="historicPymtCheckEntity?.participantHistoricPaymentCheck?.toUpperCase() == 'FAIL' ? {'border' : '2px solid red'} : null">
+                        <strong class="vp-title">Participant historic payment check : </strong>
+                        <p class="vp-value" [ngStyle]="historicPymtCheckEntity?.participantHistoricPaymentCheck?.toUpperCase() == 'FAIL' ? {'color' : 'red'} : null">
+                            {{historicPymtCheckEntity?.participantHistoricPaymentCheck | uppercase}}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--<div class="kendo-panel-body view-panel">
+            <div class="row dsp-flex">
+                <div class="col-xs-6 col-md-4">
+                    <div class="form-group">
+                        <strong class="vp-title">Current active frequency : </strong>
+                        <p class="vp-value">
+                            {{historicPymtCheckEntity?.currentActiveFrequency}}
+                        </p>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-5">
+                    <div class="form-group">
+                        <strong class="vp-title">Cycle average (equivalent monthly payment multiplied by months in cycle) : </strong>
+                        <p class="vp-value">
+                            {{isNumber(historicPymtCheckEntity?.cycleAverage) ? (historicPymtCheckEntity?.cycleAverage | currency:'USD':'symbol':'0.2-2') : ''}}
+                        </p>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Minimum payment fail override amount : </strong>
+                        <p class="vp-value">
+                            {{isNumber(historicPymtCheckEntity?.minimumPaymentFailOverrideAmount) ? (historicPymtCheckEntity?.minimumPaymentFailOverrideAmount | currency:'USD':'symbol':'0.2-2') : ''}}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="row dsp-flex">
+                <div class="col-xs-6 col-md-4">
+                    <div class="form-group">
+                        <strong class="vp-title">Sum of total payments in history : </strong>
+                        <p class="vp-value">
+                            {{isNumber(historicPymtCheckEntity?.sumOfTotalPaymentsInHistory) ? (historicPymtCheckEntity?.sumOfTotalPaymentsInHistory | currency:'USD':'symbol':'0.2-2') : ''}}
+                        </p>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-5">
+                    <div class="form-group">
+                        <strong class="vp-title">Percentage tolerance : </strong>
+                        <p class="vp-value">
+                            {{isNumber(historicPymtCheckEntity?.percentageTolerance) ? (historicPymtCheckEntity?.percentageTolerance | number : '0.2-2') : ''}}
+                            {{historicPymtCheckEntity?.percentageTolerance != null ? '%' : ''}}
+                        </p>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Minimum payment fail override pass/fail : </strong>
+                        <p class="vp-value">{{historicPymtCheckEntity?.minimumPaymentFailOverridePassOrFail}}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row dsp-flex">
+                <div class="col-xs-6 col-md-4">
+                    <div class="form-group">
+                        <strong class="vp-title">Number of months in history (max 60 months) : </strong>
+                        <p class="vp-value">{{historicPymtCheckEntity?.numberOfMonthsInHistory}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-5">
+                    <div class="form-group">
+                        <strong class="vp-title">Percentage tolerance dollar amount (of cycle average) : </strong>
+                        <p class="vp-value">
+                            {{isNumber(historicPymtCheckEntity?.percentageToleranceDollarAmount) ? (historicPymtCheckEntity?.percentageToleranceDollarAmount | currency:'USD':'symbol':'0.2-2') : ''                            }}
+                        </p>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Highest payment in history : </strong>
+                        <p class="vp-value">
+                            {{isNumber(historicPymtCheckEntity?.highestPaymentInHistory) ? (historicPymtCheckEntity?.highestPaymentInHistory | currency:'USD':'symbol':'0.2-2') : ''}}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="row dsp-flex">
+                <div class="col-xs-6 col-md-4">
+                    <div class="form-group">
+                        <strong class="vp-title">Equivalent monthly payment : </strong>
+                        <p class="vp-value">
+                            {{isNumber(historicPymtCheckEntity?.equivalentMonthlyPayment) ? (historicPymtCheckEntity?.equivalentMonthlyPayment | currency:'USD':'symbol':'0.2-2') : ''}}
+                        </p>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-5">
+                    <div class="form-group">
+                        <strong class="vp-title">Current payment : </strong>
+                        <p class="vp-value">
+                            {{isNumber(historicPymtCheckEntity?.currentPayment) ? (historicPymtCheckEntity?.currentPayment | currency:'USD':'symbol':'0.2-2') : ''}}
+                        </p>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Highest payment period end : </strong>
+                        <p class="vp-value">
+                            {{historicPymtCheckEntity?.highestPaymentPeriodEnd}}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="row dsp-flex">
+                <div class="col-xs-6 col-md-4">
+                    <div class="form-group">
+                        <strong class="vp-title">Months since last payment : </strong>
+                        <p class="vp-value">{{historicPymtCheckEntity?.monthsSinceLastPayment}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-5">
+                    <div class="form-group">
+                        <strong class="vp-title">Percentage tolerance pass/fail : </strong>
+                        <p class="vp-value">{{historicPymtCheckEntity?.percentageTolerancePassOrFail}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Payment less than highest payment pass/fail : </strong>
+                        <p class="vp-value"> {{historicPymtCheckEntity?.paymentLessThanHighestPaymentPassOrFail }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row dsp-flex">
+                <div class="col-xs-6 col-md-4">
+                    <div class="form-group" [ngStyle]="historicPymtCheckEntity?.participantHistoricPaymentCheck?.toUpperCase() == 'FAIL' ? {border : 'medium solid red'} : null">
+                        <strong class="vp-title">Participant historic payment check : </strong>
+                        <p class="vp-value">{{historicPymtCheckEntity?.participantHistoricPaymentCheck | uppercase}}</p>
+                    </div>
+                </div>
+            </div>
+        </div>-->
+
+    </div>
+    <div class="kendo-panel kendo-panel-default">
+        <div class="kendo-panel-heading">
+            <b>Statements</b>
+        </div>
+        <div class="kendo-panel-body">
+            <div class="inline-control form-group">
+                <div class="inline-group">
+                    <button (click)="onClickButtonAction('View')" [disabled]="(GridResult == null || GridResult.length == 0)" kendoButton [primary]="true">View</button>
+                </div>
+                <div class="inline-group">
+                    <button (click)="onClickButtonAction('Report')" [disabled]="'true'" kendoButton [primary]="true">Report</button>
+                </div>
+                <div class="inline-group">
+                    <button (click)="onClickButtonAction('Cancel')" kendoButton>Cancel</button>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12">
+                    <gridview *ngIf="gridData" [data]="gridData" [config]="config"
+                              [columns]="GridModel" [state]="state" (resetFilter)="resetFilter()"
+                              (dataStateChange)="dataStateChange($event)" (onSelectrow)="onSelectGridRow($event)"
+                              (ondblClickrow)="ondblClickrow($event)" [amtFieldsIds]="amtFieldsIds">
+                    </gridview>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<loader *ngIf="isLoading"></loader>

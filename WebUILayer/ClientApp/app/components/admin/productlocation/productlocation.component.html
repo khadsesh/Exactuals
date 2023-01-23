@@ -1,0 +1,135 @@
+﻿<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [hidden]="globalSettings.mySelections.ProductId == undefined" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Product Location Result</b>
+
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" (onClickDelete)="onClickDelete()"
+                                 (onClickSearch)="onClickSearch()" (onClickReset)="onClickReset()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <productname></productname>
+                    </section>
+                    <div class="row">
+                        <div class="col-sm-12 view-panel">
+                            <div class="fix-panel">
+                                <div *ngIf="gridData">
+                                    <gridview [data]="gridData" [config]="config" [excelExportData]="GridResult" [columns]="columns" (dataStateChange)="dataStateChange($event)" [state]="state"
+                                              (resetFilter)="resetFilter()" (onSelectrow)="onSelectrow($event)"
+                                              (ondblClickrow)="onDoubleClick($event)" [(highlightedRow)]="highlightedRows"></gridview>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Product Location Details</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" *ngIf="!togglePanel.showPanelUpdate && togglePanel.showPanelDetail">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Location:</strong>
+                                <p class="vp-value">{{localVariables.selectedlocationTypeData}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Days Worked:</strong>
+                                <p class="vp-value">{{entity.daysAtLocation}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Tax Area:</strong>
+                                <p class="vp-value">{{entity.payTaxAbbreviation}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Pay Tax Code:</strong>
+                                <p class="vp-value">{{entity.payTaxCode}}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <label class="control control-checkbox">
+                                    Default St. Index
+                                    <input type="checkbox" disabled="disabled" name="defaultStIndex" [checked]="entity.defaultStIndex" [(ngModel)]="entity.defaultStIndex">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <form>
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3 ">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <autocompletelist [(AutodataSource)]="locationTypeData" [placeholderText]="'Location'" (onValueChange)="onlocationTypeChange($event)" [selectedValue]="localVariables.selectedlocationTypeData" [Disabled]="entity.flag == ActionFlags.Update" [istoggle]="'true'" class="cust-widget "></autocompletelist>
+                                            <label class="control-label"> Location <span class="k-required">*</span></label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <input name="DaysAtLocation" #DaysAtLocation="ngModel" type="number" inputfocus [(ngModel)]="entity.daysAtLocation" min="1" maxlength="20" required />
+                                            <label class="control-label" for="DaysAtLocation"> Days Worked  <span class="k-required">*</span></label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <input name="TaxArea" readonly="readonly" #TaxArea="ngModel" type="text" inputfocus [(ngModel)]="entity.payTaxAbbreviation" maxlength="20" required />
+                                            <label class="control-label" for="TaxArea"> Tax Area  <span class="k-required">*</span></label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <input name="TaxCode" readonly="readonly" #TaxCode="ngModel" type="text" inputfocus [(ngModel)]="entity.payTaxCode" maxlength="20" required />
+                                            <label class="control-label" for="TaxCode"> Pay Tax Code  <span class="k-required">*</span></label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3 ">
+                                    <label class="control control-checkbox">
+                                        Default St.
+                                        <input type="checkbox" name="DefaultSt" [checked]="entity.defaultStIndex" [(ngModel)]="entity.defaultStIndex">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <auditdetail *ngIf="entity.flag == ActionFlags.Update" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+
+                            <div class="cust-kendo-dialog-buttons">
+                                <div class="text-right">
+                                    <savecancelbuttonpanel [disableSaveButton]="!entity.payTaxCode || !DaysAtLocation.valid || disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>
+
+

@@ -1,0 +1,16 @@
+﻿<div class="example-wrapper" [title]="selectedValue ? selectedValue : ''">
+    <kendo-autocomplete #autocomplete [data]="AutodataSource"
+                        [suggest]="suggest"
+                        [filterable]="isfilterable"
+                        (filterChange)="handleFilter($event)"
+                        (valueChange)="handleValueChange($event)"
+                        [valueField]="'itemData'"
+                        [value]="selectedValue"
+                        [(ngModel)]="selectedValue"
+                        (click)="handleClick($event)"
+                        (focus)="handleFocus()"
+                        (blur)="handleBlur()"
+                        [disabled]="Disabled"
+                        [listHeight]="listHeightInput" [attr.required]="required ? '' : null">
+    </kendo-autocomplete>
+</div>

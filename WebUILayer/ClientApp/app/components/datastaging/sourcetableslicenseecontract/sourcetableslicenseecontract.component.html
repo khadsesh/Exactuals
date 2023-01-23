@@ -1,0 +1,158 @@
+﻿<div class="row">
+    <div class="natural-source" #naturalSource>
+        <div class="text-center center-block ns-all-controls lg-ns-ctrl two-lvl-ctrl">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="licenseeSourceCodeTypeData" (onValueChange)="onLicenseSourceCodeTypeChange($event)" [istoggle]="'true'" [(selectedValue)]="searchModel.LicenseeSourceCode" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label">Licence Source Code <span class="k-required">*</span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="sortTypeData" (onValueChange)="onSortTypeChange($event)" [istoggle]="'true'" [(selectedValue)]="localvariables.selectedSortTypeData" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label">Sort Type <span class="k-required">*</span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker id="asOfDate" [(datepickerValue)]="searchModel.AsOfDate" (onClear)="onAsOfDateClear()" (onChange)="onAsOfDateChange($event)" [(ngModel)]="searchModel.FormatedAsOfDate" ngDefaultControl class=" cust-widget"></datepicker>
+                            <label class="control-label"> As of Date <span class="k-required">*</span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <searchresetbuttonpanel [AllowSearch]="validateSearch()" (onSearchClick)="onClickSearch()" (onResetClick)="onClickReset()"></searchresetbuttonpanel>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-sm-offset-3 col-md-3 col-md-offset-0">
+                    <div class="form-group">
+                        <span class="ad-search"> Advance Search </span>
+                        <kendo-switch [(ngModel)]="togglePanel.showAdvancedSearch" (click)="toggleAdvanceSearch()"></kendo-switch>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showAdvancedSearch" #advanceSearchElm>
+    <div class="kendo-panel-heading" data-panel="data-panel">
+        <b> Advance Search</b>
+    </div>
+    <div class="kendo-panel-body">
+        <div class="row">
+            <div class="col-xs-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text ">
+                        <autocompletelist [(AutodataSource)]="contractSourceCodeTypeData" (onValueChange)="onContractSourceCodeTypeChange($event)" [istoggle]="'true'" [(selectedValue)]="localvariables.selectedContractSourceCode" class="cust-widget"></autocompletelist>
+                        <label class="control-label">Contract Source Code</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text ">
+                        <input name="ContractNumber" type="text" #ContractCode="ngModel" [(ngModel)]="searchModel.ContractCode" inputfocus />
+                        <label class="control-label" for="ContractCode"> Contract Number </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text ">
+                        <input name="ContractName" type="text" #ContractDesc="ngModel" [(ngModel)]="searchModel.ContractDesc" inputfocus />
+                        <label class="control-label" for="ContractDesc"> Contract Name </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text ">
+                        <input name="LicenseeNumber" type="text" #LicenseeCode="ngModel" [(ngModel)]="searchModel.LicenseeCode" inputfocus />
+                        <label class="control-label" for="LicenseeCode"> Licensee Number</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text ">
+                        <input name="LicenseeName" type="text" #LicenseeDesc="ngModel" [(ngModel)]="searchModel.LicenseeDesc" inputfocus />
+                        <label class="control-label" for="LicenseeDesc"> Licensee Name </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Source Tables Licensee/Contract</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" (onClickDelete)="onClickDelete()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview *ngIf="gridData" [data]="gridData" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" [config]="config" [columns]="GridModel" [state]="state" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows"></gridview>
+                            <div class="clearfix"> </div>
+                            <section class="top-result-ctrl" #topResultCtrl>
+                                <div class="inline-control text-right" [hidden]="!gridData">
+                                    <div class="inline-group form-group-reverse">
+                                        <button class="k-button k-primary " (click)="onClickGridPagging('T')" [disabled]="!gridData?.total>0"><i class="k-icon k-i-arrow-end-left" > </i></button>
+                                    </div>
+                                    <div class="inline-group form-group-reverse">
+                                        <button class="k-button k-primary " (click)="onClickGridPagging('P')" [disabled]="!gridData?.total>0"><i class="k-icon k-i-arrow-60-left" > </i></button>
+                                    </div>
+                                    <div class="inline-group form-group-reverse">
+                                        <button class="k-button k-primary " (click)="onClickGridPagging('N')" [disabled]="!gridData?.total>0"><i class="k-icon k-i-arrow-60-right" > </i></button>
+                                    </div>
+                                    <div class="inline-group form-group-reverse">
+                                        <button class="k-button k-primary " (click)="onClickGridPagging('L')" [disabled]="!gridData?.total>0"><i class="k-icon k-i-arrow-end-right" > </i></button>
+                                    </div>
+                                </div>
+                            </section>
+                            <div class="clearfix"> </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel  kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Source Tables Licensee/Contract Detail <span class="prs-prim-text"></span></b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+
+                    <span class=" pull-right mode-label" *ngIf="togglePanel.showPanelUpdate"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" *ngIf="!togglePanel.showPanelUpdate && togglePanel.showPanelDetail">
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

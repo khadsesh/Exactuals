@@ -1,0 +1,208 @@
+﻿<div class="row">
+    <div class="natural-source " #naturalSource>
+        <div class="text-center center-block ns-all-controls lg-ns-ctrl">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-2 col-lg-2">
+                    <div class="form-group">
+                        <div class="mask-text ">
+                            <autocompletelist [(AutodataSource)]="financialIndexData" [placeholderText]="'Financial Index'" (onValueChange)="onSearchFinancialIndexChange($event)" [selectedValue]="localvariables.selectedSearchFinancialIndexData" [istoggle]="'true'" class="cust-widget "></autocompletelist>
+                            <label class="control-label"> Financial Index <span class="k-required">*</span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-2 col-lg-2">
+                    <div class="form-group">
+                        <div class="mask-text ">
+                            <autocompletelist [(AutodataSource)]="rateFrequencyData" [placeholderText]="'Rate Frequency'" (onValueChange)="onSearchRateFrequencyChange($event)" [selectedValue]="localvariables.selectedSearchRateFrequencyData" [istoggle]="'true'" class="cust-widget "></autocompletelist>
+                            <label class="control-label"> Rate Frequency <span class="k-required">*</span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-2 col-lg-2">
+                    <div class="form-group">
+                        <div class="mask-text ">
+                            <autocompletelist [(AutodataSource)]="rateSourceData" [placeholderText]="'Rate Source'" (onValueChange)="onSearchRateSourceChange($event)" [selectedValue]="localvariables.selectedSearchRateSourceData" [istoggle]="'true'" class="cust-widget "></autocompletelist>
+                            <label class="control-label"> Rate Source <span class="k-required">*</span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                    <div class="form-group">
+                        <div class="mask-text data-clear-button">
+                            <input type="text" name="searchPeriod" [ngModel]="searchModelEntity.period" class="input-text" inputfocus readonly />
+                            <label class="control-label" for="period"> Starting Search Period<span class="k-required">*</span></label>
+                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'searchPeriod')">
+                            </span>
+                            <span class="cust-side-btn" (click)="openCalendarFlyoffSearch('s')" title="Flyoff Search">
+                                <span class="k-icon k-i-find-and-replace"></span>
+                            </span>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-3 col-lg-3 ">
+                    <div class="form-group">
+                        <searchresetbuttonpanel (onSearchClick)="onClickSearch()" (onResetClick)="onClickReset()" [AllowSearch]="!this.searchModelEntity.financialIndexId || !this.searchModelEntity.rateFrequencyId || !this.searchModelEntity.rateSourceId || !this.searchModelEntity.dayId"></searchresetbuttonpanel>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div #advanceSearchElm></div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default collapsable-grid" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Interest Rate History</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" (onClickDelete)="onClickDelete()"
+                                 (onClickSearch)="onClickSearch()" (onClickReset)="onClickReset()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+
+                <div class="kendo-panel-body">
+                    <div class="row">
+                        <div class="col-sm-12 view-panel">
+                            <div class="fix-panel">
+                                <gridview [data]="gridData" [config]="config" [columns]="columns" [excelExportData]="GridResult"
+                                          (resetFilter)="resetFilter()" [state]="state"
+                                          (onSelectrow)="onSelectrow($event)"
+                                          (ondblClickrow)="ondblClickrow($event)" tooltipRequired="'true'"
+                                          (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows">
+                                </gridview>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Interest Rate Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+                <div class="kendo-panel-body">
+                    <div class="row">
+                        <div class="col-sm-12 view-panel">
+                            <div class="fix-panel" *ngIf="!togglePanel.showPanelUpdate && togglePanel.showPanelDetail">
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-6 col-md-4 col-lg-4">
+                                        <strong class="vp-title">Financial Index:</strong>
+                                        <p class="vp-value">{{localvariables.selectedFinancialIndex}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-4 col-lg-4">
+                                        <strong class="vp-title">Rate Frequency:</strong>
+                                        <p class="vp-value">{{localvariables.selectedRateFrequency}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-4 col-lg-4">
+                                        <strong class="vp-title">Rate Source:</strong>
+                                        <p class="vp-value">{{localvariables.selectedRateSource}}</p>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-6 col-md-4 col-lg-4">
+                                        <strong class="vp-title">Period:</strong>
+                                        <p class="vp-value">{{entity.period}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-4 col-lg-4">
+                                        <strong class="vp-title">Interest Rate:</strong>
+                                        <p class="vp-value">{{entity.rate}}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                                <form>
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-6 col-md-4 col-lg-4">
+                                            <div class="form-group">
+                                                <div class="mask-text ">
+                                                    <input *ngIf="mode==='Edit'" type="text" id="financialIndex" name="financialIndex" [ngModel]="localvariables.selectedFinancialIndex" readonly class="input-text" inputfocus />
+                                                    <autocompletelist *ngIf="mode==='Add'" (onValueChange)="onFinancialIndexChange($event)" [(AutodataSource)]="financialIndexData" [placeholderText]="'Financial Index'" [selectedValue]="localvariables.selectedFinancialIndex" [istoggle]="'true'" class="cust-widget "></autocompletelist>
+                                                    <label class="control-label"> Financial Index <span class="k-required">*</span></label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-4 col-lg-4">
+                                            <div class="form-group">
+                                                <div class="mask-text ">
+                                                    <input *ngIf="mode==='Edit'" type="text" id="rateFrequency" name="rateFrequency" [ngModel]="localvariables.selectedRateFrequency" readonly class="input-text" inputfocus />
+                                                    <autocompletelist *ngIf="mode==='Add'" (onValueChange)="onRateFrequencyChange($event)" [(AutodataSource)]="rateFrequencyData" [placeholderText]="'Rate Frequency'" [selectedValue]="localvariables.selectedRateFrequency" [istoggle]="'true'" class="cust-widget "></autocompletelist>
+                                                    <label class="control-label"> Rate Frequency <span class="k-required">*</span></label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-4 col-lg-4">
+                                            <div class="form-group">
+                                                <div class="mask-text ">
+                                                    <input *ngIf="mode==='Edit'" type="text" id="rateSource" name="rateSource" [ngModel]="localvariables.selectedRateSource" readonly class="input-text" inputfocus />
+                                                    <autocompletelist (onValueChange)="onRateSourceChange($event)" *ngIf="mode==='Add'" [(AutodataSource)]="rateSourceData" [placeholderText]="'Rate Source'" [selectedValue]="localvariables.selectedRateSource" [istoggle]="'true'" class="cust-widget "></autocompletelist>
+                                                    <label class="control-label"> Rate Source <span class="k-required">*</span></label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-6 col-md-4 col-lg-4">
+                                            <div class="form-group">
+                                                <div class="mask-text cust-text-focus data-clear-button">
+                                                    <input type="text" id="period" name="period" [ngModel]="entity.period" class="input-text" inputfocus readonly />
+                                                    <label class="control-label" for="period"> Period <span class="k-required">*</span></label>
+                                                    <span *ngIf="isPeriodVisible" class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'startingPeriod')">
+                                                    </span>
+                                                    <span *ngIf="isPeriodVisible" class="cust-side-btn" (click)="openCalendarFlyoffSearch('o')" title="Flyoff Search">
+                                                        <span class="k-icon k-i-find-and-replace"></span>
+                                                    </span>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-4 col-lg-4">
+                                            <div class="form-group">
+                                                <div class="mask-text focused">
+                                                    <masktextbox [includeLiterals]="false" [value]="entity.rate" [maskFormat]="maskFormat" (onValueChange)="onInterestRateChange($event)" class="cust-widget"></masktextbox>
+                                                    <label class="control-label">Interest Rate <span class="k-required">*</span></label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="cust-kendo-dialog-buttons">
+                                        <auditdetail *ngIf="entity.Flag == ActionFlags.Update;" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                                        <div class="text-right">
+                                            <savecancelbuttonpanel [disableSaveButton]="checkFormValid()" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<kendo-dialog title="Select Schedule Date" *ngIf="isOpenedSearch" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <calendarsearch *ngIf="isCalendarOpenSearch" [CalendarSource]="'PARIS'" [SourceFrequency]="selectedFrequency" (ondblClickCalendarRow)="selectCalendarDate($event)" (onselCalendarRow)="onSelectCalendar($event)"></calendarsearch>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="periodSearchSelect()">OK</button>
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

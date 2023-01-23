@@ -1,0 +1,117 @@
+﻿<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>SAP Format and Label Code to PARIS Label Code</b>
+                    <buttonpanel [PanelAccess]="buttonPanelAccess" (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdateRecord()"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <section class="top-result-ctrl" #topResultCtrl></section>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <div class="fix-panel">
+                                <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)"></gridview>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Feeder System - Format and Label</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">{{mode}}</span>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Format Code: :</strong>
+                                <p class="vp-value">{{entity.formatCode}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3 ">
+                                <strong class="vp-title">Format Description:</strong>
+                                <p class="vp-value">{{entity.formatDescription}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Label Code: </strong>
+                                <p class="vp-value">{{entity.labelCode }}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3 ">
+                                <strong class="vp-title">Label Description:</strong>
+                                <p class="vp-value">{{entity.labelDescription}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3 ">
+                                <strong class="vp-title">PARIS Label Description:</strong>
+                                <p class="vp-value">{{entity.parisDescription}}</p>
+                            </div>
+                        </div>
+                        <auditdetail [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-6 col-sm-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input type="text" name="FormatCode" #FormatCode="ngModel" [disabled]="true" [(ngModel)]="entity.formatCode" inputfocus readonly />
+                                        <label class="control-label">Format Code: <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-sm-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input type="text" name="FormatDescription" #FormatDescription="ngModel" [(ngModel)]="entity.formatDescription" inputfocus readonly />
+                                        <label class="control-label">Format Description: <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input type="text" name="LabelCode" #LabelCode="ngModel" [(ngModel)]="entity.labelCode" inputfocus readonly />
+                                        <label class="control-label">Label Code:  <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-sm-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input type="text" name="LabelDescription" #LabelDescription="ngModel" [(ngModel)]="entity.labelDescription" inputfocus readonly />
+                                        <label class="control-label">Label Description:<span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-sm-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="dataPARISLabelData" (onValueChange)="onPARISLabelTypeChange($event)"
+                                                          [(selectedValue)]="entity.selectedPARISLabelTypeCodeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label">PARIS Label Description:</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                    <auditdetail *ngIf="entity.Flag == ActionFlags.Update;" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                    <savecancelbuttonpanel [disableSaveButton]="checkFormValid()" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

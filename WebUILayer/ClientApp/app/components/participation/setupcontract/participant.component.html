@@ -1,0 +1,79 @@
+﻿<div class="kendo-panel-body view-panel" [style.height.px]="kpScrollHeight">
+    <div class="fix-panel" *ngIf="mode== 'View'|| mode== 'Delete'">
+        <div class="contract-group-detail">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <strong class="vp-title"> Participant: </strong>
+                    <p class="vp-value">{{entity.participantEntity.name }}</p>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <strong class="vp-title">Role:</strong>
+                    <p class="vp-value">{{entity.participantEntity.selectedJobCodeData}}</p>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <strong class="vp-title">Buyout Date:</strong>
+                    <p class="vp-value">{{entity.participantEntity.buyoutDate}}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="ad-ed-panel" *ngIf="mode== 'Add' || mode== 'Edit'">
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text data-clear-button">
+                        <input type="text" name="Participant" inputfocus [(ngModel)]="entity.participantEntity.name" readonly required />
+                        <label class="control-label" for="Name"> Participant  <span class="k-required"> * </span></label>
+                        <span class="cust-side-btn" (click)="openFlyoffSearch()" title="Flyoff Search">
+                            <span class="k-icon k-i-find-and-replace"></span>
+                        </span>
+                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="ClearFlyOffSearch($event)">
+                        </span>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="roleList" (onValueChange)="onRoleChange($event)" [(selectedValue)]="entity.participantEntity.selectedJobCodeData" [istoggle]="'true'" class="cust-widget" [AutoReset]="'true'" required></autocompletelist>
+                        <label class="control-label">Role <span class="k-required"> * </span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker name="buyoutDate" id="BuyoutDate" [(datepickerValue)]="entity.participantEntity.buyoutDateSelected" (onChange)="onChangeBuyoutDate($event)" (onClear)="onClearBuyoutDate($event)" [(ngModel)]="entity.participantEntity.buyoutDate" ngDefaultControl name="BuyoutDate" class="cust-widget"></datepicker>
+                        <label class="control-label">Buyout date </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="kendo-panel-footer" *ngIf="mode== 'View'|| mode== 'Delete'">
+    <auditdetail [CreatedBy]="entity.participantEntity.createdby" [CreatedOn]="entity.participantEntity.createdDate | date" [ModifiedBy]="entity.participantEntity.revisedBy" [ModifiedOn]="entity.participantEntity.revisedDate | date"></auditdetail>
+    <div class="text-right">
+        <deletecancelbuttonpanel *ngIf="mode== 'Delete'" (onOkClick)="onClickDelete()" (onCancelClick)="closeChild()"></deletecancelbuttonpanel>
+    </div>
+</div>
+<div class="kendo-panel-footer" *ngIf="mode== 'Add' || mode== 'Edit'">
+    <auditdetail *ngIf="mode=='Edit'" [CreatedBy]="entity.participantEntity.createdby" [CreatedOn]="entity.participantEntity.createdDate | date" [ModifiedBy]="entity.participantEntity.revisedBy" [ModifiedOn]="entity.participantEntity.revisedDate | date"></auditdetail>
+    <savecancelbuttonpanel [disableSaveButton]="!entity.participantEntity.name|| !entity.participantEntity.selectedJobCodeData || disableSaveButton " (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+</div>
+<kendo-dialog title="Search Detail" *ngIf="isOpenSearch" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <stakeholdersearch (ondblClickStakeholderRow)="ondblClickflyoff($event)" (onselStakeholderRow)="onClickflyoff($event)" [ScreenId]="'2'" [RoleCode]="'PARTICIPANT'"></stakeholdersearch>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="onFlyOffOk()">OK</button>
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+
+<loader *ngIf="isLoading"></loader>

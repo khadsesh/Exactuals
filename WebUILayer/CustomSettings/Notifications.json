@@ -1,0 +1,21 @@
+{
+  "Blackout": [
+    {
+      "Title": "Paris will not be available on 12th Feb 18 due to maintenance",
+      "Details": "Paris will not be available on 12th Feb 18 due to maintenance",
+      "URL": "adadsad",
+      "FromDate": "2018-02-15T05:00:00.000Z",
+      "ToDate": "2018-02-15T05:00:00.000Z",
+      "BlockAccess": false,
+      "isActive": true
+    }
+  ],
+  "BuildRelease": {
+    "Title": "Paris will not avialble on 12th dec",
+    "Details": "asda aasd asdas",
+    "URL": "adadsad",
+    "FromDate": "12-dec-2017 10:30PM",
+    "ToDate": "13-dec-2017 10:30AM",
+    "BlockAccess": false
+  }
+}

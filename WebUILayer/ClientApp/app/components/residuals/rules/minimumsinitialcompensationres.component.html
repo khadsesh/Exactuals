@@ -1,0 +1,141 @@
+﻿<div class="row">
+    <div #naturalSource>
+        <minimums-menu (onContractSelect)="fillAutocompleteAndGrid()" [enableSearch]="true" [selectedMenuValue]="selectedMenuValue" [isDisabled]="togglePanel?.showPanelUpdate"></minimums-menu>
+    </div>
+    <div class="clearfix"></div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b> Initial Compensation</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" (onClickDelete)="onClickDeleteRecord()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="form-group">
+                            <button (click)="onClickHistory()" kendoButton [primary]="true" class="k-button" [disabled]="togglePanel.showPanelUpdate">History</button>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows" [amtFieldsIds]="amtFieldsIds" tooltipRequired="'true'"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail" #secondSplitArea>
+            <div class="kendo-panel kendo-panel-default">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Initial Compensation Maintenance</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="closeChild();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">{{mode}}</span>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="row hidden-xs cameo-tbl-header no-wrap" #cameoHeader>
+                        <div class="col-xs-1 cmo-fxd-width">
+                        </div>
+                        <div class="col-xs-12 col-sm-2">
+                            <strong class="vp-title">Made For Market </strong>
+                        </div>
+                        <div class="col-xs-12 col-sm-1">
+                            <strong class="vp-title">Media </strong>
+                        </div>
+                        <div class="col-xs-12 col-sm-2">
+                            <strong class="vp-title">Product Length </strong>
+                        </div>
+                        <div class="col-xs-12 col-sm-2">
+                            <strong class="vp-title">Minimum Amount  </strong>
+                        </div>
+                    </div>
+                    <div class="only-vert-scroll" [style.height.px]="kpScrollHeight">
+                        <ng-container *ngFor="let item of entity.rulesMinimumInitialCompensationDetailEntity; let rowIndex = index">
+                            <div class="row divtable-marg0 no-wrap">
+                                <div class="col-xs-1 cmo-fxd-width">
+                                    <div class="form-group">
+                                        <p class="row-count">{{rowIndex+1}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 visible-xs">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Made For Market: </strong>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-2">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <autocompletelist attr.name="madeForMarketList{{rowIndex}}" [(AutodataSource)]="madeForMarketList" (onValueChange)="onChangeAutocomplete($event,'madeForMarketList',rowIndex)" [(selectedValue)]="item.mfmDescription" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 visible-xs">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Media: </strong>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-1">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <autocompletelist attr.name="mediaList{{rowIndex}}" [(AutodataSource)]="mediaList" (onValueChange)="onChangeAutocomplete($event,'mediaList',rowIndex)" [(selectedValue)]="item.mediaDescription" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 visible-xs">
+                                    <div class="form-group">
+                                        <strong class="vp-title"> Product Length: </strong>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-2">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <autocompletelist attr.name="productLengthList{{rowIndex}}" [(AutodataSource)]="productLengthList" (onValueChange)="onChangeAutocomplete($event,'productLengthList',rowIndex)" [(selectedValue)]="item.productLengthDescription" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 visible-xs">
+                                    <div class="form-group">
+                                        <strong class="vp-title"> Minimum Amount: </strong>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-2">
+                                    <div class="form-group">
+                                        <div class="mask-text cust-widget">
+                                            <kendo-numerictextbox attr.name="minimumAmount{{rowIndex}}" [format]="'n2'" [value]="item.minimumAmount" [(ngModel)]="item.minimumAmount"></kendo-numerictextbox>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="short-divider visible-xs">
+                                        <hr />
+                                    </div>
+                                </div>
+                            </div>
+                        </ng-container>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer">
+                    <div class="pull-left label label-default">
+                        <i style="font-size:13px"> Page <strong> {{ entity?.currentPage }}</strong> of <strong>{{ entity?.pageCount }} </strong></i>
+                    </div>
+                    <div class="inline-control text-right">
+                        <div class="inline-group"><savecancelbuttonpanel [disableSaveButton]="disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel></div>
+                        <div class="inline-group"><button (click)="onClickPreviousNext('Previous')" [primary]="true" kendoButton [disabled]="disablePrevButton">Previous</button></div>
+                        <div class="inline-group"> <button (click)="onClickPreviousNext('Next')" [primary]="true" kendoButton [disabled]="disableNextButton">Next</button></div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

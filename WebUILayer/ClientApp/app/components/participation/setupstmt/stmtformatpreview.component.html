@@ -1,0 +1,70 @@
+﻿<div class="cust-kendo-content view-panel" *ngIf="GridResult">
+    <kendo-pdf-export #pdf paperSize="legal" landscape="true" [scale]="0.8" [margin]="{ top: '0.1cm', left: '0.1cm', right: '0.1cm', bottom: '0.5cm' }" [repeatHeaders]="true">
+        <table class="table table-condensed table-no-border resetMarg">
+            <tr>
+                <td style="width:50%;">
+                    <table class="table table-condensed table-no-border">
+                        <tr>
+                            <td [ngStyle]="getStyle('DEFAULT')"> <strong> Property Title: </strong></td>
+                            <td [ngStyle]="getStyle('DEFAULT')"> <b></b></td>
+                        </tr>
+                        <tr>
+                            <td valign="top" [ngStyle]="getStyle('DEFAULT')"> <strong> Release Date: </strong> </td>
+                            <td [ngStyle]="getStyle('DEFAULT')"><b></b></td>
+                        </tr>
+                        <tr>
+                            <td valign="top" [ngStyle]="getStyle('DEFAULT')"> <strong>Participant(s): </strong> </td>
+                            <td [ngStyle]="getStyle('DEFAULT')"><b></b></td>
+                        </tr>
+                        <tr>
+                            <td valign="top" [ngStyle]="getStyle('DEFAULT')"> <strong>FSO:</strong> </td>
+                            <td [ngStyle]="getStyle('DEFAULT')"><b></b></td>
+                        </tr>
+                    </table>
+                </td>
+                <td style="width:50%;">
+                    <table class="table table-condensed table-no-border">
+                        <tr>
+                            <td valign="top" [ngStyle]="getStyle('DEFAULT')"> <strong> Contract Obligation No:  </strong></td>
+                            <td [ngStyle]="getStyle('DEFAULT')"><b></b></td>
+                        </tr>
+                        <tr>
+                            <td valign="top" [ngStyle]="getStyle('DEFAULT')"> <strong> Statement Type: </strong></td>
+                            <td [ngStyle]="getStyle('DEFAULT')"><b></b></td>
+                        </tr>
+                        <tr>
+                            <td valign="top" [ngStyle]="getStyle('DEFAULT')"> <strong> Statement No: </strong> </td>
+                            <td [ngStyle]="getStyle('DEFAULT')"><b>1</b></td>
+                        </tr>
+                        <tr>
+                            <td valign="top" [ngStyle]="getStyle('DEFAULT')"> <strong> Accounting Period: </strong> </td>
+                            <td [ngStyle]="getStyle('DEFAULT')"> <i> From </i> <b> mm/dd/ccyy </b> <i> to </i> <b> mm/dd/ccyy </b> </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+        <table class="table table-condensed table-no-border">
+            <tbody>
+                <tr class="rpt-header">
+                    <td></td>
+                    <td *ngFor="let data of header" [ngStyle]="getStyle(data['className'])"><strong>{{data["headerName"]}}</strong></td>
+                </tr>
+                <tr *ngFor="let record of GridResult; let i = index">
+                    <td [ngStyle]="getStyle(record['columnClassName'])">{{record["column"]}}</td>
+                    <ng-container *ngFor="let value of gridValue">
+                        <td [ngStyle]="getStyle(value[i].valueClassName)">{{value[i].randomValue | number}}</td>
+                    </ng-container>
+                </tr>
+
+            </tbody>
+        </table>
+
+    </kendo-pdf-export>
+</div>
+<div class="cust-kendo-dialog-buttons text-right">
+    <button (click)="onClickClose()" kendoButton [disabled]="false">Cancel</button>
+    <button (click)="onClickSave()" kendoButton [primary]="true" [disabled]="false">Save as PDF</button>
+</div>
+
+<loader *ngIf="isLoading"></loader>

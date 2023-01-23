@@ -1,0 +1,209 @@
+﻿<adjustment-report *ngIf="!isAdjustmentReport" [dayDate]="dayDate" (onClickBack)="onClickBack()" (onClickOk)="onClicKOkAdjustmentReport($event)"></adjustment-report>
+<ng-container *ngIf="isAdjustmentReport">
+    <div class="row">
+        <div class="natural-source" #naturalSource>
+            <div class="text-center center-block ns-all-controls">
+                <div class="row">
+                    <div class="col-xs-12 col-sm-6 col-md-3 col-md-offset-2">
+                        <div class="form-group">
+                            <div class="mask-text data-clear-button">
+                                <input type="text" name="contractgroup" [(ngModel)]="searchModel.contractGroupName" (ngModelChange)="onContractGroupChange($event)" inputfocus required />
+                                <label class="control-label" for="contractgroup"> Contract Group  <span class="k-required">*</span></label>
+                                <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'contractGroup')">
+                                </span>
+                                <span class="cust-side-btn" (click)="openContractGroupFlyoffSearch()" title="Flyoff Search">
+                                    <span class="k-icon k-i-find-and-replace"></span>
+                                </span>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                        <div class="form-group">
+                            <div class="mask-text">
+                                <autocompletelist [(AutodataSource)]="DisplayData" (onValueChange)="onDisplayChange($event)" [selectedValue]="entity.selectedDisplayData" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                                <label class="control-label"> Display <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-xs-offset-3 col-sm-6 col-sm-offset-4 col-md-3 col-md-offset-0">
+                        <searchresetbuttonpanel [AllowSearch]="!searchModel.contractGroupName || !entity.selectedDisplayData" (onSearchClick)="onClickSearch()" (onResetClick)="onClickReset()"></searchresetbuttonpanel>
+                    </div>
+                </div>
+                <div class="row" style="display:none">
+                    <div class="col-xs-12"><h5 class="h5"> <span>Print Criteria</span></h5></div>
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                        <div class="row">
+                            <div class="col-xs-6">
+                                <div class="form-group">
+                                    <label class="control control-radio">
+                                        Work Copy
+                                        <input type="radio" name="workCopy" [(ngModel)]="entity.print" [value]="true">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-xs-6">
+                                <div class="form-group">
+                                    <label class="control control-radio">
+                                        Mail Copy
+                                        <input type="radio" [(ngModel)]="entity.print" [value]="false" name="mailCopy">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="row">
+                            <div class="col-xs-6">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="address" type="text" #address="ngModel" [(ngModel)]="entity.address" inputfocus />
+                                        <label class="control-label"> Email Address   </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6">
+                                <div class="inline-control form-group resetMarg">
+                                    <div class="inline-group">
+                                        <button (click)="onViewClick()" kendoButton [primary]="true">View</button>
+                                    </div>
+                                    <div class="inline-group">
+                                        <button (click)="onPrintClick()" kendoButton [primary]="true">Print</button>
+                                    </div>
+                                    <div class="inline-group">
+                                        <button (click)="onEmailClick()" kendoButton [primary]="true">Email</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="split-widget" [style.height.px]="splitHeight">
+        <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)" [disabled]="true">
+            <split-area [size]="panSize" #spliAreaHeight>
+                <div class="kendo-panel kendo-panel-default">
+                    <div class="kendo-panel-heading">
+                        Report Hierarchy <span *ngIf="searchModel?.contractGroupHeader">for</span> <b *ngIf="searchModel?.contractGroupHeader">{{searchModel?.contractGroupHeader}}</b>
+                    </div>
+                    <div class="kendo-panel-body">
+                        <div [style.height.px]="treeViewHeight" class="tree-vert-scroll ">
+                            <div class="row">
+                                <div class="col-xs-12">
+                                    <div class="fix-panel">
+                                        <treeviewkendo *ngIf="treeEntity?.treeNodes" [treeNodes]="treeEntity.treeNodes" [config]="treeconfig" [(expandedNodeKeys)]="treeEntity.expandedKeys"
+                                                       [(selectedNodeKeys)]="treeEntity.selectedKeys" (onSelectNode)="onTreeNodeSelect($event)"
+                                                       [expandAllTreeNode]="treeEntity.expandAllNodes" (onExpandAllNodeClick)="onTreeNodeExpand($event)" (ondblClickNode)="ondblClickTreeNode($event)" 
+                                                       [checkableSetting]="checkableSetting" [menuItems]="menuItems" (onMenuItemclicked)="onMenuItemClicked($event)" (onsetNodeColor)="setNodeColor($event)" (onExpandNode)="onExpandNode($event)"></treeviewkendo>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </split-area>
+        </split>
+    </div>
+</ng-container>
+<kendo-dialog title={{dialogTitle}} *ngIf="isContractGroupSearch" (close)="closeDlg()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <contractgroupsearch (ondblClickContractGroupRow)="ondblClickContractGroup($event)" [ContractGroup]="searchModel.contractGroupName" (onselContractGroupRow)="onClickContractGroup($event)"></contractgroupsearch>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="onFlyOffOk()">OK</button>
+            <button class="k-button" (click)="closeDlg()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+<kendo-dialog title={{dialogTitle}} *ngIf="isOpenedDrillDownDlg || isDocumentSelection" (close)="closeDlg()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <itemsnapshot *ngIf="isOpenedDrillDownDlg" [stmtId]="selectedTreeNodeData.nodeData" [itemCode]='' [versionId]='' [periodEndDayId]="selectedTreeNodeData.dayId" [templateType]="'kendoPopup'"></itemsnapshot>
+    <stmt-document *ngIf="isDocumentSelection" [mode]="mode" [stmtId]="selectedTreeNodeData.nodeData" [dayId]="selectedTreeNodeData.dayId" (onclickCancel)="closeDlg()" (onSaveSuccess)="onclickSaveSuccess($event)" (onDeleteSuccess)="onclickSaveSuccess($event)" [templateType]="'kendoPopup'"></stmt-document>
+</kendo-dialog>
+
+<kendo-dialog title="Report" *ngIf="isReport" (close)="closeDlg()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable" #myHandle>
+    </div>
+    <div class="cust-kendo-content minHeight">
+        <section class="top-result-ctrl" #topResultCtrlDlg></section>
+        <kendo-pdf-export #pdf paperSize="A3" landscape="true" [scale]="0.9"
+                          [margin]="{ top: '0.1cm', left: '0.1cm', right: '0.1cm', bottom: '0.5cm' }" [repeatHeaders]="true">
+            <div class="export-pdf-wrapper">
+                <div class="text-center pdf-heading">
+                    <table cellpadding="0" cellspacing="0" border="0" id="tblHead6" class="full-width">
+                        <tr>
+                            <td class="Textlable1"><strong>Paramount Picture Corp</strong></td>
+                        </tr>
+                        <tr>
+                            <td class="Textlable1"> {{reportCaption}}</td>
+                        </tr>
+                        <tr>
+                            <td class="Textlable1">  Period Ending : {{periodEnding}}</td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="row">
+                    <div class="col-xs-12">
+                        <div class="pull-left">
+                            <table class="table table-condensed pp-left-content" style="width:200px;">
+                                <tr>
+                                    <td style="padding:0px; border:none;font-size:9px"> <strong> Photoplay : </strong></td>
+                                    <td style="padding:0px; border:none;font-size:9px"> {{ headerData.propertyTitleOverride ? headerData.propertyTitleOverride : headerData.contractGroupDescription}} </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:0px; border:none;font-size:9px"> <strong> Participation : </strong></td>
+                                    <td style="padding:0px; border:none;font-size:9px"> {{ reportData[0]?.contract}} </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:0px; border:none;font-size:9px"> <strong> Obligation : </strong></td>
+                                    <td style="padding:0px; border:none;font-size:9px"> {{ headerData.obligationNumber}} {{ headerData.stmtDescription}}</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:0px; border:none;font-size:9px"> <strong> Rundate : </strong></td>
+                                    <td style="padding:0px; border:none;font-size:9px"> {{ ConvertToStringDateFormatFullLength(reportData[0]?.runDate)}} </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:0px; border:none;font-size:9px"> <strong> No. of Adjustments  : </strong></td>
+                                    <td style="padding:0px; border:none;font-size:9px"> {{numberOfAdjustments}} </td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="pull-right">
+                            <strong style="font-size:9px">  NPPR3160 </strong>
+                        </div>
+                    </div>
+                </div>
+                <div *ngIf="reportData" class="table-responsive">
+                    <reporttemplate *ngIf="isReport" [columns]="GridModel" [data]="reportData" [dynamicHeight]="dynamicHeight"></reporttemplate>
+                </div>
+            </div>
+        </kendo-pdf-export>
+        <kendo-excelexport [data]="reportData" fileName="{{fileName}}.xlsx" #excelexport>
+            <kendo-excelexport-column *ngFor="let column of GridModel" [field]="column.field" [title]="column.title" [width]="column.width">
+            </kendo-excelexport-column>
+        </kendo-excelexport>
+    </div>
+    <div class="cust-kendo-dialog-buttons text-right">
+        <div class="inline-control">
+            <div class="inline-group">
+                <button (click)="closeDlg()" kendoButton>Cancel</button>
+            </div>
+            <div class="inline-group">
+                <button (click)="onExportToPdfClick()" kendoButton [primary]="true">Export to PDF</button>
+            </div>
+            <div class="inline-group">
+                <button (click)="excelexport.save()" kendoButton [primary]="true" [disabled]="(reportData == null) || (reportData.length == 0)" class="k-button k-primary ns-btn">Export to Excel</button>
+            </div>
+        </div>
+    </div>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>
+

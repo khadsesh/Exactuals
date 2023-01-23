@@ -1,0 +1,120 @@
+﻿<div #naturalSource>
+    <rules-templates-menu [selectedMenuValue]="selectedMenuValue" [isDisabled]="togglePanel?.showPanelUpdate"></rules-templates-menu>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <b>Territory Templates</b>
+                    <buttonpanel [PanelAccess]="buttonPanelAccess" (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdateRecord()" (onClickDelete)="onClickDeleteRecord()"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="inline-control">
+                            <div class="inline-group form-group">
+                                <button (click)="onClickButtonAction('Territory')" [disabled]="(GridResult == null || GridResult.length == 0) || togglePanel.showPanelUpdate" kendoButton [primary]="true">Territory</button>
+                            </div>
+                            <div class="inline-group form-group">
+                                <button (click)="onClickButtonAction('Save As')" [disabled]="(GridResult == null || GridResult.length == 0) || togglePanel.showPanelUpdate" kendoButton [primary]="true">Save As</button>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="clearfix"></div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <div class="fix-panel">
+                                <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows" tooltipRequired="'true'"></gridview>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading">
+                    <b>Territory Template Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">{{entity.saveAs ? "Save As":  mode }}</span>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Territory Template Name:</strong>
+                                    <p class="vp-value">{{entity.territoryTemplateDescription}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Effective Date:</strong>
+                                    <p class="vp-value">{{entity.effectiveDateFormatted}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Expiration Date:</strong>
+                                    <p class="vp-value">{{entity.expirationDateFormatted }}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="row" *ngIf="entity.saveAs">
+                            <div class="col-xs-12 col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Saving From Template:</strong>
+                                    <p class="vp-value">{{entity.territoryTemplateDescriptionSaveAs}}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="territoryTemplateName " type="text" #territoryTemplateName="ngModel" [(ngModel)]="entity.territoryTemplateDescription" inputfocus maxlength="20" required />
+                                        <label class="control-label">Territory Template Name <span class="k-required"> * </span> </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <datepicker id="effectiveDate" [(datepickerValue)]="entity.effectiveDate" (onClear)="onClearDate('effectiveDate')" (onChange)="onChangeDate($event,'effectiveDate')" [(ngModel)]="entity.effectiveDateFormatted" ngDefaultControl class=" cust-widget" required></datepicker>
+                                        <label class="control-label">Effective Date <span class="k-required"> * </span> </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <datepicker name="expirationDate" id="expirationDate" [(datepickerValue)]="entity.expirationDate" (onClear)="onClearDate('expirationDate')" (onChange)="onChangeDate($event,'expirationDate')" [(ngModel)]="entity.expirationDateFormatted" ngDefaultControl class=" cust-widget"></datepicker>
+                                        <label class="control-label">Expiration Date </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" [hidden]="togglePanel.showPanelUpdate">
+                    <auditdetail [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                    <auditdetail *ngIf="entity.Flag == ActionFlags.Update;" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                    <savecancelbuttonpanel [disableSaveButton]="!entity.territoryTemplateDescription || !entity.effectiveDate || disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="onClickCancel()"></savecancelbuttonpanel>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

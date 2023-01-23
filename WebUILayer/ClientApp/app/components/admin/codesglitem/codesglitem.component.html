@@ -1,0 +1,357 @@
+﻿<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>GL Item Result</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" (onClickDelete)="onClickDelete()"
+                                 [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <div class="row">
+                        <section class="top-result-ctrl" #topResultCtrl>
+                            <div class="col-xs-6 col-sm-4">
+                                <div class="form-group">
+                                    <div class="mask-text data-clear-button">
+                                        <input type="text" name="GLItemCode" [(ngModel)]="localvariables.selectedGLItemCode" inputfocus required readonly />
+                                        <label class="control-label" for="Supervisor"> Item Code</label>
+                                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'GLItemCode')">
+                                        </span>
+                                        <span class="cust-side-btn" (click)="openItemCodeFlyoffSearch()" title="Flyoff Search">
+                                            <span class="k-icon k-i-find-and-replace"></span>
+                                        </span>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div *ngIf="nodes" class="col-xs-12 col-sm-8">
+                                <div class="inline-control">
+                                    <div class="inline-group">
+                                        <div class="form-group">
+                                            <button (click)="onAssignRemoveClick()" kendoButton [primary]="true" class="k-button">Assign / Remove</button>
+                                        </div>
+                                    </div>
+                                    <div class="inline-group">
+                                        <div class="form-group">
+                                            <button (click)="onActivityDateClick()" kendoButton [primary]="true" class="k-button">Activity Date</button>
+                                        </div>
+                                    </div>
+                                    <div class="inline-group">
+                                        <div class="form-group">
+                                            <button (click)="onMoveToClick()" kendoButton [primary]="true" class="k-button">Move To</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                    <div [style.height.px]="treeViewHeight" class="tree-vert-scroll">
+                        <div class="row">
+                            <div class="col-xs-12">
+                                    <treeview *ngIf="nodes" [nodes]="nodes" [focused]="true" [options]="options" [nodeIdToExpand]="entity.glItemCode" (postProcessEvent)="handleNewNodeAdded($event)" [(treeState)]="treeState"></treeview>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>GL Item Details</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn()">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" *ngIf="!togglePanel.showPanelUpdate && togglePanel.showPanelDetail" hidden="true">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Item Code:</strong>
+                                <p class="vp-value">{{entity.itemCode}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Item Description:</strong>
+                                <p class="vp-value">{{entity.itemDescription}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Unit Of Measurement:</strong>
+                                <p class="vp-value">{{localvariables.selectedUnitOfMeasurementTypeData}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Sales Category:</strong>
+                                <p class="vp-value">{{localvariables.selectedSalesCategoryTypeData}}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Statement Section:</strong>
+                                <p class="vp-value">{{localvariables.selectedStatementSectionTypeData}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Section Operator:</strong>
+                                <p class="vp-value">{{localvariables.selectedSectionOperatorTypeData}}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3 ">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="ItemCode" type="text" #ItemCode="ngModel" [disabled]="entity.Flag == ActionFlags.Update" [(ngModel)]="entity.itemCode" inputfocus required maxlength="20" />
+                                        <label class="control-label" for="ItemCode"> Item Code  <span class="k-required">*</span> <i class="max-length-controller text-info"> (max length 20) </i></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="ItemDescription" #ItemDescription="ngModel" [(ngModel)]="entity.itemDescription" type="text" inputfocus required maxlength="40" />
+                                        <label class="control-label" for="ItemDescription"> Description  <span class="k-required">*</span> <i class="max-length-controller text-info"> (max length 40) </i></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="unitOfMeasurementTypeData" (onValueChange)="onUnitOfMeasurementTypeChange($event)" [(selectedValue)]="localvariables.selectedUnitOfMeasurementTypeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label"> Unit of Measurement <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="salesCategoryTypeData" (onValueChange)="onSalesCategoryTypeChange($event)" [(selectedValue)]="localvariables.selectedSalesCategoryTypeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label"> Sales Category <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3 ">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="statementSectionTypeData" (onValueChange)="onStatementSectionTypeChange($event)" [(selectedValue)]="localvariables.selectedStatementSectionTypeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label"> Statement Section <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3 ">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="sectionOperatorTypeData" (onValueChange)="onSectionOperatorTypeChange($event)" [(selectedValue)]="localvariables.selectedSectionOperatorTypeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label"> Section Operator <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <auditdetail *ngIf="mode == 'Edit';" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+
+                        <div class="cust-kendo-dialog-buttons">
+                            <div class="text-right">
+                                <savecancelbuttonpanel [disableSaveButton]="!(ItemDescription.valid && entity.unitOfMeasurementCode && entity.salesCategoryCode && entity.statementSectionCode && entity.sectionOperator) || (entity.Flag == ActionFlags.Add && !ItemCode.valid) || disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="close();onReturn();"></savecancelbuttonpanel>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+
+<loader *ngIf="isLoading" ></loader>
+
+<kendo-dialog title="Search Detail" *ngIf="isOpenedSearch" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <glitemcodesearch [GLIndicator]="'G'" *ngIf="isGlItemOpenSearch" (ondblClickGLItemRow)="ondblClickGLItem($event)" (onselGLItemRow)="onSelectClickGLItem($event)"></glitemcodesearch>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="GLcodeSearchSelect()">OK</button>
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+
+<kendo-dialog title="Assign GL to Item" *ngIf="showAssignGLtoItem" (close)="onCloseAssignGLtoItem()" class="cust-kendo-dialog edit-dialog lg-dialog " [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <div class="cust-kendo-content view-panel minHeight">
+        <section class="top-result-ctrl" #topResultCtrlDlg>
+            <h6 class="h6 itm-wid-val"> Current Item : <strong class="prs-prim-text "> {{localvariables.itemDescription}} </strong></h6>
+            <h5 class="h5"> <span> Search Criteria </span></h5>
+            <div class="row">
+                <div class="col-xs-12 col-sm-3 col-md-3 col-lg-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="glSourceTypeData" (onValueChange)="onGLSourceTypeChange($event)" [(selectedValue)]="localvariables.selectedglSourceTypeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label" for="glsource">G/L Source</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-3 col-md-3 col-lg-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <input name="Level1" type="text" [(ngModel)]="glAssignSearchItemDescription.Level1" required inputfocus />
+                            <label class="control-label" for="Level1">Lvl 1 </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-3 col-md-3 col-lg-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <input name="Level2" type="text" required [(ngModel)]="glAssignSearchItemDescription.Level2" inputfocus />
+                            <label class="control-label" for="Level2">Lvl 2 </label>
+                            <i class="bar"></i>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-3 col-md-3 col-lg-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <input name="Level3" type="text" required [(ngModel)]="glAssignSearchItemDescription.Level3" inputfocus />
+                            <label class="control-label" for="Level3">Lvl 3 </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-3 col-md-3 col-lg-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <input name="GLCode" type="text" required [(ngModel)]="glAssignSearchItemDescription.GLCode" inputfocus />
+                            <label class="control-label" for="GLCode">G/L Code</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-3 col-md-3 col-lg-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <input name="Level4" type="text" required [(ngModel)]="glAssignSearchItemDescription.Level4" inputfocus />
+                            <label class="control-label" for="Level4">Lvl 4 </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-3 col-md-3 col-lg-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <input type="text" required [(ngModel)]="entity.gLSearchItemDescription.Level5" inputfocus />
+                            <label class="control-label">Lvl 5 </label>
+                            <i class="bar"></i>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-3 col-md-3 col-lg-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <input name="Level6" type="text" required [(ngModel)]="glAssignSearchItemDescription.Level6" inputfocus />
+                            <label class="control-label" for="Level6">Lvl 6 </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-3 col-md-3 col-lg-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <input name="Description" type="text" required [(ngModel)]="glAssignSearchItemDescription.GLDescription" inputfocus />
+                            <label class="control-label" for="Description">Description</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-9 col-md-9 col-lg-9 text-right">
+                    <button class="k-button  k-primary" [disabled]="!glAssignSearchItemDescription.GLSourceCode" (click)="onAssignRemoveSearch()">Search</button>
+                    <button class="k-button" (click)="onCloseAssignGLtoItem()">Cancel</button>
+                </div>
+            </div>
+        </section>
+        <div class="row">
+            <div class="col-xs-6 view-panel">
+                <h5 class="h5"> <span> Unassigned Items </span></h5>
+                <gridviewcomplexdraggable [data]="gridUnAssignDataResult" [excelExportData]="gridUnAssignData" [(mySelection)]="gridUnAssignSelection" [config]="gridUnAssignConfig" [columns]="AssignUnAssignColumns" [state]="gridUnAssignState" (onMultiSelect)="onMultiselectUnAssign($event)" (dataStateChange)="dataStateChangeUnAssign($event)" (resetFilter)="resetFilterUnAssign()" tooltipRequired="'true'"></gridviewcomplexdraggable>
+            </div>
+            <div class="col-xs-6 view-panel">
+                <h5 class="h5"> <span> Assigned Items</span> </h5>
+                <gridviewcomplexdraggable [data]="gridAssignDataResult" [excelExportData]="gridAssignData" [(mySelection)]="gridAssignSelection" [config]="gridAssignConfig" [columns]="AssignUnAssignColumns" [state]="gridAssignState" (onMultiSelect)="onMultiselectAssign($event)" (dataStateChange)="dataStateChangeAssign($event)" (resetFilter)="resetFilterAssign()" tooltipRequired="'true'"></gridviewcomplexdraggable>
+            </div>
+        </div>
+
+
+    </div>
+    <div class="cust-kendo-dialog-buttons ">
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="text-left">
+                    <button class="k-button  k-primary" [disabled]="!gridAssignArray.length" (click)="onAssignGLtoItem()">Assign</button>
+                    <button class="k-button" [disabled]="!gridUnAssignArray.length" (click)="onRemoveGLtoItem()">Remove</button>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="text-right">
+                    <button class="k-button k-primary" (click)="onOKAssignGLtoItem()">OK</button>
+                    <button class="k-button k-primary" (click)="onCloseAssignGLtoItem()">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</kendo-dialog>
+
+<kendo-dialog title="Activity Date Maintenance" *ngIf="showGLItemActivityDate" (close)="onCloseGLItemActivityDate()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <div class="cust-kendo-content view-panel minHeight">
+        <section class="top-result-ctrl" #topResultCtrlNxtDlg>
+            <h6 class="h6 itm-wid-val"> Current Item : <strong class="prs-prim-text "> {{this.localvariables.selectedGLItemCodeToMove + ' - ' + localvariables.itemDescription}} </strong></h6>
+            <h5 class="h5"> <span> Activity Dates </span></h5>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker id="effectiveDate" [(datepickerValue)]="effectiveDate" (onChange)="onEffectiveDateChange($event)" (onClear)="onEffectiveDateClear($event)" [(ngModel)]="entity.formattedEffectiveDate" ngDefaultControl name="effectiveDate" class=" cust-widget"></datepicker>
+                            <label class="control-label"> Effective Date <span class="k-required">*</span> </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3 ">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker id="expirationDate" [(datepickerValue)]="expirationDate" (onChange)="onExpirationDateChange($event)" (onClear)="onExpirationDateClear($event)" [(ngModel)]="entity.formattedExpirationDate" ngDefaultControl name="expirationDate" class=" cust-widget"></datepicker>
+                            <label class="control-label"> Expiration Date </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="clearfix"> </div>
+        <div class="row">           
+            <gridviewcomplex [data]="gridData" [selectAll]="'true'" [(mySelection)]="gridActivitySelection" [excelExportData]="gridData" [config]="activitydateconfig" [columns]="columns" [state]="state" (dataStateChange)="dataStateChange($event)" (onMultiSelect)="onMultiselectActivity($event)" tooltipRequired="'true'"></gridviewcomplex>
+        </div>
+    </div>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button  k-primary" [disabled]="!entity.effectiveDate" (click)="onApplyGLItemActivityDate()">Apply</button>
+            <button class="k-button" (click)="onCloseGLItemActivityDate()">Close</button>
+        </div>
+    </div>
+</kendo-dialog>

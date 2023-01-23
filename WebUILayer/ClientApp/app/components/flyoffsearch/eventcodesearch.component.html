@@ -1,0 +1,36 @@
+﻿<div class="cust-kendo-content minHeight">
+    <section class="top-result-ctrl" #topResultCtrl>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text ">
+                        <input type="text" name="EventCode" #ItemCode="ngModel" inputfocus [(ngModel)]="entity.eventCode" />
+                        <label class="control-label">Event Code Contains </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text ">
+                        <input type="text" name="EventDescription" #ItemDescription="ngModel" inputfocus [(ngModel)]="entity.eventDescription" />
+                        <label class="control-label">Event Description Contains </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group ">
+                    <button class="k-button k-primary" [disabled]="!entity.eventCode && !entity.eventDescription" (click)="onClickSearch()">Search</button>
+                    <button class="k-button " (click)="onClickReset()">Reset</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="row">
+        <div class="col-xs-12">
+            <gridview *ngIf="gridData" [data]="gridData" [config]="gridConfig" [columns]="columns" [state]="state" (dataStateChange)="dataStateChange($event)" (onSelectrow)="onSelectrow($event)" (ondblClickrow)="ondblClickrow($event)" (resetFilter)="resetFilter()"></gridview>
+        </div>
+    </div>
+</div>
+<loader *ngIf="isLoading"></loader>

@@ -1,0 +1,13 @@
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\ExceptionHandler\bin\Debug\ExceptionHandler.dll.config
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\ExceptionHandler\bin\Debug\ExceptionHandler.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\ExceptionHandler\bin\Debug\ExceptionHandler.pdb
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\ExceptionHandler\bin\Debug\Infrastructure.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\ExceptionHandler\bin\Debug\log4net.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\ExceptionHandler\bin\Debug\Newtonsoft.Json.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\ExceptionHandler\bin\Debug\Infrastructure.pdb
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\ExceptionHandler\bin\Debug\log4net.xml
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\ExceptionHandler\obj\Debug\ExceptionHandler.csprojAssemblyReference.cache
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\ExceptionHandler\obj\Debug\ExceptionHandler.csproj.CoreCompileInputs.cache
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\ExceptionHandler\obj\Debug\ExceptionHandler.csproj.CopyComplete
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\ExceptionHandler\obj\Debug\ExceptionHandler.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\ExceptionHandler\obj\Debug\ExceptionHandler.pdb

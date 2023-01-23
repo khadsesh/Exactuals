@@ -1,0 +1,203 @@
+﻿<div #naturalSource>
+    <reports-menu [selectedMenuValue]="selectedMenuValue">
+        <ng-container cp-extra-control>
+            <div class="row">
+                <div class="col-xs-12 col-md-8">
+                    <h6 class="ns-legend-wrapper">
+                        <span class="ns-lw-text"> Report Search Criteria </span>
+                        <span class="ns-lw-line"> <i> </i> </span>
+                    </h6>
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-8 col-md-6 col-lg-4">
+                            <div class="form-group">
+                                <div class="mask-text data-clear-button">
+                                    <input type="text" name="product" inputfocus [(ngModel)]="searchModel.productTitle" readonly />
+                                    <label class="control-label" for="product"> Product </label>
+                                    <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'product')">
+                                    </span>
+                                    <span class="cust-side-btn" (click)="openFlyoffSearch('product')" title="Flyoff Search">
+                                        <span class="k-icon k-i-find-and-replace"></span>
+                                    </span>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-6 col-sm-4 col-md-6 col-lg-4">
+                            <div class="form-group">
+                                <div class="mask-text">
+                                    <autocompletelist [(AutodataSource)]="reportsList" [(selectedValue)]="searchModel.reportsDesc" (onValueChange)="onChangeAutoComplete($event,'reportsList')" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                    <label class="control-label">Reports <span class="k-required">*</span> </label>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-6 col-md-4">
+                            <div class="form-group">
+                                <div class="mask-text">
+                                    <autocompletelist [(AutodataSource)]="productTypeList" [(selectedValue)]="searchModel.productTypeDesc" (onValueChange)="onChangeAutoComplete($event,'productTypeList')" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                    <label class="control-label">Product Type <span class="k-required">*</span> </label>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-6 col-md-4">
+                            <div class="form-group">
+                                <div class="mask-text cust-text-focus">
+                                    <datepicker name="periodEnding" id="periodEnding" [(datepickerValue)]="searchModel.periodEnding" (onClear)="onClearDate('periodEnding')" (onChange)="onChangeDate($event,'periodEnding')" [(ngModel)]="searchModel.periodEndingFormatted" ngDefaultControl class=" cust-widget"></datepicker>
+                                    <label class="control-label">Period Ending <span class="k-required">*</span></label>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-6 col-md-4">
+                            <div class="form-group">
+                                <div class="mask-text cust-text-focus">
+                                    <datepicker name="runDate" id="runDate" [(datepickerValue)]="searchModel.runDate" (onClear)="onClearDate('runDate')" (onChange)="onChangeDate($event,'runDate')" [(ngModel)]="searchModel.runDateFormatted" ngDefaultControl class=" cust-widget"></datepicker>
+                                    <label class="control-label">Run Date </label>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-offset-7">
+                                <div class="form-group">
+                                    <searchresetbuttonpanel class="inline-group sr-notfor-ns" [AllowSearch]="!searchModel.periodEnding||!searchModel.productTypeCode||!searchModel.recipientCode ||!searchModel.reportsDesc" (onSearchClick)="onClickSearch()" (onResetClick)="onClickReset()"></searchresetbuttonpanel>
+                                    <div class="clearfix"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-md-4">
+                    <div class="row fls-fieldset">
+                        <span class="ff-legend" [style.background]="'transparent'">Report Presentation options</span>
+                        <div class="col-xs-6 col-md-12 col-lg-6">
+                            <div class="form-group">
+                                <label class="control control-checkbox">
+                                    <input type="checkbox" name="groupEpisodes" [checked]="searchModel.groupEpisodes" [(ngModel)]="searchModel.groupEpisodes" [disabled]="searchModel.reportsDesc!= 'All'">
+                                    <span>Breakout by Territory</span>
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-xs-6 col-md-12 col-lg-6">
+                            <div class="form-group">
+                                <div class="mask-text">
+                                    <autocompletelist [(AutodataSource)]="recipientTypeList" [(selectedValue)]="searchModel.recipientDesc" (onValueChange)="onChangeAutoComplete($event,'recipientTypeList')" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                    <label class="control-label">Recipient <span class="k-required">*</span> </label>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </ng-container>
+    </reports-menu>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <b>Generated Reports</b>
+                    <buttonpanel [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="inline-control form-group">
+                            <div class="inline-group"><button (click)="onClickPrint()" [primary]="true" kendoButton [disabled]="!gridData?.total>0">Print</button></div>
+                            <div class="inline-group"> <button (click)="onClickExtract()" [primary]="true" kendoButton [disabled]="!gridData?.total>0">Extract</button></div>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <div class="fix-panel">
+                                <gridviewcomplex *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" [selectAll]="'true'" [(mySelection)]="mySelection" (onMultiSelect)="onMultiselect($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" tooltipRequired="'true'"></gridviewcomplex>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<kendo-pdf-export #pdf paperSize="legal" landscape="true" [scale]="0.8"
+                  [margin]="{ top: '0.1cm', left: '0.1cm', right: '0.1cm', bottom: '0.5cm' }" [repeatHeaders]="true">
+    <div class="export-pdf-wrapper">
+        <div class="pageNum">
+            <ng-template kendoPDFTemplate let-pageNum="pageNum" let-totalPages="totalPages">
+                <div class="row">
+                    <div class="col-xs-12">
+                        <div class="pull-left">
+                            <table class="table table-condensed pp-left-content">
+                                <tr>
+                                    <td style="padding:0px; border:none;font-size:10px"> <strong> Product : </strong></td>
+                                    <td style="padding:0px; border:none;font-size:10px"> {{entity.processReportsAuditReportsRevenueExpenseEntity.productTitle}} </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:0px; border:none;font-size:10px"> <strong> Report Created:  </strong></td>
+                                    <td style="padding:0px; border:none;font-size:10px"> {{entity.processReportsAuditReportsRevenueExpenseEntity.runDate}} </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:0px; border:none;font-size:10px"> <strong> Report ID: NPRR6530 </strong></td>
+                                </tr>
+                            </table>
+                            <table class="table table-condensed pp-left-content">
+                                <tr>
+                                    <td style="padding:0px; border:none;font-size:10px"> <strong> PARIS Residuals System </strong></td>
+                                    <td style="padding:0px; border:none;font-size:10px"><strong>  Revenue and Expense Report </strong></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:0px; border:none;font-size:10px"> <strong> Period from : </strong></td>
+                                    <td style="padding:0px; border:none;font-size:10px"> {{entity.processReportsAuditReportsRevenueExpenseEntity.periodFromDate}} to {{entity.processReportsAuditReportsRevenueExpenseEntity.periodToDate}}</td>
+                                </tr>
+                            </table>
+                            <table class="table table-condensed pp-left-content">
+                                <tr>
+                                    <td style="padding:0px; border:none;font-size:10px"> <strong> Page : </strong></td>
+                                    <td style="padding:0px; border:none;font-size:10px"> {{ pageNum }} of {{ totalPages }} </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-12">
+                        <table class="table table-condensed table-no-border">
+                            <tbody>
+                                <tr class="rpt-header">
+                                <tr>
+                                    <td style="font-size: 10px; color: black; font-family: Arial; border-bottom: black 1px solid; text-align: left;" valign=bottom>Product Title</td>
+                                    <td style="font-size: 10px; color: black; font-family: Arial; border-bottom: black 1px solid; text-align: left;" valign=bottom>Source Code</td>
+                                    <td style="font-size: 10px; color: black; font-family: Arial; border-bottom: black 1px solid; text-align:left;" valign=bottom>Dist. Channel</td>
+                                    <td style="font-size: 10px; color: black; font-family: Arial; border-bottom: black 1px solid; text-align:left;" valign=bottom>Selection ID</td>
+                                    <td style="font-size: 10px; color: black; font-family: Arial; border-bottom: black 1px solid; text-align:left;" valign=bottom>Item Code</td>
+                                    <td style="font-size: 10px; color: black; font-family: Arial; border-bottom: black 1px solid; text-align:left;" valign=bottom>Market</td>
+                                    <td style="font-size: 10px; color: black; font-family: Arial; border-bottom: black 1px solid; text-align: left;" valign=bottom>Territory</td>
+                                    <td style="font-size: 10px; color: black; font-family: Arial; border-bottom: black 1px solid; text-align:left;" valign=bottom>Begin Amt</td>
+                                    <td style="font-size: 10px; color: black; font-family: Arial; border-bottom: black 1px solid; text-align:left;" valign=bottom>End Amt</td>
+                                    <td style="font-size: 10px; color: black; font-family: Arial; border-bottom: black 1px solid; text-align:left;" valign=bottom>Difference</td>
+                                </tr>
+                                <tr *ngFor="let record of entity.processReportsAuditReportsRevenueExpenseEntity">
+                                    <td style="font-size: 10px; color: black; font-family: Arial; text-align:left;">{{record["productTitle"]}}</td>
+                                    <td style="font-size: 10px; color: black; font-family: Arial; text-align:left;">{{record["sourceCode"]}}</td>
+                                    <td style="font-size: 10px; color: black; font-family: Arial; text-align:left;">{{record["distChannel"]}}</td>
+                                    <td style="font-size: 10px; color: black; font-family: Arial; text-align:left;">{{record["selectionId"]}}</td>
+                                    <td style="font-size: 10px; color: black; font-family: Arial; text-align:left;">{{record["itemCode"]}}</td>
+                                    <td style="font-size: 10px; color: black; font-family: Arial; text-align:left;">{{record["r2MCode"]}}</td>
+                                    <td style="font-size: 10px; color: black; font-family: Arial; text-align:left;">{{record["territoryCode"]}}</td>
+                                    <td style="font-size: 10px; color: black; font-family: Arial; text-align:left;">{{record["periodFromAmount"]}}</td>
+                                    <td style="font-size: 10px; color: black; font-family: Arial; text-align:left;">{{record["periodTAmount"]}}</td>
+                                    <td style="font-size: 10px; color: black; font-family: Arial; text-align:left;">{{record["differenceAmount"]}}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </ng-template>
+        </div>
+    </div>
+</kendo-pdf-export>
+<loader *ngIf="isLoading"></loader>

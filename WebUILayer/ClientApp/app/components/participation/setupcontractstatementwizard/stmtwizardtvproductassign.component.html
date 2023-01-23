@@ -1,0 +1,56 @@
+﻿<div class="cust-kendo-content view-panel">
+    <h5 class="h5"> <span> Product Level Selection </span></h5>
+    <div class="row">
+        <div class="col-xs-12 col-sm-4">
+            <div class="form-group">
+                <label class="control control-radio">
+                    Display Titles at Series/Product Level
+                    <input type="radio" name="levelIndicator" [(ngModel)]="entity.indicator" [value]="'SERIES'" (click)="onRdClickSeries()" />
+                    <div class="control-indicator"></div>
+                </label>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-4">
+            <div class="form-group">
+                <label class="control control-radio">
+                    Season Level
+                    <input type="radio" name="levelIndicator" [(ngModel)]="entity.indicator" [value]="'SEASON'" (click)="onRdClickSeason()" />
+                    <div class="control-indicator"></div>
+                </label>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-4">
+            <div class="form-group">
+                <label class="control control-radio">
+                    Episode Level
+                    <input type="radio" name="levelIndicator" [(ngModel)]="entity.indicator" [value]="'EPISODE'" (click)="onRdClickEpisode()" />
+                    <div class="control-indicator"></div>
+                </label>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12 col-sm-6">
+            <div class="form-group">
+                <div class="mask-text">
+                    <autocompletelist [(AutodataSource)]="seasonList" (onValueChange)="onSeasonChange($event)" [(selectedValue)]="entity.selectedSeasonData" [istoggle]="'true'" class="cust-widget" [AutoReset]="'true'"></autocompletelist>
+                    <label class="control-label">For Season </label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-6 view-panel">
+            <h5 class="h5"> <span> {{'UnAssigned Items'}} </span></h5>
+        </div>
+        <div class="col-xs-6 view-panel">
+            <h5 class="h5"> <span> {{'Assigned Items'}} </span></h5>
+        </div>
+    </div>
+    <duallistview [dataSource]="unMappedProductList" name="assignremoveproduct" [filter]="'true'" [(selectedDataSource)]="mappedProductList"></duallistview>
+</div>
+<div class="kendo-panel-footer">
+    <savecancelbuttonpanel [disableSaveButton]="!entity.indicator || disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+</div>
+<loader *ngIf="isLoading"></loader>

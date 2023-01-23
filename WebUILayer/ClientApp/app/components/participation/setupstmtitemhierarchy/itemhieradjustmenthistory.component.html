@@ -1,0 +1,114 @@
+﻿<stmt-search [menuData]="statementSetupMenuData" (ondblClick)="onContractGroupSelect($event)" [selectedMenuValue]="selectedMenuValue" [isSearchRequired]="true" (getNaturalSourceHeight)="getNaturalSourceHeight($event)">
+    <ng-container cp-extra-control>
+        <div class="row">
+            <div class="col-xs-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Item Code:  </strong>
+                    <p class="vp-value">{{entity.itemCode}}</p>
+                </div>
+            </div>
+        </div>
+    </ng-container>
+</stmt-search>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <b> Adjustment History </b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" (onClickDelete)="onClickDelete()"
+                                 [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <div class="inline-control form-group">
+                                    <div class="inline-group" *ngIf="calledFrom != 'StmtItemHierarchy'"><button (click)="onClickBack()" kendoButton>Back</button></div>
+                                    <div class="inline-group"><button (click)="onClickCopyTo()" kendoButton [primary]="true" [disabled]="(!gridData?.total>0)">Copy To</button></div>
+                                    <div class="inline-group"><button (click)="onClickPermanent()" kendoButton [primary]="true" [disabled]="(!gridData?.total>0)">Permanent</button></div>
+                                    <div class="inline-group"><button (click)="onClickReverse()" kendoButton [primary]="true" [disabled]="(!gridData?.total>0)">Reverse</button></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridviewcomplex *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" [selectAll]="false" [(mySelection)]="mySelection" (onMultiSelect)="onMultiselectAdjustment($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)"></gridviewcomplex>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<kendo-dialog title="MASS ADJUSTMENT" *ngIf="customGridData" (close)="closeDlg()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <div class="cust-kendo-content">
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group view-panel">
+                    <strong class="vp-title">Item Code:  </strong>
+                    <p class="vp-value">{{entity.itemCode}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group view-panel">
+                    <strong class="vp-title">Product:  </strong>
+                    <p class="vp-value">{{entity.selectedProduct}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group view-panel">
+                    <strong class="vp-title">Effective Date:  </strong>
+                    <p class="vp-value">{{entity.selectedEffectiveDate}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group view-panel">
+                    <strong class="vp-title">Territory:  </strong>
+                    <p class="vp-value">{{entity.selectedTerritory}}</p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group view-panel">
+                    <strong class="vp-title">Amount:  </strong>
+                    <p class="vp-value">{{entity.selectedAmount}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group view-panel">
+                    <strong class="vp-title">Market/Source:  </strong>
+                    <p class="vp-value">{{entity.selectedMarket}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group view-panel">
+                    <strong class="vp-title">Source:  </strong>
+                    <p class="vp-value">{{entity.selectedSource}}</p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <gridviewcomplex *ngIf="customGridData" [data]="customGridData" [config]="customGridConfig" [columns]="CustomGridModel" [state]="customGridState" [selectAll]="false" [(mySelection)]="customMySelection" (onMultiSelect)="onMultiselectCopyTo($event)" (resetFilter)="resetFilterCustom()" (dataStateChange)="dataStateChangeCustom($event)"></gridviewcomplex>
+            </div>
+        </div>
+    </div>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="onCopyToOk()">OK</button>
+            <button class="k-button" (click)="closeDlg()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+<kendo-dialog title="Adjustment Detail" *ngIf="isOpenedAdjustmentDlg" (close)="closeDlg()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <setupstmtItemHier-adjustmentitemdetail [calledFrom]="this.calledFrom" [mode]=mode [adjustmentId]="entity.selectedAdjustmentIdList" [dayId]="entity.dayDate" [itemCode]="entity.itemCode" (onclickCancel)="close()" (onSaveSuccess)="onclickSaveSuccess($event)" (onDeleteSuccess)="onclickSaveSuccess($event)" [templateType]="'kendoPopup'" [kpScrollHeight]="kpScrollHeightSet"></setupstmtItemHier-adjustmentitemdetail>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

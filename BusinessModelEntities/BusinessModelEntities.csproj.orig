@@ -1,0 +1,197 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{A8CEE936-A542-4243-A2E9-256C44D99401}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>BusinessModelEntities</RootNamespace>
+    <AssemblyName>BusinessModelEntities</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>Svn</SccProjectName>
+    <SccLocalPath>Svn</SccLocalPath>
+    <SccAuxPath>Svn</SccAuxPath>
+    <SccProvider>SubversionScc</SccProvider>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AdminEntities\FinancialDBLocationEntity.cs" />
+    <Compile Include="AdminEntities\ApprovalQueueUserListEntity.cs" />
+    <Compile Include="AdminEntities\ApprovalQueueSetupRouteActivitiesEntity.cs" />
+    <Compile Include="AdminEntities\ApprovalQueueSetupRouteEntity.cs" />
+    <Compile Include="AdminEntities\FinancialGLCodesEntity.cs" />
+    <Compile Include="AdminEntities\FinancialGLSourceEntity.cs" />
+    <Compile Include="AdminEntities\FinancialTblsLangCodesEntity.cs" />
+    <Compile Include="AdminEntities\FinancialTblsTerrTypeCdsEntity.cs" />
+    <Compile Include="AdminEntities\FinancialTblsCurrencyRateEntity.cs" />
+    <Compile Include="AdminEntities\InterestRateEntity.cs" />
+    <Compile Include="AdminEntities\FinancialTblsTerritoryCodesEntity.cs" />
+    <Compile Include="AdminEntities\SecurityTabBandEntity.cs" />
+    <Compile Include="AdminEntities\CodesGLItemEntity.cs" />
+    <Compile Include="AdminEntities\CodesMarketGroupMatrixEntity.cs" />
+    <Compile Include="AdminEntities\CodesOtherItemEntity.cs" />
+    <Compile Include="AdminEntities\CodesSystemCodeEntity.cs" />
+    <Compile Include="AdminEntities\CodesMarketGroupEntity.cs" />
+    <Compile Include="AdminEntities\CodesMarketListEntity.cs" />
+    <Compile Include="AdminEntities\ProductRelStakeholderEntity.cs" />
+    <Compile Include="AdminEntities\SecurityRoleEntity.cs" />
+    <Compile Include="AdminEntities\StakeHolderEmailEntity.cs" />
+    <Compile Include="AdminEntities\StakeHolderOnHoldEntity.cs" />
+    <Compile Include="AdminEntities\StakeholderPhoneEntity.cs" />
+    <Compile Include="AdminEntities\StakeHolderRelProductEntity.cs" />
+    <Compile Include="AdminEntities\StakeHolderRoleEntity.cs" />
+    <Compile Include="AdminEntities\ProductBudgetEntity.cs" />
+    <Compile Include="AdminEntities\ProductLocationEntity.cs" />
+    <Compile Include="AdminEntities\ProductXrefEntity.cs" />
+    <Compile Include="AdminEntities\ProductDetailEntity.cs" />
+    <Compile Include="AdminEntities\SecurityUserEntity.cs" />
+    <Compile Include="AdminEntities\SecurityApplicationEntity.cs" />
+    <Compile Include="AdminEntities\StakeHolderCommonDetailEntity.cs" />
+    <Compile Include="AdminEntities\StakeHolderEntity.cs" />
+    <Compile Include="BaseEntities\AppSettings.cs" />
+    <Compile Include="BaseEntities\BaseEntity.cs" />
+    <Compile Include="BaseEntities\IndexedListItem.cs" />
+    <Compile Include="BaseEntities\SearchContextEntity.cs" />
+    <Compile Include="Common\CalendarEntity.cs" />
+    <Compile Include="Common\ErrorMessageEntity.cs" />
+    <Compile Include="AdminEntities\ContractEntity.cs" />
+    <Compile Include="AdminEntities\ContractGroupEntity.cs" />
+    <Compile Include="AdminEntities\SecurityWindowEntity.cs" />
+    <Compile Include="Common\LoginEntity.cs" />
+    <Compile Include="Common\HomeAccessEntity.cs" />
+    <Compile Include="Common\MenuEntity.cs" />
+    <Compile Include="Common\NotificationEntity.cs" />
+    <Compile Include="Common\MainViewModel.cs" />
+    <Compile Include="Common\AutoCompleteItem.cs" />
+    <Compile Include="Common\ProductSearchEntity.cs" />
+    <Compile Include="Common\SharedServicesEntities.cs" />
+    <Compile Include="Common\UserPreferences.cs" />
+    <Compile Include="DataStagingEntities\DataStagingConsoleEntity.cs" />
+    <Compile Include="DataStagingEntities\DataStagingRequestStatusEntity.cs" />
+    <Compile Include="DataStagingEntities\DataStagingAdjustmentsEntity.cs" />
+    <Compile Include="DataStagingEntities\MappingTablesCustomerEntity.cs" />
+    <Compile Include="DataStagingEntities\MappingTablesLicensorEntity.cs" />
+    <Compile Include="DataStagingEntities\MappingTablesR2MEntity.cs" />
+    <Compile Include="DataStagingEntities\MappingTablesHVMarketEntity.cs" />
+    <Compile Include="DataStagingEntities\MappingTablesLabelEntity.cs" />
+    <Compile Include="DataStagingEntities\MappingTablesTerritoryEntity.cs" />
+    <Compile Include="DataStagingEntities\ReportsFeedStatusEntity.cs" />
+    <Compile Include="DataStagingEntities\ReportsSummaryReconEntity.cs" />
+    <Compile Include="DataStagingEntities\ReportsUnmappedEntity.cs" />
+    <Compile Include="DataStagingEntities\ReportsPictureReconEntity.cs" />
+    <Compile Include="DataStagingEntities\SchedulingSourceEntity.cs" />
+    <Compile Include="DataStagingEntities\SchedulingCalcMasterProductAndSourceEntity.cs" />
+    <Compile Include="DataStagingEntities\SchedulingCalcMasterR2MEntity.cs" />
+    <Compile Include="DataStagingEntities\SchedulingCalcMasterGLCodeEntity.cs" />
+    <Compile Include="DataStagingEntities\SchedulingCalcMasterRatesEntity.cs" />
+    <Compile Include="DataStagingEntities\SchedulingFeederSystemEntity.cs" />
+    <Compile Include="DataStagingEntities\SchedulingCalcMasterTerritoryEntity.cs" />
+    <Compile Include="DataStagingEntities\SchedulingSourceStatusEntity.cs" />
+    <Compile Include="DataStagingEntities\SchedulingFeederSystemStatusEntity.cs" />
+    <Compile Include="DataStagingEntities\SchedulingSuspendedSourceEntity.cs" />
+    <Compile Include="DataStagingEntities\SourceTablesCalendarEntity.cs" />
+    <Compile Include="DataStagingEntities\SourceTablesCallLetterEntity.cs" />
+    <Compile Include="DataStagingEntities\SourceTablesDataOriginEntity.cs" />
+    <Compile Include="DataStagingEntities\SourceTablesLicenseeContractEntity.cs" />
+    <Compile Include="DataStagingEntities\SourceTablesLicensorEntity.cs" />
+    <Compile Include="DataStagingEntities\TempDataStagingRevenueExpenseEntity.cs" />
+    <Compile Include="DataStagingEntities\TmpDataStagingUploadEntity.cs" />
+    <Compile Include="HelperClasses\EnumFields.cs" />
+    <Compile Include="ParticipationsEntities\AuditDSDrillDownEntity.cs" />
+    <Compile Include="ParticipationsEntities\AuditMappingEntity.cs" />
+    <Compile Include="ParticipationsEntities\BatchRequestListQueueEntity.cs" />
+    <Compile Include="ParticipationsEntities\BatchRequestModifyQueueEntity.cs" />
+    <Compile Include="ParticipationsEntities\BatchRequestsRequestEntity.cs" />
+    <Compile Include="ParticipationsEntities\DeliveryManagerEntity.cs" />
+	<Compile Include="ParticipationsEntities\OPSCEntities.cs" />
+    <Compile Include="ParticipationsEntities\PictureAnalysisFiltersEntity.cs" />
+    <Compile Include="ParticipationsEntities\PictureAnalysisResidualsEntity.cs" />
+    <Compile Include="ParticipationsEntities\PictureAnalysisProductReportEntity.cs" />
+    <Compile Include="ParticipationsEntities\ProcessingManagerEntity.cs" />
+    <Compile Include="ParticipationsEntities\RouteContractEntity.cs" />
+    <Compile Include="ParticipationsEntities\RouteQueueEntity.cs" />
+    <Compile Include="ParticipationsEntities\SetupAdjustmentReportEntity.cs" />
+    <Compile Include="ParticipationsEntities\SetupAdjustmentsEntity.cs" />
+    <Compile Include="ParticipationsEntities\SetupContractEntity.cs" />
+    <Compile Include="ParticipationsEntities\ItemSnapshotEntity.cs" />
+    <Compile Include="ParticipationsEntities\PaymentLetterTemplatesEntity.cs" />
+    <Compile Include="ParticipationsEntities\SetupContractStmtWizardEntity.cs" />
+    <Compile Include="ParticipationsEntities\SetupFootnotesEntity.cs" />
+    <Compile Include="ParticipationsEntities\SetupPictureAnalysisEntity.cs" />
+    <Compile Include="ParticipationsEntities\SetupTemplatesEntity.cs" />
+    <Compile Include="ParticipationsEntities\StatementProcessStmtEntity.cs" />
+    <Compile Include="ParticipationsEntities\StmtChangeCalculateReason.cs" />
+    <Compile Include="ParticipationsEntities\StmtConversionEntity.cs" />
+    <Compile Include="ParticipationsEntities\SetupStmtEntity.cs" />
+    <Compile Include="ParticipationsEntities\StmtIncomingGroupEntity.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ResidualsEntities\AvailabilityDatesEntity.cs" />
+    <Compile Include="ResidualsEntities\ProcessAdvancesEarnedEntity.cs" />
+    <Compile Include="ResidualsEntities\ProcessHVAllocationEntity.cs" />
+    <Compile Include="ResidualsEntities\ProcessPayTVEntity.cs" />
+    <Compile Include="ResidualsEntities\ProcessPymtEntity.cs" />
+    <Compile Include="ResidualsEntities\ProcessMonitorEntity.cs" />
+    <Compile Include="ResidualsEntities\ProcessInitiateEntity.cs" />
+    <Compile Include="ResidualsEntities\ProcessPymtAdjustmentsEntity.cs" />
+    <Compile Include="ResidualsEntities\ProcessReportsEntity.cs" />
+    <Compile Include="ResidualsEntities\QueueUsageEntity.cs" />
+    <Compile Include="ResidualsEntities\RevMatrixExtractReportEntity.cs" />
+    <Compile Include="ResidualsEntities\RulesContractEntity.cs" />
+    <Compile Include="ResidualsEntities\RulesMinimumsEntity.cs" />
+    <Compile Include="ResidualsEntities\RulesPensionEntity.cs" />
+    <Compile Include="ResidualsEntities\RulesTablesCalcFormulasEntity.cs" />
+    <Compile Include="ResidualsEntities\RulesTemplatesEntity.cs" />
+    <Compile Include="ResidualsEntities\SetupProductDetailEntity.cs" />
+    <Compile Include="ResidualsEntities\SetupProductDetailTalentListEntity.cs" />
+    <Compile Include="ResidualsEntities\SetupStatusEntity.cs" />
+    <Compile Include="ResidualsEntities\RulesGuildObligationEntity.cs" />
+    <Compile Include="ResidualsEntities\SetupTalentEntity.cs" />
+    <Compile Include="ResidualsEntities\SetupTalentLookupEntity.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ExceptionHandler\ExceptionHandler.csproj">
+      <Project>{06df82cb-1ebf-47e4-92ff-36ba5c7a5e49}</Project>
+      <Name>ExceptionHandler</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

@@ -1,0 +1,57 @@
+﻿<div class="cust-kendo-content minHeight">
+    <section class="top-result-ctrl" #topResultCtrl>
+        <div class="natural-source">
+            <div class="center-block ns-all-controls">
+                <div class="row">
+                    <div class="col-xs-12">
+                        <div class="row form-group view-panel" *ngIf="selectedNode.nodeType=='CO'">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <strong class="vp-title">Contract Group Name:  </strong>
+                                <p class="vp-value">{{selectedContractGroup?.contractGroupName}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <strong class="vp-title">Contract Number: </strong>
+                                <p class="vp-value"> {{selectedContractGroup?.contractNumber}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <strong class="vp-title">Participant(s) : </strong>
+                                <p class="vp-value"> {{selectedContractGroup?.stakeHolderName + '      '  + selectedContractGroup?.parJobCategoryDesc}} </p>
+                            </div>
+                        </div>
+                        <div class="row form-group view-panel" *ngIf="selectedNode.nodeType=='CG'">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <strong class="vp-title">Contract Group Name:  </strong>
+                                <p class="vp-value">{{selectedContractGroup?.contractGroupName}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <strong class="vp-title">Contract Number: </strong>
+                                <p class="vp-value"> {{selectedNode?.nodeId}}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 form-inline  control-inline-row">
+                        <label class="control control-radio radio-inline">
+                            Standard Exceptions
+                            <input type="radio" name="standardExceptions" [(ngModel)]="exceptionMode" [value]="1" />
+                            <div class="control-indicator"></div>
+                        </label>
+                        <label class="control control-radio radio-inline">
+                            Full Statement Details
+                            <input type="radio" name="fullStatementDetails" [(ngModel)]="exceptionMode" [value]="2" />
+                            <div class="control-indicator"></div>
+                        </label>
+                        <div class="radio-inline col-xs-push-4 col-sm-push-0">
+                            <button (click)="onClickPrint()" kendoButton [primary]="true" [disabled]="!gridData?.total>0" class="ns-btn float-none">Print</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="row">
+        <div class="col-sm-12">
+            <gridviewcomplex *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" [selectAll]="'true'" [(mySelection)]="mySelection" (onMultiSelect)="onMultiselectGrid($event)" (onselectAllChange)="onSelectAllChange($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)"></gridviewcomplex>
+        </div>
+    </div>
+</div>
+<loader *ngIf="isLoading"></loader>

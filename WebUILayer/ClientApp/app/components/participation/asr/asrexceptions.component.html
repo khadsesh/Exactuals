@@ -1,0 +1,255 @@
+﻿<div class="row">
+    <div class="natural-source" #naturalSource>
+        <div class="center-block ns-all-controls two-lvl-ctrl">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-6">
+                    <div class="form-group">
+                        <div class="mask-text center-block ">
+                            <autocompletelist name="contractgroup"
+                                              [(AutodataSource)]="autoDataSource.contractGroupList"
+                                              [showsuggestion]="false" [isfilterable]="'true'"
+                                              [(selectedValue)]="searchModel.contractGroupName"
+                                              (onValueChange)="onChangeContractGroup($event)"
+                                              (onFilter)="onFilterContractGroup($event)"
+                                              [istoggle]="'true'" class="cust-widget">
+                            </autocompletelist>
+                            <label class="control-label"> Contract Group </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-6">
+                    <div class="form-group">
+                        <div class="mask-text center-block ">
+                            <autocompletelist name="participant"
+                                              [(AutodataSource)]="autoDataSource.participantList"
+                                              [(selectedValue)]="searchModel.participantName"
+                                              (onValueChange)="onChangeParticipant($event)"
+                                              [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget">
+                            </autocompletelist>
+                            <label class="control-label">Participant</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-6">
+                    <div class="form-group">
+                        <div class="mask-text data-clear-button ">
+                            <input type="text" [ngModel]="searchModel.stakeHolderName"
+                                   (ngModelChange)="onStakeHolderChange($event)"
+                                   class="input-text" inputfocus readonly />
+                            <label class="control-label"> Stakeholder</label>
+                            <span class="k-icon k-clear-value k-i-close" title="clear"
+                                  (click)="clearFlyOffSearch($event,'stakeHolderName')">
+                            </span>
+                            <span class="cust-side-btn" (click)="openStakeholderFlyoffSearch()" title="Flyoff Search">
+                                <span class="k-icon k-i-find-and-replace"></span>
+                            </span>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-6">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist name="asrRule"
+                                              [(AutodataSource)]="autoDataSource.asrRulesList"
+                                              [(selectedValue)]="searchModel.ruleNumberDescription"
+                                              (onValueChange)="onChangeASRRule($event)"
+                                              [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget">
+                            </autocompletelist>
+                            <label class="control-label">ASR Rule</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-9">
+                    <div class="form-group">
+                        <searchresetbuttonpanel (onSearchClick)="onClickSearch()" (onResetClick)="onClickReset()">
+                        </searchresetbuttonpanel>
+                    </div>
+                </div>
+
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <button class="k-button k-primary ns-btn lt-control " (click)="onClickHistoricalException()">
+                            Historical Exception
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <b>Exceptions</b>
+                    <buttonpanel (onClickUpdate)="onClickUpdate()"
+                                 (onClickAdd)="onClickAdd()"
+                                 (onClickDelete)="onClickDelete()"
+                                 [PanelAccess]="buttonPanelAccess">
+                    </buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <div class="clearfix"></div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview *ngIf="gridData"
+                                      [data]="gridData"
+                                      [config]="config"
+                                      [columns]="GridModel"
+                                      [state]="state"
+                                      (onSelectrow)="onSelectGridRow($event)"
+                                      (ondblClickrow)="onDoubleClickGridRow($event)"
+                                      (resetFilter)="resetFilter()"
+                                      (dataStateChange)="dataStateChange($event)"
+                                      [(highlightedRow)]="highlightedRows">
+                            </gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Exception Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return" (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class="pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">{{mode}}</span>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-6 col-md-4">
+                                <strong class="vp-title">Contract Group:</strong>
+                                <p class="vp-value">{{entity.contractGroup}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-8">
+                                <strong class="vp-title">Contract Group Desc:</strong>
+                                <p class="vp-value">{{entity.contractGroupDesc}}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <strong class="vp-title">Participant:</strong>
+                                <p class="vp-value">{{entity.participantId == null ? 'All' : entity.participantName}}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-4">
+                                <strong class="vp-title">Rule:</strong>
+                                <p class="vp-value">{{entity.ruleNumber}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-8">
+                                <strong class="vp-title">Exception Description:</strong>
+                                <p class="vp-value" [innerHTML]="entity.ruleDescription"></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-6 col-md-4">
+                                <div class="form-group">
+                                    <div class="mask-text center-block ">
+                                        <autocompletelist name="contractgroup"
+                                                          [(AutodataSource)]="autoDataSource.contractGroupListCRUD"
+                                                          [showsuggestion]="false" [isfilterable]="'true'"
+                                                          [(selectedValue)]="entity.contractGroupDesc"
+                                                          (onValueChange)="onChangeContractGroupCRUD($event)"
+                                                          (onFilter)="onFilterContractGroupCRUD($event)"
+                                                          [istoggle]="'true'" class="cust-widget"
+                                                          disabled="mode==='Edit'" required>
+                                        </autocompletelist>
+                                        <label class="control-label"> Contract Group <span class="k-required">*</span> </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-4">
+                                <div class="form-group">
+                                    <div class="mask-text center-block ">
+                                        <autocompletelist name="participant"
+                                                          [(AutodataSource)]="autoDataSource.participantListCRUD"
+                                                          [selectedValue]="getParticipantValue(entity)"
+                                                          (selectedValue)="entity.participantName"
+                                                          (onValueChange)="onChangeParticipantCRUD($event)"
+                                                          [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget">
+                                        </autocompletelist>
+                                        <label class="control-label"> Participant </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-4">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist name="asrRule"
+                                                          [(AutodataSource)]="autoDataSource.asrRulesList"
+                                                          [(selectedValue)]="entity.ruleNumberDescription"
+                                                          (onValueChange)="onChangeASRRuleCRUD($event)"
+                                                          [istoggle]="'true'"
+                                                          [AutoReset]="'true'"
+                                                          class="cust-widget"
+                                                          required>
+                                        </autocompletelist>
+                                        <label class="control-label"> ASR Rule <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="kendo-panel-footer" [hidden]="togglePanel.showPanelUpdate">
+                    <auditdetail [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate"
+                                 [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate ">
+                    </auditdetail>
+                </div>
+
+                <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                    <auditdetail *ngIf="mode==='Edit'"
+                                 [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate"
+                                 [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate">
+                    </auditdetail>
+
+                    <savecancelbuttonpanel [disableSaveButton]="!validateExceptions()"
+                                           (onSaveClick)="onClickSave()"
+                                           (onCancelClick)="closeChild()">
+                    </savecancelbuttonpanel>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+
+<kendo-dialog title="Search StakeHolder" *ngIf="isOpenedSearch" (close)="closeSearch()"
+              class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <stakeholdersearch *ngIf="isStakeHolderOpenSearch" [ScreenId]="'2'"
+                       (ondblClickStakeholderRow)="ondblClickStakeHolder($event)"
+                       (onselStakeholderRow)="selectStakeHolder($event)" [RoleCode]="''"></stakeholdersearch>
+    <div class="cust-kendo-dialog-buttons text-right">
+        <button class="k-button k-primary" (click)="selectSearchStakeHolder()">OK</button>
+        <button class="k-button" (click)="closeSearch()">Cancel</button>
+    </div>
+</kendo-dialog>
+
+<loader *ngIf="isLoading"></loader>
+

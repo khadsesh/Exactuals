@@ -1,0 +1,118 @@
+﻿<div class="kendo-panel-body view-panel" [style.height.px]="kpScrollHeight">
+    <div class="fix-panel" *ngIf="mode== 'View'|| mode== 'Delete'">
+        <div class="contract-group-detail">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">FSO Name:</strong>
+                        <p class="vp-value">{{entity.fsoEntity.name}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Job Category:</strong>
+                        <p class="vp-value">{{entity.fsoEntity.selectedJobCategoryData}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Effective Date:</strong>
+                        <p class="vp-value">{{entity.fsoEntity.effectiveDate}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Expiration Date:</strong>
+                        <p class="vp-value">{{entity.fsoEntity.expirationDate}}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-6 col-sm-4 col-md-3">
+                    <div class="form-group">
+                        <label class="control control-checkbox">
+                            Display on Statement
+                            <input type="checkbox" name="DisplayonStatement " [checked]="entity.fsoEntity.statementDisplayIndicator" disabled>
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="ad-ed-panel" *ngIf="mode== 'Add' || mode== 'Edit'">
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text data-clear-button">
+                        <input type="text" name="Name" inputfocus [(ngModel)]="entity.fsoEntity.name" readonly required/>
+                        <label class="control-label" for="Name"> FSO Name <span class="k-required"> * </span></label>
+                        <span class="cust-side-btn" (click)="openFSOFlyoffSearch()" title="Flyoff Search">
+                            <span class="k-icon k-i-find-and-replace"></span>
+                        </span>
+                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="postClearFlyOffSearch($event)">
+                        </span>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="jobCategoryList" (onValueChange)="onJobCategoryChange($event)" [(selectedValue)]="entity.fsoEntity.selectedJobCategoryData" [istoggle]="'true'" class="cust-widget" [AutoReset]="'true'"  required ></autocompletelist>
+                        <label class="control-label"> Job Category <span class="k-required"> * </span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker id="EffectiveDate" [(datepickerValue)]="entity.fsoEntity.effectiveDateSelected" (onChange)="onChangeEffectiveDate($event)" (onClear)="onClearEffectiveDate($event)" [(ngModel)]="entity.fsoEntity.effectiveDate" ngDefaultControl name="EffectiveDate" class="cust-widget" required></datepicker>
+                        <label class="control-label"> Effective Date <span class="k-required"> * </span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker name="expirationDate" id="expirationDate" [(datepickerValue)]="entity.fsoEntity.expirationDateSelected" (onChange)="onChangeExpirationDate($event)" (onClear)="onClearExpirationDate($event)" [(ngModel)]="entity.fsoEntity.expirationDate" ngDefaultControl  class="cust-widget"></datepicker>
+                        <label class="control-label">Expiration Date</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <label class="control control-checkbox">
+                        Display on Statement
+                        <input type="checkbox" name="DisplayonStatement" [checked]="entity.fsoEntity.statementDisplayIndicator" [(ngModel)]="entity.fsoEntity.statementDisplayIndicator">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+<div class="kendo-panel-footer" *ngIf="mode== 'View'|| mode== 'Delete'">
+    <auditdetail [CreatedBy]="entity.fsoEntity.createdby" [CreatedOn]="entity.fsoEntity.createdDate | date" [ModifiedBy]="entity.fsoEntity.revisedBy" [ModifiedOn]="entity.fsoEntity.revisedDate | date"></auditdetail>
+    <deletecancelbuttonpanel *ngIf="mode== 'Delete'" (onOkClick)="onClickDelete()" (onCancelClick)="closeChild()" class="text-right"></deletecancelbuttonpanel>
+</div>
+<div class="kendo-panel-footer" *ngIf="mode== 'Add' || mode== 'Edit'">
+    <auditdetail *ngIf="mode=='Edit'" [CreatedBy]="entity.fsoEntity.createdby" [CreatedOn]="entity.fsoEntity.createdDate | date" [ModifiedBy]="entity.fsoEntity.revisedBy" [ModifiedOn]="entity.fsoEntity.revisedDate | date"></auditdetail>
+    <savecancelbuttonpanel [disableSaveButton]="!entity.fsoEntity.effectiveDateSelected|| !entity.fsoEntity.name|| !entity.fsoEntity.selectedJobCategoryData || disableSaveButton " (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+</div>
+<kendo-dialog title="Search Detail" *ngIf="isFSOOpenSearch" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <stakeholdersearch (ondblClickStakeholderRow)="ondblClickflyoff($event)" (onselStakeholderRow)="onClickflyoff($event)" [ScreenId]="'2'" [RoleCode]="'FSO'"></stakeholdersearch>
+    <div class="cust-kendo-dialog-buttons text-right">
+        <button class="k-button k-primary" (click)="onFlyOffOk()">OK</button>
+        <button class="k-button" (click)="closeSearch()">Cancel</button>
+    </div>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

@@ -1,0 +1,162 @@
+﻿<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default collapsable-grid" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b> Territory Codes</b>
+                    <buttonpanel (onClickUpdate)="onClickUpdate()" (onClickAdd)="onClickAdd()" (onClickDelete)="onClickDelete()" (onClickReset)="onClickReset()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <div class="inline-control form-group">
+                        <div class="inline-group">
+                            <button (click)="onClickCopyTo()" kendoButton [primary]="true" class="k-button">Copy To</button>
+                        </div>
+                    </div>
+                    <territorycodes (onTreeNodeClick)="onTreeNodeClick($event)" (onTerritoryTypeSelected)="onTerritoryTypeSelected($event)"></territorycodes>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel  kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b> Territory Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+                <div class="kendo-panel-body">
+                    <div class="row">
+                        <div class="col-sm-12 view-panel">
+                            <div class="fix-panel" *ngIf="!togglePanel.showPanelUpdate">
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                        <strong class="vp-title">Territory Code:</strong>
+                                        <p class="vp-value">{{entity.territoryCode}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                        <strong class="vp-title">Territory Name:</strong>
+                                        <p class="vp-value">{{entity.shortName}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                        <strong class="vp-title">Territory Type: </strong>
+                                        <p class="vp-value">{{entity.territoryTypeCode}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                        <strong class="vp-title">Territory Lang: </strong>
+                                        <p class="vp-value">{{entity.languageCode}}</p>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                        <strong class="vp-title">Begin Date:</strong>
+                                        <p class="vp-value">{{entity.validBeginingDate}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                        <strong class="vp-title">End Date:</strong>
+                                        <p class="vp-value">{{entity.validEndDate}}</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                                <form>
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <div class="form-group">
+                                                <div class="mask-text center-block ">
+                                                    <input type="text" name="territoryCodeUpdate" #territoryCodeUpdate="ngModel" inputfocus [(ngModel)]="entity.territoryCode" [disabled]="mode == 'Edit'? 'true' : 'false'" required maxlength="6" />
+                                                    <label class="control-label">Territory Code <span class="k-required">*</span> <i class="max-length-controller text-info"> (max length 6) </i></label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <div class="form-group">
+                                                <div class="mask-text">
+                                                    <autocompletelist [(AutodataSource)]="territoryTypeData" (onValueChange)="onTerritoryTypeChangeUpdate($event)" [Disabled]="entity.Flag == ActionFlags.Update" [(selectedValue)]="localvariables.selectedTerritoryTypeUpdateData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                                    <label class="control-label">Territory Type <span class="k-required">*</span></label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <div class="form-group">
+                                                <div class="mask-text center-block ">
+                                                    <input type="text" name="territoryNameUpdate" #territoryNameUpdate="ngModel" inputfocus [(ngModel)]="entity.territoryName" required maxlength="40" />
+                                                    <label class="control-label">Territory Name <span class="k-required">*</span></label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <div class="form-group">
+                                                <div class="mask-text center-block ">
+                                                    <input type="text" name="territoryShortNameUpdate" #territoryShortNameUpdate="ngModel" inputfocus [(ngModel)]="entity.shortName" required maxlength="15" />
+                                                    <label class="control-label">Territory Short Name <span class="k-required">*</span></label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <div class="form-group">
+                                                <div class="mask-text center-block ">
+                                                    <autocompletelist [(AutodataSource)]="territoryLanguageTypeData" (onValueChange)="onTerritoryLanguageTypeChangeUpdate($event)" [(selectedValue)]="localvariables.selectedTerritoryLanguageUpdateTypeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                                    <label class="control-label">Language</label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <div class="form-group">
+                                                <div class="mask-text cust-text-focus">
+                                                    <datepicker id="validBeginingDate" [(datepickerValue)]="validBeginingDate" (onChange)="onBeginingDateChange($event)" [(ngModel)]="entity.validBeginingDate" [isDisabled]="entity.Flag == ActionFlags.Update" (onClear)="onBeginingDateClear()" ngDefaultControl name="validBeginingDate" class=" cust-widget"></datepicker>
+                                                    <label class="control-label"> Begin Date <span class="k-required">*</span> </label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <div class="form-group">
+                                                <div class="mask-text cust-text-focus">
+                                                    <datepicker id="validEndDate" [(datepickerValue)]="validEndDate" (onChange)="onEndDateChange($event)" [(ngModel)]="entity.validEndDate" (onClear)="onEndDateClear()" ngDefaultControl name="validEndDate" class=" cust-widget"></datepicker>
+                                                    <label class="control-label"> End Date </label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="cust-kendo-dialog-buttons">
+                                        <auditdetail *ngIf="entity.Flag == ActionFlags.Update;" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                                        <div class="text-right">
+                                            <savecancelbuttonpanel [disableSaveButton]="!localvariables.selectedTerritoryTypeUpdateValue || !territoryNameUpdate.valid || !territoryShortNameUpdate.valid  || (entity.Flag == ActionFlags.Add && !validBeginingDate) || (entity.Flag == ActionFlags.Add && !territoryCodeUpdate.valid) || disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                                        </div>
+                                    </div>
+
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+
+<kendo-dialog title="Search Territory" *ngIf="isOpenedSearch" (close)="onCloseSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <div class="cust-kendo-content minHeight">
+        <territorycodesearch [selectedNode]="selectedNode" (onDestinationNodeClick)="onDestinationNodeClick($event)" (onDestinationRootNodeSelected)="onDestinationRootNodeSelected($event)"></territorycodesearch>
+    </div>
+    <div class="cust-kendo-dialog-buttons text-right">
+        <button class="k-button k-primary" (click)="territoryCodeCopy()">OK</button>
+        <button class="k-button" (click)="onCloseSearch()">Cancel</button>
+    </div>
+</kendo-dialog>
+
+<loader *ngIf="isLoading"></loader>
+
+

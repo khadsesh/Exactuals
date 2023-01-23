@@ -1,0 +1,15 @@
+﻿<div class="cust-kendo-content minHeight">
+    <section class="top-result-ctrl" #topResultCtrl></section>
+    <div class="row view-panel">
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <strong class="vp-title">Stakeholder:</strong>
+            <p class="vp-value badge badge-highlight">{{selectedStackeholderName}}</p>
+        </div>
+    </div>
+<div class="row">
+    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+        <gridview [data]="gridData" [config]="gridConfig" [columns]="columns" [state]="state" (dataStateChange)="dataStateChange($event)" (onSelectrow)="onSelectrow($event)" (ondblClickrow)="ondblClickrow($event)"></gridview>
+    </div>
+</div>
+</div>
+<loader *ngIf="isLoading"></loader>

@@ -1,0 +1,216 @@
+﻿<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <b>Automated Statement Review Rules List</b>
+                    <buttonpanel (onClickUpdate)="onClickUpdateRecord()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <div class="clearfix"></div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview *ngIf="gridData"
+                                      [data]="gridData"
+                                      [config]="config"
+                                      [columns]="GridModel"
+                                      [state]="state"
+                                      (onSelectrow)="onSelectGridRow($event)"
+                                      (ondblClickrow)="onDoubleClickGridRow($event)"
+                                      (resetFilter)="resetFilter()"
+                                      (dataStateChange)="dataStateChange($event)"
+                                      [(highlightedRow)]="highlightedRows">
+                            </gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Automated Statement Review Rule Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return" (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class="pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">{{mode}}</span>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-6 col-md-2">
+                                <p class="vp-value badge badge-highlight"><strong>Rule Number</strong></p>
+                            </div>
+                            <div class="col-xs-6 col-md-6">
+                                <p class="vp-value badge badge-highlight"><strong>Rule Description</strong></p>
+                            </div>
+                            <div class="col-xs-6 col-md-2">
+                                <p class="vp-value badge badge-highlight"><strong>Rule Included</strong></p>
+                            </div>
+                            <div class="col-xs-6 col-md-2">
+                                <p class="vp-value badge badge-highlight"><strong>Rule Value</strong></p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-2">
+                                <p class="vp-value">{{entity.ruleNumber}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-6">
+                                <p class="vp-value" [innerHTML]="entity.ruleDescription"></p>
+                            </div>
+                            <div class="col-xs-6 col-md-2">
+                                <label class="control control-checkbox">
+                                    <input name="ruleIncludedInd" type="checkbox" disabled="disabled" [checked]="entity.ruleIncludedInd" [(ngModel)]="entity.ruleIncludedInd" />
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                            <div class="col-xs-6 col-md-2">
+                                <ng-container [ngSwitch]="entity.ruleValueTypeDesc">
+                                    <ng-container *ngSwitchCase="'MONEY'">
+                                        <p class="vp-value">
+                                            {{isNumber(entity.ruleValue) ?  (entity.ruleValue | currency:'USD':'symbol':'0.2-2') : ''}}
+                                        </p>
+                                    </ng-container>
+                                    <ng-container *ngSwitchCase="'DECIMAL'">
+                                        <p class="vp-value">
+                                            {{isNumber(entity.ruleValue) ? (entity.ruleValue | number : '0.2-2') : ''}}
+                                        </p>
+                                    </ng-container>
+                                    <ng-container *ngSwitchCase="'PERCENTAGE'">
+                                        <p class="vp-value" [innerHTML]="entity.ruleValue + '%'">
+                                        </p>
+                                    </ng-container>
+                                    <ng-container *ngSwitchDefault>
+                                        <p class="vp-value">
+                                            {{ entity.ruleValue }}
+                                        </p>
+                                    </ng-container>
+                                </ng-container>
+                            </div>
+                        </div>
+                        <ng-container *ngIf="entity.childRulesList && entity.childRulesList.length > 0">
+                            <div class="row">
+                                <h5 class="h5"> <span>Child Rules: </span></h5>
+                            </div>
+                            <div class="row" *ngFor="let childRule of entity.childRulesList">
+                                <div class="col-xs-6 col-md-2">
+                                    <p class="vp-value">{{ childRule.ruleNumber }}</p>
+                                </div>
+                                <div class="col-xs-6 col-md-6">
+                                    <p class="vp-value">{{ childRule.ruleDescription }}</p>
+                                </div>
+                                <div class="col-xs-6 col-md-2">
+                                    <label class="control control-checkbox">
+                                        <input name="ruleIncludedInd" type="checkbox" disabled="disabled" [checked]="childRule.ruleIncludedInd" [(ngModel)]="childRule.ruleIncludedInd" />
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                                <ng-container [ngSwitch]="childRule.ruleValueTypeDesc">
+                                    <ng-container *ngSwitchCase="'MONEY'">
+                                        <p class="vp-value">
+                                            {{isNumber(childRule.ruleValue) ? (childRule.ruleValue | currency:'USD':'symbol':'0.2-2') : ''}}
+                                        </p>
+                                    </ng-container>
+                                    <ng-container *ngSwitchCase="'DECIMAL'">
+                                        <p class="vp-value">
+                                            {{isNumber(childRule.ruleValue) ? (childRule.ruleValue |  number : '0.2-2') : ''}}
+                                        </p>
+                                    </ng-container>
+                                    <ng-container *ngSwitchCase="'PERCENTAGE'">
+                                        <p class="vp-value" [innerHTML]="childRule.ruleValue + '%'">
+                                        </p>
+                                    </ng-container>
+                                    <ng-container *ngSwitchDefault>
+                                        <p class="vp-value">
+                                            {{ childRule.ruleValue }}
+                                        </p>
+                                    </ng-container>
+                                </ng-container>
+                            </div>
+                        </ng-container>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-6 col-md-2">
+                                <p class="vp-value badge badge-highlight"><strong>Rule Number</strong></p>
+                            </div>
+                            <div class="col-xs-6 col-md-6">
+                                <p class="vp-value badge badge-highlight"><strong>Rule Description</strong></p>
+                            </div>
+                            <div class="col-xs-6 col-md-2">
+                                <p class="vp-value badge badge-highlight"><strong>Rule Included</strong></p>
+                            </div>
+                            <div class="col-xs-6 col-md-2">
+                                <p class="vp-value badge badge-highlight"><strong>Rule Value</strong></p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-2">
+                                <p class="vp-value">{{ entity.ruleNumber }}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-6">
+                                <p class="vp-value" [innerHTML]="entity.ruleDescription"></p>
+                            </div>
+                            <div class="col-xs-6 col-md-2">
+                                <label class="control control-checkbox">
+                                    <input name="ruleIncludedInd" type="checkbox" [checked]="entity.ruleIncludedInd" [(ngModel)]="entity.ruleIncludedInd" />
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                            <div class="col-xs-6 col-md-2">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="ruleValue" type="text" [disabled]="!entity.ruleValueRequiredInd" #ruleValue="ngModel" [(ngModel)]="entity.ruleValue" maxlength="100" inputfocus />
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <ng-container *ngIf="entity.childRulesList && entity.childRulesList.length > 0">
+                            <div class="row">
+                                <h5 class="h5"> <span>Child Rules: </span></h5>
+                            </div>
+                            <div class="row" *ngFor="let childRule of entity.childRulesList">
+                                <div class="col-xs-6 col-md-2">
+                                    <p class="vp-value">{{ childRule.ruleNumber }}</p>
+                                </div>
+                                <div class="col-xs-6 col-md-6">
+                                    <p class="vp-value">{{ childRule.ruleDescription }}</p>
+                                </div>
+                                <div class="col-xs-6 col-md-2">
+                                    <label class="control control-checkbox">
+                                        <input name="ruleIncludedInd" type="checkbox" [checked]="childRule.ruleIncludedInd" [(ngModel)]="childRule.ruleIncludedInd" (change)="validateRuleNine($event, childRule.ruleNumber)" />
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                                <div class="col-xs-6 col-md-2">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <input name="ruleValue" type="text" [disabled]="!childRule.ruleValueRequiredInd" #ruleValue="ngModel" [(ngModel)]="childRule.ruleValue" maxlength="100" inputfocus />
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </ng-container>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" [hidden]="togglePanel.showPanelUpdate">
+                    <auditdetail [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate "></auditdetail>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                    <auditdetail *ngIf="mode==='Edit'" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+
+                    <savecancelbuttonpanel [disableSaveButton]="!validateRules()"
+                                           (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()">
+
+                    </savecancelbuttonpanel>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

@@ -1,0 +1,1084 @@
+﻿<div #naturalSource>
+    <product-search (ondblClick)="onProductFlyoffSelect($event)" [isOpenedSearch]="isOpenedSearch" [isDisabled]="togglePanel?.showPanelUpdate || mode=='Delete' || searchModel?.menuCode">
+        <ng-container cp-extra-control-1>
+            <div class="inline-group">
+                <div class="form-group">
+                    <strong class="vp-title">Complete: </strong>
+                    <p class="vp-value">{{searchModel?.completeDate}}</p>
+                </div>
+            </div>
+        </ng-container>
+    </product-search>
+    <div class="clearfix"></div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight" *ngIf="searchModel?.productId">
+    <split direction="horizontal" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate || mode == 'Delete' || searchModel?.menuCode">
+                <div class="kendo-panel-heading">
+                    <b>Talent List</b>
+                    <buttonpanel [PanelAccess]="buttonPanelAccess" (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdateRecord()" (onClickDelete)="onClickDelete()"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="row">
+                            <div class="col-xs-12" [ngClass]="{'col-md-6':!(togglePanel.showPanelUpdate || togglePanel.showPanelDetail)}">
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-6 col-md-8">
+                                        <div class="form-group">
+                                            <div class="mask-text">
+                                                <dropdownlist [(ListdataSource)]="autoDataSource.contractList" [(selectedValue)]="searchModel.selectedContractData" [istoggle]="'true'" (onValueChange)="onChangeAutoComplete($event,'searchContract')" class="cust-widget" [Disabled]="togglePanel.showPanelUpdate || mode == 'Delete' || searchModel?.menuCode"></dropdownlist>
+                                                <label class="control-label"> Contract <span class="k-required"> * </span></label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-4" *ngIf="searchModel.contractCode !=0 && searchModel.contractCode !=null">
+                                        <div class="form-group">
+                                            <div class="mask-text">
+                                                <dropdownlist [(ListdataSource)]="autoDataSource.talentMenuList" (onValueChange)="onChangeAutoComplete($event,'searchMenu')" [(selectedValue)]="searchModel.selectedTalentMenuData" [istoggle]="'true'" class="cust-widget" [Disabled]="togglePanel.showPanelUpdate || mode == 'Delete' || searchModel?.menuCode"></dropdownlist>
+                                                <label class="control-label"> Menu <span class="k-required"> * </span></label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12" [ngClass]="{'col-md-6 text-left':!(togglePanel.showPanelUpdate || togglePanel.showPanelDetail),'text-center':togglePanel.showPanelUpdate || togglePanel.showPanelDetail}">
+                                <div class="inline-control form-group" *ngIf="searchModel.contractCode !=0 && searchModel.contractCode !=null">
+                                    <div class="inline-group"><button (click)="onClickPayeesBenefic()" [primary]="true" kendoButton [disabled]="!gridData?.total>0 || (togglePanel.showPanelUpdate || mode == 'Delete' || searchModel?.menuCode)">Payees/Benefic</button></div>
+                                    <div class="inline-group"> <button (click)="openFlyoffSearch('setupReport')" [primary]="true" kendoButton [disabled]="!gridData?.total>0 || (togglePanel.showPanelUpdate || mode == 'Delete' || searchModel?.menuCode)">Setup Report</button></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div class="clearfix">
+                        <div class="col-xs-12">
+                            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="this.searchModel.talentMenuCode == 'E' ? onSelectGridRow($event) : onDoubleClickGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows" tooltipRequired="'true'"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading header-extra-heading">
+                    <b>{{talentHeader}}</b>
+                    <span *ngIf="searchModel.selectedContractData" class="sub-heading view-panel" title="{{searchModel.selectedContractData.itemData}}"> <span class="vp-value badge badge-highlight">Contract - {{searchModel.selectedContractData.itemData}}</span></span>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <a data-tooltip-left="Product Detail" class="pull-right" (click)="onClickProductPage()" [class.hide]="togglePanel.showPanelUpdate || mode=='Delete'|| clickType == 'doubleClick'" [routerLink]="" [style.margin-right.px]="10">
+                        <i class="k-icon k-i-hyperlink-open"> </i>
+                    </a>
+                    <span *ngIf="togglePanel.showPanelUpdate || mode=='Delete'||(clickType == 'doubleClick' && mode && mode!='View')" class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">{{mode}}</span>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel" [style.height.px]="kpScrollHeight" *ngIf="((searchModel.talentMenuCode == 'T'||searchModel.menuCode=='T') && clickType!=='' && !(mode=='Edit' && (searchModel.menuCode=='R' || searchModel.menuCode=='P' || searchModel.menuCode=='A'))) || clickType=='singleClick'">
+                    <div class="fix-panel" [class.hide]="togglePanel.showPanelUpdate || clickType!='doubleClick'">
+                        <div *ngIf="searchModel.talentMenuCode == 'T'">
+                            <h5 class="h5"> <span> Talent Detail </span></h5>
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <dropdownlist [(ListdataSource)]="autoDataSource.talentList" (onValueChange)="onChangeAutoComplete($event,'talentList')" [(selectedValue)]="searchModel.selectedTalentData" [istoggle]="'true'" class="cust-widget" [Disabled]="true"></dropdownlist>
+                                            <label class="control-label"> Talent</label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <dropdownlist [(ListdataSource)]="autoDataSource.menuList" (onValueChange)="onChangeAutoComplete($event,'menuList')" [(selectedValue)]="searchModel.selectedMenuData" [istoggle]="'true'" class="cust-widget" [Disabled]="true"></dropdownlist>
+                                            <label class="control-label"> Menu</label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="short-divider">
+                                <hr />
+                            </div>
+                        </div>
+                        <div class="row dsp-flex" *ngIf="searchModel.talentMenuCode == 'T'">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <datepicker id="ContractDate" [(datepickerValue)]="entity.setupTalentDetailEntity.contractDateSelected" (onChange)="onChangeDatepicker($event , 'contractDate')" (onClear)="onClearDatepicker($event,'contractDate')" [(ngModel)]="entity.setupTalentDetailEntity.contractDate" ngDefaultControl name="ContractDateDetail" class="cust-widget" [isDisabled]="mode==='Delete'" (onBlur)="onBlurContractDate()"></datepicker>
+                                        <label class="control-label"> Contract Date</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="autoDataSource.talentDetailVersionList" (onValueChange)="onChangeAutoComplete($event,'versionList')" [(selectedValue)]="entity.setupTalentDetailEntity.selectedVersionData" [istoggle]="'true'" class="cust-widget" [Disabled]="mode==='Delete'"></autocompletelist>
+                                        <label class="control-label"> Version</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-md-9">
+                                <div class="form-group">
+                                    <strong class="vp-title">Payee:</strong>
+                                    <p class="vp-value">{{maskInd=='true' ? maskTaxId(entity?.setupTalentDetailEntity?.selectedPayeeName) : entity?.setupTalentDetailEntity?.selectedPayeeName }}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Employee ID:</strong>
+                                    <p class="vp-value">{{entity?.setupTalentDetailEntity?.payeeLegacyId}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="row">
+                                    <div class="col-xs-8">
+                                        <div class="form-group">
+                                            <label class="control control-checkbox">
+                                                <input type="checkbox" name="autoCalc" [checked]="entity.setupTalentDetailEntity.autoCalBoolIndicator" [(ngModel)]="entity.setupTalentDetailEntity.autoCalBoolIndicator" [disabled]="mode==='Delete'" (change)="onChangeAutoCalc(entity.setupTalentDetailEntity.autoCalBoolIndicator)">
+                                                <span>Auto Calc</span>
+                                                <div class="control-indicator"></div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-4">
+                                        <div class="form-group text-right">
+                                            <button (click)="onClickRecalc()" [primary]="true" kendoButton [disabled]="mode==='Delete' || checkFormValid()">Recalc</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="clearfix"></div>
+                            <div class="short-divider">
+                                <hr />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="fix-panel" [class.hide]="togglePanel.showPanelUpdate">
+                        <div class="row dsp-flex" #topFields>
+                            <h5 class="h5" *ngIf="clickType=='singleClick'"> <span> Talent Detail </span></h5>
+                            <ng-container *ngIf="clickType=='singleClick'">
+                                <div class="full-width">
+                                    <div class="col-xs-12 col-sm-6 col-md-3">
+                                        <div class="form-group">
+                                            <strong class="vp-title">Contract Date:</strong>
+                                            <p class="vp-value">{{entity?.setupTalentDetailEntity?.contractDate}}</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3">
+                                        <div class="form-group">
+                                            <strong class="vp-title">Auto Calc:</strong>
+                                            <p class="vp-value">{{entity?.setupTalentDetailEntity?.autoCalculateIndicator == 1 ?'Yes':'No'}}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <ng-container *ngIf="clickType=='singleClick' && (searchModel.talentMenuCode == 'P' || searchModel.talentMenuCode == 'R'||searchModel.talentMenuCode == 'A'||searchModel.talentMenuCode == 'E')">
+                                    <div class="col-xs-12 col-sm-6 col-md-6">
+                                        <div class="form-group">
+                                            <strong class="vp-title">Residuals Talent:</strong>
+                                            <strong class="vp-value badge badge-highlight">{{searchModel?.releaseToMarketDescription}}</strong>
+                                        </div>
+                                    </div>
+                                </ng-container>
+                                <div class="col-xs-12 col-md-9">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Payee:</strong>
+                                        <p class="vp-value badge badge-highlight">{{maskInd=='true' ? maskTaxId(entity?.setupTalentDetailEntity?.payeeName) + entity?.setupTalentDetailEntity?.payeeName.substring(12)  : entity?.setupTalentDetailEntity?.payeeName }}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-md-3">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Employee ID:</strong>
+                                        <p class="vp-value">{{entity?.setupTalentDetailEntity?.payeeLegacyId}}</p>
+                                    </div>
+                                </div>
+                            </ng-container>
+                            <ng-container *ngIf="clickType=='singleClick'">
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Release to Market Override:</strong>
+                                        <p class="vp-value">{{entity?.setupTalentDetailEntity?.r2mOverride}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Payment Override:</strong>
+                                        <p class="vp-value">{{entity?.setupTalentDetailEntity?.paymentOverride}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Talent Advance:</strong>
+                                        <p class="vp-value">{{entity?.setupTalentDetailEntity?.talentAdvance}}</p>
+                                    </div>
+                                </div>
+                            </ng-container>
+
+                            <h5 class="h5" *ngIf="searchModel.talentMenuCode == 'T' && clickType=='singleClick'"> <span> Contract Specific Detail </span></h5>
+                            <h5 class="h5" *ngIf="searchModel.talentMenuCode == 'R' && clickType=='singleClick'"> <span> Release Market List </span></h5>
+                            <h5 class="h5" *ngIf="searchModel.talentMenuCode == 'P' && clickType=='singleClick'"> <span> Payment Overrides List </span></h5>
+                            <h5 class="h5" *ngIf="searchModel.talentMenuCode == 'A' && clickType=='singleClick'"> <span> Talent Advance </span></h5>
+                            <h5 class="h5" *ngIf="searchModel.talentMenuCode == 'E' && clickType=='singleClick'"> <span> Talent Advance Earned </span></h5>
+                            <ng-container *ngIf="searchModel.talentMenuCode == 'T'">
+                                <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.talentRoleId !='N'">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Talent Category:</strong>
+                                        <p class="vp-value">{{entity?.setupTalentDetailEntity?.talentRoleDescription}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.jobCategoryCode !='N'">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Job Category:</strong>
+                                        <p class="vp-value">{{entity?.setupTalentDetailEntity?.talentJobCategory}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.daysWorked !='N'">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Days Worked:</strong>
+                                        <p class="vp-value">{{entity?.setupTalentDetailEntity?.daysWorked}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.initCompAmount !='N'">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Init. Comp:</strong>
+                                        <p class="vp-value">{{entity?.setupTalentDetailEntity?.initCompAmount |number:'0.2' }}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.additionalFeesAmount !='N'">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Additional Fees:</strong>
+                                        <p class="vp-value">{{entity?.setupTalentDetailEntity?.additionalFeesAmount | number:'0.2'}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.starIndicator !='N'">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Star:</strong>
+                                        <p class="vp-value">{{entity?.setupTalentDetailEntity?.starIndicator?'Yes':'No'}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.proRataPercentage !='N'">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Pro Rata:</strong>
+                                        <p class="vp-value">{{entity?.setupTalentDetailEntity?.proRataPercentage| number:'0.4'}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.numberOfLikeTalentRoles !='N'">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Team of:</strong>
+                                        <p class="vp-value">{{entity?.setupTalentDetailEntity?.numberOfLikeTalentRoles}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.payTaxCode !='N'">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Taxing Location:</strong>
+                                        <p class="vp-value">{{entity?.setupTalentDetailEntity?.taxingLocation}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.cityCode !='N'">
+                                    <div class="form-group">
+                                        <strong class="vp-title">City Code:</strong>
+                                        <p class="vp-value">{{entity?.setupTalentDetailEntity?.cityCode}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.payPensionIndicator !='N'">
+                                    <div class="form-group">
+                                        <strong class="vp-title">No Pension:</strong>
+                                        <p class="vp-value">{{entity?.setupTalentDetailEntity?.payPensionIndicator ?'Yes':'No'}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.units !='N'">
+                                    <div class="form-group">
+                                        <strong class="vp-title">1-2-3 Units:</strong>
+                                        <p class="vp-value">{{entity?.setupTalentDetailEntity?.units| number:'0.2'}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.pickupTimeSalaryUnits !='N'">
+                                    <div vocab="form-group">
+                                        <strong class="vp-title">TH/Time/Salary Units:</strong>
+                                        <p class="vp-value">{{entity?.setupTalentDetailEntity?.pickupTimeSalaryUnits | number:'0.2'}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.pickupTimeSalaryUnits !='N' && clickType=='singleClick'">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Time Units:</strong>
+                                        <p class="vp-value">{{entity?.setupTalentDetailEntity?.timeUnits| number:'0.2'}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.pickupTimeSalaryUnits !='N' && clickType=='singleClick'">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Salary Units:</strong>
+                                        <p class="vp-value">{{entity?.setupTalentDetailEntity?.salaryUnits| number:'0.2'}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.pickupBaseAmount !='N'">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Override Base:</strong>
+                                        <p class="vp-value">{{entity?.setupTalentDetailEntity?.baseAmount | number:'0.2'}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.baseAmount !='N'">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Base Amount:</strong>
+                                        <p class="vp-value">{{entity?.setupTalentDetailEntity?.baseAmount| number:'0.2'}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.baseUnits !='N'">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Base Units:</strong>
+                                        <p class="vp-value">{{entity?.setupTalentDetailEntity?.baseUnits| number:'0.2'}}</p>
+                                    </div>
+                                </div>
+                                <div class="full-width clearfix" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.ptBaseAmount !='N' || searchModel.setupTalentDetailFieldDisplayEntity.hbsvodMinAmount !='N' || searchModel.setupTalentDetailFieldDisplayEntity.applicationMinAmount !='N' || searchModel.setupTalentDetailFieldDisplayEntity.streamingMin !='N' || searchModel.setupTalentDetailFieldDisplayEntity.ffreMinAmount !='N'">
+                                    <div class="fls-fieldset default">
+                                        <span class="ff-legend">
+                                            <strong class="vp-title">Minimums: </strong>
+                                        </span>
+                                        <div class="clearfix">
+                                            <div class="col-xs-12">
+                                                <div class="table-responsive">
+                                                    <table class="table-condensed table-bordered">
+                                                        <tbody>
+                                                            <tr>
+                                                                <ng-container *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.ptBaseAmount !='N'">
+                                                                    <td width="150px"><strong class="vp-title">Prime Time:</strong></td>
+                                                                    <td width="150px"><p class="vp-value" *ngIf="entity?.setupTalentDetailEntity?.ptBaseAmount">{{entity?.setupTalentDetailEntity?.ptBaseAmount |number:'0.2'}}</p></td>
+                                                                </ng-container>
+                                                                <ng-container *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.hbsvodMinAmount !='N'">
+                                                                    <td width="150px"><strong class="vp-title">HBSVOD Minimum:</strong></td>
+                                                                    <td width="150px"><p class="vp-value" *ngIf="entity?.setupTalentDetailEntity?.hbsvodMinAmount">{{entity?.setupTalentDetailEntity?.hbsvodMinAmount | number:'0.2'}}</p></td>
+                                                                </ng-container>
+                                                            </tr>
+                                                            <tr>
+                                                                <ng-container *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.applicationMinAmount !='N'">
+                                                                    <td width="150px"><strong class="vp-title">App. Minimum:</strong></td>
+                                                                    <td width="150px"><p class="vp-value" *ngIf="entity?.setupTalentDetailEntity?.applicationMinAmount">{{entity?.setupTalentDetailEntity?.applicationMinAmount | number:'0.2'}}</p></td>
+                                                                </ng-container>
+                                                                <ng-container *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.streamingMin !='N'">
+                                                                    <td width="150px"><strong class="vp-title">FODD Minimum:</strong></td>
+                                                                    <td width="150px"><p class="vp-value" *ngIf="entity?.setupTalentDetailEntity?.streamingMin">{{entity?.setupTalentDetailEntity?.streamingMin | number:'0.2'}}</p></td>
+                                                                </ng-container>
+                                                            </tr>
+                                                            <tr>
+                                                            <tr>
+                                                                <ng-container *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.ffreMinAmount !='N'">
+                                                                    <td width="150px"><strong class="vp-title">FFRE Min:</strong></td>
+                                                                    <td width="150px"><p class="vp-value" *ngIf="entity?.setupTalentDetailEntity?.ffreMinAmount">{{entity?.setupTalentDetailEntity?.ffreMinAmount | number:'0.2'}}</p></td>
+                                                                </ng-container>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="full-width" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.penCeilingCaption !='N'">
+                                    <div class="fls-fieldset default">
+                                        <span class="ff-legend">
+                                            <strong class="vp-title">Pension Ceiling: </strong> <p class="vp-value">
+                                                {{entity?.setupTalentDetailEntity?.baseUnits| number:'0.2'}}
+                                            </p>
+                                        </span>
+                                        <div class="clearfix">
+                                            <div class="col-xs-6 col-sm-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.suppPenCeilingAmount !='N'">
+                                                <div class="form-group">
+                                                    <strong class="vp-title">Supplemental:</strong>
+                                                    <p class="vp-value">{{entity?.setupTalentDetailEntity?.suppPenCeilingAmount| number:'0.2'}}</p>
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-6 col-sm-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.otherPenCeilingAmount !='N'">
+                                                <div class="form-group">
+                                                    <strong class="vp-title">TV-Other/TH-All:</strong>
+                                                    <p class="vp-value">{{entity?.setupTalentDetailEntity?.otherPenCeilingAmount| number:'0.2'}}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.participantIndicator !='N'">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Participant:</strong>
+                                        <p class="vp-value">{{entity?.setupTalentDetailEntity?.participantIndicator ?'Yes':'No'}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.recoupAmount !='N'">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Recoup Amount:</strong>
+                                        <p class="vp-value">{{entity?.setupTalentDetailEntity?.recoupAmount | number:'0.2'}}</p>
+                                    </div>
+                                </div>
+
+                                <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.recoupedAmount !='N'">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Amount Recouped:</strong>
+                                        <p class="vp-value">{{entity?.setupTalentDetailEntity?.recoupedAmount| number:'0.2'}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.pensionBfAmount !='N'">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Pensionable B/F:</strong>
+                                        <p class="vp-value">{{entity?.setupTalentDetailEntity?.pensionBfAmount| number:'0.2'}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel.selectedContractSubstringData == 'WGA' && searchModel.setupTalentDetailFieldDisplayEntity.streamingMin !='N'">
+                                    <div class="form-group">
+                                        <strong class="vp-title">WGA Team Flag:</strong>
+                                        <p class="vp-value">{{entity?.setupTalentDetailEntity?.wgaTeamFlag}}</p>
+                                    </div>
+                                </div>
+                            </ng-container>
+                            <div class="col-xs-12" *ngIf="searchModel.talentMenuCode == 'A' && clickType=='singleClick'">
+                                <div class="form-group">
+                                    <strong class="vp-title">Total Advance Amount:</strong>
+                                    <p class="vp-value">{{searchModel?.totalAdvanceAmount | number:'0.2'}}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" *ngIf="searchModel.talentMenuCode == 'R' && clickType=='singleClick'">
+                            <div class="col-xs-12">
+                                <gridview *ngIf="customGridData" [data]="customGridData" [config]="customGridConfig" [columns]="customR2MGridModel" [state]="customGridState" (resetFilter)="resetFilterCustom()" (dataStateChange)="dataStateChangeCustom($event)" tooltipRequired="'true'"></gridview>
+                            </div>
+                        </div>
+                        <div class="row" *ngIf="searchModel.talentMenuCode == 'P' && clickType=='singleClick'">
+                            <div class="col-xs-12">
+                                <gridview *ngIf="customGridData" [data]="customGridData" [config]="customGridConfig" [columns]="customPymtOverrideGridModel" [state]="customGridState" (resetFilter)="resetFilterCustom()" (dataStateChange)="dataStateChangeCustom($event)" [amtFieldsIds]="customPymtOverrideAmtFieldsIds" tooltipRequired="'true'"></gridview>
+                            </div>
+                        </div>
+                        <div class="row" *ngIf="searchModel.talentMenuCode == 'E' && clickType=='singleClick'">
+                            <div class="col-xs-12">
+                                <kendo-grid *ngIf="customGridData" [data]="customGridData" [skip]="customGridState.skip"
+                                            [height]="customAdvanceEarnedGridConfig.height">
+                                    <ng-template kendoGridToolbarTemplate>
+                                        <div [class.toolbarDisable]="(customGridData && customGridData.total==0) || !customGridData" class="tool-wrapper">
+                                            <span (click)="onClickExcelExport('GetAdvanceEarnedExcelExportList')" data-tooltip-right="Export To Excel">
+                                                <span class="prs-excel k-button k-grid-excel"></span>
+                                            </span>
+                                            <span class="grid-total-record">(Total Records: {{customGridData ? customGridData.total : 0}})</span>
+                                        </div>
+                                    </ng-template>
+                                    <kendo-grid-column [field]="'advanceAmount'" [format]="'{0:n2}'" [class]="'text-right'" [title]="'Advance'" [width]="110" [headerClass]="'text-center'"></kendo-grid-column>
+                                    <kendo-grid-column [field]="'remainingAdvanceAmount'" [format]="'{0:n2}'" [class]="'text-right'" [title]="'Balance'" [width]="110" [headerClass]="'text-center'"></kendo-grid-column>
+                                    <kendo-grid-span-column [style]="{padding: 0}">
+                                        <kendo-grid-column [title]="'Date Type'" [width]="70" [headerClass]="'text-center'"></kendo-grid-column>
+                                        <kendo-grid-column [title]="'Date'" [format]="'{0:d}'" [width]="70" [headerClass]="'text-center'"></kendo-grid-column>
+                                        <kendo-grid-column [title]="'Run'" [width]="50" [headerClass]="'text-center'"></kendo-grid-column>
+                                        <kendo-grid-column [title]="'Version'" [width]="50" [headerClass]="'text-center'"></kendo-grid-column>
+                                        <kendo-grid-column [title]="'R2MG'" [width]="50" [headerClass]="'text-center'"></kendo-grid-column>
+                                        <kendo-grid-column [title]="'R2M'" [width]="50" [headerClass]="'text-center'"></kendo-grid-column>
+                                        <kendo-grid-column [title]="'Earned'" [width]="50" [headerClass]="'text-center'"></kendo-grid-column>
+                                        <kendo-grid-column [title]="'Status'" [width]="50" [headerClass]="'text-center'"></kendo-grid-column>
+                                        <ng-template kendoGridCellTemplate let-dataItem>
+                                            <kendo-grid [hideHeader]="true" [data]="dataItem.subGridData" class="overflow-y">
+                                                <kendo-grid-column [field]="'dateType'" [width]="70"></kendo-grid-column>
+                                                <kendo-grid-column [field]="'date'" [format]="'{0:d}'" [width]="70"></kendo-grid-column>
+                                                <kendo-grid-column [field]="'runNumber'" [width]="50"></kendo-grid-column>
+                                                <kendo-grid-column [field]="'versionId'" [width]="50"></kendo-grid-column>
+                                                <kendo-grid-column [field]="'r2mGroupCode'" [width]="50"></kendo-grid-column>
+                                                <kendo-grid-column [field]="'r2mCode'" [width]="50"></kendo-grid-column>
+                                                <kendo-grid-column [field]="'advanceEarnedAmount'" [width]="50" [format]="'{0:n2}'" [class]="'text-right'"></kendo-grid-column>
+                                                <kendo-grid-column [field]="'pymtStatus'" [width]="50"></kendo-grid-column>
+                                            </kendo-grid>
+                                        </ng-template>
+                                    </kendo-grid-span-column>
+                                </kendo-grid>
+                            </div>
+                        </div>
+                        <div class="row" *ngIf="searchModel.talentMenuCode == 'A' && clickType=='singleClick'">
+                            <div class="col-xs-12">
+                                <kendo-grid *ngIf="customGridData" [data]="customGridData"
+                                            [skip]="customGridState.skip"
+                                            [selectable]="customAdvanceEarnedGridConfig.selectable"
+                                            [height]="customAdvanceEarnedGridConfig.height"
+                                            (cellClick)="onSelecteAdvanceRow($event)">
+                                    <ng-template kendoGridToolbarTemplate>
+                                        <div [class.toolbarDisable]="(customGridData && customGridData.total==0) || !customGridData" class="tool-wrapper">
+                                            <span (click)="onClickExcelExport('GetAdvanceExcelExportList')" data-tooltip-right="Export To Excel">
+                                                <span class="prs-excel k-button k-grid-excel"></span>
+                                            </span>
+                                            <span class="grid-total-record">(Total Records: {{customGridData ? customGridData.total : 0}})</span>
+                                        </div>
+                                    </ng-template>
+                                    <kendo-grid-column title="Desc" width="50" class="td-visible text-center" [headerClass]="'text-center'">
+                                        <ng-template kendoGridCellTemplate let-dataItem>
+                                            <ng-container *ngIf="dataItem.advanceDescription">
+                                                <div class="grid-editable-popover">
+                                                    <span class="k-icon k-i-comment"></span>
+                                                    <div class="popover" role="tooltip">
+                                                        <div class="arrow" style="top: 50%;"></div>
+                                                        <div class="popover-content">{{dataItem.advanceDescription}}</div>
+                                                    </div>
+                                                </div>
+                                            </ng-container>
+                                        </ng-template>
+                                    </kendo-grid-column>
+                                    <kendo-grid-column [field]="'advanceAmount'" [format]="'{0:n2}'" [class]="'text-right'" [title]="'Advance'" [width]="70" [headerClass]="'text-center'"></kendo-grid-column>
+                                    <kendo-grid-column [field]="'remainingAdvanceAmount'" [format]="'{0:n2}'" [class]="'text-right'" [title]="'Balance'" [width]="70" [headerClass]="'text-center'"></kendo-grid-column>
+                                    <kendo-grid-span-column [style]="{padding: 0}">
+                                        <kendo-grid-column [title]="'R2M Group'" [width]="55" [headerClass]="'text-center'"></kendo-grid-column>
+                                        <kendo-grid-column [title]="'R2M'" [width]="55" [headerClass]="'text-center'"></kendo-grid-column>
+                                        <kendo-grid-column [title]="'Exclude'" [width]="55" [headerClass]="'text-center'"></kendo-grid-column>
+                                        <ng-template kendoGridCellTemplate let-dataItem>
+                                            <kendo-grid [hideHeader]="true" [data]="dataItem.subGridData" class="overflow-y">
+                                                <kendo-grid-column [field]="'r2mGroupCode'" [width]="55"></kendo-grid-column>
+                                                <kendo-grid-column [field]="'r2mCode'" [width]="55"></kendo-grid-column>
+                                                <kendo-grid-column [field]="'exclude'" [width]="55"></kendo-grid-column>
+                                            </kendo-grid>
+                                        </ng-template>
+                                    </kendo-grid-span-column>
+                                </kendo-grid>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" [class.hide]="!togglePanel.showPanelUpdate || searchModel.completeDate">
+                        <ng-container *ngIf="(mode=='Add' &&searchModel.talentMenuCode == 'T') || (mode=='Edit' && searchModel.menuCode=='T')">
+                            <div class="row">
+                                <ng-container *ngIf="mode == 'Add'">
+                                    <div class="col-xs-12 col-sm-6 col-md-3">
+                                        <div class="form-group">
+                                            <div class="mask-text">
+                                                <input type="text" name="description" inputfocus maxlength="9" [(ngModel)]="entity.taxId" (blur)="onBlurTalent($event)">
+                                                <label class="control-label"> Talent</label>
+                                                <span class="cust-side-btn" (click)="RefreshTalent($event)" title="refresh">
+                                                    <span class="glyphicon glyphicon-refresh"></span>
+                                                </span>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3">
+                                        <div class="form-group">
+                                            <div class="mask-text data-clear-button">
+                                                <input type="text" name="talentName" [(ngModel)]="entity.talentName" inputfocus readonly required />
+                                                <label class="control-label" for="talentName"> Talent <span class="k-required"> * </span></label>
+                                                <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'stakeholderSearch')">
+                                                </span>
+                                                <span class="cust-side-btn" (click)="openFlyoffSearch('stakeholderSearch')" title="Flyoff Search">
+                                                    <span class="k-icon k-i-find-and-replace"></span>
+                                                </span>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ng-container>
+                                <ng-container *ngIf="(entity.talentName && entity.talentName!='No Record found')|| mode=='Edit'">
+                                    <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="mode=='Add'">
+                                        <div class="form-group">
+                                            <div class="mask-text">
+                                                <autocompletelist [(AutodataSource)]="autoDataSource.talentDetailPayeeList" (onValueChange)="onChangeAutoComplete($event,'talentDetailPayeeList')" [(selectedValue)]="entity.setupTalentDetailEntity.selectedPayeeStakeholderRoleData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                                <label class="control-label"> Payee <span class="k-required"> * </span></label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-md-9" *ngIf="mode=='Edit'">
+                                        <div class="form-group">
+                                            <strong class="vp-title">Payee:</strong>
+                                            <p class="vp-value">{{maskInd=='true' ? maskTaxId(entity?.setupTalentDetailEntity?.selectedPayeeName) : entity?.setupTalentDetailEntity?.selectedPayeeName }}</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-md-3" *ngIf="mode=='Edit'">
+                                        <div class="form-group">
+                                            <strong class="vp-title">Employee ID:</strong>
+                                            <p class="vp-value">{{entity?.setupTalentDetailEntity?.payeeLegacyId}}</p>
+                                        </div>
+                                    </div>
+                                </ng-container>
+                            </div>
+                            <div class="row" *ngIf="mode=='Edit'">
+                                <div class="col-xs-12">
+                                    <h5 class="h5"> <span> Talent Detail </span></h5>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <dropdownlist [(ListdataSource)]="autoDataSource.talentList" (onValueChange)="onChangeAutoComplete($event,'talentList')" [(selectedValue)]="searchModel.selectedTalentData" [istoggle]="'true'" class="cust-widget"></dropdownlist>
+                                            <label class="control-label"> Talent</label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <dropdownlist [(ListdataSource)]="autoDataSource.menuList" (onValueChange)="onChangeAutoComplete($event,'menuList')" [(selectedValue)]="searchModel.selectedMenuData" [istoggle]="'true'" class="cust-widget"></dropdownlist>
+                                            <label class="control-label"> Menu</label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="clearfix"></div>
+                                <div class="short-divider">
+                                    <hr />
+                                </div>
+                            </div>
+                            <div class="row dsp-flex" *ngIf="(entity.talentName && entity.talentName!='No Record found') || mode=='Edit'">
+                                <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.jobCategoryCode !='N'">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <autocompletelist [(AutodataSource)]="autoDataSource.jobCategoryList" (onValueChange)="onChangeAutoComplete($event,'jobCategoryList')" [(selectedValue)]="entity.setupTalentDetailEntity.talentJobCategory" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                            <label class="control-label"> Job Category <span class="k-required" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.jobCategoryCode =='M'"> * </span></label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.daysWorked !='N'">
+                                    <div class="form-group cust-widget">
+                                        <div class="mask-text">
+                                            <kendo-numerictextbox name="daysWorked" #kendonumeric [format]="'#'" [decimals]="0" [value]="entity.setupTalentDetailEntity.daysWorked" [(ngModel)]="entity.setupTalentDetailEntity.daysWorked" [step]="1" attr.required="searchModel.setupTalentDetailFieldDisplayEntity.daysWorked =='M'" (blur)="onBlurDaysWorked($event)">
+                                            </kendo-numerictextbox>
+                                            <label class="control-label">Days Worked <span class="k-required" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.daysWorked =='M'"> * </span></label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.initCompAmount !='N'">
+                                    <div class="form-group cust-widget">
+                                        <div class="mask-text">
+                                            <kendo-numerictextbox name="initCompAmount" #kendonumeric [format]="'n2'" [value]="entity.setupTalentDetailEntity.initCompAmount" [(ngModel)]="entity.setupTalentDetailEntity.initCompAmount" [step]="1" attr.required="searchModel.setupTalentDetailFieldDisplayEntity.initCompAmount =='M'" (blur)="onBlurInitCompAmount($event)">
+                                            </kendo-numerictextbox>
+                                            <label class="control-label">Init. Comp <span class="k-required" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.initCompAmount =='M'"> * </span></label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.payTaxCode !='N'">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <autocompletelist [(AutodataSource)]="autoDataSource.taxLocationList" (onValueChange)="onChangeAutoComplete($event,'taxLocationList')" [(selectedValue)]="entity.setupTalentDetailEntity.taxingLocation" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                            <label class="control-label"> Taxing Location <span class="k-required" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.payTaxCode =='M'"> * </span></label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.cityCode !='N'">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <input type="text" name="cityCode" inputfocus maxlength="10" [(ngModel)]="entity.setupTalentDetailEntity.cityCode">
+                                            <label class="control-label"> City Code<span class="k-required" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.cityCode =='M'"> * </span></label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row dsp-flex" *ngIf="(entity.talentName && entity.talentName!='No Record found')|| mode=='Edit'">
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text cust-text-focus">
+                                            <datepicker id="ContractDate" [(datepickerValue)]="entity.setupTalentDetailEntity.contractDateSelected" (onChange)="onChangeDatepicker($event , 'contractDate')" (onClear)="onClearDatepicker($event,'contractDate')" [(ngModel)]="entity.setupTalentDetailEntity.contractDate" ngDefaultControl name="ContractDate" class="cust-widget" (onBlur)="onBlurContractDate()"></datepicker>
+                                            <label class="control-label"> Contract Date</label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <autocompletelist [(AutodataSource)]="autoDataSource.talentDetailVersionList" (onValueChange)="onChangeAutoComplete($event,'versionList')" [(selectedValue)]="entity.setupTalentDetailEntity.selectedVersionData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                            <label class="control-label"> Version <span class="k-required" *ngIf="entity.setupTalentDetailEntity.contractDateSelected"> * </span></label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="row">
+                                        <div class="col-xs-8">
+                                            <div class="form-group">
+                                                <label class="control control-checkbox">
+                                                    Auto Calc
+                                                    <input type="checkbox" name="autoCalc" [checked]="entity.setupTalentDetailEntity.autoCalBoolIndicator" [(ngModel)]="entity.setupTalentDetailEntity.autoCalBoolIndicator" [disabled]="false" (change)="onChangeAutoCalc(entity.setupTalentDetailEntity.autoCalBoolIndicator)">
+                                                    <div class="control-indicator"></div>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-4">
+                                            <div class="form-group text-right">
+                                                <button (click)="onClickRecalc()" [primary]="true" kendoButton [disabled]="mode==='Delete' || checkFormValid()">Recalc</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="clearfix"></div>
+                                <div class="short-divider">
+                                    <hr />
+                                </div>
+                            </div>
+                            <div class="row dsp-flex">
+                                <ng-container *ngIf="(entity.talentName && entity.talentName!='No Record found') || mode=='Edit'">
+                                    <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.talentRoleId !='N'">
+                                        <div class="form-group">
+                                            <div class="mask-text">
+                                                <autocompletelist [(AutodataSource)]="autoDataSource.talentCategoryList" (onValueChange)="onChangeAutoComplete($event,'talentCategoryList')" [(selectedValue)]="entity.setupTalentDetailEntity.talentRoleDescription" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                                <label class="control-label"> Talent Category<span class="k-required" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.talentRoleId =='M'"> * </span></label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.additionalFeesAmount !='N'">
+                                        <div class="form-group cust-widget">
+                                            <div class="mask-text">
+                                                <kendo-numerictextbox name="additionalFeesAmount" #kendonumeric [format]="'n2'" [value]="entity.setupTalentDetailEntity.additionalFeesAmount" [(ngModel)]="entity.setupTalentDetailEntity.additionalFeesAmount" [step]="1" attr.required="searchModel.setupTalentDetailFieldDisplayEntity.additionalFeesAmount =='M'">
+                                                </kendo-numerictextbox>
+                                                <label class="control-label">Additional Fees <span class="k-required" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.additionalFeesAmount =='M'"> * </span></label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.starIndicator !='N'">
+                                        <div class="form-group">
+                                            <label class="control control-checkbox">
+                                                Star
+                                                <input type="checkbox" name="starIndicator" [checked]="entity.setupTalentDetailEntity.starIndicator" [(ngModel)]="entity.setupTalentDetailEntity.starIndicator" [disabled]="false">
+                                                <div class="control-indicator"></div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.proRataPercentage !='N'">
+                                        <div class="form-group cust-widget">
+                                            <div class="mask-text">
+                                                <kendo-numerictextbox name="proRataPercentage" #kendonumeric [format]="'n4'" [value]="entity.setupTalentDetailEntity.proRataPercentage" [(ngModel)]="entity.setupTalentDetailEntity.proRataPercentage" [step]="1" attr.required="searchModel.setupTalentDetailFieldDisplayEntity.proRataPercentage =='M'" [disabled]="mode=='Edit'">
+                                                </kendo-numerictextbox>
+                                                <label class="control-label">Pro Rata <span class="k-required" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.proRataPercentage =='M'"> * </span></label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.numberOfLikeTalentRoles !='N'">
+                                        <div class="form-group cust-widget">
+                                            <div class="mask-text">
+                                                <kendo-numerictextbox name="numberOfLikeTalentRoles" #kendonumeric [format]="'#'" [value]="entity.setupTalentDetailEntity.numberOfLikeTalentRoles" [(ngModel)]="entity.setupTalentDetailEntity.numberOfLikeTalentRoles" [step]="1" attr.required="searchModel.setupTalentDetailFieldDisplayEntity.numberOfLikeTalentRoles =='M'">
+                                                </kendo-numerictextbox>
+                                                <label class="control-label">Team of <span class="k-required" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.numberOfLikeTalentRoles =='M'"> * </span></label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.payPensionIndicator !='N'">
+                                        <div class="form-group">
+                                            <label class="control control-checkbox">
+                                                No Pension
+                                                <input type="checkbox" name="payPensionIndicator" [checked]="entity.setupTalentDetailEntity.payPensionIndicator" [(ngModel)]="entity.setupTalentDetailEntity.payPensionIndicator" [disabled]="false">
+                                                <div class="control-indicator"></div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel.selectedContractSubstringData == 'WGA' && searchModel.setupTalentDetailFieldDisplayEntity.streamingMin !='N'">
+                                        <div class="form-group">
+                                            <div class="mask-text">
+                                                <autocompletelist name="WGATeamFlag" [(AutodataSource)]="autoDataSource.wgaFlagList" (onValueChange)="onChangeAutoComplete($event,'wgaFlagList')" [(selectedValue)]="entity.setupTalentDetailEntity.selectedWgaTeamFlagData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                                <label class="control-label"> WGA Team Flag <span class="k-required" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.streamingMin =='M' || searchModel.selectedContractSubstringData == 'WGA'"> * </span></label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.participantIndicator !='N'">
+                                        <div class="form-group">
+                                            <label class="control control-checkbox">
+                                                Participant
+                                                <input type="checkbox" name="participantIndicator" [checked]="entity.setupTalentDetailEntity.participantIndicator" [(ngModel)]="entity.setupTalentDetailEntity.participantIndicator" [disabled]="false">
+                                                <div class="control-indicator"></div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.units !='N'">
+                                        <div class="form-group cust-widget">
+                                            <div class="mask-text">
+                                                <kendo-numerictextbox name="units" #kendonumeric [format]="'n2'" [value]="entity.setupTalentDetailEntity.units" [(ngModel)]="entity.setupTalentDetailEntity.units" [step]="1" attr.required="searchModel.setupTalentDetailFieldDisplayEntity.units =='M'" [disabled]="entity.setupTalentDetailEntity.autoCalBoolIndicator && searchModel.setupTalentDetailFieldDisplayEntity.units == 'S'">
+                                                </kendo-numerictextbox>
+                                                <label class="control-label">1-2-3 Units <span class="k-required" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.units =='M'"> * </span></label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.pickupTimeSalaryUnits !='N'">
+                                        <div class="form-group cust-widget">
+                                            <div class="mask-text">
+                                                <kendo-numerictextbox name="pickupTimeSalaryUnits" #kendonumeric [format]="'n2'" [value]="entity.setupTalentDetailEntity.pickupTimeSalaryUnits" [(ngModel)]="entity.setupTalentDetailEntity.pickupTimeSalaryUnits" [step]="1" attr.required="searchModel.setupTalentDetailFieldDisplayEntity.pickupTimeSalaryUnits =='M'" [disabled]="entity.setupTalentDetailEntity.autoCalBoolIndicator && searchModel.setupTalentDetailFieldDisplayEntity.pickupTimeSalaryUnits == 'S'">
+                                                </kendo-numerictextbox>
+                                                <label class="control-label">TH/Time/Salary Units <span class="k-required" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.pickupTimeSalaryUnits =='M'"> * </span></label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.pickupBaseAmount !='N'">
+                                        <div class="form-group cust-widget">
+                                            <div class="mask-text">
+                                                <kendo-numerictextbox name="overrideBaseAmount" #kendonumeric [format]="'n2'" [value]="entity.setupTalentDetailEntity.baseAmount" [(ngModel)]="entity.setupTalentDetailEntity.baseAmount" [step]="1" attr.required="searchModel.setupTalentDetailFieldDisplayEntity.pickupBaseAmount =='M'">
+                                                </kendo-numerictextbox>
+                                                <label class="control-label">Override Base <span class="k-required" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.pickupBaseAmount =='M'"> * </span></label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.baseAmount !='N'">
+                                        <div class="form-group cust-widget">
+                                            <div class="mask-text">
+                                                <kendo-numerictextbox name="baseAmount" #kendonumeric [format]="'n2'" [value]="entity.setupTalentDetailEntity.baseAmount" [(ngModel)]="entity.setupTalentDetailEntity.baseAmount" [step]="1" attr.required="searchModel.setupTalentDetailFieldDisplayEntity.baseAmount =='M'" [disabled]="entity.setupTalentDetailEntity.autoCalBoolIndicator && searchModel.setupTalentDetailFieldDisplayEntity.baseAmount == 'S'">
+                                                </kendo-numerictextbox>
+                                                <label class="control-label">Base Amount <span class="k-required" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.baseAmount =='M'"> * </span></label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.baseUnits !='N'">
+                                        <div class="form-group cust-widget">
+                                            <div class="mask-text">
+                                                <kendo-numerictextbox name="baseUnits" #kendonumeric [format]="'n2'" [value]="entity.setupTalentDetailEntity.baseUnits" [(ngModel)]="entity.setupTalentDetailEntity.baseUnits" [step]="1" attr.required="searchModel.setupTalentDetailFieldDisplayEntity.baseUnits =='M'" [disabled]="entity.setupTalentDetailEntity.autoCalBoolIndicator && searchModel.setupTalentDetailFieldDisplayEntity.baseUnits == 'S'">
+                                                </kendo-numerictextbox>
+                                                <label class="control-label">Base Units <span class="k-required" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.baseUnits =='M'"> * </span></label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="full-width" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.penCeilingCaption !='N'">
+                                        <div class="fls-fieldset default">
+                                            <span class="ff-legend">Pension Ceiling</span>
+                                            <div class="clearfix">
+                                                <div class="col-xs-6 col-sm-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.suppPenCeilingAmount !='N'">
+                                                    <div class="form-group cust-widget">
+                                                        <div class="mask-text">
+                                                            <kendo-numerictextbox name="suppPenCeilingAmount" #kendonumeric [format]="'n2'" [value]="entity.setupTalentDetailEntity.suppPenCeilingAmount" [(ngModel)]="entity.setupTalentDetailEntity.suppPenCeilingAmount" [step]="1" attr.required="searchModel.setupTalentDetailFieldDisplayEntity.suppPenCeilingAmount =='M'">
+                                                            </kendo-numerictextbox>
+                                                            <label class="control-label">Supplemental <span class="k-required" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.suppPenCeilingAmount =='M'"> * </span></label>
+                                                            <i class="bar"></i>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xs-6 col-sm-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.otherPenCeilingAmount !='N'">
+                                                    <div class="form-group cust-widget">
+                                                        <div class="mask-text">
+                                                            <kendo-numerictextbox name="otherPenCeilingAmount" #kendonumeric [format]="'n2'" [value]="entity.setupTalentDetailEntity.otherPenCeilingAmount" [(ngModel)]="entity.setupTalentDetailEntity.otherPenCeilingAmount" [step]="1" attr.required="searchModel.setupTalentDetailFieldDisplayEntity.otherPenCeilingAmount =='M'">
+                                                            </kendo-numerictextbox>
+                                                            <label class="control-label">TV-Other/TH-All <span class="k-required" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.otherPenCeilingAmount =='M'"> * </span></label>
+                                                            <i class="bar"></i>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="full-width" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.ptBaseAmount !='N' || searchModel.setupTalentDetailFieldDisplayEntity.hbsvodMinAmount !='N' || searchModel.setupTalentDetailFieldDisplayEntity.applicationMinAmount !='N' || searchModel.setupTalentDetailFieldDisplayEntity.streamingMin !='N' || searchModel.setupTalentDetailFieldDisplayEntity.ffreMinAmount !='N'">
+                                        <div class="fls-fieldset default">
+                                            <span class="ff-legend">Minimums</span>
+                                            <div class="clearfix">
+                                                <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.ptBaseAmount !='N'">
+                                                    <div class="form-group cust-widget">
+                                                        <div class="mask-text">
+                                                            <kendo-numerictextbox name="ptBaseAmount" #kendonumeric [format]="'n2'" [value]="entity.setupTalentDetailEntity.ptBaseAmount" [(ngModel)]="entity.setupTalentDetailEntity.ptBaseAmount" [step]="1" attr.required="searchModel.setupTalentDetailFieldDisplayEntity.ptBaseAmount =='M'" [disabled]="entity.setupTalentDetailEntity.autoCalBoolIndicator && searchModel.setupTalentDetailFieldDisplayEntity.ptBaseAmount == 'S'">
+                                                            </kendo-numerictextbox>
+                                                            <label class="control-label">Prime Time <span class="k-required" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.ptBaseAmount =='M'"> * </span></label>
+                                                            <i class="bar"></i>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.hbsvodMinAmount !='N'">
+                                                    <div class="form-group cust-widget">
+                                                        <div class="mask-text">
+                                                            <kendo-numerictextbox name="hbsvodMinAmount" #kendonumeric [format]="'n2'" [value]="entity.setupTalentDetailEntity.hbsvodMinAmount" [(ngModel)]="entity.setupTalentDetailEntity.hbsvodMinAmount" [step]="1" attr.required="searchModel.setupTalentDetailFieldDisplayEntity.hbsvodMinAmount =='M'" [disabled]="entity.setupTalentDetailEntity.autoCalBoolIndicator && searchModel.setupTalentDetailFieldDisplayEntity.hbsvodMinAmount == 'S'" (blur)="onBlurHBSVODMinAmount()">
+                                                            </kendo-numerictextbox>
+                                                            <label class="control-label">HBSVOD Min <span class="k-required" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.hbsvodMinAmount =='M'"> * </span></label>
+                                                            <i class="bar"></i>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.applicationMinAmount !='N'">
+                                                    <div class="form-group cust-widget">
+                                                        <div class="mask-text">
+                                                            <kendo-numerictextbox name="applicationMinAmount" #kendonumeric [format]="'n2'" [value]="entity.setupTalentDetailEntity.applicationMinAmount" [(ngModel)]="entity.setupTalentDetailEntity.applicationMinAmount" [step]="1" attr.required="searchModel.setupTalentDetailFieldDisplayEntity.applicationMinAmount =='M'" [disabled]="entity.setupTalentDetailEntity.autoCalBoolIndicator && searchModel.setupTalentDetailFieldDisplayEntity.applicationMinAmount == 'S'">
+                                                            </kendo-numerictextbox>
+                                                            <label class="control-label">App. Minimum <span class="k-required" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.applicationMinAmount =='M'"> * </span></label>
+                                                            <i class="bar"></i>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.streamingMin !='N'">
+                                                    <div class="form-group cust-widget">
+                                                        <div class="mask-text">
+                                                            <kendo-numerictextbox name="streamingMin" #kendonumeric [format]="'n2'" [value]="entity.setupTalentDetailEntity.streamingMin" [(ngModel)]="entity.setupTalentDetailEntity.streamingMin" [step]="1" attr.required="searchModel.setupTalentDetailFieldDisplayEntity.streamingMin =='M'" [disabled]="entity.setupTalentDetailEntity.autoCalBoolIndicator && searchModel.setupTalentDetailFieldDisplayEntity.streamingMin == 'S'">
+                                                            </kendo-numerictextbox>
+                                                            <label class="control-label">FODD Min <span class="k-required" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.streamingMin =='M'"> * </span></label>
+                                                            <i class="bar"></i>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.ffreMinAmount !='N'">
+                                                    <div class="form-group cust-widget">
+                                                        <div class="mask-text">
+                                                            <kendo-numerictextbox name="ffreMinAmount" #kendonumeric [format]="'n2'" [value]="entity.setupTalentDetailEntity.ffreMinAmount" [(ngModel)]="entity.setupTalentDetailEntity.ffreMinAmount" [step]="1" attr.required="searchModel.setupTalentDetailFieldDisplayEntity.ffreMinAmount =='M'" [disabled]="entity.setupTalentDetailEntity.autoCalBoolIndicator && searchModel.setupTalentDetailFieldDisplayEntity.ffreMinAmount == 'S'">
+                                                            </kendo-numerictextbox>
+                                                            <label class="control-label">FFRE Min <span class="k-required" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.ffreMinAmount =='M'"> * </span></label>
+                                                            <i class="bar"></i>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.recoupAmount !='N'">
+                                        <div class="form-group cust-widget">
+                                            <div class="mask-text">
+                                                <kendo-numerictextbox name="recoupAmount" #kendonumeric [format]="'n2'" [value]="entity.setupTalentDetailEntity.recoupAmount" [(ngModel)]="entity.setupTalentDetailEntity.recoupAmount" [min]="-999999999999.99" [max]="999999999999.99" [step]="1" attr.required="searchModel.setupTalentDetailFieldDisplayEntity.recoupAmount =='M'">
+                                                </kendo-numerictextbox>
+                                                <label class="control-label">Recoup Amt <span class="k-required" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.recoupAmount =='M'"> * </span></label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.recoupedAmount !='N'">
+                                        <div class="form-group cust-widget">
+                                            <div class="mask-text">
+                                                <kendo-numerictextbox name="recoupedAmount" #kendonumeric [format]="'n2'" [value]="entity.setupTalentDetailEntity.recoupedAmount" [(ngModel)]="entity.setupTalentDetailEntity.recoupedAmount" [min]="-999999999999.99" [max]="999999999999.99" [step]="1" required [disabled]="true">
+                                                </kendo-numerictextbox>
+                                                <label class="control-label">Amount Recouped </label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.pensionBfAmount !='N'">
+                                        <div class="form-group cust-widget">
+                                            <div class="mask-text">
+                                                <kendo-numerictextbox name="pensionBfAmount" #kendonumeric [format]="'n2'" [value]="entity.setupTalentDetailEntity.pensionBfAmount" [(ngModel)]="entity.setupTalentDetailEntity.pensionBfAmount" [min]="-999999999999.99" [max]="999999999999.99" [step]="1" attr.required="searchModel.setupTalentDetailFieldDisplayEntity.pensionBfAmount =='M'">
+                                                </kendo-numerictextbox>
+                                                <label class="control-label">Pensionable B/F <span class="k-required" *ngIf="searchModel.setupTalentDetailFieldDisplayEntity.pensionBfAmount =='M'"> * </span></label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ng-container>
+                            </div>
+                        </ng-container>
+                    </div>
+                </div>
+                <talentpayeeres *ngIf="searchModel.menuCode=='Y'" [productId]=this.searchModel.productId [talentMadeForMarketId]=searchModel.talentId [contractCode]=searchModel.contractCode (onclickCancel)="closeChild()" (onSaveSuccess)="onclickSaveSuccess($event)" (onchangeTalent)="onchangeTalent($event)" [kpScrollHeight]="kpScrollHeightSet">
+                    <ng-container cp-menu>
+                        <h5 class="h5"> <span> Talent Detail </span></h5>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <dropdownlist [(ListdataSource)]="autoDataSource.talentList" (onValueChange)="onChangeAutoComplete($event,'talentList')" [(selectedValue)]="searchModel.selectedTalentData" [istoggle]="'true'" class="cust-widget"></dropdownlist>
+                                        <label class="control-label"> Talent</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <dropdownlist [(ListdataSource)]="autoDataSource.menuList" (onValueChange)="onChangeAutoComplete($event,'menuList')" [(selectedValue)]="searchModel.selectedMenuData" [istoggle]="'true'" class="cust-widget"></dropdownlist>
+                                        <label class="control-label"> Menu</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </ng-container>
+                </talentpayeeres>
+                <talentr2mres *ngIf="((mode=='View' && searchModel.talentMenuCode == 'R') || (mode=='Edit' && searchModel.menuCode=='R')) && clickType=='doubleClick'" [mode]=mode [productId]=this.searchModel.productId [talentMadeForMarketId]=searchModel.talentId (onclickCancel)="closeChild()" (onSaveSuccess)="onclickSaveSuccess($event)" (onchangeTalent)="onchangeTalent($event)" [kpScrollHeight]="kpScrollHeightSet">
+                    <ng-container cp-menu>
+                        <h5 class="h5"> <span> Talent Detail </span></h5>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <dropdownlist [(ListdataSource)]="autoDataSource.talentList" (onValueChange)="onChangeAutoComplete($event,'talentList')" [(selectedValue)]="searchModel.selectedTalentData" [istoggle]="'true'" class="cust-widget" [Disabled]="mode=='View'"></dropdownlist>
+                                        <label class="control-label"> Talent</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <dropdownlist [(ListdataSource)]="autoDataSource.menuList" (onValueChange)="onChangeAutoComplete($event,'menuList')" [(selectedValue)]="searchModel.selectedMenuData" [istoggle]="'true'" class="cust-widget" [Disabled]="mode=='View'"></dropdownlist>
+                                        <label class="control-label"> Menu</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </ng-container>
+                </talentr2mres>
+                <talentpymtOverridesres *ngIf="((mode=='View' && (searchModel.talentMenuCode == 'P' && (searchModel.menuCode=='P' || searchModel.menuCode==''))) || (mode=='Edit' && searchModel.menuCode=='P')) && clickType=='doubleClick'" [mode]=mode [talentMadeForMarketId]=searchModel.talentId [contractVersionId]="searchModel.contractCode" (onclickCancel)="closeChild()" (onSaveSuccess)="onclickSaveSuccess($event)" (onchangeTalent)="onchangeTalent($event)" [kpScrollHeight]="kpScrollHeightSet">
+                    <ng-container cp-menu>
+                        <div class="col-xs-12 col-sm-6 col-md-3">
+                            <div class="form-group">
+                                <div class="mask-text">
+                                    <dropdownlist [(ListdataSource)]="autoDataSource.talentList" (onValueChange)="onChangeAutoComplete($event,'talentList')" [(selectedValue)]="searchModel.selectedTalentData" [istoggle]="'true'" class="cust-widget"></dropdownlist>
+                                    <label class="control-label"> Talent</label>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-6 col-md-3">
+                            <div class="form-group">
+                                <div class="mask-text">
+                                    <dropdownlist [(ListdataSource)]="autoDataSource.menuList" (onValueChange)="onChangeAutoComplete($event,'menuList')" [(selectedValue)]="searchModel.selectedMenuData" [istoggle]="'true'" class="cust-widget"></dropdownlist>
+                                    <label class="control-label"> Menu</label>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </ng-container>
+                </talentpymtOverridesres>
+                <talentadvanceres *ngIf="searchModel.menuCode == 'A' && clickType=='doubleClick'" [productId]=this.searchModel.productId [mode]=mode [talentMadeForMarketId]=searchModel.talentId [contractVersionId]="searchModel.contractCode" [advanceId]=this.searchModel.advanceId (onclickCancel)="closeChild()" (onSaveSuccess)="onclickSaveSuccess($event)" [kpScrollHeight]="kpScrollHeightSet">
+                    <ng-container cp-menu>
+                        <h5 class="h5"> <span> Talent Detail </span></h5>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <dropdownlist [(ListdataSource)]="autoDataSource.talentList" (onValueChange)="onChangeAutoComplete($event,'talentList')" [(selectedValue)]="searchModel.selectedTalentData" [istoggle]="'true'" class="cust-widget"></dropdownlist>
+                                        <label class="control-label"> Talent</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <dropdownlist [(ListdataSource)]="autoDataSource.menuList" (onValueChange)="onChangeAutoComplete($event,'menuList')" [(selectedValue)]="searchModel.selectedMenuData" [istoggle]="'true'" class="cust-widget"></dropdownlist>
+                                        <label class="control-label"> Menu</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </ng-container>
+                </talentadvanceres>
+                <div class="clearfix"></div>
+                <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate && (!searchModel.completeDate && (mode=='Add' &&searchModel.talentMenuCode == 'T') || (mode=='Edit' && searchModel.menuCode=='T'))">
+                    <div class="inline-control text-right">
+                        <div class="inline-group" *ngIf="mode=='Edit'"> <button (click)="onClickPreviousNextTalent('PreviousTalent',$event)" [primary]="true" kendoButton [disabled]="checkFormValid()">Prev Talent</button></div>
+                        <div class="inline-group"><savecancelbuttonpanel [disableSaveButton]="checkFormValid()" (onSaveClick)="TalentDetailSubmitData('save')" (onCancelClick)="closeChild()"></savecancelbuttonpanel></div>
+                        <div class="inline-group" *ngIf="mode=='Edit'"><button (click)="TalentDetailSubmitData('update')" [primary]="true" kendoButton [disabled]="checkFormValid()">Update</button></div>
+                        <div class="inline-group" *ngIf="mode=='Edit'"> <button (click)="onClickPreviousNextTalent('NextTalent',$event)" [primary]="true" kendoButton [disabled]="checkFormValid()">Next Talent</button></div>
+                        <div class="inline-group" *ngIf="mode=='Add'"> <button (click)="onClickPreviousNextTalent('AddNextTalent',$event)" [primary]="true" kendoButton [disabled]="checkFormValid()">Next Talent</button></div>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="!searchModel.completeDate && mode== 'Delete' && searchModel.talentMenuCode == 'T'">
+                    <div class="text-right">
+                        <deletecancelbuttonpanel (onOkClick)="TalentDetailSubmitData('delete')" (onCancelClick)="closeChild()"></deletecancelbuttonpanel>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<kendo-dialog title={{flyOffTitle}} *ngIf="flyOffMode !=''" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <ng-container *ngIf="flyOffMode =='stakeholderSearch'">
+        <stakeholdersearch (ondblClickStakeholderRow)="ondblClickflyoff($event)" (onselStakeholderRow)="onClickflyoff($event)" [ScreenId]="'2'" [RoleCode]="'RESIDUAL TALENT'" [Caller]="'R'"></stakeholdersearch>
+        <div class="cust-kendo-dialog-buttons text-right">
+            <button class="k-button k-primary" (click)="onFlyOffOk()">OK</button>
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </ng-container>
+    <talentreportres *ngIf="flyOffMode =='setupReport'" [productId]="searchModel.productId" [contractVersionId]="searchModel.contractCode" (onclickCancel)="closeSearch()"></talentreportres>
+</kendo-dialog>
+<loader *ngIf="isLoading" (loaderActivator)="loaderActivator($event)"></loader>

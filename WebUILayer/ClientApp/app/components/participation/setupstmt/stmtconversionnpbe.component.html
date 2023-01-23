@@ -1,0 +1,39 @@
+﻿<div class="cust-kendo-content view-panel">
+    <h5 class="h5"><span>Statement Conversion Breakeven Detail</span></h5>
+    <div class="row">
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="mask-text focused cust-widget">
+                    <kendo-numerictextbox name="breakevenGrspartAmt" [format]="'#'" [value]="entity?.stmtConversionNPBEEntity.breakevenGrspartAmt" [min]="-999999999999" [max]="999999999999" [step]="1" [autoCorrect]="true" [(ngModel)]="entity?.stmtConversionNPBEEntity.breakevenGrspartAmt" [disabled]="disableFields">
+                    </kendo-numerictextbox>
+                    <label class="control-label"> Gross Participation</label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="mask-text focused cust-widget">
+                    <kendo-numerictextbox name="brkAcctGrossAmt" [format]="'#'" [value]="entity?.stmtConversionNPBEEntity.brkAcctGrossAmt" [min]="-999999999999" [max]="999999999999" [step]="1" [autoCorrect]="true" [(ngModel)]="entity?.stmtConversionNPBEEntity.brkAcctGrossAmt" [disabled]="disableFields">
+                    </kendo-numerictextbox>
+                    <label class="control-label"> Accountable Gross (For Deemed) </label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="mask-text">
+                    <datepicker id="breakevenDate" name="breakevenDate" [(datepickerValue)]="entity.stmtConversionNPBEEntity.selectedbreakevenDate" (onChange)="onbreakevenDateChange($event)" (onClear)="onbreakevenDateClear($event)" [(ngModel)]="entity.stmtConversionNPBEEntity.breakevenDate" [isDisabled]="disableFields" ngDefaultControl class="cust-datepicker cust-widget" required></datepicker>
+                    <label class="control-label">Breakeven Date </label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="cust-kendo-dialog-buttons">
+    <savecancelbuttonpanel [disableSaveButton]="disableSaveButton || disableFields" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+</div>
+<loader *ngIf="isLoading"></loader>
+

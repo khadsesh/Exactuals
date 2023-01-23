@@ -1,0 +1,144 @@
+﻿<div class="cust-kendo-content minHeight">
+    <section class="top-result-ctrl" #topResultCtrl>
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="form-group">
+                    <div class="mask-text ">
+                        <label class="control">
+                            Search Type: {{localvariables.searchTypeModeHeader}}
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="btn-txt-grp">
+            <div class="frm-lft-side view-panel">
+                <div class="row">
+                    <div class="col-xs-4">
+                        <div class="form-group">
+                            <h5 class="h5"> <span>Category </span></h5>
+                        </div>
+                        <div class="form-group">
+                            <div class="mask-text ">
+                                <autocompletelist [(AutodataSource)]="categoryTypeData" [placeholderText]="'Category'" (onValueChange)="onCategoryTypeChangeOne($event)" [selectedValue]="localvariables.selectedCategoryTypeDataOne" [istoggle]="'true'" class="cust-widget "></autocompletelist>
+                                <label class="control-label">Category <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="mask-text ">
+                                <autocompletelist [(AutodataSource)]="categoryTypeData" [placeholderText]="'Category'" (onValueChange)="onCategoryTypeChangeTwo($event)" [selectedValue]="localvariables.selectedCategoryTypeDataTwo" [istoggle]="'true'" class="cust-widget "></autocompletelist>
+                                <label class="control-label">Category <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-4">
+                        <div class="form-group">
+                            <h5 class="h5"> <span>Criteria </span></h5>
+                        </div>
+                        <div class="form-group">
+                            <div class="mask-text ">
+                                <autocompletelist [(AutodataSource)]="criteriaTypeDataOne" [placeholderText]="'Criteria'" (onValueChange)="onCriteriaTypeChangeOne($event)" [selectedValue]="localvariables.selectedCriteriaTypeDataOne" [istoggle]="'true'" class="cust-widget "></autocompletelist>
+                                <label class="control-label">Criteria <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="mask-text ">
+                                <autocompletelist [(AutodataSource)]="criteriaTypeDataTwo" [placeholderText]="'Criteria'" (onValueChange)="onCriteriaTypeChangeTwo($event)" [selectedValue]="localvariables.selectedCriteriaTypeDataTwo" [istoggle]="'true'" class="cust-widget "></autocompletelist>
+                                <label class="control-label">Criteria <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-4">
+                        <div class="form-group">
+                            <h5 class="h5"> <span>Value </span></h5>
+                        </div>
+                        <div class="form-group">
+                            <div class="mask-text" *ngIf="valueTypeDataOne==null">
+                                <input type="text" name="valueTwo" #ValueOne="ngModel" inputfocus [(ngModel)]="objRevenueExpenseProductSearchEntity.arg1Value" required />
+                                <label class="control-label" for="valueTwo"> Value <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                            <div class="mask-text" *ngIf="valueTypeDataOne!=null">
+                                <autocompletelist [(AutodataSource)]="valueTypeDataOne" [placeholderText]="'Value'" (onValueChange)="onValueTypeChangeOne($event)" [selectedValue]="localvariables.selectedValueTypeDataOne" [istoggle]="'true'" class="cust-widget "></autocompletelist>
+                                <label class="control-label"> Value <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="mask-text" *ngIf="valueTypeDataTwo==null">
+                                <input type="text" name="valueTwo" #ValueTwo="ngModel" inputfocus [(ngModel)]="objRevenueExpenseProductSearchEntity.arg2Value" required />
+                                <label class="control-label" for="valueTwo"> Value <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                            <div class="mask-text" *ngIf="valueTypeDataTwo!=null">
+                                <autocompletelist [(AutodataSource)]="valueTypeDataTwo" [placeholderText]="'Value'" (onValueChange)="onValueTypeChangeTwo($event)" [selectedValue]="localvariables.selectedValueTypeDataTwo" [istoggle]="'true'" class="cust-widget "></autocompletelist>
+                                <label class="control-label"> Value <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="frm-rt-side">
+                <span class="and_operator"> <strong> AND </strong> </span>
+            </div>
+        </div>
+        <div class="clearfix"> </div>
+        <div class="row">
+            <div class="col-xs-6 col-sm-6 col-md-4">
+                <div class="form-group">
+                    <div class="mask-text ">
+                        <label class="control control-radio">
+                            Show All Products
+                            <input type="radio" name="rdProducts" [(ngModel)]="objRevenueExpenseProductSearchEntity.showIndicator" checked [value]="'A'" />
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-6 col-sm-6 col-md-4">
+                <div class="form-group">
+                    <div class="mask-text ">
+                        <label class="control control-radio">
+                            Show Only Effective Products
+                            <input type="radio" name="rdProducts" [(ngModel)]="objRevenueExpenseProductSearchEntity.showIndicator" [value]="'E'" />
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-4 ">
+                <div class="form-group sr-notfor-ns pull-right">
+                    <searchresetbuttonpanel [AllowSearch]="validateSearch()" (onSearchClick)="onClickSearch()" (onResetClick)="onClickReset()"></searchresetbuttonpanel>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="clearfix">  </div>
+    <div class="row">
+        <div class="col-sm-12" *ngIf="gridData">
+            <gridview [data]="gridData" [config]="config" [columns]="GridModel" (onSelectrow)="onSelectrow($event)" (ondblClickrow)="ondblClickrow($event)" [state]="state" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)"></gridview>
+            <section class="top-result-ctrl" #topResultCtrl>
+                <div class="inline-control text-right">                    
+                    <div class="inline-group form-group-reverse">
+                        <button class="k-button k-primary " (click)="onClickFirst()" [disabled]="!gridData?.total>0"><i class="k-icon k-i-arrow-end-left"> </i></button>
+                    </div>
+                    <div class="inline-group form-group-reverse">
+                        <button class="k-button k-primary " (click)="onClickPrevious()" [disabled]="!gridData?.total>0"><i class="k-icon k-i-arrow-60-left"> </i></button>
+                    </div>
+                    <div class="inline-group form-group-reverse">
+                        <button class="k-button k-primary " (click)="onClickNext()" [disabled]="!gridData?.total>0"><i class="k-icon k-i-arrow-60-right"> </i></button>
+                    </div>
+                    <div class="inline-group form-group-reverse">
+                        <button class="k-button k-primary " (click)="onClickLast()" [disabled]="!gridData?.total>0"><i class="k-icon k-i-arrow-end-right"> </i></button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+<loader *ngIf="isLoading"></loader>

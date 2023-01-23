@@ -1,0 +1,390 @@
+﻿@mixin theme($name, $color, $secondoryColor,$textcolor) {
+    $accent: $color !global;
+    $font-size: 11px !global;
+    $line-height: (20 / 11) !global;
+    $border-radius: 0px !global;
+    $base-text: #000 !global;
+
+    body {
+        font-size: $font-size;
+        line-height: $line-height;
+
+        .prs-prim-text {
+            color: $accent;
+        }
+
+        .nav {
+            li {
+                a {
+                    &:hover {
+                        background: $accent;
+                    }
+                }
+            }
+        }
+
+        .close-popover {
+            background: $accent;
+        }
+
+        .k-list {
+            .k-item.k-state-focused {
+                background: rgba($secondoryColor,.3) !important;
+            }
+            .k-item.k-state-focused.k-state-selected {
+                color: #fff !important;
+                background: $accent !important;
+            }
+        }
+    }
+
+    header.main-header {
+        background: $accent;
+        background: -moz-linear-gradient(left, $accent 0%, $accent 77%, $secondoryColor 100%);
+        background: -webkit-linear-gradient(left, $accent 0%, $accent 77%, $secondoryColor 100%);
+        background: linear-gradient(to right, $accent 0%,$accent 77%,$secondoryColor 100%);
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='$accent', endColorstr='$secondoryColor',GradientType=1 );
+    }
+
+    .prs-fading-circle {
+        .prs-circle {
+            &:before {
+                background-color: $accent;
+            }
+        }
+    }
+
+    .natural-source:after {
+        background-color: rgba($accent, .4);
+    }
+
+    #accordian {
+        h3 {
+            &:hover {
+                a {
+                    background: $accent;
+                }
+            }
+        }
+
+        ul {
+            ul {
+                li {
+                    a {
+                        &:hover {
+                            background: $secondoryColor;
+                        }
+                    }
+                }
+            }
+        }
+
+        .cls-favourite {
+            li {
+                + {
+                    li {
+                        a {
+                            &:hover {
+                                background: $secondoryColor;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        ul > li.active > h3 > a, ul ul > li[class*="sub-group"].active > a {
+            background: $accent;
+        }
+
+        li.link-active {
+            a {
+                background: $secondoryColor;
+
+                &:hover, ul li[class*='sub-sub-group'] a, ul li[class*='sub-sub-group'] a:hover {
+                    background: $secondoryColor !important;
+                }
+
+                &:focus {
+                    background: $secondoryColor;
+                }
+            }
+
+            ul li[class*='sub-sub-group'].link-active a, ul li[class*="sub-group"].link-active a {
+                background: $secondoryColor;
+                color: $textcolor;
+            }
+        }
+    }
+
+    .paris-menu {
+        .glyphicon-play-circle {
+            color: $secondoryColor;
+        }
+
+        .paris-menu-list {
+            li {
+                a {
+                    background: $accent;
+
+                    &:hover {
+                        border-left: 5px solid $accent;
+                        background: $secondoryColor;
+                    }
+                }
+            }
+        }
+    }
+
+    .k-button.k-primary {
+        background-color: $accent;
+        border-color: $accent;
+    }
+
+    .k-slider {
+        .k-draghandle {
+            background-color: $accent;
+            border-color: $accent;
+        }
+    }
+
+    .k-switch-on {
+        .k-switch-handle {
+            background-color: $accent;
+            border-color: $accent;
+        }
+    }
+
+    .control {
+        input[type="checkbox"] {
+            &:checked {
+                ~ {
+                    .control-indicator {
+                        background: $accent;
+                    }
+                }
+            }
+        }
+
+        input[type="radio"] {
+            &:checked {
+                ~ {
+                    .control-indicator {
+                        border: 1px solid $accent;
+
+                        &:after {
+                            background-color: $accent;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .control {
+        input {
+            &:checked {
+                &:disabled {
+                    ~ {
+                        .control-indicator {
+                            background: lighten($accent, 22%);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .control.control-checkbox {
+        input[type="checkbox"] {
+            &:checked {
+                &:disabled {
+                    ~ {
+                        .control-indicator {
+                            background: lighten($accent, 22%);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .floating-crud-btn .fcb-btn-wrapper .btn-link:hover {
+        background: $accent;
+        color: $textcolor;
+    }
+
+    table.dataTable, .table.prime-table {
+        thead {
+            background: $accent;
+            color: $textcolor;
+        }
+
+        tr.selected {
+            background: rgba($secondoryColor,.3) !important;
+        }
+    }
+
+    .k-grid {
+        thead {
+            background: $accent;
+            color: $textcolor;
+        }
+
+        tr.k-state-selected {
+            background: rgba($secondoryColor,.3) !important;
+        }
+
+        td.k-state-selected, td.cell-selected {
+            background: rgba($secondoryColor,.3) !important;
+        }
+
+        .k-checkbox {
+            &:hover:checked {
+                + {
+                    .k-checkbox-label {
+                        &:before {
+                            background-color: $accent;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    duallistview {
+        .btn {
+            background-color: $accent !important;
+            border-color: $accent !important;
+        }
+
+        .record-picker {
+            label {
+                font-size: $font-size !important;
+            }
+
+            li.selected, li:hover {
+                background-color: rgba($accent, .4) !important;
+            }
+        }
+
+        .filter .form-control {
+            font-size: 11px;
+        }
+    }
+
+    .btn-primary.disabled:hover, .btn-primary[disabled]:hover, fieldset[disabled] .btn-primary:hover, .btn-primary.disabled:focus, .btn-primary[disabled]:focus, fieldset[disabled] .btn-primary:focus, .btn-primary.disabled.focus, .btn-primary[disabled].focus, fieldset[disabled] .btn-primary.focus {
+        background-color: $accent;
+        border-color: $accent;
+    }
+
+    .prs-audti-details {
+        background: rgba($secondoryColor, .3);
+        border-top: 3px solid $secondoryColor;
+    }
+
+    .login-wrapper {
+        .form-group {
+            .focused {
+                input {
+                    ~ {
+                        .control-label {
+                            color: $textcolor;
+                        }
+                    }
+                }
+            }
+
+            .bar {
+                &::before {
+                    background: $textcolor;
+                }
+            }
+        }
+    }
+
+    .prod-title {
+        background: $accent;
+
+        span {
+            color: $accent;
+            border: 3px solid $accent;
+        }
+    }
+
+    .app-status {
+        span {
+            color: $accent;
+        }
+    }
+
+    .node-content-wrapper.node-content-wrapper-active:hover, .node-content-wrapper-active, .node-content-wrapper-active.node-content-wrapper-focused, .node-content-wrapper:hover, .node-content-wrapper-focused {
+        background: rgba($secondoryColor,.3) !important;
+        border-radius: $border-radius;
+    }
+
+    .menu li:active, .menu li:hover {
+        background: $accent;
+        color: $textcolor;
+    }
+
+    #progressbar li.active span {
+        &:before, &:after {
+            background: $accent;
+            color: $textcolor;
+        }
+    }
+
+    .divider > hr {
+        border-top: 1px solid $accent;
+    }
+
+    .view-panel {
+        h5.h5 {
+            &:before {
+                background: $accent;
+            }
+
+            > span {
+                border-color: $accent;
+                color: $accent;
+
+                &:before {
+                    border-left: 5px solid $accent;
+                }
+            }
+        }
+    }
+
+    .ff-legend {
+        background: #583416;
+    }
+
+    button:focus, .k-button:focus, label.control input:focus ~ .control-indicator,
+    .k-checkbox:focus + .k-checkbox-label::before {
+        box-shadow: rgb(255, 255, 255) 0px 0px 0px 0.0714286em inset, rgba($secondoryColor,.3) 0px 0px 0px 0.0714286em !important;
+        border-color: rgba($secondoryColor,.3) !important;
+    }
+
+    .k-widget, .k-block, .k-filtercell .k-filtercell-wrapper > .k-textbox {
+        color: $base-text !important;
+    }
+}
+
+@include theme(orange, #bf5700, #FF9800, #fff);
+
+@import "node_modules/@progress/kendo-theme-default/scss/button";
+@import "node_modules/@progress/kendo-theme-default/scss/grid";
+@import "node_modules/@progress/kendo-theme-default/scss/treeview";
+@import "node_modules/@progress/kendo-theme-default/scss/autocomplete";
+@import "node_modules/@progress/kendo-theme-default/scss/calendar";
+@import "node_modules/@progress/kendo-theme-default/scss/datetime";
+@import "node_modules/@progress/kendo-theme-default/scss/dialog";
+@import "node_modules/@progress/kendo-theme-default/scss/dropdownlist";
+@import "node_modules/@progress/kendo-theme-default/scss/input";
+@import "node_modules/@progress/kendo-theme-default/scss/multiselect";
+@import "node_modules/@progress/kendo-theme-default/scss/numerictextbox";
+@import "node_modules/@progress/kendo-theme-default/scss/switch";
+@import "node_modules/@progress/kendo-theme-default/scss/upload";
+@import "node_modules/@progress/kendo-theme-default/scss/popup";
+@import "node_modules/@progress/kendo-theme-default/scss/menu";

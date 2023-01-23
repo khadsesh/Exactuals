@@ -1,0 +1,39 @@
+﻿<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b> Audit Mapping</b>
+                    <buttonpanel [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <div class="row">
+                        <div class="col-xs-12 col-md-6">
+                            <div class="form-group">
+                                <strong class="vp-title float-none ">Update Data Staging Drill Down Mappings <span class="k-required"> *</span></strong>
+                            </div>
+                            <div class="btn-txt-grp cover-width">
+                                <div class="lt-control">
+                                    <fileupload [fileExtRestrictions]="fileextrestriction" (onSelectFile)="onMappingFileSelect($event)" (onRemoveFile)="onMappingFileRemove($event)"></fileupload>
+                                </div>
+                                <div class="rt-control">
+                                    <div class="col-xs-12">
+                                        <div class="btn-txt-grp">
+                                            <div class="lt-control">
+                                                <button (click)="onClickUpdate()" kendoButton [primary]="true" class="k-button" [disabled]="(!entity.mappingFileName || entity.allowAccess=='false')">Update</button>
+                                            </div>&nbsp;
+                                            <div class="rt-control">
+                                                <button (click)="onClickDownload()" kendoButton [primary]="true" class="k-button">Get Mappings File</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

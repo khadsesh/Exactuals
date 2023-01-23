@@ -1,0 +1,2237 @@
+﻿<div class="cust-kendo-content minHeight view-panel" *ngIf="formulaCode!='RES30' && formulaCode!='RES31'">
+    <ng-container *ngIf="contractHeader">
+        <section class="top-result-ctrl" #topResultDlgCtrl>
+            <div class="row">
+                <div class="col-xs-12">
+                    <div class="inline-control ex-marg all-top">
+                        <div class="inline-group">
+                            <div class="form-group">
+                                <strong class="vp-title">Guild:</strong>
+                                <p class="vp-value">{{contractHeader?.guildName}}</p>
+                            </div>
+                        </div>
+                        <div class="inline-group">
+                            <div class="form-group">
+                                <strong class="vp-title">Contract Name:</strong>
+                                <p class="vp-value"> {{contractHeader?.versionName}} </p>
+                            </div>
+                        </div>
+                        <div class="inline-group">
+                            <div class="form-group">
+                                <strong class="vp-title">Effective Dates: </strong>
+                                <p class="vp-value"> {{ (contractHeader?.versionEffDate && contractHeader?.versionExpDate) ? contractHeader?.versionEffDate + " - "+ contractHeader?.versionExpDate: "" }} </p>
+                            </div>
+                        </div>
+                        <div class="inline-group">
+                            <div class="form-group">
+                                <strong class="vp-title">Air/Release date: </strong>
+                                <p class="vp-value"> {{ contractHeader?.airReleaseEffDate}} </p>
+                            </div>
+                        </div>
+                        <div class="inline-group">
+                            <div class="form-group">
+                                <strong class="vp-title">Made For Market:</strong>
+                                <p class="vp-value">{{contractHeader?.selectedMFMData.itemData}}</p>
+                            </div>
+                        </div>
+                        <div class="inline-group">
+                            <div class="form-group">
+                                <strong class="vp-title">Media:</strong>
+                                <p class="vp-value"> {{contractHeader?.selectedMediaTypeData.itemData}} </p>
+                            </div>
+                        </div>
+                        <div class="inline-group">
+                            <div class="form-group">
+                                <strong class="vp-title">Release To Market :</strong>
+                                <p class="vp-value"> {{ contractHeader?.marketMatrixData }} </p>
+                            </div>
+                        </div>
+                        <div class="inline-group">
+                            <div class="form-group">
+                                <strong class="vp-title">Length Formula :</strong>
+                                <p class="vp-value">{{contractHeader?.calcTypeCode}}</p>
+                            </div>
+                        </div>
+                        <div class="inline-group">
+                            <div class="form-group">
+                                <strong class="vp-title">Calculation :</strong>
+                                <p class="vp-value"> {{contractHeader?.formulaCodeData}} </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <h5 class="h5" *ngIf="tableHeader"> <span>{{tableHeader}}</span></h5>
+        </section>
+    </ng-container>
+    <div class="kendo-panel-body view-panel">
+        <div class="ad-ed-panel">
+            <ng-container *ngIf="(formulaCode=='RES02' && updateMode=='UpdateTable') || formulaCode=='RES27'">
+                <div class="row hidden-xs cameo-tbl-header no-wrap" #cameoHeader>
+                    <div class="col-xs-1 cmo-fxd-width">
+                    </div>
+                    <div class="col-xs-12 col-sm-3 col-md-2">
+                        <strong class="vp-title">Beginning Amount</strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-3 col-md-2">
+                        <strong class="vp-title">Ending Amount </strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-3 col-md-2">
+                        <strong class="vp-title">Incremental Amount </strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Percent</strong>
+                    </div>
+                </div>
+                <div class="only-vert-scroll" [style.height.px]="kpScrollHeight">
+                    <ng-container *ngFor=" let item of entity.data; let rowIndex = index">
+                        <div class="row divtable-marg0 no-wrap">
+                            <div class="col-xs-1 cmo-fxd-width">
+                                <div class="form-group">
+                                    <p class="row-count">{{rowIndex+1}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Beginning Amount :</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-3 col-md-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox [readonly]="rowIndex == 0 ? false : (entity.data[rowIndex - 1].endAmount == null ? true :false)" attr.name="beginAmount{{rowIndex}}" [format]="'n2'" [value]="item.beginAmount" [step]="1" [(ngModel)]="item.beginAmount" (focus)="onFocusNumericField(rowIndex)"> </kendo-numerictextbox>                                        
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Ending Amount :</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-3 col-md-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="endAmount{{rowIndex}}" [format]="'n2'" [value]="item.endAmount" [step]="1" [(ngModel)]="item.endAmount"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Incremental Amount :</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-3 col-md-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="incrementalAmount{{rowIndex}}" [format]="'n2'" [value]="item.incrementalAmount" [step]="1" [(ngModel)]="item.incrementalAmount"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Percent :</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="applMinPCT{{rowIndex}}" [format]="'n4'" [value]="item.applMinPCT" [step]="1" [(ngModel)]="item.applMinPCT"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="short-divider visible-xs">
+                                <hr />
+                            </div>
+                        </div>
+                    </ng-container>
+                </div>
+            </ng-container>
+            <ng-container *ngIf="formulaCode=='RES02' && updateMode=='UpdateBase'">
+                <div class="row hidden-xs cameo-tbl-header no-wrap" #cameoHeader>
+                    <div class="col-xs-1 cmo-fxd-width">
+                    </div>
+                    <div class="col-xs-12 col-sm-3 col-md-2">
+                        <strong class="vp-title">Product Length </strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-3 col-md-2">
+                        <strong class="vp-title">Beginning Day </strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-3 col-md-2">
+                        <strong class="vp-title">Ending Day </strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Base Amount</strong>
+                    </div>
+                </div>
+                <div class="only-vert-scroll" [style.height.px]="kpScrollHeight">
+                    <ng-container *ngFor=" let item of entity.data; let rowIndex = index">
+                        <div class="row divtable-marg0 no-wrap">
+                            <div class="col-xs-1 cmo-fxd-width">
+                                <div class="form-group">
+                                    <p class="row-count">{{rowIndex+1}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Product Length :</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-3 col-md-2">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist attr.name="productLengthCode{{rowIndex}}" [(AutodataSource)]="autoDataSource.productLength" (onValueChange)="onChangeAutocomplete($event,item,'productLength')" [(selectedValue)]="item.productLengthCodeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Beginning Day :</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-3 col-md-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="beginDay{{rowIndex}}" [format]="'#'" [decimals]="0" [value]="item.beginDay" [step]="1" [(ngModel)]="item.beginDay"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Ending Day :</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-3 col-md-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="endDay{{rowIndex}}" [format]="'#'" [decimals]="0" [value]="item.endDay" [step]="1" [(ngModel)]="item.endDay"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Base Amount :</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="baseAmount{{rowIndex}}" [format]="'n2'" [value]="item.baseAmount" [step]="1" [(ngModel)]="item.baseAmount"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="short-divider visible-xs visible-sm">
+                                <hr />
+                            </div>
+                        </div>
+                    </ng-container>
+                </div>
+            </ng-container>
+            <ng-container *ngIf="formulaCode=='RES03'">
+                <div class="row hidden-xs cameo-tbl-header no-wrap" #cameoHeader>
+                    <div class="col-xs-1 cmo-fxd-width">
+                    </div>
+                    <div class="col-xs-12 col-sm-3 col-md-2">
+                        <strong class="vp-title">Released From Date </strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-3 col-md-2">
+                        <strong class="vp-title">Released To Date </strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-3 col-md-2">
+                        <strong class="vp-title">Percent </strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Pension Inclusive</strong>
+                    </div>
+                </div>
+                <div class="only-vert-scroll" [style.height.px]="kpScrollHeight">
+                    <ng-container *ngFor=" let item of entity.data; let rowIndex = index">
+                        <div class="row divtable-marg0 no-wrap">
+                            <div class="col-xs-1 cmo-fxd-width">
+                                <div class="form-group">
+                                    <p class="row-count">{{rowIndex+1}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Released From Date:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-3 col-md-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <datepicker id="releasedFromDate{{rowIndex}}" attr.name="releasedFromDate{{rowIndex}}" [(datepickerValue)]="item.fromReleaseDateSelected" (onChange)="onChangeDatepicker($event , 'releasedFromDate',rowIndex)" (onClear)="onClearDatepicker($event,'releasedFromDate',rowIndex)" [(ngModel)]="item.fromReleaseDate" ngDefaultControl class="cust-widget"></datepicker>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Released To Date:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-3 col-md-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <datepicker id="releasedToDate{{rowIndex}}" attr.name="releasedToDate{{rowIndex}}" [(datepickerValue)]="item.toReleaseDateSelected" (onChange)="onChangeDatepicker($event , 'releasedToDate',rowIndex)" (onClear)="onClearDatepicker($event,'releasedToDate',rowIndex)" [(ngModel)]="item.toReleaseDate" ngDefaultControl class="cust-widget"></datepicker>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Percent:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-3 col-md-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="pensionPercent{{rowIndex}}" [format]="'n4'" [value]="item.grossReceiptsOutrightPCT" [step]="1" [(ngModel)]="item.grossReceiptsOutrightPCT"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-4 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Pension Inclusive:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-8 col-sm-2">
+                                <div class="form-group">
+                                    <label class="control control-checkbox">
+                                        <input type="checkbox" name="pensionInclusive" [checked]="item.inclusiveIndicator" [(ngModel)]="item.inclusiveIndicator" (change)="onChangeCheckBox(item.inclusiveIndicator,'inclusiveIndicator',rowIndex)">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="short-divider visible-xs">
+                                <hr />
+                            </div>
+                        </div>
+                    </ng-container>
+                </div>
+            </ng-container>
+            <ng-container *ngIf="formulaCode=='RES04'">
+                <div class="row hidden-xs cameo-tbl-header no-wrap" #cameoHeader>
+                    <div class="col-xs-1 cmo-fxd-width">
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Beginning Date</strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Ending Date</strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Beginning Amount</strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Ending Amount </strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Percent </strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-1">
+                        <strong class="vp-title">Inclusive</strong>
+                    </div>
+                </div>
+                <div class="only-vert-scroll" [style.height.px]="kpScrollHeight">
+                    <ng-container *ngFor=" let item of entity.data; let rowIndex = index">
+                        <div class="row divtable-marg0 no-wrap">
+                            <div class="col-xs-1 cmo-fxd-width">
+                                <div class="form-group">
+                                    <p class="row-count">{{rowIndex+1}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Beginning Date:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <datepicker id="beginReleaseDate{{rowIndex}}" attr.name="beginReleaseDate{{rowIndex}}" [(datepickerValue)]="item.beginReleaseDateSelected" (onChange)="onChangeDatepicker($event , 'beginReleaseDate',rowIndex)" (onClear)="onClearDatepicker($event,'beginReleaseDate',rowIndex)" [(ngModel)]="item.beginReleaseDate" ngDefaultControl class="cust-widget"></datepicker>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Ending Date:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <datepicker id="endReleaseDate{{rowIndex}}" attr.name="endReleaseDate{{rowIndex}}" [(datepickerValue)]="item.endReleaseDateSelected" (onChange)="onChangeDatepicker($event , 'endReleaseDate',rowIndex)" (onClear)="onClearDatepicker($event,'endReleaseDate',rowIndex)" [(ngModel)]="item.endReleaseDate" ngDefaultControl class="cust-widget"></datepicker>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Beginning Amount:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="beginAmount{{rowIndex}}" [format]="'n2'" [value]="item.beginAmount" [step]="1" [(ngModel)]="item.beginAmount"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Ending Amount:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="endAmount{{rowIndex}}" [format]="'n2'" [value]="item.endAmount" [step]="1" [(ngModel)]="item.endAmount"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Percent:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="pensionPercent{{rowIndex}}" [format]="'n4'" [value]="item.applMinPCT" [step]="1" [(ngModel)]="item.applMinPCT"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-4 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Inclusive:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-8 col-sm-1">
+                                <div class="form-group">
+                                    <label class="control control-checkbox">
+                                        <input type="checkbox" name="pensionInclusive" [checked]="item.inclusiveIndicator" [(ngModel)]="item.inclusiveIndicator" (change)="onChangeCheckBox(item.inclusiveIndicator,'inclusiveIndicator',rowIndex)">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="short-divider visible-xs">
+                                <hr />
+                            </div>
+                        </div>
+                    </ng-container>
+                </div>
+            </ng-container>
+            <ng-container *ngIf="formulaCode=='RES05'">
+                <div class="row hidden-xs cameo-tbl-header no-wrap" #cameoHeader>
+                    <div class="col-xs-1 cmo-fxd-width">
+                    </div>
+                    <div class="col-xs-12 col-sm-1">
+                        <strong class="vp-title">Star</strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Show Type</strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Run From</strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Run To</strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Percent </strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Additional Fees %</strong>
+                    </div>
+                </div>
+                <div class="only-vert-scroll" [style.height.px]="kpScrollHeight">
+                    <ng-container *ngFor=" let item of entity.data; let rowIndex = index">
+                        <div class="row divtable-marg0 no-wrap">
+                            <div class="col-xs-1 cmo-fxd-width">
+                                <div class="form-group">
+                                    <p class="row-count">{{rowIndex+1}}</p>
+                                </div>
+                            </div>
+                            <div class="clearfix visible-xs"> </div>
+                            <div class="col-xs-4 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Star:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-8 col-sm-1">
+                                <div class="form-group">
+                                    <label class="control control-checkbox">
+                                        <input type="checkbox" name="starIndicator" [checked]="item.starIndicator" [(ngModel)]="item.starIndicator" (change)="onChangeCheckBox(item.starIndicator,'starIndicator',rowIndex)">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Show Type:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist attr.name="showTypeCode{{rowIndex}}" [(AutodataSource)]="autoDataSource.showType" (onValueChange)="onChangeAutocomplete($event,item,'showType')" [(selectedValue)]="item.showTypeCodeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Run From:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="fromRunNumber{{rowIndex}}" [format]="'#'" [decimals]="0" [value]="item.fromRunNumber" [step]="1" [(ngModel)]="item.fromRunNumber"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Run To:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="toRunNumber{{rowIndex}}" [format]="'#'" [decimals]="0" [value]="item.toRunNumber" [step]="1" [(ngModel)]="item.toRunNumber"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Percent:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="applMinPCT{{rowIndex}}" [format]="'n4'" [value]="item.applMinPCT" [step]="1" [(ngModel)]="item.applMinPCT"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Additional Fees %:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="additionalFeesPCT{{rowIndex}}" [format]="'n4'" [value]="item.additionalFeesPCT" [step]="1" [(ngModel)]="item.additionalFeesPCT"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="short-divider visible-xs">
+                                <hr />
+                            </div>
+                        </div>
+                    </ng-container>
+                </div>
+            </ng-container>
+            <ng-container *ngIf="formulaCode=='RES06'">
+                <div class="row hidden-xs cameo-tbl-header no-wrap" #cameoHeader>
+                    <div class="col-xs-1 cmo-fxd-width">
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Product Length</strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Level</strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Threshold Amount</strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Percent </strong>
+                    </div>
+                </div>
+                <div class="only-vert-scroll" [style.height.px]="kpScrollHeight">
+                    <ng-container *ngFor=" let item of entity.data; let rowIndex = index">
+                        <div class="row divtable-marg0 no-wrap">
+                            <div class="col-xs-1 cmo-fxd-width">
+                                <div class="form-group">
+                                    <p class="row-count">{{rowIndex+1}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Product Length:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist attr.name="productLengthCode{{rowIndex}}" [(AutodataSource)]="autoDataSource.productLength" (onValueChange)="onChangeAutocomplete($event,item,'productLength')" [(selectedValue)]="item.productLengthCodeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Level:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="levelNbr{{rowIndex}}" [format]="'#'" [decimals]="0" [value]="item.levelNbr" [step]="1" [(ngModel)]="item.levelNbr"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Threshold Amount:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="beginAmount{{rowIndex}}" [format]="'n2'" [value]="item.beginAmount" [step]="1" [(ngModel)]="item.beginAmount"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Percent:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="applMinPCT{{rowIndex}}" [format]="'n4'" [value]="item.applMinPCT" [step]="1" [(ngModel)]="item.applMinPCT"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="short-divider visible-xs">
+                                <hr />
+                            </div>
+                        </div>
+                    </ng-container>
+                </div>
+            </ng-container>
+            <ng-container *ngIf="formulaCode=='RES07'">
+                <div class="row hidden-xs cameo-tbl-header no-wrap" #cameoHeader>
+                    <div class="col-xs-1 cmo-fxd-width">
+                    </div>
+                    <div class="col-xs-12 col-sm-1">
+                        <strong class="vp-title">Dramatic</strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Product Length</strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Threshold Amount</strong>
+                    </div>
+                </div>
+                <div class="only-vert-scroll" [style.height.px]="kpScrollHeight">
+                    <ng-container *ngFor=" let item of entity.data; let rowIndex = index">
+                        <div class="row divtable-marg0 no-wrap">
+                            <div class="col-xs-1 cmo-fxd-width">
+                                <div class="form-group">
+                                    <p class="row-count">{{rowIndex+1}}</p>
+                                </div>
+                            </div>
+                            <div class="clearfix visible-xs"> </div>
+                            <div class="col-xs-4 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Dramatic:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-8 col-sm-1">
+                                <div class="form-group">
+                                    <label class="control control-checkbox">
+                                        <input type="checkbox" name="dramaIndicator" [checked]="item.dramaIndicator" [(ngModel)]="item.dramaIndicator" (change)="onChangeCheckBox(item.dramaIndicator,'dramaIndicator',rowIndex)">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Product Length:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist attr.name="productLengthCode{{rowIndex}}" [(AutodataSource)]="autoDataSource.productLength" (onValueChange)="onChangeAutocomplete($event,item,'productLength')" [(selectedValue)]="item.productLengthCodeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Threshold Amount:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="beginAmount{{rowIndex}}" [format]="'n2'" [value]="item.beginAmount" [step]="1" [(ngModel)]="item.beginAmount"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="short-divider visible-xs">
+                                <hr />
+                            </div>
+                        </div>
+                    </ng-container>
+                </div>
+            </ng-container>
+            <ng-container *ngIf="formulaCode=='RES08'  && updateMode=='UpdateTable'">
+                <div class="row hidden-xs cameo-tbl-header no-wrap" #cameoHeader>
+                    <div class="col-xs-1 cmo-fxd-width">
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Product Length</strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Run From</strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Run To</strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Percent </strong>
+                    </div>
+                </div>
+                <div class="only-vert-scroll" [style.height.px]="kpScrollHeight">
+                    <ng-container *ngFor=" let item of entity.data; let rowIndex = index">
+                        <div class="row divtable-marg0 no-wrap">
+                            <div class="col-xs-1 cmo-fxd-width">
+                                <div class="form-group">
+                                    <p class="row-count">{{rowIndex+1}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Product Length:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist attr.name="productLengthCode{{rowIndex}}" [(AutodataSource)]="autoDataSource.productLength" (onValueChange)="onChangeAutocomplete($event,item,'productLength')" [(selectedValue)]="item.productLengthCodeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Run From:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="fromRunNumber{{rowIndex}}" [format]="'#'" [decimals]="0" [value]="item.fromRunNumber" [step]="1" [(ngModel)]="item.fromRunNumber"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Run To:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="toRunNumber{{rowIndex}}" [format]="'#'" [decimals]="0" [value]="item.toRunNumber" [step]="1" [(ngModel)]="item.toRunNumber"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Percent:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="applMinPCT{{rowIndex}}" [format]="'n4'" [value]="item.applMinPCT" [step]="1" [(ngModel)]="item.applMinPCT"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="clearfix"> </div>
+                            <div class="short-divider visible-xs">
+                                <hr />
+                            </div>
+                        </div>
+                    </ng-container>
+                </div>
+            </ng-container>
+            <ng-container *ngIf="formulaCode=='RES08'  && updateMode=='UpdateCeiling'">
+                <div class="row hidden-xs cameo-tbl-header no-wrap" #cameoHeader>
+                    <div class="col-xs-1 cmo-fxd-width">
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Product Length</strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Ceiling Amount</strong>
+                    </div>
+                </div>
+                <div class="only-vert-scroll" [style.height.px]="kpScrollHeight">
+                    <ng-container *ngFor=" let item of entity.data; let rowIndex = index">
+                        <div class="row divtable-marg0 no-wrap">
+                            <div class="col-xs-1 cmo-fxd-width">
+                                <div class="form-group">
+                                    <p class="row-count">{{rowIndex+1}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Product Length:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist attr.name="productLengthCode{{rowIndex}}" [(AutodataSource)]="autoDataSource.productLength" (onValueChange)="onChangeAutocomplete($event,item,'productLength')" [(selectedValue)]="item.productLengthCodeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Ceiling Amount:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="ceilingAmount{{rowIndex}}" [format]="'n2'" [value]="item.ceilingAmount" [step]="1" [(ngModel)]="item.ceilingAmount"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="clearfix"> </div>
+                            <div class="short-divider visible-xs">
+                                <hr />
+                            </div>
+                        </div>
+                    </ng-container>
+                </div>
+            </ng-container>
+            <ng-container *ngIf="formulaCode=='RES10' || formulaCode=='RES11' || formulaCode=='RES12' || formulaCode=='RES23'">
+                <div class="row hidden-xs cameo-tbl-header no-wrap" #cameoHeader>
+                    <div class="col-xs-1 cmo-fxd-width">
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Run From</strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Run To</strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Percent </strong>
+                    </div>
+                </div>
+                <div class="only-vert-scroll" [style.height.px]="kpScrollHeight">
+                    <ng-container *ngFor=" let item of entity.data; let rowIndex = index">
+                        <div class="row divtable-marg0 no-wrap">
+                            <div class="col-xs-1 cmo-fxd-width">
+                                <div class="form-group">
+                                    <p class="row-count">{{rowIndex+1}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Run From:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="fromRunNumber{{rowIndex}}" [format]="'#'" [decimals]="0" [value]="item.fromRunNumber" [step]="1" [(ngModel)]="item.fromRunNumber" (focus)="onFocusNumericField(rowIndex)"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title">Run To:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="toRunNumber{{rowIndex}}" [format]="'#'" [decimals]="0" [value]="item.toRunNumber" [step]="1" [(ngModel)]="item.toRunNumber"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title">Percent:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="applMinPCT{{rowIndex}}" [format]="'n4'" [value]="item.applMinPCT" [step]="1" [(ngModel)]="item.applMinPCT"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="short-divider visible-xs">
+                                <hr />
+                            </div>
+                        </div>
+                    </ng-container>
+                </div>
+            </ng-container>
+            <ng-container *ngIf="formulaCode=='RES13'">
+                <div class="row hidden-xs cameo-tbl-header no-wrap" #cameoHeader>
+                    <div class="col-xs-1 cmo-fxd-width">
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Talent Count</strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Percent </strong>
+                    </div>
+                </div>
+                <div class="only-vert-scroll" [style.height.px]="kpScrollHeight">
+                    <ng-container *ngFor=" let item of entity.data; let rowIndex = index">
+                        <div class="row divtable-marg0 no-wrap">
+                            <div class="col-xs-1 cmo-fxd-width">
+                                <div class="form-group">
+                                    <p class="row-count">{{rowIndex+1}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Talent Count:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="talentCount{{rowIndex}}" [format]="'n'" [decimals]="0" [value]="item.talentCount" [step]="1" [(ngModel)]="item.talentCount"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Percent:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="distGrossPCT{{rowIndex}}" [format]="'n4'" [value]="item.distGrossPCT" [step]="1" [(ngModel)]="item.distGrossPCT"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="short-divider visible-xs">
+                                <hr />
+                            </div>
+                        </div>
+                    </ng-container>
+                </div>
+            </ng-container>
+            <ng-container *ngIf="formulaCode=='RES15'">
+                <div class="row hidden-xs cameo-tbl-header no-wrap" #cameoHeader>
+                    <div class="col-xs-1 cmo-fxd-width">
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Product Length</strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-1">
+                        <strong class="vp-title">Drama</strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Base Amount</strong>
+                    </div>
+                </div>
+                <div class="only-vert-scroll" [style.height.px]="kpScrollHeight">
+                    <ng-container *ngFor=" let item of entity.data; let rowIndex = index">
+                        <div class="row divtable-marg0 no-wrap">
+                            <div class="col-xs-1 cmo-fxd-width">
+                                <div class="form-group">
+                                    <p class="row-count">{{rowIndex+1}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Product Length:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist attr.name="productLengthCode{{rowIndex}}" [(AutodataSource)]="autoDataSource.productLength" (onValueChange)="onChangeAutocomplete($event,item,'productLength')" [(selectedValue)]="item.productLengthCodeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Drama:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-1">
+                                <div class="form-group">
+                                    <label class="control control-checkbox">
+                                        <input type="checkbox" name="dramaIndicator" [checked]="item.dramaIndicator" [(ngModel)]="item.dramaIndicator" (change)="onChangeCheckBox(item.dramaIndicator,'dramaIndicator',rowIndex)">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Base Amount:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="baseAmount{{rowIndex}}" [format]="'n2'" [value]="item.baseAmount" [step]="1" [(ngModel)]="item.baseAmount"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="short-divider visible-xs">
+                                <hr />
+                            </div>
+                        </div>
+                    </ng-container>
+                </div>
+            </ng-container>
+            <ng-container *ngIf="formulaCode=='RES16' && updateMode=='UpdateTable'">
+                <div class="row hidden-xs cameo-tbl-header no-wrap" #cameoHeader>
+                    <div class="col-xs-1 cmo-fxd-width">
+                    </div>
+                    <div class="col-xs-12 col-sm-3">
+                        <strong class="vp-title">Beginning Amount</strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-3">
+                        <strong class="vp-title">Ending Amount </strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Percent</strong>
+                    </div>
+                </div>
+                <div class="only-vert-scroll" [style.height.px]="kpScrollHeight">
+                    <ng-container *ngFor=" let item of entity.data; let rowIndex = index">
+                        <div class="row divtable-marg0 no-wrap">
+                            <div class="col-xs-1 cmo-fxd-width">
+                                <div class="form-group">
+                                    <p class="row-count">{{rowIndex+1}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Beginning Amount:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="beginAmount{{rowIndex}}" [format]="'n2'" [value]="item.beginAmount" [step]="1" [(ngModel)]="item.beginAmount"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title">Ending Amount:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="endAmount{{rowIndex}}" [format]="'n2'" [value]="item.endAmount" [step]="1" [(ngModel)]="item.endAmount"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Percent:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="applMinPCT{{rowIndex}}" [format]="'n4'" [value]="item.applMinPCT" [step]="1" [(ngModel)]="item.applMinPCT"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="short-divider visible-xs">
+                                <hr />
+                            </div>
+                        </div>
+                    </ng-container>
+                </div>
+            </ng-container>
+            <ng-container *ngIf="formulaCode=='RES16' && updateMode=='UpdateRuns' ">
+                <div class="row hidden-xs cameo-tbl-header no-wrap" #cameoHeader>
+                    <div class="col-xs-1 cmo-fxd-width">
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Run From</strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Run To</strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Percent </strong>
+                    </div>
+                </div>
+                <div class="only-vert-scroll" [style.height.px]="kpScrollHeight">
+                    <ng-container *ngFor=" let item of entity.data; let rowIndex = index">
+                        <div class="row divtable-marg0 no-wrap">
+                            <div class="col-xs-1 cmo-fxd-width">
+                                <div class="form-group">
+                                    <p class="row-count">{{rowIndex+1}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Run From:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="fromRunNumber{{rowIndex}}" [format]="'#'" [decimals]="0" [value]="item.fromRunNumber" [step]="1" [(ngModel)]="item.fromRunNumber"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Run To:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="toRunNumber{{rowIndex}}" [format]="'#'" [decimals]="0" [value]="item.toRunNumber" [step]="1" [(ngModel)]="item.toRunNumber"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title">Percent:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="applMinPCT{{rowIndex}}" [format]="'n4'" [value]="item.applMinPCT" [step]="1" [(ngModel)]="item.applMinPCT"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="short-divider visible-xs">
+                                <hr />
+                            </div>
+                        </div>
+                    </ng-container>
+                </div>
+            </ng-container>
+            <ng-container *ngIf="formulaCode=='RES17' && updateMode=='UpdateTable'">
+                <div class="row hidden-xs cameo-tbl-header no-wrap" #cameoHeader>
+                    <div class="col-xs-1 cmo-fxd-width">
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Product Length</strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Run From</strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Run To</strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Percent </strong>
+                    </div>
+                </div>
+                <div class="only-vert-scroll" [style.height.px]="kpScrollHeight">
+                    <ng-container *ngFor=" let item of entity.data; let rowIndex = index">
+                        <div class="row divtable-marg0 no-wrap">
+                            <div class="col-xs-1 cmo-fxd-width">
+                                <div class="form-group">
+                                    <p class="row-count">{{rowIndex+1}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Product Length:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist attr.name="productLengthCode{{rowIndex}}" [(AutodataSource)]="autoDataSource.productLength" (onValueChange)="onChangeAutocomplete($event,item,'productLength')" [(selectedValue)]="item.productLengthCodeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title">Run From:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="fromRunNumber{{rowIndex}}" [format]="'#'" [decimals]="0" [value]="item.fromRunNumber" [step]="1" [(ngModel)]="item.fromRunNumber"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Run To:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="toRunNumber{{rowIndex}}" [format]="'#'" [decimals]="0" [value]="item.toRunNumber" [step]="1" [(ngModel)]="item.toRunNumber"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Percent:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="applMinPCT{{rowIndex}}" [format]="'n4'" [value]="item.applMinPCT" [step]="1" [(ngModel)]="item.applMinPCT"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="short-divider visible-xs">
+                                <hr />
+                            </div>
+                        </div>
+                    </ng-container>
+                </div>
+            </ng-container>
+            <ng-container *ngIf="((formulaCode=='RES17'|| formulaCode=='RES18') && updateMode=='UpdatePlateau' ) || formulaCode=='RES19'">
+                <div class="row hidden-xs cameo-tbl-header no-wrap" #cameoHeader>
+                    <div class="col-xs-1 cmo-fxd-width">
+                    </div>
+                    <div class="col-xs-12 col-sm-1">
+                        <strong class="vp-title">High Budget</strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Product Length</strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-3">
+                        <strong class="vp-title">Plateau Amount</strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-3">
+                        <strong class="vp-title">Additional Amount</strong>
+                    </div>
+                </div>
+                <div class="only-vert-scroll" [style.height.px]="kpScrollHeight">
+                    <ng-container *ngFor=" let item of entity.data; let rowIndex = index">
+                        <div class="row divtable-marg0 no-wrap">
+                            <div class="col-xs-1 cmo-fxd-width">
+                                <div class="form-group">
+                                    <p class="row-count">{{rowIndex+1}}</p>
+                                </div>
+                            </div>
+                            <div class="clearfix visible-xs"> </div>
+                            <div class="col-xs-4 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> High Budget:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-8 col-sm-1">
+                                <div class="form-group">
+                                    <label class="control control-checkbox">
+                                        <input type="checkbox" name="highBudgetInd" [checked]="item.highBudgetInd" [(ngModel)]="item.highBudgetInd" (change)="onChangeCheckBox(item.highBudgetInd,'highBudgetInd',rowIndex)">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Product Length:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist attr.name="productLengthCode{{rowIndex}}" [(AutodataSource)]="autoDataSource.productLength" (onValueChange)="onChangeAutocomplete($event,item,'productLength')" [(selectedValue)]="item.productLengthCodeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Plateau Amount:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="plateauAmount{{rowIndex}}" [format]="'n2'" [value]="item.plateauAmount" [step]="1" [(ngModel)]="item.plateauAmount"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Additional Amount:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="additionalFeesAmount{{rowIndex}}" [format]="'n2'" [value]="item.additionalFeesAmount" [step]="1" [(ngModel)]="item.additionalFeesAmount"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="short-divider visible-xs">
+                                <hr />
+                            </div>
+                        </div>
+                    </ng-container>
+                </div>
+            </ng-container>
+            <ng-container *ngIf="formulaCode=='RES22'">
+                <div class="row hidden-xs cameo-tbl-header no-wrap" #cameoHeader>
+                    <div class="col-xs-1 cmo-fxd-width">
+                    </div>
+                    <div class="col-xs-12 col-sm-3">
+                        <strong class="vp-title">Job Category</strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Product Length</strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Base Amount</strong>
+                    </div>
+                </div>
+                <div class="only-vert-scroll" [style.height.px]="kpScrollHeight">
+                    <ng-container *ngFor=" let item of entity.data; let rowIndex = index">
+                        <div class="row divtable-marg0 no-wrap">
+                            <div class="col-xs-1 cmo-fxd-width">
+                                <div class="form-group">
+                                    <p class="row-count">{{rowIndex+1}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Job Category:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist attr.name="jobCategory{{rowIndex}}" [(AutodataSource)]="autoDataSource.jobCategory" (onValueChange)="onChangeAutocomplete($event,item,'jobCategory')" [(selectedValue)]="item.jobCategoryDescData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Product Length:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist attr.name="productLengthCode{{rowIndex}}" [(AutodataSource)]="autoDataSource.productLength" (onValueChange)="onChangeAutocomplete($event,item,'productLength')" [(selectedValue)]="item.productLengthCodeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Base Amount:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="baseAmount{{rowIndex}}" [format]="'n2'" [value]="item.baseAmount" [step]="1" [(ngModel)]="item.baseAmount"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="short-divider visible-xs">
+                                <hr />
+                            </div>
+                        </div>
+                    </ng-container>
+                </div>
+            </ng-container>
+            <ng-container *ngIf="formulaCode=='RES24'">
+                <div class="row hidden-xs cameo-tbl-header no-wrap" #cameoHeader>
+                    <div class="col-xs-1 cmo-fxd-width">
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Product Length</strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Break Amount</strong>
+                    </div>
+                </div>
+                <div class="only-vert-scroll" [style.height.px]="kpScrollHeight">
+                    <ng-container *ngFor=" let item of entity.data; let rowIndex = index">
+                        <div class="row divtable-marg0 no-wrap">
+                            <div class="col-xs-1 cmo-fxd-width">
+                                <div class="form-group">
+                                    <p class="row-count">{{rowIndex+1}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Product Length:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist attr.name="productLengthCode{{rowIndex}}" [(AutodataSource)]="autoDataSource.productLength" (onValueChange)="onChangeAutocomplete($event,item,'productLength')" [(selectedValue)]="item.productLengthCodeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Break Amount:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="baseAmount{{rowIndex}}" [format]="'n2'" [value]="item.baseAmount" [step]="1" [(ngModel)]="item.baseAmount"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="short-divider visible-xs">
+                                <hr />
+                            </div>
+                        </div>
+                    </ng-container>
+                </div>
+            </ng-container>
+            <ng-container *ngIf="formulaCode=='RES25'">
+                <div class="row hidden-xs cameo-tbl-header no-wrap" #cameoHeader>
+                    <div class="col-xs-1 cmo-fxd-width">
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Product Length</strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Year From</strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Year To</strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Amount </strong>
+                    </div>
+                </div>
+                <div class="only-vert-scroll" [style.height.px]="kpScrollHeight">
+                    <ng-container *ngFor=" let item of entity.data; let rowIndex = index">
+                        <div class="row divtable-marg0 no-wrap">
+                            <div class="col-xs-1 cmo-fxd-width">
+                                <div class="form-group">
+                                    <p class="row-count">{{rowIndex+1}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Product Length:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist attr.name="productLengthCode{{rowIndex}}" [(AutodataSource)]="autoDataSource.productLength" (onValueChange)="onChangeAutocomplete($event,item,'productLength')" [(selectedValue)]="item.productLengthCodeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Year From:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="fromRunNumber{{rowIndex}}" [format]="'#'" [decimals]="0" [value]="item.fromRunNumber" [step]="1" [(ngModel)]="item.fromRunNumber"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Year To:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="toRunNumber{{rowIndex}}" [format]="'#'" [decimals]="0" [value]="item.toRunNumber" [step]="1" [(ngModel)]="item.toRunNumber"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Base Amount:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="baseAmount{{rowIndex}}" [format]="'n2'" [value]="item.baseAmount" [step]="1" [(ngModel)]="item.baseAmount"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="short-divider visible-xs">
+                                <hr />
+                            </div>
+                        </div>
+                    </ng-container>
+                </div>
+            </ng-container>
+            <ng-container *ngIf="formulaCode=='RES26'">
+                <div class="row hidden-xs cameo-tbl-header no-wrap" #cameoHeader>
+                    <div class="col-xs-1 cmo-fxd-width">
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Show Type</strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">AFTRA Area</strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Percent </strong>
+                    </div>
+                </div>
+                <div class="only-vert-scroll" [style.height.px]="kpScrollHeight">
+                    <ng-container *ngFor=" let item of entity.data; let rowIndex = index">
+                        <div class="row divtable-marg0 no-wrap">
+                            <div class="col-xs-1 cmo-fxd-width">
+                                <div class="form-group">
+                                    <p class="row-count">{{rowIndex+1}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Show Type:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist attr.name="showTypeCode{{rowIndex}}" [(AutodataSource)]="autoDataSource.showType" (onValueChange)="onChangeAutocomplete($event,item,'showType')" [(selectedValue)]="item.showTypeCodeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title">AFTRA Area:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist attr.name="zoneTerrCode{{rowIndex}}" [(AutodataSource)]="autoDataSource.zoneTerr" (onValueChange)="onChangeAutocomplete($event,item,'zoneTerr')" [(selectedValue)]="item.zoneTerrCodeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title">Percent:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="zonePCT{{rowIndex}}" [format]="'n4'" [value]="item.zonePCT" [step]="1" [(ngModel)]="item.zonePCT"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="short-divider visible-xs">
+                                <hr />
+                            </div>
+                        </div>
+                    </ng-container>
+                </div>
+            </ng-container>
+            <ng-container *ngIf="formulaCode=='RES28' && updateMode=='UpdateTable'">
+                <div class="row hidden-xs cameo-tbl-header no-wrap" #cameoHeader>
+                    <div class="col-xs-1 cmo-fxd-width">
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Beginning Unit</strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Ending Unit</strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Percent </strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Inclusive</strong>
+                    </div>
+                </div>
+                <div class="only-vert-scroll" [style.height.px]="kpScrollHeight">
+                    <ng-container *ngFor=" let item of entity.data; let rowIndex = index">
+                        <div class="row divtable-marg0 no-wrap">
+                            <div class="col-xs-1 cmo-fxd-width">
+                                <div class="form-group">
+                                    <p class="row-count">{{rowIndex+1}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Beginning Unit:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="beginUnit{{rowIndex}}" [disabled]="'true'" [format]="'#'" [decimals]="0" [value]="item.beginUnit" [step]="1" [(ngModel)]="item.beginUnit"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Ending Unit:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="endUnit{{rowIndex}}" [format]="'#'" [decimals]="0" [value]="item.endUnit" [step]="1" [(ngModel)]="item.endUnit" (blur)="onBlurNumericField(item,rowIndex)"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Percent:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="pensionPercent{{rowIndex}}" [format]="'n4'" [value]="item.applMinPCT" [step]="1" [(ngModel)]="item.applMinPCT"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-4 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Inclusive:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-8 col-sm-2">
+                                <div class="form-group">
+                                    <label class="control control-checkbox">
+                                        <input type="checkbox" name="pensionInclusive" [checked]="item.inclusiveIndicator" [(ngModel)]="item.inclusiveIndicator" (change)="onChangeCheckBox(item.inclusiveIndicator,'inclusiveIndicator',rowIndex)">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="short-divider visible-xs">
+                                <hr />
+                            </div>
+                        </div>
+                    </ng-container>
+                </div>
+            </ng-container>
+            <ng-container *ngIf="formulaCode=='RES28' && updateMode=='UpdateContractType' ">
+                <div class="row hidden-xs cameo-tbl-header no-wrap" #cameoHeader>
+                    <div class="col-xs-1 cmo-fxd-width">
+                    </div>
+                    <div class="col-xs-12 col-sm-3">
+                        <strong class="vp-title">Contract Type</strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Percent</strong>
+                    </div>
+                </div>
+                <div class="only-vert-scroll" [style.height.px]="kpScrollHeight">
+                    <ng-container *ngFor=" let item of entity.data; let rowIndex = index">
+                        <div class="row divtable-marg0 no-wrap">
+                            <div class="col-xs-1 cmo-fxd-width">
+                                <div class="form-group">
+                                    <p class="row-count">{{rowIndex+1}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Contract Type:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist attr.name="contractType{{rowIndex}}" [(AutodataSource)]="autoDataSource.contractTypeList" (onValueChange)="onChangeAutocomplete($event,item,'contractType')" [(selectedValue)]="item.contractTypeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Percent:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="percent{{rowIndex}}" [format]="'n4'" [value]="item.capPCT" [step]="1" [(ngModel)]="item.capPCT"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="short-divider visible-xs">
+                                <hr />
+                            </div>
+                        </div>
+                    </ng-container>
+                </div>
+            </ng-container>
+            <ng-container *ngIf="formulaCode=='RES29' && updateMode=='UpdateTable' ">
+                <div class="row hidden-xs cameo-tbl-header no-wrap" #cameoHeader>
+                    <div class="col-xs-1 cmo-fxd-width">
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Window Num</strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Months</strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Weeks</strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Apply % to</strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Percent </strong>
+                    </div>
+                </div>
+                <div class="only-vert-scroll" [style.height.px]="kpScrollHeight">
+                    <ng-container *ngFor=" let item of entity.data; let rowIndex = index">
+                        <div class="row divtable-marg0 no-wrap">
+                            <div class="col-xs-1 cmo-fxd-width">
+                                <div class="form-group">
+                                    <p class="row-count">{{rowIndex+1}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Window Num:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="windowNo{{rowIndex}}" [format]="'#'" [decimals]="0" [value]="item.windowNo" [step]="1" [(ngModel)]="item.windowNo" [disabled]="'true'"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Months:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="numberOfMonths{{rowIndex}}" [format]="'#'" [decimals]="0" [value]="item.numberOfMonths" [step]="1" [(ngModel)]="item.numberOfMonths"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Weeks:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="numberOfWeeks{{rowIndex}}" [format]="'#'" [decimals]="0" [value]="item.numberOfWeeks" [step]="1" [(ngModel)]="item.numberOfWeeks"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Apply % to:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist attr.name="applyPCTTo{{rowIndex}}" [(AutodataSource)]="autoDataSource.applyPCTTo" (onValueChange)="onChangeAutocomplete($event,item,'applyPCTTo')" [(selectedValue)]="item.systemCodeDescData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Percent:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="windowPCT{{rowIndex}}" [format]="'n4'" [value]="item.windowPCT" [step]="1" [(ngModel)]="item.windowPCT" (blur)="onBlurNumericField(item,rowIndex)"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="short-divider visible-xs">
+                                <hr />
+                            </div>
+                        </div>
+                    </ng-container>
+                </div>
+            </ng-container>
+            <ng-container *ngIf="formulaCode=='RES29' && updateMode=='UpdateFreeWindow' ">
+                <div class="row hidden-xs cameo-tbl-header no-wrap" #cameoHeader>
+                    <div class="col-xs-1 cmo-fxd-width">
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Free Window Type</strong>
+                    </div>
+                    <div class="col-xs-12 col-sm-2">
+                        <strong class="vp-title">Days</strong>
+                    </div>
+                </div>
+                <div class="only-vert-scroll" [style.height.px]="kpScrollHeight">
+                    <ng-container *ngFor=" let item of entity.data; let rowIndex = index">
+                        <div class="row divtable-marg0 no-wrap">
+                            <div class="col-xs-1 cmo-fxd-width">
+                                <div class="form-group">
+                                    <p class="row-count">{{rowIndex+1}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title">Free Window Type:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist attr.name="freeWindowType{{rowIndex}}" [(AutodataSource)]="autoDataSource.freeWindowType" (onValueChange)="onChangeAutocomplete($event,item,'freeWindowType')" [(selectedValue)]="item.systemCodeDescData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 visible-xs">
+                                <div class="form-group">
+                                    <strong class="vp-title">Days:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="days{{rowIndex}}" [format]="'#'" [decimals]="0" [value]="item.days" [step]="1" [(ngModel)]="item.days"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="short-divider visible-xs">
+                                <hr />
+                            </div>
+                        </div>
+                    </ng-container>
+                </div>
+            </ng-container>
+        </div>
+    </div>
+</div>
+<ng-container *ngIf="formulaCode=='RES30'">
+    <h5 class="h5"> <span> Calculation Dependent Detail </span></h5>
+    <div class="row">
+        <div class="col-sm-12 col-md-3">
+            <div class="tbl-header">
+                <table class="table table-condensed table-bordered">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th><span>Delete</span></th>
+                            <th><span>Percent</span></th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+            <div class="tbl-content">
+                <table class="table table-condensed table-bordered tbl-main">
+                    <tbody>
+                        <tr *ngFor=" let item of entity.data; let rowIndex = index" class="cmo-fxd-width divtable-marg0">
+                            <td>
+                                <p class="row-count">{{rowIndex+1}}</p>
+                            </td>
+                            <td>
+                                <div class="form-group">
+                                    <label class="control control-checkbox">
+                                        <input type="checkbox" name="delete" [checked]="item.deleteInd" [(ngModel)]="item.deleteInd" (change)="onChangeCheckBox(item.delete,'deleteRES30',rowIndex)">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="exhibitionMinPCT{{rowIndex}}" [format]="'n4'" [value]="item.exhibitionMinPCT" [autoCorrect]="true" [step]="1" [(ngModel)]="item.exhibitionMinPCT"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="tbl-footer">
+                <table class="table table-condensed table-bordered">
+                    <tfoot>
+                        <tr>
+                            <td class="text-center">
+                                <div class="inline-control">
+                                    <div class="inline-group">
+                                        <button class="k-button k-primary" [primary]="true" (click)="onClickAddDelete('RES30','Add')" kendoButton>Add</button>
+                                    </div>
+                                    <div class="inline-group">
+                                        <button class="k-button k-primary" (click)="onClickAddDelete('RES30','Delete')" kendoButton>Delete</button>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </div>
+</ng-container>
+<ng-container *ngIf="formulaCode=='RES31'">
+    <div class="row">
+        <div class="col-sm-12 col-md-6 col-lg-4">
+            <h5 class="h5"> <span> Exhibition Year </span></h5>
+            <div class="tbl-header">
+                <table class="table table-condensed table-bordered">
+                    <thead>
+                        <tr>
+                            <th width="30px"></th>
+                            <th width="55px"><span>Delete</span></th>
+                            <th><span>From Year</span></th>
+                            <th><span>To Year</span></th>
+                            <th><span>Percent</span></th>
+                            <th><span>Grace Period</span></th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+            <div class="tbl-content">
+                <table class="table table-condensed table-bordered tbl-main">
+                    <tbody>
+                        <tr *ngFor=" let item of entity.data; let rowIndex = index" class="cmo-fxd-width divtable-marg0">
+                            <td width="30px">
+                                <p class="row-count">{{rowIndex+1}}</p>
+                            </td>
+                            <td width="55px">
+                                <div class="form-group">
+                                    <label class="control control-checkbox">
+                                        <input type="checkbox" name="delete" [checked]="item.deleteInd" [(ngModel)]="item.deleteInd" (change)="onChangeCheckBox(item.delete,'deleteExhibitionYearRES31',rowIndex)">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="exhibitionYearFrom{{rowIndex}}" [format]="'#'" [decimals]="0" [value]="item.exhibitionYearFrom" [autoCorrect]="true" [step]="1" [(ngModel)]="item.exhibitionYearFrom"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="exhibitionYearTo{{rowIndex}}" [format]="'#'" [decimals]="0" [value]="item.exhibitionYearTo" [autoCorrect]="true" [step]="1" [(ngModel)]="item.exhibitionYearTo"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="exhibitionMinPCT{{rowIndex}}" [format]="'n4'" [value]="item.exhibitionMinPCT" [autoCorrect]="true" [step]="1" [(ngModel)]="item.exhibitionMinPCT"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="addlDaysDue{{rowIndex}}" [format]="'#'" [decimals]="0" [value]="item.addlDaysDue" [autoCorrect]="true" [step]="1" [(ngModel)]="item.addlDaysDue"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="tbl-footer">
+                <table class="table table-condensed table-bordered">
+                    <tfoot>
+                        <tr>
+                            <td class="text-center">
+                                <div class="inline-control">
+                                    <div class="inline-group">
+                                        <button class="k-button k-primary" [primary]="true" (click)="onClickAddDelete('ExhibitionYearRES31','Add')" kendoButton>Add</button>
+                                    </div>
+                                    <div class="inline-group">
+                                        <button class="k-button k-primary" (click)="onClickAddDelete('ExhibitionYearRES31','Delete')" kendoButton>Delete</button>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>            
+        </div>
+        <div class="col-sm-12 col-md-6 col-lg-4">
+            <h5 class="h5"> <span> Subscriber Factor </span></h5>
+            <div class="tbl-header">
+                <table class="table table-condensed table-bordered">
+                    <thead>
+                        <tr>
+                            <th width="30px"></th>
+                            <th width="55px"><span>Delete</span></th>
+                            <th><span>From Subs</span></th>
+                            <th><span>To Subs</span></th>
+                            <th><span>Factor</span></th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+            <div class="tbl-content">
+                <table class="table table-condensed table-bordered tbl-main">
+                    <tbody>
+                        <tr *ngFor=" let item of entity.dataSubscriberFactor;let rowIndex = index" class="cmo-fxd-width divtable-marg0">
+                            <td width="30px">
+                                <p class="row-count">{{rowIndex+1}}</p>
+                            </td>
+                            <td width="55px">
+                                <div class="form-group">
+                                    <label class="control control-checkbox">
+                                        <input type="checkbox" name="delete" [checked]="item.deleteInd" [(ngModel)]="item.deleteInd" (change)="onChangeCheckBox(item.delete,'deleteSubscriberFactorRES31',rowIndex)">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="domSubscribersFrom{{rowIndex}}" [format]="'#'" [decimals]="0" [value]="item.domSubscribersFrom" [autoCorrect]="true" [step]="1" [(ngModel)]="item.domSubscribersFrom"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="domSubscribersTo{{rowIndex}}" [format]="'#'" [decimals]="0" [value]="item.domSubscribersTo" [autoCorrect]="true" [step]="1" [(ngModel)]="item.domSubscribersTo"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="factor{{rowIndex}}" [format]="'n4'" [value]="item.factor" [autoCorrect]="true" [step]="1" [(ngModel)]="item.factor"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>                    
+                </table>
+            </div>
+            <div class="tbl-footer">
+                <table class="table table-condensed table-bordered">
+                    <tfoot>
+                        <tr>
+                            <td class="text-center">
+                                <div class="inline-control">
+                                    <div class="inline-group">
+                                        <button class="k-button k-primary" [primary]="true" (click)="onClickAddDelete('SubscriberFactorRES31','Add')" kendoButton>Add</button>
+                                    </div>
+                                    <div class="inline-group">
+                                        <button class="k-button k-primary" (click)="onClickAddDelete('SubscriberFactorRES31','Delete')" kendoButton>Delete</button>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+        <div class="clearfix visible-md"></div>
+        <div class="col-sm-12 col-md-6 col-lg-4">
+            <h5 class="h5"> <span> Talent Ceiling </span></h5>
+            <div class="tbl-header">
+                <table class="table table-condensed table-bordered">
+                    <thead>
+                        <tr>
+                            <th width="30px"></th>
+                            <th width="55px"><span>Delete</span></th>
+                            <th><span>Product Length</span></th>
+                            <th><span>Ceiling</span></th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+            <div class="tbl-content">
+                <table class="table table-condensed table-bordered tbl-main">
+                    <tbody>
+                        <tr *ngFor=" let item of entity.dataTalentCeiling; let rowIndex = index" class="cmo-fxd-width divtable-marg0">
+                            <td width="30px">
+                                <p class="row-count">{{rowIndex+1}}</p>
+                            </td>
+                            <td width="55px">
+                                <div class="form-group">
+                                    <label class="control control-checkbox">
+                                        <input type="checkbox" name="delete" [checked]="item.deleteInd" [(ngModel)]="item.deleteInd" (change)="onChangeCheckBox(item.delete,'deleteTalentCeilingRES31',rowIndex)">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist attr.name="productLengthCode{{rowIndex}}" [(AutodataSource)]="autoDataSource.productLength" (onValueChange)="onChangeAutocomplete($event,item,'productLengthTalentCeilingRES31')" [(selectedValue)]="item.productLengthCodeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox attr.name="ceilingAmount{{rowIndex}}" [format]="'n2'" [value]="item.ceilingAmount" [autoCorrect]="true" [step]="1" [(ngModel)]="item.ceilingAmount"> </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="tbl-footer">
+                <table class="table table-condensed table-bordered">
+                    <tfoot>
+                        <tr>
+                            <td class="text-center">
+                                <div class="inline-control">
+                                    <div class="inline-group">
+                                        <button class="k-button k-primary" [primary]="true" (click)="onClickAddDelete('TalentCeilingRES31','Add')" kendoButton>Add</button>
+                                    </div>
+                                    <div class="inline-group">
+                                        <button class="k-button k-primary" (click)="onClickAddDelete('TalentCeilingRES31','Delete')" kendoButton>Delete</button>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </div>
+</ng-container>
+<div class="cust-kendo-dialog-buttons" *ngIf="formulaCode!='RES30' && formulaCode!='RES31'">
+    <div class="pull-left label label-default">
+        <i style="font-size:13px"> Page <strong> {{ entity.currentPage }}</strong> of <strong>{{ entity?.pageCount }} </strong></i>
+    </div>
+    <div class="inline-control text-right">
+        <div class="inline-group">
+            <savecancelbuttonpanel [disableSaveButton]="disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+        </div>
+        <div class="inline-group">
+            <button (click)="onClickPreviousNext('Previous')" kendoButton [disabled]="disablePrevButton">Previous</button>
+        </div>
+        <div class="inline-group">
+            <button (click)="onClickPreviousNext('Next')" kendoButton [disabled]="disableNextButton">Next</button>
+        </div>
+    </div>
+</div>
+<kendo-dialog title="NPRS2603- Action Results List" *ngIf="gridData" (close)="closeDialog()" [ngClass]="'cust-kendo-dialog edit-dialog lg-dialog'" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <div class="cust-kendo-content minHeight view-panel">
+        <section class="top-result-ctrl" #topResultCtrl></section>
+        <div class="clearfix"></div>
+        <div class="row">
+            <div class="col-xs-12">
+                <h5 class="h5"> <span>Action Results List</span></h5>
+            </div>
+            <div class="col-xs-12">
+                <gridview *ngIf="gridData" [data]="gridData" [excelExportData]="GridResult" [config]="config" [columns]="GridModel" [state]="state" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" tooltipRequired="'true'"></gridview>
+            </div>
+        </div>
+    </div>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="inline-control form-group text-right">
+            <div class="inline-group "><button (click)="closeDialog()" kendoButton [primary]="true">Close</button></div>
+        </div>
+    </div>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

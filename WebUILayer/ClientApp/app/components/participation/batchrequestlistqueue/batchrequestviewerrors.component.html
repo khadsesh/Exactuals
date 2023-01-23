@@ -1,0 +1,123 @@
+﻿<div class="row">
+    <div class="natural-source" #naturalSource>
+        <div class="center-block ns-all-controls">
+            <div class="view-panel">
+                <div class="row">
+                    <div class="col-xs-12 col-sm-6 ">
+                        <div class="form-group">
+                            <strong class="vp-title">Contract Group:</strong>
+                            <p class="vp-value">{{searchModel?.title}}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6 ">
+                        <div class="form-group">
+                            <strong class="vp-title">Date:</strong>
+                            <p class="vp-value">{{searchModel?.dayDt}}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <b>Validate Results</b>
+                    <buttonpanel [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6">
+                                <div class="inline-control form-group">
+                                    <div class="inline-group"><button (click)="onClickButtonAction('Back')" kendoButton class="k-button">Back</button></div>
+                                    <div class="inline-group"><button (click)="onClickButtonAction('ResetBatch')" kendoButton [primary]="true" class="k-button">Reset Batch</button></div>
+                                    <div class="inline-group"><button (click)="onClickButtonAction('Report')" kendoButton [primary]="true" class="k-button" [disabled]="(GridResult == null) || (GridResult.length == 0)">Report</button></div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6">
+                                <ul class="tbl-legends-wrapper text-right">
+                                    <li>
+                                        W <i class="k-icon k-i-arrow-right"> </i> Warning &nbsp;&nbsp;&nbsp;
+                                    </li>
+                                    <li>
+                                        U <i class="k-icon k-i-arrow-right"> </i> Unable to Process
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="clearfix"></div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<kendo-pdf-export #pdf paperSize="legal" landscape="true" [scale]="0.8"
+                  [margin]="{ top: '0.1cm', left: '0.1cm', right: '0.1cm', bottom: '0.5cm' }" [repeatHeaders]="true">
+    <div class="export-pdf-wrapper">
+        <div class="pageNum">
+            <ng-template kendoPDFTemplate let-pageNum="pageNum" let-totalPages="totalPages">
+                <div class="text-center pdf-heading">
+                    <p> <strong>Universal Pictures </strong></p>
+                    <p> <strong>Error Report </strong></p>
+                    <p> <strong>Period Ending : {{ searchModel?.dayDt}}  </strong></p>
+                </div>
+                <div class="row">
+                    <div class="col-xs-12">
+                        <div class="pull-left">
+                            <table class="table table-condensed pp-left-content">
+                                <tr>
+                                    <td style="padding:0px; border:none;font-size:9px"> <strong> Contract Group : </strong></td>
+                                    <td style="padding:0px; border:none;font-size:9px"> {{entity.rptContractGroupName}} </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:0px; border:none;font-size:9px"> <strong> Run Date/Time :  </strong></td>
+                                    <td style="padding:0px; border:none;font-size:9px"> {{ GridResult[0]["errDate"]}} </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:0px; border:none;font-size:9px"> <strong> Page : </strong></td>
+                                    <td style="padding:0px; border:none;font-size:9px"> {{ pageNum }} of {{ totalPages }} </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-12">
+                        <table class="table table-condensed table-no-border">
+                            <tbody>
+                                <tr class="rpt-header">
+                                <tr>
+                                    <td style="font-size: 9px; color: black; font-family: Arial; border-bottom: black 1px solid; text-align: left;" valign=bottom>Contract</td>
+                                    <td style="font-size: 9px; color: black; font-family: Arial; border-bottom: black 1px solid; text-align: left;" valign=bottom>Statement</td>
+                                    <td style="font-size: 9px; color: black; font-family: Arial; border-bottom: black 1px solid; text-align:left;" valign=bottom>Msg Leave</td>
+                                    <td style="font-size: 9px; color: black; font-family: Arial; border-bottom: black 1px solid; text-align:left;" valign=bottom>Item/Task Description</td>
+                                    <td style="font-size: 9px; color: black; font-family: Arial; border-bottom: black 1px solid; text-align:left;" valign=bottom>Error Message</td>
+                                    <td style="font-size: 9px; color: black; font-family: Arial; border-bottom: black 1px solid; text-align:left;" valign=bottom>Comments</td>
+                                </tr>
+                                <tr *ngFor="let record of GridResult">
+                                    <td style="font-size: 9px; color: black; font-family: Arial; text-align:left;">{{record["contract"]}}</td>
+                                    <td style="font-size: 9px; color: black; font-family: Arial; text-align:left;">{{record["statement"]}}</td>
+                                    <td style="font-size: 9px; color: black; font-family: Arial; text-align:left;">{{record["msgLeave"]}}</td>
+                                    <td style="font-size: 9px; color: black; font-family: Arial; text-align:left;">{{record["itemDescription"]}}</td>
+                                    <td style="font-size: 9px; color: black; font-family: Arial; text-align:left;">{{record["errorMessge"]}}</td>
+                                    <td style="font-size: 9px; color: black; font-family: Arial; text-align:left;">{{record["comments"]}}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </ng-template>
+        </div>
+    </div>
+</kendo-pdf-export>
+<loader *ngIf="isLoading"></loader>

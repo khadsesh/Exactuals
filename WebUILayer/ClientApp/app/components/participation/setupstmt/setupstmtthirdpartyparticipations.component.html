@@ -1,0 +1,392 @@
+﻿<stmt-search [menuData]="statementSetupMenuData" (ondblClick)="onContractGroupSelect($event)" [selectedMenuValue]="selectedMenuValue" (getNaturalSourceHeight)="getNaturalSourceHeight($event)" [(selectedContractGroup)]=selectedContractGroup [isSearchRequired]="'false'"></stmt-search>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <b> 3rd Party Participants List </b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdateRecord()" (onClickDelete)="onClickDeleteRecord()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body ">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (resetFilter)="resetFilter()" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel  kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b> 3rd Party Participation Details </b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <h5 class="h5"> <span>Gross Participation Overrides</span></h5>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <strong class="vp-title">Participant : </strong>
+                                <p class="vp-value">{{entity.partName}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <strong class="vp-title">Statement :  </strong>
+                                <p class="vp-value">{{entity.obligationNumber}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <label class="control control-checkbox">
+                                        Exclude
+                                        <input type="checkbox" name="exclude" [checked]="entity.excludeIndicator" [disabled]="true">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <label class="control control-checkbox">
+                                        Bonus Only
+                                        <input type="checkbox" name="bonusonly" [checked]="entity.bonusOnlyIndicator" [disabled]="true">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <h5 class="h5"> <span>Deemed Calculation Override</span></h5>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <label class="control control-checkbox">
+                                    Deemed
+                                    <input type="checkbox" name="bonusonly" [checked]="entity.deemedIndicator" [disabled]="true">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <strong class="vp-title">PreBreak Deemed % : </strong>
+                                <p class="vp-value">{{entity.deemedPreBreakPct}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <strong class="vp-title">PostBreak Deemed % : </strong>
+                                <p class="vp-value">{{entity.deemedPostBreakPct}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <strong class="vp-title"> Based for Deemed Amount : </strong>
+                                <p class="vp-value">{{entity.selectedBasedForDeemedAmount}}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <strong class="vp-title"> Deemed Amount Flyoff: </strong>
+                                <p class="vp-value">{{entity.deemedItemCode}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <strong class="vp-title">Initial Compensation :</strong>
+                                <p class="vp-value">{{entity.deemedInitialComp}}</p>
+                            </div>
+                        </div>
+                        <h5 class="h5"> <span>Participant Share Override</span></h5>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <strong class="vp-title">Statement:</strong>
+                                <p class="vp-value">{{entity.selectedStatement}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <strong class="vp-title">Part Share Item: </strong>
+                                <p class="vp-value">{{entity.partShareItemCode}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <strong class="vp-title">Percent of Share/Bonus:</strong>
+                                <p class="vp-value">{{entity.partSharePct}}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-md-3 form-group">
+                                <strong class="only-or-operator visible-md-block visible-lg-block center-block"> OR </strong>
+                                <div class="divider  visible-xs-block visible-sm-block">
+                                    <hr />
+                                    <span><strong>OR</strong></span>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title"> Stmt Episodes :</strong>
+                                <p class="vp-value">{{entity.stmtEpisodesCount}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">3rd Party Episodes :</strong>
+                                <p class="vp-value">{{entity.thirdPartyEpisodesCount}}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-md-3 form-group">
+                                <strong class="only-or-operator visible-md-block visible-lg-block center-block"> OR </strong>
+                                <div class="divider  visible-xs-block visible-sm-block">
+                                    <hr />
+                                    <span><strong>OR</strong></span>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title"> Stmt Episode Item :</strong>
+                                <p class="vp-value">{{entity.stmtEpisodesItemCode}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">3rd Party Episode Item :</strong>
+                                <p class="vp-value">{{entity.thirdPartyEpisodesItemCode}}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <form>
+                            <h5 class="h5"> <span>Gross Participation Overrides</span></h5>
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <input name="ParticipantLabel" type="text" #Description="ngModel" [(ngModel)]="entity.partName" inputfocus readonly />
+                                            <label class="control-label" for="ParticipantLabel">Participant </label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <input name="StatementLabel" type="text" #Description="ngModel" [(ngModel)]="entity.obligationNumber" inputfocus readonly />
+                                            <label class="control-label" for="StatementLabel">Statement </label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-6 col-md-3">
+                                    <div class="form-group">
+                                        <label class="control control-checkbox">
+                                            Exclude
+                                            <input type="checkbox" name="ExcludeCheckbox" [checked]="entity.excludeIndicator" [(ngModel)]="entity.excludeIndicator">
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-xs-6 col-md-3 ">
+                                    <div class="form-group">
+                                        <label class="control control-checkbox">
+                                            Bonus Only
+                                            <input type="checkbox" name="BonusOnlyCheckbox" [checked]="entity.bonusOnlyIndicator" [(ngModel)]="entity.bonusOnlyIndicator">
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <h5 class="h5"> <span>Deemed Calculation Override</span></h5>
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <label class="control control-checkbox">
+                                            Deemed
+                                            <input type="checkbox" name="DeemedCheckbox" [checked]="entity.deemedIndicator" [(ngModel)]="entity.deemedIndicator">
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-6">
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-6">
+                                            <div class="form-group">
+                                                <span class="k-icon k-i-percent icon-placeholder">
+                                                </span>
+                                                <div class="mask-text cust-widget cust-text-focus">
+                                                    <kendo-numerictextbox name="deemedPreBreakPct" [value]="entity.deemedPreBreakPct" [format]="'n6'" [autoCorrect]="true" [min]="0.01" [max]="999999999999.99" [step]="0.01" [(ngModel)]="entity.deemedPreBreakPct" #Description="ngModel"> </kendo-numerictextbox>
+                                                    <label class="control-label" for="Description">PreBreak Deemed <span class="k-required" *ngIf="entity.deemedIndicator"> * </span></label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6">
+                                            <div class="form-group">
+                                                <span class="k-icon k-i-percent icon-placeholder">
+                                                </span>
+                                                <div class="mask-text cust-widget cust-text-focus">
+                                                    <kendo-numerictextbox name="deemedPostBreakPct" [value]="entity.deemedPostBreakPct" [format]="'n6'" [autoCorrect]="true" [min]="0.01" [max]="999999999999.99" [step]="0.01" [(ngModel)]="entity.deemedPostBreakPct" #Description="ngModel"> </kendo-numerictextbox>
+                                                    <label class="control-label" for="Description">PostBreak Deemed <span class="k-required" *ngIf="entity.deemedIndicator"> * </span></label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <autocompletelist name="basedForDeemedAmount" [(AutodataSource)]="autoDataSource.StatementData" [istoggle]="'true'" class="cust-widget" [(selectedValue)]="entity.selectedBasedForDeemedAmount" (onValueChange)="onBasedForDeemedAmountChange($event)"></autocompletelist>
+                                            <label class="control-label"> Based for Deemed Amount <span class="k-required" *ngIf="this.entity.deemedIndicator"> * </span></label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text data-clear-button">
+                                            <input type="text" name="deemedAmountFlyoff" [(ngModel)]="entity.deemedItemCode" inputfocus readonly />
+                                            <label class="control-label" for="contractgroup"><span class="k-required" *ngIf="entity.deemedIndicator"> * </span></label>
+                                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'deemedAmountFlyoff')">
+                                            </span>
+                                            <span class="cust-side-btn" (click)="openFlyoffSearch('deemedAmountFlyoff')" title="Flyoff Search">
+                                                <span class="k-icon k-i-find-and-replace"></span>
+                                            </span>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <input name="InitialCompensationLabel" type="text" #Description="ngModel" [(ngModel)]="entity.deemedInitialComp" inputfocus />
+                                            <label class="control-label" for="BonusLabel2">Initial Compensation </label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <h5 class="h5"> <span>Gross Participation Overrides</span></h5>
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <autocompletelist name="statement" [(AutodataSource)]="autoDataSource.ParticipantStatementData" [istoggle]="'true'" class="cust-widget" [(selectedValue)]="entity.selectedStatement" (onValueChange)="onStatementChange($event)"></autocompletelist>
+                                            <label class="control-label"> Statement </label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text data-clear-button">
+                                            <input type="text" name="PartShareItemflyoff" [(ngModel)]="entity.partShareItemCode" inputfocus readonly />
+                                            <label class="control-label" for="contractgroup">Part Share Item </label>
+                                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'PartShareItem')">
+                                            </span>
+                                            <span class="cust-side-btn" (click)="openFlyoffSearch('PartShareItem')" title="Flyoff Search">
+                                                <span class="k-icon k-i-find-and-replace"></span>
+                                            </span>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <span class="k-icon k-i-percent icon-placeholder">
+                                        </span>
+                                        <div class="mask-text cust-widget cust-text-focus">
+                                            <kendo-numerictextbox name="partSharePct" [value]="entity.partSharePct" [autoCorrect]="true" [min]="0.00" [max]="999999999999.99" [format]="'n6'" [(ngModel)]="entity.partSharePct"> </kendo-numerictextbox>
+                                            <label class="control-label" for="partSharePct">Percent of Share/Bonus </label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-12 col-md-3 form-group">
+                                    <strong class="only-or-operator visible-md-block visible-lg-block center-block"> OR </strong>
+                                    <div class="divider  visible-xs-block visible-sm-block">
+                                        <hr />
+                                        <span><strong>OR</strong></span>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-md-6 or-operator-wrap">
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-6 ">
+                                            <div class="form-group">
+                                                <div class="mask-text cust-widget cust-text-focus">
+                                                    <kendo-numerictextbox name="stmtEpisodesCount" [value]="entity.stmtEpisodesCount" [autoCorrect]="false" [step]="0.01" [(ngModel)]="entity.stmtEpisodesCount" #Description="ngModel"> </kendo-numerictextbox>
+                                                    <label class="control-label" for="stmtEpisodesCount"> Stmt Episodes </label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                            <span class="or-operator">
+                                                <strong>/</strong>
+                                            </span>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 ">
+                                            <div class="form-group">
+                                                <div class="mask-text cust-widget cust-text-focus">
+                                                    <kendo-numerictextbox name="thirdPartyEpisodesCount" [value]="entity.thirdPartyEpisodesCount" [autoCorrect]="false" [step]="0.01" [(ngModel)]="entity.thirdPartyEpisodesCount" #Description="ngModel"> </kendo-numerictextbox>
+                                                    <label class="control-label" for="thirdPartyEpisodesCount">3rd Party Episodes </label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-12 col-md-3 form-group">
+                                    <strong class="only-or-operator visible-md-block visible-lg-block center-block"> OR </strong>
+                                    <div class="divider  visible-xs-block visible-sm-block">
+                                        <hr />
+                                        <span><strong>OR</strong></span>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-md-6 or-operator-wrap">
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-6 ">
+                                            <div class="form-group">
+                                                <div class="mask-text data-clear-button">
+                                                    <input type="text" name="StmtEpisodeItemflyoff" [(ngModel)]="entity.stmtEpisodesItemCode" inputfocus readonly />
+                                                    <label class="control-label" for="contractgroup">Stmt Episode Item </label>
+                                                    <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'StmtEpisodeItem')">
+                                                    </span>
+                                                    <span class="cust-side-btn" (click)="openFlyoffSearch('StmtEpisodeItem')" title="Flyoff Search">
+                                                        <span class="k-icon k-i-find-and-replace"></span>
+                                                    </span>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                            <span class="or-operator">
+                                                <strong>/</strong>
+                                            </span>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 ">
+                                            <div class="form-group">
+                                                <div class="mask-text data-clear-button">
+                                                    <input type="text" name="3rdPartyEpisodeItem" [(ngModel)]="entity.thirdPartyEpisodesItemCode" inputfocus readonly />
+                                                    <label class="control-label" for="contractgroup">3rd Party Episode Item </label>
+                                                    <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'3rdPartyEpisodeItem')">
+                                                    </span>
+                                                    <span class="cust-side-btn" (click)="openFlyoffSearch('3rdPartyEpisodeItem')" title="Flyoff Search">
+                                                        <span class="k-icon k-i-find-and-replace"></span>
+                                                    </span>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer text-right" *ngIf="togglePanel.showPanelUpdate">
+                    <savecancelbuttonpanel [disableSaveButton]="false" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<kendo-dialog title="Select Item" *ngIf="flyOffMode =='deemedAmountFlyoff' || flyOffMode =='PartShareItem'|| flyOffMode =='StmtEpisodeItem'|| flyOffMode =='3rdPartyEpisodeItem'" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <glitemcodesearch [GLIndicator]="'0'" [statementId]="entity.statementId" [GLSearchModuleType]="'2'" (onselGLItemRow)="onClickFlyoff($event)" (ondblClickGLItemRow)="ondblClickflyoff($event)"></glitemcodesearch>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="onClickFlyoffOk()">OK</button>
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

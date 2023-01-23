@@ -1,0 +1,46 @@
+﻿<div [ngClass]="{'kendo-panel-body': templateType =='kendoPanel','cust-kendo-content minHeight': templateType =='kendoPopup'}">
+    <section class="top-result-ctrl" #topResultCtrl>
+        <div class="row view-panel">
+            <ng-container *ngIf="!backBtnUrl">
+                <div class="col-xs-6 col-md-3">
+                    <strong class="vp-title">Contract Group :  </strong>
+                    <p class="vp-value">{{entity?.contractGroupName}}</p>
+                </div>
+                <div class="col-xs-6 col-md-3" *ngIf="periodEndDayDate!=''">
+                    <strong class="vp-title">Period Ending : </strong>
+                    <p class="vp-value"> {{periodEndDayDate}}</p>
+                </div>
+            </ng-container>
+            <div class="col-xs-6 col-md-3" *ngIf="!backBtnUrl">
+                <strong class="vp-title">Obligation Number:  </strong>
+                <p class="vp-value">{{headerData?.obligationNumber}}</p>
+            </div>
+            <div class="col-xs-6 col-md-3" *ngIf="!backBtnUrl">
+                <strong class="vp-title">Participant(s): </strong>
+                <p class="vp-value"> {{headerData?.participantName + '      '  + headerData?.parJobCategoryDesc}}</p>
+            </div>
+        </div>
+        <div class="clearfix"> </div>
+        <div class="short-divider row">
+            <hr />
+        </div>
+        <div class="inline-control form-group">
+            <div class="inline-group">
+                <button (click)="onClickBack()" kendoButton *ngIf="backBtnUrl">Back</button>
+            </div>
+            <div class="inline-group">
+                <button (click)="onClickDetail()" kendoButton [primary]="true" [disabled]="!treeEntity.treeNodes">Detail</button>
+            </div>
+        </div>
+    </section>
+    <div class="clearfix"> </div>
+    <div [style.height.px]="treeHeight" class="tree-vert-scroll">
+        <treeviewkendo *ngIf="treeEntity?.treeNodes" [treeNodes]="treeEntity.treeNodes" [config]="treeconfig" [(expandedNodeKeys)]="treeEntity.expandedKeys"
+                       [(selectedNodeKeys)]="treeEntity.selectedKeys" (onSelectNode)="onTreeNodeSelect($event)"
+                       [expandAllTreeNode]="treeEntity.expandAllNodes" (onExpandAllNodeClick)="onTreeNodeExpand($event)"
+                       [checkableSetting]="checkableSetting"></treeviewkendo>
+
+    </div>
+
+</div>
+<loader *ngIf="isLoading"></loader>

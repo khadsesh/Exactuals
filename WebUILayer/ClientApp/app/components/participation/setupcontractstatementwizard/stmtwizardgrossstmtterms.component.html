@@ -1,0 +1,191 @@
+﻿<contract-search [isSearchRequired]="'false'" (getNaturalSourceHeight)="getNaturalSourceHeight($event)"></contract-search>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <div class="row">
+                        <div class="col-xs-4"><b>Gross Statement Terms</b></div>
+                        <div class="col-xs-4">
+                            <multistate-progressbar [listItems]="listItems"> </multistate-progressbar>
+                        </div>
+                    </div>
+                    <buttonpanel (onClickUpdate)="onClickUpdateRecord()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="inline-control form-group">
+                            <div class="inline-group"><button (click)="onClickCancel()" kendoButton class="k-button">Cancel</button></div>
+                            <div class="inline-group"><button (click)="onClickBack()" kendoButton [primary]="true" class="k-button">Back</button></div>
+                            <div class="inline-group"><button (click)="onClickNext()" kendoButton [primary]="true" class="k-button">Next</button></div>
+                            <div class="inline-group vertical-divider" *ngIf="this.entity.wizardType == 'TV'">
+                                <i class="k-icon k-i-more-vertical"></i>
+                                <i class="k-icon k-i-more-vertical"></i>
+                            </div>
+                            <div class="inline-group col-xs-12 col-sm-6 col-md-3 float-none row" *ngIf="this.entity.wizardType == 'TV'">
+                                <div class="form-group resetMarg">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="obligationTypeData" (onValueChange)="onObligationChange($event)" [selectedValue]="entity.selectedObligation" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                                        <label class="control-label"> Obligation <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="clearfix"></div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview [data]="gridData" [excelExportData]="GridResult" [config]="config" [columns]="GridModel" [state]="state" (resetFilter)="resetFilter()" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows" [amtFieldsIds]="amtFieldsIds"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel  kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b> Gross Statement Term Maintenance</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+                <div class="kendo-panel-body">
+                    <div class="row">
+                        <div class="col-sm-12 view-panel">
+                            <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                                <h5 class="h5"> <span> Gross Statement Term Maintenance </span></h5>
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-6 col-md-3">
+                                        <strong class="vp-title">Item Name:</strong>
+                                        <p class="vp-value">{{entity.statementItemDesc}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3">
+                                        <strong class="vp-title">Maximum Amount:</strong>
+                                        <p class="vp-value">{{entity.minmaxFlatAmmount}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3">
+                                        <strong class="vp-title">Percent:</strong>
+                                        <p class="vp-value">{{entity.minmaxPct}}</p>
+                                        <strong *ngIf="entity.minmaxItemCode" class="vp-title">Of Item:</strong>
+                                        <p *ngIf="entity.minmaxItemCode" class="vp-value">{{entity.minmaxItemCode}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3">
+                                        <strong class="vp-title">Rate:</strong>
+                                        <p class="vp-value">{{entity.minmaxRate}}%</p>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-6 col-md-3">
+                                        <label class="control control-checkbox">
+                                            Exclude
+                                            <input type="checkbox" disabled="disabled" name="itemExcludeIndicator" [(ngModel)]="entity.itemExcludeIndicator" [checked]="entity.itemExcludeIndicator">
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="ad-ed-panel" [hidden]="!togglePanel.showPanelUpdate">
+                                <form>
+                                    <div class="form-group">
+                                        <h5 class="h5"><span>Gross Statement Term Maintenance</span></h5>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-6 col-md-3">
+                                            <div class="form-group">
+                                                <div class="mask-text">
+                                                    <input type="text" name="statementItemDesc" inputfocus [(ngModel)]="entity.statementItemDesc" readonly />
+                                                    <label class="control-label">Item Name</label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 or-operator-wrap">
+                                            <div class="row">
+                                                <div class="col-xs-12 col-sm-6 col-md-6">
+                                                    <div class="form-group">
+                                                        <div class="mask-text cust-widget cust-text-focus">
+                                                            <kendo-numerictextbox name="minmaxFlatAmmount" [format]="'n2'" [min]="0.00" [max]="999999999999.99" [autoCorrect]="true" [value]="entity.minmaxFlatAmmount" [(ngModel)]="entity.minmaxFlatAmmount">
+                                                            </kendo-numerictextbox>
+                                                            <label class="control-label">Maximum Amount</label>
+                                                            <i class="bar"></i>
+                                                        </div>
+                                                    </div>
+                                                    <span class="or-operator">
+                                                        <strong>OR</strong>
+                                                    </span>
+                                                </div>
+                                                <div class="col-xs-12 col-sm-6 col-md-6">
+                                                    <div class="form-group">
+                                                        <div class="mask-text cust-widget cust-text-focus">
+                                                            <kendo-numerictextbox name="minmaxPct" [format]="'n4'" [min]="0" [max]="100" [autoCorrect]="true" [value]="entity.minmaxPct" [(ngModel)]="entity.minmaxPct">
+                                                            </kendo-numerictextbox>
+                                                            <label class="control-label">Percent</label>
+                                                            <i class="bar"></i>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-md-3">
+                                            <div class="form-group">
+                                                <div class="mask-text data-clear-button">
+                                                    <input type="text" name="minmaxItemCode" [(ngModel)]="entity.minmaxItemCode" inputfocus readonly />
+                                                    <label class="control-label" for="Supervisor"> Of Item</label>
+                                                    <span class="cust-side-btn" (click)="onClickSelectItem()" title="Flyoff Search">
+                                                        <span class="k-icon k-i-find-and-replace"></span>
+                                                    </span>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-6 col-md-3">
+                                            <div class="form-group">
+                                                <div class="mask-text cust-widget cust-text-focus">
+                                                    <kendo-numerictextbox name="Rate" [format]="'n2'" [min]="0" [max]="999.99" [autoCorrect]="true" [value]="entity.minmaxRate" [(ngModel)]="entity.minmaxRate">
+                                                    </kendo-numerictextbox>
+                                                    <label class="control-label">Rate</label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3">
+                                            <div class="form-group">
+                                                <div class="mask-text">
+                                                    <label class="control control-checkbox">
+                                                        Exclude
+                                                        <input type="checkbox" name="itemExcludeIndicator" [(ngModel)]="entity.itemExcludeIndicator" [checked]="entity.itemExcludeIndicator">
+                                                        <div class="control-indicator"></div>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer text-right" [hidden]="!togglePanel.showPanelUpdate">
+                    <savecancelbuttonpanel [disableSaveButton]="disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<kendo-dialog title="Select Item" *ngIf="isOpenSearch" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <glitemcodesearch [GLIndicator]="'0'" [statementId]="entity.statementId" [GLSearchModuleType]="'2'" (onselGLItemRow)="onSelGLItemRow($event)" (ondblClickGLItemRow)="onDblClickGLItemRow($event)"></glitemcodesearch>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="onClickFlyoffOk()">OK</button>
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

@@ -1,0 +1,8 @@
+﻿<div *ngIf="(nodes != null && nodes.length > 0)">
+    <label class="control control-checkbox" >
+        Expand Tree
+        <input type="checkbox" (change)="onClickExpandTree(tree)" [(ngModel)]="expandTreeNodes" (disabled)="!nodes">
+        <div class="control-indicator"></div>
+    </label>
+    <tree-root #tree [nodes]="nodes" [focused]="focused" [options]="options" (initialized)="onInitialized(tree)" [(state)]="treeState"></tree-root>
+</div>

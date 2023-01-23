@@ -1,0 +1,50 @@
+﻿#progressbar {
+	counter-reset: step;
+    display:flex;
+    justify-content:center;
+    margin:0px auto;
+    }
+
+#progressbar li {
+	list-style-type: none;
+	color: white;
+	text-transform: uppercase;
+	font-size: 9px;
+	width: 10%;
+	float: left;
+	position: relative;
+    text-align:center;
+    min-width: 30px;
+}
+
+#progressbar li span:before {
+	content: counter(step);
+    counter-increment: step;
+    width: 20px;
+    line-height: 20px;
+    display: block;
+    font-size: 10px;
+    color: #000;
+    background: white;
+    border-radius: 9px;
+    z-index: 11;
+    position: relative;
+    background: #e3e3e3;
+}
+
+#progressbar li span:after {
+	content: '';
+    width: 100%;
+    height: 1px;
+    background: #e3e3e3;
+    position: absolute;
+    left: -50%;
+    top: 9px;
+    z-index: 1;
+    margin-left:-10px;
+}
+
+#progressbar li:first-child span:after{
+        content: none;
+}
+

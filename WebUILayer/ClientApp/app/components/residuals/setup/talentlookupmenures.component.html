@@ -1,0 +1,39 @@
+﻿<div class="row">
+    <div class="natural-source" #naturalSource>
+        <div class="center-block ns-all-controls full-width btn-txt-grp cover-partial no-swap view-panel">
+            <div class="lt-control">
+                <ng-content select="[cp-extra-control]"></ng-content>
+            </div>
+            <div class="rt-control ns-rt-shadow text-center" *ngIf="selectedMenuValue">
+                <div class="btn-txt-grp cover-width">
+                    <div class="lt-control">
+                        <div class="form-group">
+                            <div class="mask-text cust-text-focus">
+                                <dropdownlist [(ListdataSource)]="menuData" [(selectedValue)]="selectedMenuValue" [istoggle]="'true'"
+                                              (onValueChange)="onChangeMenuType($event)" class="cust-widget"></dropdownlist>
+                                <label class="control-label">Menu <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    &nbsp;
+                    <div class="rt-control">
+                        <div class="form-group">
+                            <button kendoButton [icon]="'find-and-replace'" [primary]="true" (click)="openStakeholderSearch()" class="ns-btn align-mc float-none"> </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<kendo-dialog title="Stakeholder Search" *ngIf="isOpenedSearch" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <stakeholdersearch (ondblClickStakeholderRow)="ondblClickflyoff($event)" (onselStakeholderRow)="onClickflyoff($event)" [Caller]="'R'"></stakeholdersearch>
+    <div class="cust-kendo-dialog-buttons text-right">
+        <button class="k-button k-primary" (click)="onFlyOffOk()">OK</button>
+        <button class="k-button" (click)="closeSearch()">Cancel</button>
+    </div>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

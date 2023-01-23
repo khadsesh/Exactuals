@@ -1,0 +1,55 @@
+﻿<div class="cust-kendo-content minHeight">
+    <section class="top-result-ctrl" #topResultCtrl>
+        <div class="row">
+            <div class="col-xs-2 ">
+                <div class="form-group">
+                    <div class="mask-text ">
+                        <input type="text" name="ItemCode" #ItemCode="ngModel" inputfocus [(ngModel)]="entity.itemCode" />
+                        <label class="control-label">Item Code </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-2 ">
+                <div class="form-group">
+                    <div class="mask-text ">
+                        <input type="text" name="ItemDescription" #ItemDescription="ngModel" inputfocus [(ngModel)]="entity.itemDescription" />
+                        <label class="control-label">Item Description </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-2 ">
+                <div class="form-group">
+                    <div class="mask-text ">
+                        <autocompletelist [(AutodataSource)]="itemCategoryTypeData" [(selectedValue)]="entity.itemCategory" (onValueChange)="onItemCategoryCodeChange($event)" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label"> Item Category </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-2 ">
+                <div class="form-group">
+                    <div class="mask-text ">
+                        <input type="text" name="ExactGLCode" #ExactGLCode="ngModel" inputfocus [(ngModel)]="entity.glCode" />
+                        <label class="control-label">Exact G/L Code</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-2 ">
+                <div class="form-group ">
+                    <button class="k-button k-primary" [disabled]="checkFormValid()" (click)="onClickSearch()">Search</button>
+                    <button class="k-button " (click)="onClickReset()">Reset</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="clearfix"></div>
+    <div class="row">
+        <div class="col-sm-12">
+            <gridviewcomplex [data]="gridData" [config]="gridConfig" [columns]="columns" [state]="state" [(mySelection)]="mySelection" (dataStateChange)="dataStateChange($event)" (onSelectrow)="onselectGLRow($event)" (ondblClickrow)="ondblClickrow($event)" ></gridviewcomplex>
+        </div>
+    </div>
+</div>
+<loader *ngIf="isLoading"></loader>

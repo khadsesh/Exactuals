@@ -1,0 +1,76 @@
+[
+  {
+    "ModuleId": "1001",
+    "MappingDetails": [
+      {
+
+        "MainWindowRoute": "/datastaging/datastg-scd-source",
+        "ChildWindowRoutes": [ "/datastaging/datastg-scd-source-notify", "/datastaging/datastg-scd-source-schedule", "/datastaging/datastg-scd-source-layout", "/datastaging/datastg-scd-source-sequence" ]
+      },
+      {
+
+        "MainWindowRoute": "/datastaging/datastg-src-calendar",
+        "ChildWindowRoutes": [ "/datastaging/datastg-src-calendar-day" ]
+      },
+      {
+        "MainWindowRoute": "/datastaging/datastg-src-licensee-sor",
+        "ChildWindowRoutes": [ "/datastaging/datastg-src-licensee-sor-license" ]
+      },
+      {
+        "MainWindowRoute": "/datastaging/datastg-map-r2m",
+        "ChildWindowRoutes": [ "/datastaging/datastg-map-r2m-maint" ]
+      },
+      {
+        "MainWindowRoute": "/datastaging/datastg-map-territory",
+        "ChildWindowRoutes": [ "/datastaging/datastg-map-territory-maint" ]
+      },
+      {
+        "MainWindowRoute": "/datastaging/datastg-tmp-revexp",
+        "ChildWindowRoutes": [ "/datastaging/datastg-tmp-revexpsearchdtls" ]
+      }
+    ]
+  },
+
+  {
+    "ModuleId": "1003",
+    "MappingDetails": [
+      {
+        "MainWindowRoute": "/participation/payment-lettertemplates",
+        "ChildWindowRoutes": [ "/participation/payment-lettertemplates-listclauses", "/participation/payment-lettertemplates-maintainclauses" ]
+      },
+      {
+        "MainWindowRoute": "/participation/setup-contract",
+        "ChildWindowRoutes": [ "/participation/setup-contract-history", "/participation/setup-contract-stmt-frequency", "/participation/setup-contract-stmt-proc-order", "/participation/setup-contract-active-frequency", "/participation/setup-contract-adjustment-report", "/participation/setup-contract-comments", "/participation/setup-contract-hold", "/participation/setup-contract-net-stmt-terms", "/participation/setup-contract-net-stmt-terms/loadF", "/participation/setup-contract-net-stmt-terms/loadR", "/participation/setup-contract-gross-stmt-terms", "/participation/setup-contract-royalty-rate-override", "/participation/setup-contract-stmt-wizard", "/participation/setup-contract-breakeven", "/participation/setup-contract-break-part-share", "/participation/setup-contract-finalize", "/participation/setup-contract-bonus-list", "/participation/setup-contract-breakbonus", "/participation/setup-contract-stmt-tv", "/participation/setup-contract-terrhierarchy", "/participation/setup-adjustmentsreport-coverletter", "/participation/setup-adjustmentsreport-coverletter-listclause" ]
+      },
+      {
+        "MainWindowRoute": "/participation/setup-stmt",
+        "ChildWindowRoutes": [ "/participation/setup-stmt-format", "/participation/setup-stmt-itemhierarchy", "/participation/setup-stmt-schdahierarchy", "/participation/setup-stmt-schdahierarchy-columnorder", "/participation/setup-stmt-schdahierarchy-roworder", "/participation/setup-stmt-itemhierarchy-royaltyrate", "/participation/setup-stmt-itemhierarchy-fees", "/participation/setup-stmt-format-excludes", "/participation/setup-stmt-itemhierarchy-drilldown", "/participation/setup-stmt-3rdParty", "/participation/setup-stmt-itemhierarchy-adjustment-history", "/participation/setup-stmt-conversion", "/participation/setup-stmt-conversion-source-update" ]
+      },
+      {
+        "MainWindowRoute": "/participation/setup-templates",
+        "ChildWindowRoutes": [ "/participation/setup-templates-terr-template", "/participation/setup-templates-fee-template", "/participation/setup-templates-terr-template-territory", "/participation/setup-templates-stmt-wizard-order", "/participation/setup-templates-terr-template-mgmt", "/participation/setup-templates-list-mgmt", "/participation/setup-templates-fee-item" ]
+      },
+      {
+        "MainWindowRoute": "/participation/setup-adjustments",
+        "ChildWindowRoutes": [ "/participation/setup-adjustments-item-list" ]
+      },
+      {
+        "MainWindowRoute": "/participation/setup-picture-analysis",
+        "ChildWindowRoutes": [ "/participation/setup-picture-analysis-schedule1A", "/participation/setup-picture-analysis-schedule1B", "/participation/setup-picture-analysis-schedule1", "/participation/setup-picture-analysis-prof-analysis", "/participation/setup-picture-analysis-headings" ]
+      },
+
+      {
+        "MainWindowRoute": "/participation/stmt-incoming-group",
+        "ChildWindowRoutes": [ "/participation/stmt-incoming-active-frequency", "/participation/stmt-incoming-view-payment" ]
+      },
+      {
+        "MainWindowRoute": "/participation/pict-analysis-filters",
+        "ChildWindowRoutes": [ "/participation/pict-analysis-filters-include-exclude" ]
+      },
+      {
+        "MainWindowRoute": "/participation/bat-req-list-queue",
+        "ChildWindowRoutes": [ "/participation/bat-req-list-queue-view-log" ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,15 @@
+﻿<div class="date-clear">
+    <kendo-timepicker #timepicker
+                      [(value)]="timepickerValue"
+                      [disabled]="isDisabled"
+                      [min]="minValue"
+                      [max]="maxValue"
+                      [format]="format"
+                      [placeholder]="placeholder"
+                      formatPlaceholder="formatPlaceHolder"
+                      (valueChange)="onValueChange($event)"
+                      (blur)="onTimepickerBlur()"
+                      (focus)="onTimepickerFocus()"
+                      (open)="onTimepickerOpen()">
+    </kendo-timepicker>
+</div>

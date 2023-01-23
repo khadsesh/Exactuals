@@ -1,0 +1,78 @@
+﻿<div class="cust-kendo-content view-panel">
+    <div class="row">
+        <div class="col-xs-12">
+            <h5 class="h5"><span>Cell Format</span></h5>
+        </div>
+        <div class="col-xs-12 col-md-4">
+            <div class="form-group">
+                <div class="mask-text">
+                    <autocompletelist [(AutodataSource)]="autoDataSource.fontList" (onValueChange)="onFontChange($event)" [(selectedValue)]="entity.addFormatEntity.selectedFontData" [istoggle]="'true'" class="cust-widget" [AutoReset]="'true'"></autocompletelist>
+                    <label class="control-label">Font </label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="mask-text">
+                    <autocompletelist [(AutodataSource)]="autoDataSource.fontStyleList" (onValueChange)="onFontStyleChange($event)" [(selectedValue)]="entity.addFormatEntity.selectedFontStyleData" [istoggle]="'true'" class="cust-widget" [AutoReset]="'true'"></autocompletelist>
+                    <label class="control-label">Font Style </label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="mask-text">
+                    <autocompletelist [(AutodataSource)]="autoDataSource.fontColorList" (onValueChange)="onFontColorChange($event)" [(selectedValue)]="entity.addFormatEntity.selectedFontColorData" [istoggle]="'true'" class="cust-widget" [AutoReset]="'true'"></autocompletelist>
+                    <label class="control-label">Font Color </label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-md-4">
+            <div class="form-group">
+                <div class="mask-text">
+                    <autocompletelist [(AutodataSource)]="autoDataSource.underlineList" (onValueChange)="onUnderlineChange($event)" [(selectedValue)]="entity.addFormatEntity.selectedUnderlineData" [istoggle]="'true'" class="cust-widget" [AutoReset]="'true'"></autocompletelist>
+                    <label class="control-label">Underline </label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+
+
+            <div class="form-group">
+                <div class="mask-text">
+                    <autocompletelist [(AutodataSource)]="autoDataSource.pointSizeList" (onValueChange)="onPointSizeListChange($event)" [(selectedValue)]="entity.addFormatEntity.selectedPointSizeData" [istoggle]="'true'" class="cust-widget" [AutoReset]="'true'"></autocompletelist>
+                    <label class="control-label">Point Size </label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="mask-text">
+                    <autocompletelist [(AutodataSource)]="autoDataSource.numberMaskList" (onValueChange)="onNumberMaskChange($event)" [(selectedValue)]="entity.addFormatEntity.selectedNumberMaskData" [istoggle]="'true'" class="cust-widget" [AutoReset]="'true'"></autocompletelist>
+                    <label class="control-label">Number Mask </label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-md-4">
+            <div class="form-group">
+                <div class="mask-text">
+                    <autocompletelist [(AutodataSource)]="autoDataSource.horizontalList" (onValueChange)="onHorizontalChange($event)" [(selectedValue)]="entity.addFormatEntity.selectedHorizontalData" [istoggle]="'true'" class="cust-widget" [AutoReset]="'true'"></autocompletelist>
+                    <label class="control-label">Horizontal </label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="mask-text">
+                    <autocompletelist [(AutodataSource)]="autoDataSource.verticalList" (onValueChange)="onVerticalChange($event)" [(selectedValue)]="entity.addFormatEntity.selectedVerticalData" [istoggle]="'true'" class="cust-widget" [AutoReset]="'true'"></autocompletelist>
+                    <label class="control-label">Vertical </label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="cust-kendo-dialog-buttons">
+    <savecancelbuttonpanel [disableSaveButton]="disableSaveButton"  (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+</div>
+<loader *ngIf="isLoading"></loader>

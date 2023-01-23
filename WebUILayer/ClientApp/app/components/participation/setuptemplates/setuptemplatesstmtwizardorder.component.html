@@ -1,0 +1,45 @@
+﻿<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Wizard Order List</b>
+                    <buttonpanel (onClickAdd)="onClickAddRecord()" (onClickUpdate)="onClickUpdateRecord()" (onClickDelete)="onClickDeleteRecord()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body " [hidden]="!togglePanel.ShowPanelResult">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6">
+                                <div class="form-group view-panel">
+                                    <strong class="vp-title">Contract :  </strong>
+                                    <p class="vp-value">{{entity.headerData?.contractGroupDescription}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6">
+                                <div class="form-group view-panel">
+                                    <strong class="vp-title">Template :  </strong>
+                                    <p class="vp-value">{{entity.headerData?.stmtDescription}}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <div class="inline-control form-group">
+                                    <div class="inline-group"><button (click)="onClickBack()" kendoButton>Back</button></div>
+                                    <div class="inline-group"><button (click)="onClickResequence()" kendoButton [primary]="true" [disabled]="(!gridData?.total>0)">Resequence</button></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridviewdraggable *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows" [IsDraggable]="'true'"></gridviewdraggable>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

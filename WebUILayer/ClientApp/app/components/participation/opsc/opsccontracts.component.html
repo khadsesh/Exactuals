@@ -1,0 +1,2147 @@
+﻿<div class="row">
+    <div class="natural-source" #naturalSource>
+        <div class="text-center center-block ns-all-controls two-lvl-ctrl full-width">
+            <div class="row dsp-flex">
+
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-2">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist name="SEARCHPRODUCTNAME"
+                                              [(AutodataSource)]="autoDataSource.productNameList"
+                                              [showsuggestion]="false" [isfilterable]="'true'"
+                                              [(selectedValue)]="searchEntity.PRODUCTNAME"
+                                              (onValueChange)="onChangeProductName($event)"
+                                              (onFilter)="onFilterProductName($event)"
+                                              [istoggle]="'true'" class="cust-widget">
+                            </autocompletelist>
+                            <label class="control-label" for="SEARCHPRODUCTNAME"> Product Name </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-2">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <input name="SEARCHPRODUCTNO" type="text" [(ngModel)]="this.searchEntity.PRODUCTNO" />
+                            <label class="control-label" for="SEARCHPRODUCTNO"> Product No </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-2">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <input name="SEARCHPARTID" type="text" [(ngModel)]="this.searchEntity.PARTID" />
+                            <label class="control-label" for="SEARCHPARTID"> Part ID </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-2">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <input name="SEARCHLASTNAME" type="text" [(ngModel)]="this.searchEntity.LASTNAME" />
+                            <label class="control-label" for="SEARCHLASTNAME"> Last Name </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-2">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <input name="SEARCHFIRSTNAME" type="text" [(ngModel)]="this.searchEntity.FIRSTNAME" />
+                            <label class="control-label" for="SEARCHFIRSTNAME"> First Name </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-2">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <input name="SEARCHPARTTYPE" type="text" [(ngModel)]="this.searchEntity.PARTTYPE" />
+                            <label class="control-label" for="SEARCHPARTTYPE"> Part Type </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-2">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <input name="SEARCHSTMTTYPE" type="text" [(ngModel)]="this.searchEntity.STMTTYPE" />
+                            <label class="control-label" for="SEARCHSTMTTYPE"> Stmt Type </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-2">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <input name="SEARCHCOMPANY" type="text" [(ngModel)]="this.searchEntity.COMPANY" />
+                            <label class="control-label" for="SEARCHCOMPANY"> Company </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-2">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <input name="SEARCHPAYEE" type="text" [(ngModel)]="this.searchEntity.PAYEE" />
+                            <label class="control-label" for="SEARCHPAYEE"> Payee </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-2">
+
+
+
+                    <div class="inline-group">
+
+                        <div class="inline-group align-itm">
+
+                            <div class="form-group">
+                                <label class="control control-checkbox">
+
+                                    <span>EBSC Imported Only</span>
+
+                                    <input type="checkbox" id="is_international" name="is_international" [checked]="entity.is_international" [(ngModel)]="entity.is_international">
+
+                                    <div class="control-indicator"></div>
+
+                                </label>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+
+
+
+                </div>
+
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-2">
+                    <div class="form-group">
+                        <searchresetbuttonpanel (onSearchClick)="performSearch()" (onResetClick)="clearCriteria()"></searchresetbuttonpanel>
+                    </div>
+                </div>
+
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-2">
+                    <div class="form-group">
+
+                        <div class="inline-group">
+                            <button class="k-button k-primary" (click)="getAllMappingsReport()">Get All Mappings</button>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+
+                <!-- This is my add / edit panel. -->
+                <div class="kendo-panel-heading">
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" (onClickDelete)="onClickDelete()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+
+                <!--This is my search and search result panel-->
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult || blnShowAddPanel">
+                    <!--  section very important for the search criteria -->
+
+                    <div class="clearfix"> </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+
+                            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows"></gridview>
+
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+
+            </div>
+        </split-area>
+
+        <split-area [size]="100-panSize">
+
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+
+
+                <!-- Header Area -->
+                <div class="kendo-panel-heading">
+                    <b>OPSC Contract Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">{{mode}}</span>
+                    </span>
+                </div>
+
+
+                <!-- View condition no edit togglePanel.showPaneUpdate -->
+                <!-- 4 controls in a row col-md--3 if 3 col-md-4 -->
+                <div class="kendo-panel-body view-panel">
+
+                    <!-- View Panel -->
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+
+                        <div class="view-panel">
+                            <div class="row">
+                                <div class="col-xs-6 col-md-6">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Product :</strong>
+                                        <p class="vp-value">{{entity.productname}}  {{entity.contractid}}   </p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-6 col-md-3">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Participant :</strong>
+                                        <p class="vp-value">{{entity.partid}} </p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-6 col-md-3">
+                                    <div class="inline-group">
+                                        <button class="k-button k-primary" (click)="onViewContractReport()">Contract Report View</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div>
+                            <!-- Tab links -->
+                            <div class="tab">
+                                <button class="tablinks" (click)="switchTab($event,'Participant')">Participant</button>
+                                <button class="tablinks" (click)="switchTab($event,'Specification')">Specification</button>
+                                <button class="tablinks" (click)="switchTab($event,'Schedule')">Schedule</button>
+                                <button class="tablinks" (click)="switchTab($event,'Notes')">Notes</button>
+                                <button class="tablinks" (click)="switchTab($event,'Statements')">Statements</button>
+
+
+                            </div>
+
+
+                            <!-- Tab content -->
+                            <div id="Participant" class="tabcontent mt-10">
+
+                                <!--PARTICIPANT TAB-->
+                                <div class="">
+
+                                    <!--PARTICIPANT-->
+                                    <div class="row">
+
+                                        <!-- Participant Type -->
+                                        <div class="col-xs-6 col-md-6">
+                                            <div class="form-group">
+                                                <div class="mask-text cust-text-focus">
+
+                                                    <input name="PARTTYPE" type="text" #SourceCode="ngModel" [(ngModel)]="entity.parttype" [disabled]="mode==='Edit'" required />
+                                                    <!--<input name="STATEMENTDATE" type="text" #SourceCode="ngModel" [(ngModel)]="entity.periodend" maxlength="8" [disabled]="mode==='Edit'" required />-->
+                                                    <label class="control-label" for="PARTTYPE"> Part Type </label>
+                                                    <i class="bar"></i>
+
+
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Company -->
+                                        <div class="col-xs-6 col-md-6">
+                                            <div class="form-group">
+                                                <div class="mask-text cust-text-focus">
+
+                                                    <input name="COMPANY" type="text" #SourceCode="ngModel" [(ngModel)]="entity.company" [disabled]="mode==='Edit'" required />
+                                                    <!--<input name="STATEMENTDATE" type="text" #SourceCode="ngModel" [(ngModel)]="entity.periodend" maxlength="8" [disabled]="mode==='Edit'" required />-->
+                                                    <label class="control-label" for="COMPANY"> Company </label>
+                                                    <i class="bar"></i>
+
+
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+
+                                    <div class="row">
+
+                                        <!-- Statement Type -->
+                                        <div class="col-xs-6 col-md-6">
+                                            <div class="form-group">
+                                                <div class="mask-text cust-text-focus">
+
+                                                    <input name="STMTTYPE" type="text" #SourceCode="ngModel" [(ngModel)]="entity.stmttype" [disabled]="mode==='Edit'" required />
+                                                    <!--<input name="STATEMENTDATE" type="text" #SourceCode="ngModel" [(ngModel)]="entity.periodend" maxlength="8" [disabled]="mode==='Edit'" required />-->
+                                                    <label class="control-label" for="STMTTYPE"> Statement Type </label>
+                                                    <i class="bar"></i>
+
+
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Payee -->
+                                        <div class="col-xs-6 col-md-6">
+                                            <div class="form-group">
+                                                <div class="mask-text cust-text-focus">
+
+                                                    <input name="PAYEE" type="text" #SourceCode="ngModel" [(ngModel)]="entity.payee" [disabled]="this.ParisMappedInd" required />
+                                                    <!--<input name="STATEMENTDATE" type="text" #SourceCode="ngModel" [(ngModel)]="entity.periodend" maxlength="8" [disabled]="mode==='Edit'" required />-->
+                                                    <label class="control-label" for="PAYEE"> Payee </label>
+                                                    <i class="bar"></i>
+
+
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+
+
+
+                                    <!--  NAME AND VENDOR  -->
+                                    <div class="row">
+
+                                        <!--NAME-->
+                                        <div class="col-xs-6 col-md-6">
+                                            <div class="form-group">
+                                                <div class="mask-text cust-text-focus">
+
+                                                    <input name="PARTNAME" type="text" #SourceCode="ngModel" [(ngModel)]="entity.partname" [disabled]="mode==='Edit'" required />
+                                                    <label class="control-label" for="PARTNAME"> Name </label>
+                                                    <i class="bar"></i>
+
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!--VENDOR-->
+                                        <div class="col-xs-6 col-md-6">
+                                            <div class="form-group">
+                                                <div class="mask-text cust-text-focus">
+
+                                                    <input name="VENDOR" type="text" #SourceCode="ngModel" [(ngModel)]="entity.vendor" [disabled]="this.ParisMappedInd" required />
+                                                    <label class="control-label" for="VENDOR"> Vendor ID/EMPL ID </label>
+                                                    <i class="bar"></i>
+
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="">
+                                        <div class="row">
+
+                                            <div class="kendo-panel-footer pull-right">
+
+                                                <button class="k-button k-primary" (click)="updateContract()">Update Participant</button>
+
+                                            </div>
+
+
+                                        </div>
+                                    </div>
+
+
+                                </div>
+
+
+                            </div>
+
+
+                            <div id="Specification" class="tabcontent mt-10">
+                                <!-- SPECIFICATOIN TAB -->
+                                <div class="">
+
+
+                                    <div class="">
+
+                                        <!-- PRIORITY DIVISION AND OWNER -->
+
+                                        <div class="row">
+
+                                            <!-- PRIORITY -->
+                                            <!--<div class="col-xs-6 col-md-3">
+													<div class="form-group">
+														<div class="mask-text cust-text-focus">
+
+															<autocompletelist name="PRIORITY" [(AutodataSource)]="this.localVariables.priorityList" [showsuggestion]="false" [isfilterable]="'true'" [(selectedValue)]="this.entity.priority" [istoggle]="'true'" class="cust-widget"></autocompletelist>-->
+															<!--<input name="STATEMENTDATE" type="text" #SourceCode="ngModel" [(ngModel)]="entity.periodend" maxlength="8" [disabled]="mode==='Edit'" required />-->
+															<!--<label class="control-label" for="PRIORITY"> Priority </label>
+															<i class="bar"></i>
+
+
+														</div>
+													</div>
+												</div>-->
+                                            <!-- DIVISION -->
+                                            <div class="col-xs-6 col-md-3">
+                                                <div class="form-group">
+
+
+                                                    <!--
+            <div class="mask-text cust-text-focus">
+
+                <input name="DIVISION" type="text" #SourceCode="ngModel" [(ngModel)]="entity.division" [disabled]="mode==='Edit'" required />
+                                                                        <label class="control-label" for="DIVISION"> Division </label>
+                <i class="bar"></i>
+
+
+            </div>
+                -->
+
+                                                    <div class="mask-text cust-text-focus">
+
+                                                        <autocompletelist name="DIVISION" [(AutodataSource)]="this.localVariables.productDivision" [showsuggestion]="false" [isfilterable]="'true'" [(selectedValue)]="this.entity.division" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                                        <!--<input name="STATEMENTDATE" type="text" #SourceCode="ngModel" [(ngModel)]="entity.periodend" maxlength="8" [disabled]="mode==='Edit'" required />-->
+                                                        <label class="control-label" for="DIVISION"> Division </label>
+                                                        <i class="bar"></i>
+
+
+                                                    </div>
+
+
+
+                                                </div>
+                                            </div>
+
+
+                                            <!-- OWNER -->
+                                            <div class="col-xs-6 col-md-3">
+                                                <div class="form-group">
+                                                    <div class="mask-text cust-text-focus">
+                                                        <!--                                                    <input name="OWNER" type="text" #SourceCode="ngModel" [(ngModel)]="entity.owner" [disabled]="mode==='Edit'" required />
+                                                                    <label class="control-label" for="OWNER"> Owner </label>
+                                                                    <i class="bar"></i>
+                -->
+                                                        <autocompletelist name="OWNER"
+                                                                          [(AutodataSource)]="autoDataSource.ownerList"
+                                                                          [showsuggestion]="false" [isfilterable]="'true'"
+                                                                          [(selectedValue)]="this.entity.owner"
+                                                                          (onValueChange)="onChangeOwner($event)"
+                                                                          [istoggle]="'true'" class="cust-widget">
+                                                        </autocompletelist>
+
+                                                        <!--<autocompletelist name="OWNER" [(AutodataSource)]="this.localVariables.productOwner" [showsuggestion]="false" [isfilterable]="'true'" [(selectedValue)]="this.entity.owner" [istoggle]="'true'" class="cust-widget"></autocompletelist>-->
+                                                        <label class="control-label" for="OWNER"> Owner </label>
+                                                        <i class="bar"></i>
+
+
+
+
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Co-Fi Product -->
+                                            <div class="col-xs-6 col-md-3">
+
+                                                <div class="form-group">
+                                                    <label class="control control-checkbox">
+                                                        Co-Fi Product
+                                                        <!--<input type="checkbox" disabled name="COFIPRODUCT" [checked]="entity.cofiflag" [(ngModel)]="entity.cofiflag">-->
+                                                        <input type="checkbox" name="COFIPRODUCT" id="cofiflag" [checked]="entity.cofiflag" [(ngModel)]="entity.cofiflag">
+                                                        <div class="control-indicator"></div>
+                                                    </label>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                        <!--RELEASE DATE AND PAYMENT TYPE-->
+                                        <div class="row">
+
+                                            <!-- RELEASE DATE -->
+                                            <div class="col-xs-6 col-md-6">
+                                                <div class="form-group">
+
+                                                    <div class="mask-text cust-text-focus">
+                                                        <input name="RELEASEDATE" type="text" #SourceCode="ngModel" [(ngModel)]="this.localVariables.ReleaseDate" [disabled]="mode==='Edit'" required />
+                                                        <!--<input name="STATEMENTDATE" type="text" #SourceCode="ngModel" [(ngModel)]="entity.periodend" maxlength="8" [disabled]="mode==='Edit'" required />-->
+                                                        <label class="control-label" for="RELEASEDATE"> Release Date </label>
+                                                        <i class="bar"></i>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+
+                                            <!-- BRIEF PREPARED -->
+                                            <div class="col-xs-6 col-md-6">
+
+                                                <div class="form-group">
+                                                    <label class="control control-checkbox">
+                                                        Brief Prepared
+                                                        <!--<input type="checkbox" disabled name="BRIEFPREPARED" [checked]="entity.briefflag" [(ngModel)]="entity.briefflag">-->
+                                                        <input type="checkbox" name="BRIEFPREPARED" id="briefflag" [checked]="entity.briefflag" [(ngModel)]="entity.briefflag">
+                                                        <div class="control-indicator"></div>
+                                                    </label>
+                                                </div>
+
+                                            </div>
+                                            <!-- PAYMENT TYPE Removed per PP 535 -->
+
+                                        </div>
+
+                                        <!--  INITIAL PERIOD END AND COFI PRODUCT  -->
+                                        <div class="row">
+
+                                            <!-- INITIAL PERIOD ASSIGNMENT -->
+                                            <div class="col-xs-6 col-md-6">
+                                                <div class="form-group">
+                                                    <div class="mask-text cust-text-focus">
+
+                                                        <datepicker id="INITIALPERIOD" [(datepickerValue)]="localVariables.InitialReleasedate" (onClear)="onClearEffectiveDate($event)" [(ngModel)]="localVariables.DUEDATE" ngDefaultControl name="INITIALPERIOD" class="cust-widget" [isDisabled]="mode=='Edit'" required></datepicker>
+                                                        <label class="control-label" for="INITIALPERIOD"> Initial Period End </label>
+                                                        <i class="bar"></i>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                        <!--  SPEC ASSIGNMENT AND BRIEF PREPARED  -->
+                                        <!-- SPEC ASSIGNMENT -->
+                                        <input type="hidden" name="SPECASSIGNMENT" id="specassignment" [(ngModel)]="entity.specassignment">
+                                        <!--
+                                        <div class="row">
+
+                                            <div class="col-xs-6 col-md-6">
+                                                <div class="form-group">
+                                                    <div class="mask-text cust-text-focus">
+
+                                                        <autocompletelist name="SPECASSIGNMENT" [(AutodataSource)]="this.localVariables.specificationAssignment" (onValueChange)="onAssignmentChange($event)" [showsuggestion]="false" [isfilterable]="'true'" [(selectedValue)]="this.entity.specassignment" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                                        <label class="control-label" for="SPECASSIGNMENT"> Spec. Assignment </label>
+                                                        <i class="bar"></i>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+
+                                        </div>
+                                        -->
+                                        <!--  PREP ASSIGNMENT AND BRIEF APPROVED  -->
+                                        <div class="row">
+
+                                            <!-- PREP ASSIGNMENT -->
+                                            <div class="col-xs-6 col-md-6" [hidden]="ParisMappedInd == true">
+                                                <div class="form-group">
+                                                    <div class="mask-text cust-text-focus">
+                                                        <autocompletelist name="PREPASSIGNMENT" [(AutodataSource)]="this.localVariables.preparationAssginment" (onValueChange)="onPrepChange($event)" [showsuggestion]="false" [isfilterable]="'true'" [(selectedValue)]="this.entity.prepassignment" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                                        <label class="control-label" for="PREPASSIGNMENT"> Prep. Assignment </label>
+                                                        <i class="bar"></i>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-xs-6 col-md-6" [hidden]="ParisMappedInd == false">
+                                                <div class="form-group">
+                                                    <div class="mask-text cust-text-focus">
+
+                                                        <p style="margin-top: 4px; padding-top: 5px; font-size: 11px;">{{this.localVariables.selectedprepassignment}} </p>
+                                                        <label class="control-label" for="PREPASSIGNMENT"> Prep. Assignment </label>
+                                                        <i class="bar"></i>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- STATEMENTS IN QUEUE -->
+                                            <input type="hidden" name="STMTONQUEUEFLAG" id="stmtqueueflag" [checked]="entity.stmtonqueueflag" [(ngModel)]="entity.stmtonqueueflag">
+                                            <!--
+                                            <div class="col-xs-6 col-md-6">
+
+                                                <div class="form-group">
+
+                                                    <label class="control control-checkbox">
+
+                                                        Show Statements on Queue
+                                                        <input type="checkbox" name="STMTONQUEUEFLAG" id="stmtqueueflag" [checked]="entity.stmtonqueueflag" [(ngModel)]="entity.stmtonqueueflag">
+                                                        <div class="control-indicator"></div>
+
+                                                    </label>
+
+                                                </div>
+
+                                            </div>
+                                            -->
+
+                                        </div>
+
+
+                                        <!--  MANAGEMENT ASSIGNMENT AND STATEMENTS ON QUEUE  -->
+                                        <div class="row">
+
+                                            <!-- MANAGEMENT ASSIGNMENT -->
+                                            <div class="col-xs-6 col-md-6" [hidden]="ParisMappedInd == true">
+                                                <div class="form-group">
+                                                    <div class="mask-text cust-text-focus">
+
+                                                        <autocompletelist name="MANASSIGNMENT" [(AutodataSource)]="this.localVariables.managerAssginment" (onValueChange)="onManagerChange($event)" [showsuggestion]="false" [isfilterable]="'true'" [(selectedValue)]="this.entity.manassignment" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                                        <label class="control-label" for="MANASSIGNMENT"> Manager Assignment </label>
+                                                        <i class="bar"></i>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-xs-6 col-md-6" [hidden]="ParisMappedInd == false">
+                                                <div class="form-group">
+                                                    <div class="mask-text cust-text-focus">
+
+                                                        <p style="margin-top: 4px; padding-top: 4px; font-size: 11px;">{{this.localVariables.selectedmanassignment}} </p>
+                                                        <label class="control-label" for="MANASSIGNMENT"> Manager Assignment </label>
+                                                        <i class="bar"></i>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+                                            <!--  -->
+                                            <div class="col-xs-6 col-md-6">
+                                                <div class="kendo-panel-footer pull-right">
+
+                                                    <button class="k-button k-primary" (click)="updateContract()">Update Specification</button>
+
+                                                </div>
+
+                                            </div>
+
+
+                                        </div>
+
+
+
+
+                                    </div>
+
+                                </div>
+                            </div>
+
+
+                            <div id="Schedule" class="tabcontent mt-10">
+
+                                <!--SCHEDULE TAB-->
+                                <div class="">
+
+                                    <div class="">
+
+                                        <!-- STATEMENT SEQUENCE LABEL / FIRST OCCURANCE LABEL / STATEMENT SCHEDULE TYPE DROP DOWN -->
+                                        <div class="row">
+
+
+                                            <!-- STATEMENT SEQUENCE LABEL -->
+                                            <div class="col-xs-6 col-md-3">
+
+                                                <strong class="vp-title">&nbsp;&nbsp; Statement Sequence:</strong>
+
+                                            </div>
+
+                                            <!-- spacer -->
+                                            <div class="col-xs-6 col-md-1">
+
+                                            </div>
+
+
+                                            <!-- FIRST OCCURANCE LABEL -->
+                                            <div class="col-xs-6 col-md-2">
+
+                                                <strong class="vp-title">First Occurance:</strong>
+
+                                            </div>
+
+
+                                            <!-- spacer -->
+                                            <div class="col-xs-6 col-md-1">
+
+                                            </div>
+
+                                            <!-- STATEMENT SCHEDULE -->
+                                            <div class="col-xs-6 col-md-4">
+                                                <div class="form-group">
+                                                    <div class="mask-text cust-text-focus">
+
+                                                        <autocompletelist name="STATEMENTSCHEDULETYPE" [(AutodataSource)]="this.localVariables.opscScheduleTypes" [showsuggestion]="false" [isfilterable]="'true'" [(selectedValue)]="this.localVariables.scheduletype" (onValueChange)="onStatementScheduleTypeChange($event)" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                                        <label class="control-label" for="STATEMENTSCHEDULETYPE"> Statement Schedule Type </label>
+                                                        <i class="bar"></i>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+                                        </div>
+
+                                    </div>
+
+                                    <!-- SET UP THE LABEL SPOT / DATE ROW / BLANK -->
+                                    <div class="">
+
+
+                                        <div class="row">
+
+
+                                            <!-- LABEL SPOT -->
+                                            <div class="col-xs-6 col-md-2">
+
+
+                                            </div>
+
+                                            <!-- SPOT PERIOD CONTROLS -->
+                                            <div class="col-xs-6 col-md-1">
+
+
+                                            </div>
+                                            <!-- SPOT DAYS CONTROLS -->
+                                            <div class="col-xs-6 col-md-1">
+
+
+                                            </div>
+
+
+
+                                            <!-- PERIOD END  -->
+                                            <div class="col-xs-6 col-md-2">
+
+                                                <strong class="vp-title">Period End</strong>
+
+
+                                            </div>
+
+                                            <!--  DUE DATE LABELS -->
+                                            <div class="col-xs-6 col-md-2">
+
+                                                <strong class="vp-title">Due Date</strong>
+
+                                            </div>
+
+                                            <!--  BLANK ROW -->
+                                            <div class="col-xs-6 col-md-2">
+
+
+
+                                            </div>
+
+
+                                        </div>
+
+                                    </div>
+
+                                    <!-- MONTHLY ROW / DATE ROW / BLANK -->
+                                    <div class="">
+
+
+                                        <div class="row">
+
+
+                                            <!-- LABEL SPOT -->
+                                            <div class="col-xs-6 col-md-2">
+
+                                                <strong class="vp-title">&nbsp;&nbsp; Monthly:</strong>
+
+                                            </div>
+
+                                            <!-- SPOT PERIOD CONTROLS -->
+                                            <div class="col-xs-6 col-md-1">
+                                                <div class="form-group">
+                                                    <div class="mask-text cust-text-focus">
+                                                        <input name="MTHLYTIL" type="text" #SourceCode="ngModel" [(ngModel)]="this.entity.mthlytil" [disabled]="mode==='Edit'" required />
+                                                        <label class="control-label" for="MTHLYTIL"> Periods </label>
+                                                        <i class="bar"></i>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                            <!-- SPOT DAYS CONTROLS -->
+                                            <div class="col-xs-6 col-md-1">
+                                                <div class="form-group">
+                                                    <div class="mask-text cust-text-focus">
+                                                        <input name="MTHLYDAYS" type="text" #SourceCode="ngModel" [(ngModel)]="this.entity.mthlydays" [disabled]="mode==='Edit'" required />
+                                                        <label class="control-label" for="MTHLYDAYS"> Days </label>
+                                                        <i class="bar"></i>
+                                                    </div>
+                                                </div>
+
+
+                                            </div>
+
+
+
+                                            <!-- PERIOD END  -->
+                                            <div class="col-xs-6 col-md-2">
+
+                                                <strong class="vp-title">{{localVariables.FIRSTPERIODEND_S}}</strong>
+
+                                            </div>
+
+                                            <!--  DUE DATE LABELS -->
+                                            <div class="col-xs-6 col-md-2">
+
+                                                <strong class="vp-title">{{localVariables.FIRSTPERIODDUEDATE_S}}</strong>
+
+                                            </div>
+
+
+
+                                            <!--  BLANK ROW -->
+                                            <div class="col-xs-6 col-md-2">
+
+
+
+                                            </div>
+
+
+                                        </div>
+
+                                    </div>
+
+                                    <!-- QUARTERLY ROW / DATE ROW / BLANK -->
+                                    <div class="">
+
+
+                                        <div class="row">
+
+
+                                            <!-- LABEL SPOT -->
+                                            <div class="col-xs-6 col-md-2">
+
+                                                <strong class="vp-title">&nbsp;&nbsp; Quarterly:</strong>
+
+                                            </div>
+
+                                            <!-- SPOT PERIOD CONTROLS -->
+                                            <div class="col-xs-6 col-md-1">
+                                                <div class="form-group">
+                                                    <div class="mask-text cust-text-focus">
+                                                        <input name="QTRLYTIL" type="text" #SourceCode="ngModel" [(ngModel)]="this.entity.qtrlytil" [disabled]="mode==='Edit'" required />
+                                                        <label class="control-label" for="QTRLYTIL"> Periods </label>
+                                                        <i class="bar"></i>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                            <!-- SPOT DAYS CONTROLS -->
+                                            <div class="col-xs-6 col-md-1">
+                                                <div class="form-group">
+                                                    <div class="mask-text cust-text-focus">
+                                                        <input name="QTRLYDAYS" type="text" #SourceCode="ngModel" [(ngModel)]="this.entity.qtrlydays" [disabled]="mode==='Edit'" required />
+                                                        <label class="control-label" for="QTRLYDAYS"> Days </label>
+                                                        <i class="bar"></i>
+                                                    </div>
+                                                </div>
+
+
+                                            </div>
+
+
+
+                                            <!-- PERIOD END  -->
+                                            <div class="col-xs-6 col-md-2">
+
+                                                <strong class="vp-title">{{localVariables.SECONDPERIODEND_S}}</strong>
+
+
+                                            </div>
+
+                                            <!--  DUE DATE LABELS -->
+                                            <div class="col-xs-6 col-md-2">
+
+                                                <strong class="vp-title">{{localVariables.SECONDPERIODDUEDATE_S}}</strong>
+
+                                            </div>
+
+
+                                            <!--  BLANK ROW -->
+                                            <div class="col-xs-6 col-md-2">
+
+
+
+                                            </div>
+
+
+                                        </div>
+
+                                    </div>
+
+                                    <!-- SEMI ANNUAL ROW / DATE ROW / BLANK -->
+                                    <div class="">
+
+
+                                        <div class="row">
+
+
+                                            <!-- LABEL SPOT -->
+                                            <div class="col-xs-6 col-md-2">
+
+                                                <strong class="vp-title">&nbsp;&nbsp; Semi-Annual:</strong>
+
+                                            </div>
+
+                                            <!-- SPOT PERIOD CONTROLS -->
+                                            <div class="col-xs-6 col-md-1">
+                                                <div class="form-group">
+                                                    <div class="mask-text cust-text-focus">
+                                                        <input name="SEMITIL" type="text" #SourceCode="ngModel" [(ngModel)]="this.entity.semitil" [disabled]="mode==='Edit'" required />
+                                                        <label class="control-label" for="SEMITIL"> Periods </label>
+                                                        <i class="bar"></i>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                            <!-- SPOT DAYS CONTROLS -->
+                                            <div class="col-xs-6 col-md-1">
+                                                <div class="form-group">
+                                                    <div class="mask-text cust-text-focus">
+                                                        <input name="SEMIDAYS" type="text" #SourceCode="ngModel" [(ngModel)]="this.entity.semidays" [disabled]="mode==='Edit'" required />
+                                                        <label class="control-label" for="SEMIDAYS"> Days </label>
+                                                        <i class="bar"></i>
+                                                    </div>
+                                                </div>
+
+
+                                            </div>
+
+
+
+                                            <!-- PERIOD END  -->
+                                            <div class="col-xs-6 col-md-2">
+
+                                                <strong class="vp-title">{{localVariables.THIRDPERIODEND_S}}</strong>
+
+
+                                            </div>
+
+                                            <!--  DUE DATE LABELS -->
+                                            <div class="col-xs-6 col-md-2">
+
+                                                <strong class="vp-title">{{localVariables.THIRDPERIODDUEDATE_S}}</strong>
+
+                                            </div>
+
+
+
+                                            <!--  BLANK ROW -->
+                                            <div class="col-xs-6 col-md-2">
+
+
+
+                                            </div>
+
+
+                                        </div>
+
+                                    </div>
+
+                                    <!-- ANNUAL ROW / DATE ROW / BLANK -->
+                                    <div class="">
+
+
+                                        <div class="row">
+
+
+                                            <!-- LABEL SPOT -->
+                                            <div class="col-xs-6 col-md-2">
+
+                                                <strong class="vp-title">&nbsp;&nbsp; Annual:</strong>
+
+                                            </div>
+
+                                            <!-- SPOT PERIOD CONTROLS -->
+                                            <div class="col-xs-6 col-md-1">
+                                                <div class="form-group">
+                                                    <div class="mask-text cust-text-focus">
+                                                        <input name="ANNTIL" type="text" #SourceCode="ngModel" [(ngModel)]="this.entity.anntil" [disabled]="mode==='Edit'" required />
+                                                        <label class="control-label" for="ANNTIL"> Periods </label>
+                                                        <i class="bar"></i>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                            <!-- SPOT DAYS CONTROLS -->
+                                            <div class="col-xs-6 col-md-1">
+                                                <div class="form-group">
+                                                    <div class="mask-text cust-text-focus">
+                                                        <input name="ANNDAYS" type="text" #SourceCode="ngModel" [(ngModel)]="this.entity.anndays" [disabled]="mode==='Edit'" required />
+                                                        <label class="control-label" for="ANNDAYS"> Days </label>
+                                                        <i class="bar"></i>
+                                                    </div>
+                                                </div>
+
+
+                                            </div>
+
+
+
+                                            <!-- SPACER  -->
+                                            <div class="col-xs-6 col-md-1">
+
+
+
+                                            </div>
+
+                                            <!-- SPACER  -->
+                                            <div class="col-xs-6 col-md-1">
+
+
+                                            </div>
+                                            <!-- SPACER  -->
+                                            <div class="col-xs-6 col-md-1">
+
+
+                                            </div>
+
+                                            <!--  STATEMENT CYCLE -->
+                                            <div class="col-xs-6 col-md-4">
+
+
+                                                <div class="form-group">
+                                                    <div class="mask-text cust-text-focus">
+
+                                                        <autocompletelist name="STATEMENTCYCLE" (onValueChange)="onStatementCycleChange($event)" [(AutodataSource)]="this.localVariables.opscScheduleCycles" [showsuggestion]="false" [isfilterable]="'true'" [(selectedValue)]="this.localVariables.statementcycle" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                                        <label class="control-label" for="STATEMENTCYCLE"> First Statement Cycle </label>
+                                                        <i class="bar"></i>
+
+                                                    </div>
+                                                </div>
+
+                                            </div>
+
+
+                                        </div>
+
+                                    </div>
+
+                                    <div class="">
+                                        <div class="row">
+
+                                            <div class="kendo-panel-footer pull-right">
+
+                                                <button class="k-button k-primary" (click)="updateContract()">Update Schedule</button>
+
+                                            </div>
+
+
+                                        </div>
+                                    </div>
+
+
+
+                                </div>
+
+
+                            </div>
+
+
+                            <div id="Notes" class="tabcontent mt-10">
+
+                                <!--NOTES TAB-->
+                                <div class="">
+
+                                    <div class="row">
+
+                                        <div class="col-xs-12 col-sm-6 col-md-12">
+                                            <div class="form-group dynamic-textarea">
+                                                <textarea kendoTextArea rows="10" cols="50" id="NOTES" [innerHTML]="entity.notes" [(ngModel)]="entity.notes" name="NOTES" inputfocus></textarea>
+                                                <i class="bar"></i>
+
+                                            </div>
+                                        </div>
+
+                                        <div class="kendo-panel-footer pull-right">
+
+                                            <button class="k-button k-primary" (click)="updateContract()">Update Notes</button>
+
+                                        </div>
+
+
+                                    </div>
+
+
+                                </div>
+
+                            </div>
+
+
+                            <div id="Statements" class="tabcontent mt-10">
+
+                                <div class="row">
+                                    <div>&nbsp;&nbsp;&nbsp;</div>
+                                    <div>
+                                        <div class="inline-group">
+                                            <button class="k-button k-primary" (click)="displayAddOffCycleStatement()">Add Statement</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-xs-12">
+
+                                        <gridview [data]="opscStatementData" [config]="opscStatementConfig" [columns]="OPSCStatementGridModel" [state]="state" (onSelectrow)="onSelectStatementRow($event)" (ondblClickrow)="onDoubleClickStatementRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows"></gridview>
+
+                                    </div>
+                                </div>
+
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Edit Panel -->
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+
+                        <div class="row">
+
+                            <div class="view-panel">
+                                <div class="row">
+                                    <div class="col-xs-6 col-md-6">
+
+
+                                        <div class="form-group">
+                                            <div class="mask-text cust-text-focus">
+
+                                                <input name="PRODUCTNAME" type="text" #SourceCode="ngModel" [(ngModel)]="entity.productname" [disabled]="mode==='Edit'" required /><i class="bar">*</i>
+                                                <!--<input name="STATEMENTDATE" type="text" #SourceCode="ngModel" [(ngModel)]="entity.periodend" maxlength="8" [disabled]="mode==='Edit'" required />-->
+                                                <label class="control-label" for="PRODUCTNAME"> Contract (Product) Name: </label>
+
+
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+                                    <div class="col-xs-6 col-md-6">
+                                        <div class="form-group">
+                                            <strong class="vp-title">Participant :</strong>
+                                            <p class="vp-value">{{entity.payee}} </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="ad-ed-panel">
+
+
+                                <!-- Tab links -->
+                                <div class="tab">
+                                    <button class="tablinks  active" (click)="switchTab($event,'ParticipantAdd')">Participant</button>
+                                    <button class="tablinks" (click)="switchTab($event,'SpecificationAdd')">Specification</button>
+                                    <button class="tablinks" (click)="switchTab($event,'ScheduleAdd')">Schedule</button>
+                                    <button class="tablinks" (click)="switchTab($event,'NotesAdd')">Notes</button>
+                                    <button class="tablinks" (click)="switchTab($event,'StatementsAdd')">Statements</button>
+
+
+                                </div>
+
+                                <!-- Tab content -->
+                                <div id="ParticipantAdd" class="tabcontent mt-10" style="display:block">
+
+
+                                    <!--PARTICIPANT TAB-->
+                                    <div class="">
+
+                                        <!--PARTICIPANT-->
+                                        <div class="row">
+
+
+                                            <!-- Participant Type -->
+                                            <div class="col-xs-3 col-md-3">
+                                                <div class="form-group">
+                                                    <div class="mask-text cust-text-focus">
+
+                                                        <input name="PARTTYPE" type="text" #SourceCode="ngModel" [(ngModel)]="entity.parttype" [disabled]="mode==='Edit'" required /><i class="bar">*</i>
+                                                        <!--<input name="STATEMENTDATE" type="text" #SourceCode="ngModel" [(ngModel)]="entity.periodend" maxlength="8" [disabled]="mode==='Edit'" required />-->
+                                                        <label class="control-label" for="PARTTYPE"> Part Type </label>
+
+
+
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- PARTID -->
+                                            <div class="col-xs-3 col-md-3">
+                                                <div class="form-group">
+                                                    <div class="mask-text cust-text-focus">
+
+                                                        <input name="PARTID" type="text" #SourceCode="ngModel" [(ngModel)]="entity.partid" [disabled]="mode==='Edit'" required /><i class="bar">*</i>
+                                                        <!--<input name="STATEMENTDATE" type="text" #SourceCode="ngModel" [(ngModel)]="entity.periodend" maxlength="8" [disabled]="mode==='Edit'" required />-->
+                                                        <label class="control-label" for="PARTID"> Part ID </label>
+
+
+
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+                                            <!-- Company -->
+                                            <div class="col-xs-6 col-md-6">
+                                                <div class="form-group">
+                                                    <div class="mask-text cust-text-focus">
+
+                                                        <input name="COMPANY" type="text" #SourceCode="ngModel" [(ngModel)]="entity.company" [disabled]="mode==='Edit'" required />
+                                                        <!--<input name="STATEMENTDATE" type="text" #SourceCode="ngModel" [(ngModel)]="entity.periodend" maxlength="8" [disabled]="mode==='Edit'" required />-->
+                                                        <label class="control-label" for="COMPANY"> Company </label>
+                                                        <i class="bar"></i>
+
+
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+
+                                        </div>
+
+
+                                        <div class="row">
+
+                                            <!-- Statement Type -->
+                                            <div class="col-xs-3 col-md-3">
+                                                <div class="form-group">
+                                                    <div class="mask-text cust-text-focus">
+
+                                                        <input name="STMTTYPE" type="text" #SourceCode="ngModel" [(ngModel)]="entity.stmttype" [disabled]="mode==='Edit'" required />
+                                                        <!--<input name="STATEMENTDATE" type="text" #SourceCode="ngModel" [(ngModel)]="entity.periodend" maxlength="8" [disabled]="mode==='Edit'" required />-->
+                                                        <label class="control-label" for="STMTTYPE"> Statement Type </label>
+                                                        <i class="bar"></i>
+
+
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Product No -->
+                                            <div class="col-xs-3 col-md-3">
+                                                <div class="form-group">
+                                                    <div class="mask-text cust-text-focus">
+
+                                                        <input name="PRODUCTNO" type="text" #SourceCode="ngModel" [(ngModel)]="entity.productno" [disabled]="mode==='Edit'" required />
+                                                        <!--<input name="STATEMENTDATE" type="text" #SourceCode="ngModel" [(ngModel)]="entity.periodend" maxlength="8" [disabled]="mode==='Edit'" required />-->
+                                                        <label class="control-label" for="PRODUCTNO"> Product No </label>
+                                                        <i class="bar"></i>
+
+
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+                                            <!-- Payee -->
+                                            <div class="col-xs-6 col-md-6">
+                                                <div class="form-group">
+                                                    <div class="mask-text cust-text-focus">
+
+                                                        <input name="PAYEE" type="text" #SourceCode="ngModel" [(ngModel)]="entity.payee" [disabled]="mode==='Edit'" required /><i class="bar">*</i>
+                                                        <!--<input name="STATEMENTDATE" type="text" #SourceCode="ngModel" [(ngModel)]="entity.periodend" maxlength="8" [disabled]="mode==='Edit'" required />-->
+                                                        <label class="control-label" for="PAYEE"> Payee </label>
+
+
+
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+                                        </div>
+
+
+
+                                        <!--  NAME AND VENDOR  -->
+                                        <div class="row">
+
+                                            <!-- FIRSTNAME-->
+                                            <div class="col-xs-3 col-md-3">
+                                                <div class="form-group">
+                                                    <div class="mask-text cust-text-focus">
+
+                                                        <input name="FIRSTNAME" type="text" #SourceCode="ngModel" [(ngModel)]="entity.firstname" [disabled]="mode==='Edit'" required />
+                                                        <label class="control-label" for="PARTNAME"> First Name </label>
+                                                        <i class="bar"></i>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- LASTNAME-->
+                                            <div class="col-xs-3 col-md-3">
+                                                <div class="form-group">
+                                                    <div class="mask-text cust-text-focus">
+
+                                                        <input name="LASTNAME" type="text" #SourceCode="ngModel" [(ngModel)]="entity.lastname" [disabled]="mode==='Edit'" required />
+                                                        <label class="control-label" for="LASTNAME"> Last Name </label>
+                                                        <i class="bar"></i>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+                                            <!--VENDOR-->
+                                            <div class="col-xs-6 col-md-6">
+                                                <div class="form-group">
+                                                    <div class="mask-text cust-text-focus">
+
+                                                        <input name="VENDOR" type="text" #SourceCode="ngModel" [(ngModel)]="entity.vendor" required />
+                                                        <label class="control-label" for="VENDOR"> Vendor ID/EMPL ID</label>
+                                                        <i class="bar"></i>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+
+                                    </div>
+
+
+                                </div>
+
+
+                                <div id="SpecificationAdd" class="tabcontent mt-10 style:">
+                                    <!-- SPECIFICATOIN TAB -->
+                                    <div class="">
+
+
+                                        <div class="">
+
+                                            <!-- PRIORITY DIVISION AND OWNER -->
+
+                                            <div class="row">
+
+                                                <!-- PRIORITY -->
+                                                <!--<div class="col-xs-6 col-md-3">
+        <div class="form-group">
+            <div class="mask-text cust-text-focus">
+
+                <autocompletelist name="PRIORITY" [(AutodataSource)]="this.localVariables.priorityList" [showsuggestion]="false" [isfilterable]="'true'" [(selectedValue)]="this.entity.priority" (onValueChange)="onPriorityChange($event)" [istoggle]="'true'" class="cust-widget"></autocompletelist>-->
+                                                <!--<input name="STATEMENTDATE" type="text" #SourceCode="ngModel" [(ngModel)]="entity.periodend" maxlength="8" [disabled]="mode==='Edit'" required />-->
+                                                <!--<label class="control-label" for="PRIORITY"> Priority </label>
+                <i class="bar"></i>
+
+
+            </div>
+        </div>
+    </div>-->
+                                                <!-- DIVISION -->
+                                                <div class="col-xs-6 col-md-3">
+                                                    <div class="form-group">
+
+
+                                                        <!--
+            <div class="mask-text cust-text-focus">
+
+                <input name="DIVISION" type="text" #SourceCode="ngModel" [(ngModel)]="entity.division" [disabled]="mode==='Edit'" required />
+                <label class="control-label" for="DIVISION"> Division </label>
+                <i class="bar"></i>
+
+
+            </div>
+                -->
+
+                                                        <div class="mask-text cust-text-focus">
+
+                                                            <autocompletelist name="DIVISION" (onValueChange)="onDivisionChange($event)" [(AutodataSource)]="this.localVariables.productDivision" [showsuggestion]="false" [isfilterable]="'true'" [(selectedValue)]="this.entity.division" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                                            <!--<input name="STATEMENTDATE" type="text" #SourceCode="ngModel" [(ngModel)]="entity.periodend" maxlength="8" [disabled]="mode==='Edit'" required />-->
+                                                            <label class="control-label" for="DIVISION"> Division </label>
+                                                            <i class="bar"></i>
+
+
+                                                        </div>
+
+
+
+                                                    </div>
+                                                </div>
+
+
+                                                <!-- OWNER -->
+                                                <div class="col-xs-6 col-md-3">
+                                                    <div class="form-group">
+                                                        <div class="mask-text cust-text-focus">
+                                                            <!--<input name="OWNER" type="text" #SourceCode="ngModel" [(ngModel)]="entity.owner" [disabled]="mode==='Edit'" required />
+                                                                <label class="control-label" for="OWNER"> Owner </label>
+                                                                <i class="bar"></i>
+                                                            -->
+
+
+                                                            <autocompletelist name="OWNER"
+                                                                              [(AutodataSource)]="autoDataSource.ownerList"
+                                                                              [showsuggestion]="false" [isfilterable]="'true'"
+                                                                              [(selectedValue)]="this.entity.owner"
+                                                                              (onValueChange)="onChangeOwner($event)"
+                                                                              [istoggle]="'true'" class="cust-widget">
+                                                            </autocompletelist>
+                                                            <label class="control-label" for="OWNER"> Owner </label>
+                                                            <i class="bar"></i>
+
+
+
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Co-Fi Product -->
+                                                <div class="col-xs-6 col-md-3">
+
+                                                    <div class="form-group">
+                                                        <label class="control control-checkbox">
+                                                            Co-Fi Product
+                                                            <input type="checkbox" name="COFIPRODUCT" id="add_cofiflag" [checked]="this.localVariables.COFIFLAG" [(ngModel)]="entity.cofiflag">
+                                                            <div class="control-indicator"></div>
+                                                        </label>
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+
+                                            <!--RELEASE DATE AND PAYMENT TYPE-->
+                                            <div class="row">
+
+                                                <!-- RELEASE DATE -->
+                                                <div class="col-xs-6 col-md-6">
+                                                    <div class="form-group">
+
+                                                        <div class="mask-text cust-text-focus">
+
+                                                            <datepicker id="RELEASEDATE" [(datepickerValue)]="localVariables.AddReleaseDate" (onClear)="onClearEffectiveDate($event)" [(ngModel)]="localVariables.RELEASEDATE" ngDefaultControl class="cust-widget" [isDisabled]="mode=='Edit'" required></datepicker>
+
+
+                                                            <label class="control-label" for="RELEASEDATE"> Release Date </label>
+                                                            <i class="bar">*</i>
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+
+                                                <!-- BRIEF PREPARED -->
+                                                <div class="col-xs-6 col-md-6">
+
+                                                    <div class="form-group">
+                                                        <label class="control control-checkbox">
+                                                            Brief Prepared
+                                                            <input type="checkbox" name="BRIEFPREPARED" id="add_briefflag" [checked]="this.localVariables.BRIEFFLAG" [(ngModel)]="entity.briefflag">
+                                                            <div class="control-indicator"></div>
+                                                        </label>
+                                                    </div>
+
+                                                </div>
+
+                                                <!-- PAYMENT TYPE Removed per PP 535 -->
+                                                <!-- PAYMENT TYPE -->
+                                                <!--<div class="col-xs-6 col-md-6">
+        <div class="form-group">
+            <div class="mask-text cust-text-focus">
+
+                <autocompletelist name="PAYMENTTYPE" (onValueChange)="onPaymentTypeChange($event)" [(AutodataSource)]="this.localVariables.paymentType" [showsuggestion]="false" [(selectedValue)]="this.localVariables.paymenttype" [istoggle]="'true'" class="cust-widget"></autocompletelist>-->
+                                                <!--<input name="STATEMENTDATE" type="text" #SourceCode="ngModel" [(ngModel)]="entity.periodend" maxlength="8" [disabled]="mode==='Edit'" required />-->
+                                                <!--<label class="control-label" for="PAYMENTTYPE"> Payment Type </label>
+                <i class="bar"></i>
+
+
+            </div>
+        </div>
+    </div>-->
+
+
+                                            </div>
+
+                                            <!--  INITIAL PERIOD END AND COFI PRODUCT  -->
+                                            <div class="row">
+
+                                                <!-- INITIAL PERIOD ASSIGNMENT -->
+                                                <div class="col-xs-6 col-md-6">
+                                                    <div class="form-group">
+                                                        <div class="mask-text cust-text-focus">
+
+                                                            <datepicker id="INITIALPERIOD" (onChange)="onInitialPeriodChange($event)" [(datepickerValue)]="localVariables.InitialReleasedate" (onClear)="onClearEffectiveDate($event)" [(ngModel)]="localVariables.DUEDATE" ngDefaultControl name="INITIALPERIOD" class="cust-widget" [isDisabled]="mode=='Edit'" required></datepicker>
+                                                            <label class="control-label" for="INITIALPERIOD"> Initial Period End </label>
+                                                            <i class="bar">*</i>
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+
+
+                                            <!--  SPEC ASSIGNMENT AND BRIEF PREPARED  -->
+                                            <div class="row">
+
+                                                <!-- SPEC ASSIGNMENT -->
+
+                                                <div class="col-xs-6 col-md-6">
+                                                    <input type="hidden" name="SPECASSIGNMENT" id="specassignment" [(ngModel)]="entity.specassignment">
+                                                    <!--
+                                                            <div class="form-group">
+                                                                <div class="mask-text cust-text-focus">
+
+                                                                    <autocompletelist name="SPECASSIGNMENT" [(AutodataSource)]="this.localVariables.specificationAssignment" [showsuggestion]="false" (onValueChange)="onAssignmentChange($event)" [(selectedValue)]="this.entity.specassignment" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                                                    <label class="control-label" for="SPECASSIGNMENT"> Spec. Assignment </label>
+                                                                    <i class="bar">*</i>
+
+                                                                </div>
+                                                            </div>
+                                                    -->
+                                                </div>
+
+                                            </div>
+
+
+                                            <!--  PREP ASSIGNMENT AND BRIEF APPROVED  -->
+                                            <div class="row">
+
+                                                <!-- PREP ASSIGNMENT -->
+                                                <div class="col-xs-6 col-md-6">
+                                                    <div class="form-group">
+                                                        <div class="mask-text cust-text-focus">
+
+                                                            <autocompletelist name="PREPASSIGNMENT" [(AutodataSource)]="this.localVariables.preparationAssginment" [showsuggestion]="false" [(selectedValue)]="this.entity.prepassignment" (onValueChange)="onPrepChange($event)" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                                            <label class="control-label" for="PREPASSIGNMENT"> Prep. Assignment </label>
+                                                            <i class="bar">*</i>
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+
+                                                <!-- STATEMENTS IN QUEUE -->
+                                                <input type="hidden" name="STMTONQUEUEFLAG" id="add_stmtonqueueflag" [checked]="this.localVariables.STMTONQUEUEFLAG" [(ngModel)]="entity.stmtonqueueflag">
+                                                <!--
+                                                <div class="col-xs-6 col-md-6">
+
+                                                    <div class="form-group">
+                                                        <label class="control control-checkbox">
+                                                            Show Statements on Queue
+                                                            <input type="checkbox" name="STMTONQUEUEFLAG" id="add_stmtonqueueflag" [checked]="this.localVariables.STMTONQUEUEFLAG" [(ngModel)]="entity.stmtonqueueflag">
+                                                            <div class="control-indicator"></div>
+                                                        </label>
+                                                    </div>
+
+                                                </div>
+                                                    -->
+                                            </div>
+
+
+                                            <!--  MANAGEMENT ASSIGNMENT AND STATEMENTS ON QUEUE  -->
+                                            <div class="row">
+
+                                                <!-- MANAGEMENT ASSIGNMENT -->
+                                                <div class="col-xs-6 col-md-6">
+                                                    <div class="form-group">
+                                                        <div class="mask-text cust-text-focus">
+
+                                                            <autocompletelist name="MANASSIGNMENT" (onValueChange)="onManagerChange($event)" [(AutodataSource)]="this.localVariables.managerAssginment" [showsuggestion]="false" [(selectedValue)]="this.entity.manassignment" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                                            <label class="control-label" for="MANASSIGNMENT"> Manager Assignment </label>
+                                                            <i class="bar">*</i>
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+
+                                                <!--  -->
+                                                <div class="col-xs-6 col-md-6">
+
+
+                                                </div>
+
+
+                                            </div>
+
+
+
+
+                                        </div>
+
+                                    </div>
+                                </div>
+
+
+                                <div id="ScheduleAdd" class="tabcontent mt-10">
+
+                                    <!--SCHEDULE TAB-->
+                                    <div class="">
+
+                                        <div class="">
+
+                                            <!-- STATEMENT SEQUENCE LABEL / FIRST OCCURANCE LABEL / STATEMENT SCHEDULE TYPE DROP DOWN -->
+                                            <div class="row">
+
+
+                                                <!-- STATEMENT SEQUENCE LABEL -->
+                                                <div class="col-xs-6 col-md-3">
+
+                                                    <strong class="vp-title">&nbsp;&nbsp; Statement Sequence:</strong>
+
+                                                </div>
+
+                                                <!-- spacer -->
+                                                <div class="col-xs-6 col-md-1">
+
+                                                </div>
+
+
+                                                <!-- FIRST OCCURANCE LABEL -->
+                                                <div class="col-xs-6 col-md-2">
+
+                                                    <strong class="vp-title">First Occurance:</strong>
+
+                                                </div>
+
+
+                                                <!-- spacer -->
+                                                <div class="col-xs-6 col-md-1">
+
+                                                </div>
+
+                                                <!-- STATEMENT SCHEDULE -->
+                                                <div class="col-xs-6 col-md-4">
+                                                    <div class="form-group">
+                                                        <div class="mask-text cust-text-focus">
+
+                                                            <autocompletelist (onValueChange)="onStatementScheduleTypeChange($event)"
+                                                                              name="STATEMENTSCHEDULETYPE"
+                                                                              [(AutodataSource)]="this.localVariables.opscScheduleTypes"
+                                                                              [showsuggestion]="false"
+                                                                              [isfilterable]="'true'"
+                                                                              [(selectedValue)]="localVariables.scheduletype"
+                                                                              [istoggle]="'true'"
+                                                                              class="cust-widget">
+
+                                                            </autocompletelist>
+                                                            <label class="control-label" for="STATEMENTSCHEDULETYPE"> Statement Schedule Type </label>
+                                                            <i class="bar"></i>
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+
+                                            </div>
+
+                                        </div>
+
+                                        <!-- SET UP THE LABEL SPOT / DATE ROW / BLANK -->
+                                        <div class="">
+
+
+                                            <div class="row">
+
+
+                                                <!-- LABEL SPOT -->
+                                                <div class="col-xs-6 col-md-2">
+
+
+                                                </div>
+
+                                                <!-- SPOT PERIOD CONTROLS -->
+                                                <div class="col-xs-6 col-md-1">
+
+
+                                                </div>
+                                                <!-- SPOT DAYS CONTROLS -->
+                                                <div class="col-xs-6 col-md-1">
+
+
+                                                </div>
+
+
+
+                                                <!-- PERIOD END  -->
+                                                <div class="col-xs-6 col-md-2">
+
+                                                    <strong class="vp-title">Period End</strong>
+
+
+                                                </div>
+
+                                                <!--  DUE DATE LABELS -->
+                                                <div class="col-xs-6 col-md-2">
+
+                                                    <strong class="vp-title">Due Date</strong>
+
+                                                </div>
+
+                                                <!--  BLANK ROW -->
+                                                <div class="col-xs-6 col-md-2">
+
+
+
+                                                </div>
+
+
+                                            </div>
+
+                                        </div>
+
+                                        <!-- MONTHLY ROW / DATE ROW / BLANK -->
+                                        <div class="">
+
+
+                                            <div class="row">
+
+
+                                                <!-- LABEL SPOT -->
+                                                <div class="col-xs-6 col-md-2">
+
+                                                    <strong class="vp-title">&nbsp;&nbsp; Monthly:</strong>
+
+                                                </div>
+
+                                                <!-- SPOT PERIOD CONTROLS -->
+                                                <div class="col-xs-6 col-md-1">
+                                                    <div class="form-group">
+                                                        <div class="mask-text cust-text-focus">
+                                                            <input name="MTHLYTIL" type="text" #SourceCode="ngModel" [(ngModel)]="this.entity.mthlytil" [disabled]="mode==='Edit'" required />
+                                                            <label class="control-label" for="MTHLYTIL"> Periods </label>
+                                                            <i class="bar"></i>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                                <!-- SPOT DAYS CONTROLS -->
+                                                <div class="col-xs-6 col-md-1">
+                                                    <div class="form-group">
+                                                        <div class="mask-text cust-text-focus">
+                                                            <input name="MTHLYDAYS" type="text" #SourceCode="ngModel" [(ngModel)]="this.entity.mthlydays" [disabled]="mode==='Edit'" required />
+                                                            <label class="control-label" for="MTHLYDAYS"> Days </label>
+                                                            <i class="bar"></i>
+                                                        </div>
+                                                    </div>
+
+
+                                                </div>
+
+
+
+                                                <!-- PERIOD END  -->
+                                                <div class="col-xs-6 col-md-2">
+
+                                                    <strong class="vp-title">{{localVariables.FIRSTPERIODEND_S}}</strong>
+
+                                                </div>
+
+                                                <!--  DUE DATE LABELS -->
+                                                <div class="col-xs-6 col-md-2">
+
+                                                    <strong class="vp-title">{{localVariables.FIRSTPERIODDUEDATE_S}}</strong>
+
+                                                </div>
+
+
+                                                <!--  BLANK ROW -->
+                                                <div class="col-xs-6 col-md-2">
+
+
+
+                                                </div>
+
+
+                                            </div>
+
+                                        </div>
+
+                                        <!-- QUARTERLY ROW / DATE ROW / BLANK -->
+                                        <div class="">
+
+
+                                            <div class="row">
+
+
+                                                <!-- LABEL SPOT -->
+                                                <div class="col-xs-6 col-md-2">
+
+                                                    <strong class="vp-title">&nbsp;&nbsp; Quarterly:</strong>
+
+                                                </div>
+
+                                                <!-- SPOT PERIOD CONTROLS -->
+                                                <div class="col-xs-6 col-md-1">
+                                                    <div class="form-group">
+                                                        <div class="mask-text cust-text-focus">
+                                                            <input name="QTRLYTIL" type="text" #SourceCode="ngModel" [(ngModel)]="this.entity.qtrlytil" [disabled]="mode==='Edit'" required />
+                                                            <label class="control-label" for="QTRLYTIL"> Periods </label>
+                                                            <i class="bar"></i>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                                <!-- SPOT DAYS CONTROLS -->
+                                                <div class="col-xs-6 col-md-1">
+                                                    <div class="form-group">
+                                                        <div class="mask-text cust-text-focus">
+                                                            <input name="QTRLYDAYS" type="text" #SourceCode="ngModel" [(ngModel)]="this.entity.qtrlydays" [disabled]="mode==='Edit'" required />
+                                                            <label class="control-label" for="QTRLYDAYS"> Days </label>
+                                                            <i class="bar"></i>
+                                                        </div>
+                                                    </div>
+
+
+                                                </div>
+
+
+
+                                                <!-- PERIOD END  -->
+                                                <div class="col-xs-6 col-md-2">
+
+                                                    <strong class="vp-title">{{localVariables.SECONDPERIODEND_S}}</strong>
+
+
+                                                </div>
+
+                                                <!--  DUE DATE LABELS -->
+                                                <div class="col-xs-6 col-md-2">
+
+                                                    <strong class="vp-title">{{localVariables.SECONDPERIODDUEDATE_S}}</strong>
+
+                                                </div>
+
+                                                <!--  BLANK ROW -->
+                                                <div class="col-xs-6 col-md-2">
+
+
+
+                                                </div>
+
+
+                                            </div>
+
+                                        </div>
+
+                                        <!-- SEMI ANNUAL ROW / DATE ROW / BLANK -->
+                                        <div class="">
+
+
+                                            <div class="row">
+
+
+                                                <!-- LABEL SPOT -->
+                                                <div class="col-xs-6 col-md-2">
+
+                                                    <strong class="vp-title">&nbsp;&nbsp; Semi-Annual:</strong>
+
+                                                </div>
+
+                                                <!-- SPOT PERIOD CONTROLS -->
+                                                <div class="col-xs-6 col-md-1">
+                                                    <div class="form-group">
+                                                        <div class="mask-text cust-text-focus">
+                                                            <input name="SEMITIL" type="text" #SourceCode="ngModel" [(ngModel)]="this.entity.semitil" [disabled]="mode==='Edit'" required />
+                                                            <label class="control-label" for="SEMITIL"> Periods </label>
+                                                            <i class="bar"></i>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                                <!-- SPOT DAYS CONTROLS -->
+                                                <div class="col-xs-6 col-md-1">
+                                                    <div class="form-group">
+                                                        <div class="mask-text cust-text-focus">
+                                                            <input name="SEMIDAYS" type="text" #SourceCode="ngModel" [(ngModel)]="this.entity.semidays" [disabled]="mode==='Edit'" required />
+                                                            <label class="control-label" for="SEMIDAYS"> Days </label>
+                                                            <i class="bar"></i>
+                                                        </div>
+                                                    </div>
+
+
+                                                </div>
+
+
+
+                                                <!-- PERIOD END  -->
+                                                <div class="col-xs-6 col-md-2">
+
+                                                    <strong class="vp-title">{{localVariables.THIRDPERIODEND_S}}</strong>
+
+
+                                                </div>
+
+                                                <!--  DUE DATE LABELS -->
+                                                <div class="col-xs-6 col-md-2">
+
+                                                    <strong class="vp-title">{{localVariables.THIRDPERIODDUEDATE_S}}</strong>
+
+                                                </div>
+
+                                                <!--  BLANK ROW -->
+                                                <div class="col-xs-6 col-md-2">
+
+
+
+                                                </div>
+
+
+                                            </div>
+
+                                        </div>
+
+                                        <!-- ANNUAL ROW / DATE ROW / BLANK -->
+                                        <div class="">
+
+
+                                            <div class="row">
+
+
+                                                <!-- LABEL SPOT -->
+                                                <div class="col-xs-6 col-md-2">
+
+                                                    <strong class="vp-title">&nbsp;&nbsp; Annual:</strong>
+
+                                                </div>
+
+                                                <!-- SPOT PERIOD CONTROLS -->
+                                                <div class="col-xs-6 col-md-1">
+                                                    <div class="form-group">
+                                                        <div class="mask-text cust-text-focus">
+                                                            <input name="ANNTIL" type="text" #SourceCode="ngModel" [(ngModel)]="this.entity.anntil" [disabled]="mode==='Edit'" required />
+                                                            <label class="control-label" for="ANNTIL"> Periods </label>
+                                                            <i class="bar"></i>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+
+                                                <!-- SPOT DAYS CONTROLS -->
+                                                <div class="col-xs-6 col-md-1">
+                                                    <div class="form-group">
+                                                        <div class="mask-text cust-text-focus">
+                                                            <input name="ANNDAYS" type="text" #SourceCode="ngModel" [(ngModel)]="this.entity.anndays" [disabled]="mode==='Edit'" required />
+                                                            <label class="control-label" for="ANNDAYS"> Days </label>
+                                                            <i class="bar"></i>
+                                                        </div>
+                                                    </div>
+
+
+                                                </div>
+
+
+                                                <!-- SPACER  -->
+                                                <div class="col-xs-6 col-md-1">
+
+
+
+                                                </div>
+
+                                                <!-- SPACER  -->
+                                                <div class="col-xs-6 col-md-1">
+
+
+                                                </div>
+                                                <!-- SPACER  -->
+                                                <div class="col-xs-6 col-md-1">
+
+
+                                                </div>
+
+                                                <!--  STATEMENT CYCLE -->
+                                                <div class="col-xs-6 col-md-4">
+
+
+                                                    <div class="form-group">
+                                                        <div class="mask-text cust-text-focus">
+
+                                                            <autocompletelist name="STATEMENTCYCLE" (onValueChange)="onStatementCycleChange($event)" [(AutodataSource)]="this.localVariables.opscScheduleCycles" [showsuggestion]="false" [isfilterable]="'true'" [(selectedValue)]="this.localVariables.statementcycle" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                                            <label class="control-label" for="STATEMENTCYCLE"> First Statement Cycle </label>
+                                                            <i class="bar">*</i>
+
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+
+
+                                            </div>
+
+                                        </div>
+
+
+
+
+
+                                    </div>
+
+
+                                </div>
+
+
+                                <div id="NotesAdd" class="tabcontent mt-10">
+
+                                    <!--NOTES TAB-->
+                                    <div class="">
+
+                                        <div class="row">
+
+                                            <div class="col-xs-12 col-sm-6 col-md-12">
+                                                <div class="form-group dynamic-textarea">
+                                                    <textarea kendoTextArea rows="10" cols="50" id="NOTES" [innerHTML]="entity.notes" [(ngModel)]="entity.notes" name="NOTES" inputfocus></textarea>
+                                                    <i class="bar"></i>
+
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div id="StatementsAdd" class="tabcontent mt-10">
+
+                                    <div class="row">
+                                        <div class="col-xs-12 col-md-6 col-sm-8 col-md-offset-3">
+                                            <div class="inline-group">
+                                                <button class="k-button k-primary" (click)="displayAddCheckDialog()" [disabled]="togglePanel.showPanelUpdate">Add Statement</button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="row">
+                                        <div class="col-xs-12">
+
+                                            <gridview [data]="opscStatementData" [config]="opscStatementConfig" [columns]="OPSCStatementGridModel" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows"></gridview>
+
+                                        </div>
+                                    </div>
+
+
+                                </div>
+
+                                <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+
+                                    <savecancelbuttonpanel [disableSaveButton]="!entity.productname ||!entity.parttype || !entity.partid || !entity.payee || !this.entity.prepassignment || !this.entity.manassignment || !this.entity.firststatementcycle" (onSaveClick)="saveFreeFormContract()" (onCancelClick)="closeFreeFormContractAdd()"> </savecancelbuttonpanel>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+
+
+
+
+                </div>
+
+
+            </div>
+
+        </split-area>
+
+
+
+
+    </split>
+</div>
+
+
+
+<kendo-dialog title="Add Statement" *ngIf="isOpenedAddStatement"
+              (close)="closeAddStatementDialog()" class="cust-kendo-dialog lg-dialog"
+              [ngDraggable]="draggable" [handle]="myHandle">
+
+    <div class="dlg-draggable " #myHandle>
+
+    </div>
+
+
+    <opsc-addstatement (onclickCancel)="closeAddStatementDialog()"
+                       (onSaveSuccess)="onClickAddStatementSuccess($event)"
+                       [mode]="this.statementPopupPageMode"
+                       [paris_contract_id]="entity.pariS_CONTRACT_ID"
+                       [contractid]="entity.contractid"
+                       [free_form_contract_id]="entity.freE_FORM_CONTRACT_ID"
+                       [payee_id]="entity.payeE_ID"
+                       [productname]="entity.productname"
+                       [payee]="entity.payee"
+                       [contract_entity]="entity">
+
+
+    </opsc-addstatement>
+
+
+</kendo-dialog>
+
+
+
+
+<kendo-dialog title="View OPSC Statement" *ngIf="isOpenViewStatement"
+              (close)="closeViewStatementDialog()" class="cust-kendo-dialog lg-dialog"
+              [ngDraggable]="draggable" [handle]="myHandle">
+
+    <div class="dlg-draggable " #myHandle>
+    </div>
+
+    <opsc-viewstatementmodal (onclickCancel)="closeViewStatementDialog()"
+                             (onSuccessfulCycle)="emitSuccessfulCycle()"
+                             [statement_entity]="this.statement_entity">
+    </opsc-viewstatementmodal>
+
+</kendo-dialog>
+
+
+<kendo-dialog title="View OPSC ContractReport" *ngIf="isOpenContractReport"
+              (close)="closeViewContractReport()" class="cust-kendo-dialog lg-dialog"
+              [ngDraggable]="draggable" [handle]="myHandle">
+
+    <div class="dlg-draggable " #myHandle>
+    </div>
+
+    <opsc-opsccontractreport (onclickCancel)="closeViewContractReport()"
+                             [contract_entity]="this.entity">
+    </opsc-opsccontractreport>
+
+</kendo-dialog>
+
+
+
+
+
+
+
+
+<loader *ngIf="isLoading"></loader>
+

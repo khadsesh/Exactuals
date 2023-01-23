@@ -1,0 +1,116 @@
+
+
+<div class='app-wrapper' [class.sidebar-active]="enviOptions.toggleMainMenu">
+    <aside class="main-area">
+        <header class="main-header">
+            <div class="pull-left h-l-wrapper">
+                <div class="hamburger-menu " (click)="showMainMenuFunction()" [class.is-active]="enviOptions.toggleMainMenu">
+                    <span>Slide Menu</span>
+
+                </div>
+
+                <span class="logo-holder">
+                    <img src="../../../assets/paris_logo_n.png" />
+                    <a class="app-status"> <span class="abbr">{{EnvAbr}}</span> <span class="non-abbr"> {{Env}} </span>  </a>
+                </span>
+            </div>
+            <span class="window-tag">
+                <ul>
+                    <li *ngIf="globalSettings.selectedModuleName"><span style="color:#fff"> {{globalSettings.selectedModuleName}} >>> </span>  </li>
+                    <ng-container *ngIf="globalSettings.winTagId">
+                        <li><i class="k-icon k-i-circle"></i>{{globalSettings.winTagId}}</li>
+                        <li><i class="k-icon k-i-circle"></i>{{globalSettings.winTagDesc}} <strong *ngIf="globalSettings.screenNotInUse">(Not tested by Paramount)</strong></li>
+                        <walkthrough [id]="'walkt-20'" [positioning]="{align:'right',value:-12}" [helpContent]="helpContentMask"></walkthrough>
+                    </ng-container>
+                </ul>
+            </span>           
+            <div class="navbar-custom-menu pull-right">
+                <ul class="nav navbar-nav">
+                    <li class="dropdown">
+                        <span class="pull-left" data-tooltip-left="Help">
+                            <a [routerLink]="">
+                                <i class="glyphicon glyphicon-question-sign"></i>
+                            </a>
+                        </span>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <ul>
+                                    <li>
+                                        <a [routerLink]="" (click)="helpEnable()" class="display-flex">
+                                            <div class="flex-50">
+                                                Take a tour
+                                            </div>
+                                            <div class="flex-50">
+                                                <kendo-switch [(ngModel)]="this.enviOptions.toggleHelp" [readonly]="true" class="pull-right"></kendo-switch>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <li *ngIf="showShortcutPanel">
+                                        <a [routerLink]="" (click)="shortCutKeyEnable()" class="display-flex">
+                                            <div class="flex-50">
+                                                Shortcut keys
+                                            </div>
+                                            <div class="flex-50">
+                                                <kendo-switch [(ngModel)]="this.enviOptions.toggleShortCutKeyPanel" [readonly]="true" class="pull-right"></kendo-switch>
+                                            </div>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="default-menu">
+                        <span class="pull-left" data-tooltip-left="Set as Default">
+                            <a *ngIf="globalSettings.showMenu==true" [routerLink]="" (click)="setAsDefault()">
+                                <i [ngClass]="globalSettings.savedDefaultScreen.routelink !='' ? 'glyphicon glyphicon-pushpin active-sd' : 'glyphicon glyphicon-pushpin'"> </i>
+                            </a>
+                        </span>
+                        <walkthrough [id]="'walkt-1'" [positioning]="{align:'right',value:0}" [helpContent]="helpContent"></walkthrough>
+                    </li>
+                    <li class="home-menu">
+                        <span class="pull-left" data-tooltip-left="Home">
+                            <a [routerLink]="['/landingpage']">
+                                <i class="glyphicon glyphicon-home"></i>
+                            </a>
+                        </span>
+                    </li>
+                    <li class="user-menu visible-sm-block visible-md-block visible-lg-block">
+                        <a [routerLink]=""> <span>Welcome <b>{{ globalSettings.LoggedInuser}}</b> </span> </a>
+                    </li>
+                    <li class="logout-menu">
+                        <a [routerLink]="" class="respo-vertical visible-xs-block">
+                            <i class="glyphicon glyphicon-option-vertical"></i>
+                        </a>
+                        <div class="respo-handler">
+                            <a [routerLink]="" class="visible-xs-block"> <span>Welcome <b>{{ globalSettings.LoggedInuser}}</b> </span> </a>
+                            <span class="pull-left full-width" data-tooltip-left="Logout">
+                                <a [routerLink]="" (click)="logout()">
+                                    <i class="glyphicon glyphicon-log-out"></i>
+                                </a>
+                            </span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </header>
+        <nav-menu *ngIf="globalSettings.showMenu" (handleSideBarToggle)="handleSideBarToggle($event)"></nav-menu>
+
+        <div class="col-sm-12 main-wrapper">
+            <router-outlet></router-outlet>
+        </div>
+    </aside>
+
+</div>
+<kendo-dialog title="Product Search Global" *ngIf="globalSettings.LoggedInuser!=''" [class.hide]="!isGlobalProdSearch" class="cust-kendo-dialog edit-dialog ex-lg-dialog" (close)="closeSearch()" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <div class="cust-kendo-content minHeight">
+        <productsearchflyoff [calledFrom]="globalSettings.selectedModuleAppIdFromLandingPage==1002 ? 'ResCommonProductSearch' : null"></productsearchflyoff>
+    </div>
+    <div class="cust-kendo-dialog-buttons text-right">
+        <button class="k-button k-primary" (click)="onFlyOffOk()">OK</button>
+        <button class="k-button" (click)="closeSearch()">Cancel</button>
+    </div>
+</kendo-dialog>
+<div kendoDialogContainer></div>
+<loader *ngIf="isLoading"></loader>

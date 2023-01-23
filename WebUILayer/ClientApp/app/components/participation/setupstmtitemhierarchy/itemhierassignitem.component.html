@@ -1,0 +1,55 @@
+﻿<div class="cust-kendo-content" *ngIf="!customGridData">
+    <div class="row">
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="mask-text">
+                    <input type="text" name="itemtxt" [(ngModel)]="entity.itemCode" class="input-text" inputfocus required/>
+                    <label class="control-label" for="itemtxt">Item Code Contains <span class="k-required"> * </span></label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="mask-text">
+                    <input type="text" name="descriptiontxt" [(ngModel)]="entity.itemDescription" class="input-text" inputfocus required />
+                    <label class="control-label" for="descriptiontxt">Item Description Contains <span class="k-required"> * </span></label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-6">
+            <div class="text-right sr-notfor-ns">
+                <searchresetbuttonpanel [AllowSearch]="!entity.itemDescription && !entity.itemCode" (onSearchClick)="onClickSearch()" (onResetClick)="onClickReset()"></searchresetbuttonpanel>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12">
+            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="gridModel" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows"></gridview>
+        </div>
+    </div>
+</div>
+<div class="cust-kendo-content" *ngIf="customGridData">
+    <div class="row">
+        <div class="col-xs-12 col-sm-12 col-md-12">
+            <strong class="vp-title">In copying items selected, the following must also be copied::</strong>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12">
+            <gridview *ngIf="customGridData" [data]="customGridData" [config]="customGridConfig" [columns]="customGridModel" [state]="customGridState" (resetFilter)="resetFilterCustom()" (ondblClickrow)="onClickSave()" (dataStateChange)="dataStateChangeCustom($event)" [(highlightedRow)]="highlightedRowsCustom"></gridview>
+        </div>
+    </div>
+</div>
+<div class="cust-kendo-dialog-buttons" *ngIf="gridData">
+    <div class="inline-control text-right">
+        <div class="inline-group" *ngIf="customGridData">
+            <button class="k-button k-primary p-cancel" type="button" (click)="onBackClicked()">Back</button>
+        </div>
+        <div class="inline-group">
+            <savecancelbuttonpanel [disableSaveButton]="!entity.selectedItemCode" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+        </div>
+    </div>
+</div>
+<loader *ngIf="isLoading"></loader>

@@ -1,0 +1,30 @@
+﻿<kendo-multiselect [data]="dataSource"
+                   [textField]="'itemData'"
+                   [valueField]="'itemValue'"
+                   (selectionChange)="handleSelection($event)"
+                   (valueChange)="valueChange($event)"
+                   (blur)="handleBlur()"
+                   [(ngModel)]="selectedValues"
+                   (focus)="handleFocus()"
+                   [disabled]="Disabled"
+                   [autoClose]="false"
+                   [kendoMultiSelectSummaryTag]="2">
+    <ng-container *ngIf="selectAll">
+        <ng-template kendoMultiSelectHeaderTemplate>
+            <span (click)="onClick()">
+                <input type="checkbox" id="chk" class="k-checkbox" [checked]="isChecked" />
+                <label class="k-multiselect-checkbox k-checkbox-label" for="chk">{{ toggleAllText }}</label>
+            </span>
+        </ng-template>
+        <ng-template kendoMultiSelectItemTemplate let-dataItem>
+            <span>
+                <input type="checkbox" id="chk-{{dataItem.itemValue}}" class="k-checkbox" [checked]="isItemSelected(dataItem)" />
+                <label class="k-multiselect-checkbox k-checkbox-label" for="chk-{{dataItem.itemValue}}"></label>
+            </span>
+            <span>{{dataItem.itemData}}</span>
+        </ng-template>
+    </ng-container>
+    <ng-template kendoMultiSelectGroupTagTemplate let-dataItems>
+        {{ dataItems.length }} more selected
+    </ng-template>
+</kendo-multiselect>

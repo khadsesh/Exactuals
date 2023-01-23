@@ -1,0 +1,72 @@
+﻿.content {
+padding: 10px;
+}
+
+.content li {
+padding: 5px;
+}
+
+.tggle-filtr-btn, .btn-tggl-filter + span.btn-rst-filter .k-icon.k-i-filter-clear {
+display: inline-block;
+height: 20px;
+width: 20px;
+cursor: pointer;
+text-align: left;
+line-height: 20px;
+}
+
+.btn-tggl-filter + span.btn-rst-filter {
+display: none;
+}
+
+kendo-grid.k-grid.filter-active .tool-wrapper .btn-tggl-filter + span.btn-rst-filter {
+display: inline-block;
+}
+
+.k-grid .k-filter-row {
+display: none
+}
+
+kendo-grid.k-grid.filter-active .k-filter-row {
+display: table-row;
+}
+
+.toolbarDisable {
+position: relative;
+-webkit-filter: grayscale(100%);
+filter: grayscale(100%);
+opacity: 0.8;
+}
+
+.toolbarDisable:after {
+content: "";
+position: absolute;
+left: -5px;
+right: -5px;
+bottom: -5px;
+top: -5px;
+background: rgba(255, 255, 255, 0.6392156862745098);
+}
+
+.grid-total-record {
+position: relative;
+vertical-align: middle;
+line-height: 100%;
+}
+
+.toolbarDisable .grid-total-record {
+z-index: 11;
+}
+
+.k-grid tbody a {
+text-decoration: underline;
+color: #0078D7;
+}
+
+.no-toolbar .tool-wrapper {
+display: none;
+}
+
+.popover-wrapper {
+    position: fixed !important;
+}

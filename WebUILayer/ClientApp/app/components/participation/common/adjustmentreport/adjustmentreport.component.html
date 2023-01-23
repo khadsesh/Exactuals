@@ -1,0 +1,99 @@
+﻿<div class="row">
+    <div class="natural-source" #naturalSource>
+        <div class="center-block ns-all-controls view-panel">
+            <div class="row">
+                <div class="col-xs-6 col-md-6 col-md-offset-4">
+                    <strong class="vp-title">Contract Group: </strong>
+                    <p class="vp-value">{{this.searchModel.contractGroupName}}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="kendo-panel kendo-panel-default">
+    <div class="kendo-panel-heading">
+        <b> Adjustment Report Selection Criteria</b>
+    </div>
+    <div class="kendo-panel-body">
+        <section class="top-result-ctrl" #topResultCtrl>
+            <div class="inline-control form-group">
+                <div class="inline-group">
+                    <button (click)="onClickedBack()" kendoButton>Back</button>
+                </div>
+                <div class="inline-group sr-notfor-ns">
+                    <searchresetbuttonpanel (onSearchClick)="onClickedOk()" (onResetClick)="onClickedClear()" [AllowSearch]="!entity.contract || !entity.obligation || !entity.periodEnding"></searchresetbuttonpanel>                    
+                </div>                
+            </div>
+        </section>
+        <div class="clearfix"> </div>
+        <div class="row form-group-reverse">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="contractTypeData" (onValueChange)="onContractChange($event)" [(selectedValue)]="entity.contract" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label"> Contract <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="obligationTypeData" (onValueChange)="onObligationChange($event)" [(selectedValue)]="entity.obligation" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label"> Obligation <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker id="periodEnding" [(datepickerValue)]="entity.selectedPeriodEnding" (onChange)="onChangePeriodEnding($event)" (onClear)="onClearPeriodEnding($event)"
+                                    [(ngModel)]="entity.periodEnding" ngDefaultControl name="periodEndingDate" class=" cust-widget"></datepicker>
+                        <label class="control-label"> Period Ending <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-6 col-md-3">
+                <div class="form-group">
+                    <label class="control control-radio">
+                        Current Adjustments
+                        <input type="radio" name="CurrentAdjustments" (click)="onClickCurrentAdjustments()" [(ngModel)]="entity.currentAdjustments" [value]="1" />
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-6 col-md-3">
+                <div class="form-group">
+                    <label class="control control-radio">
+                        All Adjustments
+                        <input type="radio" name="AllAdjustments" (click)="onClickAllAdjustments()" [(ngModel)]="entity.currentAdjustments " [value]="0" />
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <label class="control control-checkbox">
+                        Exclude Expired Adjustments
+                        <input type="checkbox" name="ExcludeExpiredAdjustments" [checked]="entity.excludeExpired" [(ngModel)]="entity.excludeExpired" [value]="'Y'" (change)="oneEcludeExpiredChange(entity.excludeExpired)">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <label class="control control-checkbox">
+                        View Immediate
+                        <input type="checkbox" name="ViewImmediate" [checked]="entity.viewImmediate" [(ngModel)]="entity.viewImmediate" [value]="'Y'" (change)="onViewImmediateChange(entity.excludeExpired)">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<loader *ngIf="isLoading"></loader>

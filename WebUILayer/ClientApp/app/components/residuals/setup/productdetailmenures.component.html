@@ -1,0 +1,8 @@
+﻿<div class="form-group" [class.disable-uppanel]="isDisabled">
+    <div class="mask-text cust-text-focus">
+        <dropdownlist [(ListdataSource)]="menuData" [(selectedValue)]="selectedMenuValue" [istoggle]="'true'"
+                      (onValueChange)="onChangeMenuType($event)" class="cust-widget" [Disabled]="isDisabled"></dropdownlist>
+        <label class="control-label">Menu <span class="k-required">*</span></label>
+        <i class="bar"></i>
+    </div>
+</div>

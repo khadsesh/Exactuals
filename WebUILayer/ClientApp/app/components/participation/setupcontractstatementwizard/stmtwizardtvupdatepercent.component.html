@@ -1,0 +1,82 @@
+﻿<div class="cust-kendo-content view-panel">
+    <div *ngFor=" let item of GridResult; let rowIndex = index">
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <strong class="vp-title">Product :</strong>
+                {{item.productTitle}}
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                <div class="form-group">
+                    <div class="mask-text focused cust-widget">
+                        <kendo-numerictextbox name="percentToApply" [value]="item.allocPct" [format]="'n2'" [min]="0" [max]="100" [autoCorrect]="true" [(ngModel)]="item.allocPct">
+                        </kendo-numerictextbox>
+                        <label class="control-label">Percent to Apply :</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Calculate Percent </span></h5>
+        <div class="row">
+
+            <div class="col-xs-12 or-operator-wrap">
+                <div class="row">
+                    <div class="col-xs-12 col-sm-3 col-md-3">
+                        <div class="form-group">
+                            <div class="mask-text focused cust-widget">
+                                <kendo-numerictextbox name="percentToApply" [value]="item.stmtPct" [format]="'n2'" [min]="0" [max]="999.99" [autoCorrect]="true" [(ngModel)]="item.stmtPct">
+                                </kendo-numerictextbox>
+                                <label class="control-label"> Statement Episodes</label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                        <span class="or-operator">
+                            <strong> / </strong>
+                        </span>
+                    </div>
+                    <div class="col-xs-12 col-sm-9">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-4">
+                                <div class="form-group">
+                                    <div class="mask-text focused cust-widget">
+                                        <kendo-numerictextbox name="percentToApply" [value]="item.actualPct" [format]="'n2'" [min]="0" [max]="999.99" [autoCorrect]="true" [(ngModel)]="item.actualPct">
+                                        </kendo-numerictextbox>
+                                        <label class="control-label">Number of Actual Episodes :</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-4">
+                                <div class="form-group">
+                                    <div class="mask-text data-clear-button">
+                                        <input type="text" name="GLItemCode" [(ngModel)]="item.allocPctItemCd" inputfocus readonly />
+                                        <label class="control-label" for="Supervisor"> Item :</label>
+                                        <span class="cust-side-btn" (click)="onClickSelectItem(rowIndex,0)" title="Flyoff Search">
+                                            <span class="k-icon k-i-find-and-replace"></span>
+                                        </span>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="cust-kendo-dialog-buttons">
+    <savecancelbuttonpanel [disableSaveButton]="false" (onSaveClick)="onClickSave()" (onCancelClick)="onClickedCancel()"></savecancelbuttonpanel>
+</div>
+<kendo-dialog title="Select Item" *ngIf="isOpenSearch" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <glitemcodesearch [GLIndicator]="'0'" [statementId]="entity.stmtTemplate" [GLSearchModuleType]="'2'" (onselGLItemRow)="onSelGLItemRow($event)" (ondblClickGLItemRow)="onDblClickGLItemRow($event)"></glitemcodesearch>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="onClickFlyoffOk()">OK</button>
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

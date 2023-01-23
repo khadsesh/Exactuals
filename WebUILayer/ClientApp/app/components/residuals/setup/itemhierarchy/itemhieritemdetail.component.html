@@ -1,0 +1,147 @@
+﻿<div class="kendo-panel-body view-panel" [style.height.px]="kpScrollHeight">
+    <div class="fix-panel" *ngIf="mode== 'View' || mode=='Delete'">
+        <h5 class="h5"> <span>Item Detail</span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Item Code :</strong>
+                    <p class="vp-value">{{entity.setupProductDetailItemHierItemDetailEntity.itemCode}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Decsription:</strong>
+                    <p class="vp-value">{{entity.setupProductDetailItemHierItemDetailEntity.itemDesc}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Effective Date :</strong>
+                    <p class="vp-value">{{entity.setupProductDetailItemHierItemDetailEntity.effectiveDateFormatted}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Expiration Date :</strong>
+                    <p class="vp-value">{{entity.setupProductDetailItemHierItemDetailEntity.expirationDateFormatted}}</p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Distribution Pct :</strong>
+                    <p class="vp-value">{{entity.setupProductDetailItemHierItemDetailEntity.distPercent}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <label class="control control-checkbox">                    
+                    <input type="checkbox" name="animationRulesIndicator" [(ngModel)]="entity.setupProductDetailItemHierItemDetailEntity.animationRulesIndicator" [checked]="entity.setupProductDetailItemHierItemDetailEntity.animationRulesIndicator" [disabled]="true">
+                    <span>Animation Rules</span>
+                    <div class="control-indicator"></div>
+                </label>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Animation Territory Pct:</strong>
+                    <p class="vp-value">{{entity.setupProductDetailItemHierItemDetailEntity.selectedTerritory}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Unit Of Measurement:</strong>
+                    <p class="vp-value">{{entity.setupProductDetailItemHierItemDetailEntity.selectedMeasurement}}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="ad-ed-panel" *ngIf="mode == 'Add' || mode == 'Edit'">
+        <h5 class="h5"> <span>Item Detail</span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input name="itemCode" type="text" #Description="ngModel" [(ngModel)]="entity.setupProductDetailItemHierItemDetailEntity.itemCode" inputfocus maxlength="20" />
+                        <label class="control-label" for="itemCode"> Item Code <span class="k-required"> * </span>   </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input name="description" type="text" #Description="ngModel" [(ngModel)]="entity.setupProductDetailItemHierItemDetailEntity.itemDesc" inputfocus maxlength="60" />
+                        <label class="control-label" for="description"> Description  <span class="k-required"> * </span>  </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker name="effectiveDate" id="effectiveDate" [(datepickerValue)]="entity.setupProductDetailItemHierItemDetailEntity.effectiveDate" (onClear)="onClearDate('effectiveDate')" (onChange)="onChangeDate($event,'effectiveDate')" [(ngModel)]="entity.setupProductDetailItemHierItemDetailEntity.effectiveDateFormatted" ngDefaultControl class=" cust-widget"></datepicker>
+                        <label class="control-label">Effective Date <span class="k-required"> * </span>  </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker name="expirationDate" id="expirationDate" [(datepickerValue)]="entity.setupProductDetailItemHierItemDetailEntity.expirationDate" (onClear)="onClearDate('expirationDate')" (onChange)="onChangeDate($event,'expirationDate')" [(ngModel)]="entity.setupProductDetailItemHierItemDetailEntity.expirationDateFormatted" ngDefaultControl class=" cust-widget"></datepicker>
+                        <label class="control-label">Expiration  Date </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-3 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-widget cust-text-focus">
+                        <span class="k-icon k-i-percent icon-placeholder"></span>
+                        <kendo-numerictextbox name="distribution" [format]="'n2'" [value]="entity.setupProductDetailItemHierItemDetailEntity.distPercent" [(ngModel)]="entity.setupProductDetailItemHierItemDetailEntity.distPercent" inputfocus></kendo-numerictextbox>
+                        <label class="control-label" for="distribution"> Distribution Pct </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-3 col-md-3">
+                <div class="form-group">
+                    <label class="control control-checkbox">
+                        Animation Rules
+                        <input type="checkbox" name="Animation" [checked]="entity.setupProductDetailItemHierItemDetailEntity.animationRulesIndicator" [(ngModel)]="entity.setupProductDetailItemHierItemDetailEntity.animationRulesIndicator">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist name="territoryLst" [(AutodataSource)]="territoryList" [(selectedValue)]="entity.setupProductDetailItemHierItemDetailEntity.selectedTerritory" (onValueChange)="onChangeAutoComplete($event,'territory')" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label">Animation Territory Pct</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="measurementList" [(selectedValue)]="entity.setupProductDetailItemHierItemDetailEntity.selectedMeasurement" (onValueChange)="onChangeAutoComplete($event,'measurement')" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label">Unit Of Measurement</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="kendo-panel-footer" *ngIf="mode== 'View'|| mode== 'Delete'">
+    <auditdetail *ngIf="mode== 'Delete'" [CreatedBy]="entity.setupProductDetailItemHierItemDetailEntity.createdby" [CreatedOn]="entity.setupProductDetailItemHierItemDetailEntity.createdDate"></auditdetail>
+    <deletecancelbuttonpanel *ngIf="mode== 'Delete'" (onOkClick)="onClickDelete()" (onCancelClick)="closeChild()"></deletecancelbuttonpanel>
+</div>
+<div class="kendo-panel-footer" *ngIf="mode == 'Add'|| mode == 'Edit'">
+    <auditdetail *ngIf="mode== 'Edit'" [CreatedBy]="entity.setupProductDetailItemHierItemDetailEntity.createdby" [CreatedOn]="entity.setupProductDetailItemHierItemDetailEntity.createdDate" [ModifiedBy]="entity.setupProductDetailItemHierItemDetailEntity.revisedBy" [ModifiedOn]="entity.setupProductDetailItemHierItemDetailEntity.revisedDate"></auditdetail>
+    <savecancelbuttonpanel [disableSaveButton]="!entity.setupProductDetailItemHierItemDetailEntity.itemCode ||!entity.setupProductDetailItemHierItemDetailEntity.itemDesc || !entity.setupProductDetailItemHierItemDetailEntity.effectiveDate ||!entity.setupProductDetailItemHierItemDetailEntity.distPercent" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+</div>
+<loader *ngIf="isLoading"></loader>

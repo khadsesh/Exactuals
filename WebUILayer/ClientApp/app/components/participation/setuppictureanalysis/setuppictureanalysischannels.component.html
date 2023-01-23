@@ -1,0 +1,15 @@
+﻿<div class="cust-kendo-content view-panel">
+    <div class="row">
+        <div class="col-xs-6">
+            <h5 class="h5"> <span> {{'UnAssigned Items'}} </span></h5>
+        </div>
+        <div class="col-xs-6">
+            <h5 class="h5"> <span> {{'Assigned Items'}} </span></h5>
+        </div>
+    </div>
+    <duallistview [dataSource]="unassignedChannels" name="assignremoveproduct" [filter]="'true'" [(selectedDataSource)]="assignedChannels"></duallistview>
+</div>
+<div class="cust-kendo-dialog-buttons">
+    <savecancelbuttonpanel [disableSaveButton]="false" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+</div>
+<loader *ngIf="isLoading"></loader>

@@ -1,0 +1,534 @@
+﻿<div class="kendo-panel-body view-panel" [style.height.px]="kpScrollHeight">
+    <div class="fix-panel" *ngIf="mode== 'View'  || mode== 'Delete'">
+        <h5 class="h5"> <span>Item Info</span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Item Code : </strong>
+                    <p class="vp-value">{{entity.itemHierAdvanceEntity.stmtItemCode}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Description : </strong>
+                    <p class="vp-value">{{entity.itemHierAdvanceEntity.stmtItemDescription1}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Effective Date:</strong>
+                    <p class="vp-value">{{entity.itemHierAdvanceEntity.effectiveDateFormatted}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Expiration Date:</strong>
+                    <p class="vp-value">{{entity.itemHierAdvanceEntity.expirationDateFormatted}}</p>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span>Advance</span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Advance Type:</strong>
+                    <p class="vp-value">{{entity.itemHierAdvanceEntity.selectedAdvanceType}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title"> Amount:</strong>
+                    <p class="vp-value">{{entity.itemHierAdvanceEntity.advanceAmount}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Participant:</strong>
+                    <p class="vp-value">{{entity.itemHierAdvanceEntity.selectedParticipantType}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Check Date : </strong>
+                    <p class="vp-value">{{entity.itemHierAdvanceEntity.checkDateFormatted}}</p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Payment : </strong>
+                    <p class="vp-value">{{entity.itemHierAdvanceEntity.selectedPayment}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Mail within(Days): </strong>
+                    <p class="vp-value">{{entity.itemHierAdvanceEntity.daysToPayNumber}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <label class="control control-checkbox">
+                        Charge Net Participants
+                        <input type="checkbox" name="chargenetcheckbox" [checked]="entity.itemHierAdvanceEntity.adminFeeIndicator" [(ngModel)]="entity.itemHierAdvanceEntity.adminFeeIndicator" [disabled]="true">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <label class="control control-checkbox">
+                        Recoup Interest
+                        <input type="checkbox" name="recoupcheckbox" [checked]="entity.itemHierAdvanceEntity.recoupInterestIndicator" [(ngModel)]="entity.itemHierAdvanceEntity.recoupInterestIndicator" [disabled]="true">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+        <ng-container *ngIf="entity.itemHierAdvanceEntity.recoupInterestIndicator == true">
+            <h5 class="h5"> <span>Monthly Interest</span></h5>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <label class="control control-radio">
+                            Use Index/Margin
+                            <input type="radio" name="indexradio" [(ngModel)]="entity.itemHierAdvanceEntity.indexStaticIndicator" [value]="true" [disabled]="true" />
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <label class="control control-radio">
+                            Use Static Rate
+                            <input type="radio" name="indexradio" [(ngModel)]="entity.itemHierAdvanceEntity.indexStaticIndicator" [value]="false" [disabled]="true" />
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <label class="control control-radio">
+                            360 days In a year
+                            <input type="radio" name="daysradio" [(ngModel)]="entity.itemHierAdvanceEntity.daysInYearIndicator" [value]="true" [disabled]="true" />
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <label class="control control-radio">
+                            365 days In a year
+                            <input type="radio" name="daysradio" [(ngModel)]="entity.itemHierAdvanceEntity.daysInYearIndicator" [value]="false" [disabled]="true" />
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Company : </strong>
+                        <p class="vp-value">{{entity.itemHierAdvanceEntity.contactName}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Report Text : </strong>
+                        <p class="vp-value">{{entity.itemHierAdvanceEntity.reportText}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Stmt Item ($) :</strong>
+                        <p class="vp-value">{{entity.itemHierAdvanceEntity.partShareItemCode}}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row" *ngIf="entity.itemHierAdvanceEntity.indexStaticIndicator == true">
+                <h5 class="h5"> <span>Interest Calculation</span></h5>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Index : </strong>
+                        <p class="vp-value">{{entity.itemHierAdvanceEntity.selectedIndex}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Margin Operator 1: </strong>
+                        <p class="vp-value">{{entity.itemHierAdvanceEntity.marginOperator1}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Margin Rate 1: </strong>
+                        <p class="vp-value">{{entity.itemHierAdvanceEntity.marginRate1}}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row" *ngIf="entity.itemHierAdvanceEntity.indexStaticIndicator == true">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Index Rate Source : </strong>
+                        <p class="vp-value">{{entity.itemHierAdvanceEntity.selectedIndexRate}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Margin Operator 2: </strong>
+                        <p class="vp-value">{{entity.itemHierAdvanceEntity.marginOperator2}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Margin Rate 2: </strong>
+                        <p class="vp-value">{{entity.itemHierAdvanceEntity.marginRate2}}</p>
+                    </div>
+                </div>
+            </div>
+            <ng-container *ngIf="entity.itemHierAdvanceEntity.indexStaticIndicator == false">
+                <h5 class="h5"> <span>Interest Calculation</span></h5>
+                <div class="row">
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                        <div class="form-group">
+                            <strong class="vp-title">Static :</strong>
+                            <p class="vp-value">{{entity.itemHierAdvanceEntity.staticRate}}</p>
+                        </div>
+                    </div>
+                </div>
+            </ng-container>
+        </ng-container>
+    </div>
+    <div class="ad-ed-panel" *ngIf="mode== 'Add' || mode== 'Edit'">
+        <div class="row" *ngIf="mode== 'Edit'">
+            <div class="col-xs-12">
+                <div class="alert alert-info allow-wrap">
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-6 col-md-3 form-group-reverse" *ngIf="entity.itemHierAdvanceEntity.daysBeforePenalty != null">
+                            <p class="vp-value">Statement Due <strong class="vp-title float-none">{{entity.itemHierAdvanceEntity.daysBeforePenalty}}</strong>Days After Period End</p>
+                        </div>
+                        <div class="col-xs-12 col-sm-6 col-md-3 form-group-reverse" *ngIf="entity.itemHierAdvanceEntity.createdby != null && entity.itemHierAdvanceEntity.createdDate != null">
+                            <div class="form-group">
+                                <p class="vp-value">
+                                    Interest Forgiven By <strong class="vp-title float-none"> {{entity.itemHierAdvanceEntity.createdby}}</strong>
+                                    on<strong class="vp-title float-none"> {{entity.itemHierAdvanceEntity.createdDate}} </strong>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span>Item Info</span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input type="text" name="itemCode" [(ngModel)]="entity.itemHierAdvanceEntity.stmtItemCode" maxlength="20" [disabled]="mode=='Edit'" class="input-text" inputfocus required />
+                        <label class="control-label" for="itemtxt">Item Code <span class="k-required"> * </span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input type="text" name="itemtxt" [(ngModel)]="entity.itemHierAdvanceEntity.stmtItemDescription1" maxlength="40" [disabled]="entity.itemHierAdvanceEntity.disableControls" class="input-text" inputfocus required />
+                        <label class="control-label" for="itemtxt">Description <span class="k-required"> * </span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker id="effDatePicker" [(datepickerValue)]="entity.itemHierAdvanceEntity.effectiveDate" (onClear)="onEffectiveDateClear()" (onChange)="onEffectiveDateChange($event)" [(ngModel)]="entity.itemHierAdvanceEntity.effectiveDateFormatted" ngDefaultControl class=" cust-widget" [isDisabled]="mode=='Edit'" required></datepicker>
+                        <label class="control-label"> Effective Date <span class="k-required"> * </span> </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker name="expirationDate" id="expDatePicker" [(datepickerValue)]="entity.itemHierAdvanceEntity.expirationDate" (onClear)="onExpirationDateClear()" (onChange)="onExpirationDateChange($event)" [(ngModel)]="entity.itemHierAdvanceEntity.expirationDateFormatted" ngDefaultControl class=" cust-widget"></datepicker>
+                        <label class="control-label"> Expiration Date </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span>Advance</span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.advanceTypeList" (onValueChange)="onAdvanceTypeChange($event)" [(selectedValue)]="entity.itemHierAdvanceEntity.selectedAdvanceType" [istoggle]="'true'" class="cust-widget" [Disabled]="entity.itemHierAdvanceEntity.disableControls" required></autocompletelist>
+                        <label class="control-label" for="SourceCode">Advance Type <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-widget cust-text-focus">
+                        <kendo-numerictextbox [value]="entity.itemHierAdvanceEntity.advanceAmount" [format]="'n2'" [min]="0.01" [max]="999999999999.99" [autoCorrect]="true" required [(ngModel)]="entity.itemHierAdvanceEntity.advanceAmount" [disabled]="entity.itemHierAdvanceEntity.disableControls">
+                        </kendo-numerictextbox>
+                        <label class="control-label" for="SourceCode">Amount <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.participantList" (onValueChange)="onParticipantTypeChange($event)" [(selectedValue)]="entity.itemHierAdvanceEntity.selectedParticipantType" [istoggle]="'true'" class="cust-widget" [Disabled]="entity.itemHierAdvanceEntity.disableControls" required></autocompletelist>
+                        <label class="control-label" for="SourceCode">Participant <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker name="checkDate" id="checkDatePicker" [(datepickerValue)]="entity.itemHierAdvanceEntity.checkDate" (onClear)="onCheckDateClear()" (onChange)="onCheckDateChange($event)" [(ngModel)]="entity.itemHierAdvanceEntity.checkDateFormatted" ngDefaultControl class=" cust-widget" [isDisabled]="entity.itemHierAdvanceEntity.disableControls"></datepicker>
+                        <label class="control-label"> Check Date </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3 ">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist name="paymentType" [(AutodataSource)]="autoDataSource.paymentList" (onValueChange)="onPaymentTypeChange($event)" [(selectedValue)]="entity.itemHierAdvanceEntity.selectedPayment" [istoggle]="'true'" class="cust-widget" [Disabled]="entity.itemHierAdvanceEntity.disableControls"></autocompletelist>
+                        <label class="control-label" for="SourceCode">Payment </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-widget cust-text-focus">
+                        <kendo-numerictextbox name="mailDays" [value]="entity.itemHierAdvanceEntity.daysToPayNumber" [autoCorrect]="true" [min]="0" [max]="999" [step]="1" [format]="'#'" [(ngModel)]="entity.itemHierAdvanceEntity.daysToPayNumber" #Description="ngModel" [disabled]="entity.itemHierAdvanceEntity.disableControls"> </kendo-numerictextbox>
+                        <label class="control-label" for="Description"> Mail Within(Days) <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <label class="control control-checkbox">
+                        Charge Net Participants
+                        <input type="checkbox" name="chargebox" [checked]="entity.itemHierAdvanceEntity.adminFeeIndicator" [(ngModel)]="entity.itemHierAdvanceEntity.adminFeeIndicator" [disabled]="entity.itemHierAdvanceEntity.disableCharge">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <label class="control control-checkbox">
+                        Recoup Interest
+                        <input type="checkbox" name="recoup" [checked]="entity.itemHierAdvanceEntity.recoupInterestIndicator" [(ngModel)]="entity.itemHierAdvanceEntity.recoupInterestIndicator" (change)="onRecoupInterestChange()" [disabled]="entity.itemHierAdvanceEntity.disableControls">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+        <ng-container *ngIf="entity.itemHierAdvanceEntity.recoupInterestIndicator == true">
+            <h5 class="h5"> <span>Monthly Interest</span></h5>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group control-inline-row">
+                        <label class="control control-radio radio-inline pad0">
+                            Use  <span class="k-required"> * </span>
+                        </label>
+                        <label class="control control-radio radio-inline">
+                            Index/Margin
+                            <input type="radio" name="indexradio" [(ngModel)]="entity.itemHierAdvanceEntity.indexStaticIndicator" [value]="true" [disabled]="entity.itemHierAdvanceEntity.disableControls" (click)="onIndexMarginClick()" />
+                            <div class="control-indicator"></div>
+                        </label>
+                        <label class="control control-radio radio-inline">
+                            Static Rate
+                            <input type="radio" name="indexradio" [(ngModel)]="entity.itemHierAdvanceEntity.indexStaticIndicator" [value]="false" [disabled]="entity.itemHierAdvanceEntity.disableControls" (click)="onStaticRateClick()" />
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group control-inline-row">
+                        <label class="control control-radio radio-inline pad0">
+                            Days In A Year  <span class="k-required"> * </span>
+                        </label>
+                        <label class="control control-radio radio-inline">
+                            360
+                            <input type="radio" name="daysradio" [(ngModel)]="entity.itemHierAdvanceEntity.daysInYearIndicator" [value]="true" [disabled]="entity.itemHierAdvanceEntity.disableControls" />
+                            <div class="control-indicator"></div>
+                        </label>
+                        <label class="control control-radio radio-inline">
+                            365
+                            <input type="radio" name="daysradio" [(ngModel)]="entity.itemHierAdvanceEntity.daysInYearIndicator" [value]="false" [disabled]="entity.itemHierAdvanceEntity.disableControls" />
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text data-clear-button">
+                            <input type="text" name="companytxt" [(ngModel)]="entity.itemHierAdvanceEntity.contactName" inputfocus readonly />
+                            <label class="control-label" for="companytxt"> Company <span class="k-required"> * </span></label>
+                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'company')">
+                            </span>
+                            <span class="cust-side-btn" (click)="openFlyoffSearch('company')" title="Flyoff Search" [class.disable-flyoff]="entity.itemHierAdvanceEntity.disableControls">
+                                <span class="k-icon k-i-find-and-replace"></span>
+                            </span>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <input type="text" name="itemtxt" [(ngModel)]="entity.itemHierAdvanceEntity.reportText" class="input-text" inputfocus required />
+                            <label class="control-label" for="itemtxt">Report Text <span class="k-required"> * </span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <span class="k-icon k-i-dollar icon-placeholder ">
+                        </span>
+                        <div class="mask-text focused cust-widget  data-clear-button">
+                            <input type="text" name="stmtItemtxt" [(ngModel)]="entity.itemHierAdvanceEntity.stmtItemDescription2" inputfocus readonly />
+                            <label class="control-label" for="stmtItemtxt"> Stmt Item <span class="k-required"> * </span></label>
+                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'stmtItem')">
+                            </span>
+                            <span class="cust-side-btn" (click)="openFlyoffSearch('stmtItem')" title="Flyoff Search" [class.disable-flyoff]="entity.itemHierAdvanceEntity.disableControls">
+                                <span class="k-icon k-i-find-and-replace"></span>
+                            </span>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <ng-container *ngIf="entity.itemHierAdvanceEntity.indexStaticIndicator == false">
+                <h5 class="h5"> <span>Interest Calculation</span></h5>
+                <div class="row">
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                        <div class="form-group">
+                            <div class="mask-text cust-widget cust-text-focus">
+                                <kendo-numerictextbox [value]="entity.itemHierAdvanceEntity.staticRate" [min]="0.0001" [max]="999.9999" [format]="'n2'" [autoCorrect]="true" required [(ngModel)]="entity.itemHierAdvanceEntity.staticRate" [disabled]="entity.itemHierAdvanceEntity.disableControls">
+                                </kendo-numerictextbox>
+                                <label class="control-label" for="SourceCode">Static <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </ng-container>
+            <ng-container *ngIf="entity.itemHierAdvanceEntity.indexStaticIndicator == true">
+                <h5 class="h5"> <span>Interest Calculation</span></h5>
+                <div class="row">
+                    <div class="col-xs-12 col-sm-6 col-md-3 ">
+                        <div class="form-group">
+                            <div class="mask-text">
+                                <autocompletelist [(AutodataSource)]="autoDataSource.indexList" (onValueChange)="onIndexTypeChange($event)" [(selectedValue)]="entity.itemHierAdvanceEntity.selectedIndex" [istoggle]="'true'" class="cust-widget" [Disabled]="entity.itemHierAdvanceEntity.disableControls" required></autocompletelist>
+                                <label class="control-label" for="SourceCode">Index <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-3 ">
+                        <div class="form-group">
+                            <div class="mask-text">
+                                <autocompletelist [(AutodataSource)]="autoDataSource.indexRateSourceList" (onValueChange)="onIndexRateSourceTypeChange($event)" [(selectedValue)]="entity.itemHierAdvanceEntity.selectedIndexRateSource" [istoggle]="'true'" class="cust-widget" [Disabled]="entity.itemHierAdvanceEntity.disableControls" required></autocompletelist>
+                                <label class="control-label" for="SourceCode">Index Rate Source <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-3 ">
+                        <div class="row coupling">
+                            <div class="col-xs-6">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist name="marginOperator1" [(AutodataSource)]="autoDataSource.operatorList" (onValueChange)="onOperator1Change($event)" [(selectedValue)]="entity.itemHierAdvanceEntity.marginOperator1" [istoggle]="'true'" class="cust-widget" [Disabled]="entity.itemHierAdvanceEntity.disableControls" required></autocompletelist>
+                                        <label class="control-label" for="SourceCode">Margin  <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox name="marginRate1" [value]="entity.itemHierAdvanceEntity.marginRate1" [min]="0.0001" [max]="999.9999" [format]="'n2'" [autoCorrect]="true" required [(ngModel)]="entity.itemHierAdvanceEntity.marginRate1" [disabled]="entity.itemHierAdvanceEntity.disableControls">
+                                        </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-3 ">
+                        <div class="row coupling">
+                            <div class="col-xs-6">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="autoDataSource.operatorList" (onValueChange)="onOperator2Change($event)" [(selectedValue)]="entity.itemHierAdvanceEntity.marginOperator2" [istoggle]="'true'" class="cust-widget" [Disabled]="entity.itemHierAdvanceEntity.disableControls"></autocompletelist>
+                                        <label class="control-label" for="SourceCode">Margin </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox name="marginRate2" [value]="entity.itemHierAdvanceEntity.marginRate2" [min]="0.0001" [max]="999.9999" [format]="'n2'" [autoCorrect]="true" required [(ngModel)]="entity.itemHierAdvanceEntity.marginRate2" [disabled]="entity.itemHierAdvanceEntity.disableControls">
+                                        </kendo-numerictextbox>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </ng-container>
+        </ng-container>
+    </div>
+</div>
+<div class="kendo-panel-footer text-right" *ngIf="mode== 'Delete'">
+    <deletecancelbuttonpanel (onOkClick)="onClickDelete()" (onCancelClick)="closeChild()"></deletecancelbuttonpanel>
+</div>
+<div class="kendo-panel-footer" *ngIf="mode== 'Add' || mode== 'Edit'">
+    <div class="inline-control text-right">
+        <div class="inline-group">
+            <button (click)="onClickForgiveInterest()" kendoButton [primary]="true" class="k-button" [disabled]="!(entity.itemHierAdvanceEntity.eventCode != 'FORGIVEADVINT' && entity.itemHierAdvanceEntity.hideButton != 'y' && mode=='Edit')">Forgive Interest</button>
+        </div>
+        <div class="inline-group">
+            <savecancelbuttonpanel [disableSaveButton]="checkFormValid()" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+        </div>
+    </div>
+</div>
+<kendo-dialog title="Select Item" *ngIf="flyOffMode =='company' || flyOffMode =='stmtItem'" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <glitemcodesearch [GLIndicator]="'0'" *ngIf="flyOffMode =='stmtItem'" [statementId]="entity.statementId" [GLSearchModuleType]="'2'" (onselGLItemRow)="onClickFlyoff($event)" (ondblClickGLItemRow)="ondblClickflyoff($event)"></glitemcodesearch>
+    <stakeholdersearch *ngIf="flyOffMode =='company'" (ondblClickStakeholderRow)="ondblClickflyoff($event)" (onselStakeholderRow)="onClickFlyoff($event)" [ScreenId]="'2'" [RoleCode]="'COMPANY'" [Caller]="'A'"></stakeholdersearch>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="onClickFlyoffOk()">OK</button>
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+<kendo-dialog title="Item Deletion - Dependency List" *ngIf="showDependency" (close)="onClickClose()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <setupstmtItemHier-deletiondependency [itemCode]="itemCode" [stmtItemCode]="entity.itemHierAdvanceEntity.stmtItemCode" [header]="header" [statementId]="entity.statementId" (onclickClose)="onClickClose($event)"></setupstmtItemHier-deletiondependency>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

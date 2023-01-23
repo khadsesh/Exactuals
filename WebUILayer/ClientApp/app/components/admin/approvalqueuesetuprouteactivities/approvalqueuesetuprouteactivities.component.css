@@ -1,0 +1,27 @@
+﻿.prs-pdf, .prs-excel {
+    display: inline-block;
+    height: 22px;
+    width: 22px;
+    background-repeat: no-repeat;
+    padding: 0px;
+    border: none;
+}
+
+.prs-pdf {
+    background-image: url(../../../../assets/paris_sprite.png) !important;
+    background-position: -28px -74px;
+}
+
+.prs-excel {
+    background-image: url(../../../../assets/paris_sprite.png) !important;
+    background-position: -3px -74px;
+}
+
+.content {
+    padding: 10px;
+}
+
+    .content li {
+        padding: 5px;
+    }
+

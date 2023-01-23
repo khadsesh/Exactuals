@@ -1,0 +1,103 @@
+﻿<div class="kendo-panel-body view-panel only-vert-scroll" [style.height.px]="kpScrollHeight">
+    <div class="ad-ed-panel">
+        <h5 class="h5"> <span> Calculation  </span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist name="calculation" id="calculation" [(AutodataSource)]="autoDataSource.calculationTypeList" [(selectedValue)]="entity.calculationDesc" (onValueChange)="onChangeAutoComplete($event,'calculationType')" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label">Calculation Type <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.autoPrintList" [(selectedValue)]="entity.autoPrintDesc" (onValueChange)="onChangeAutoComplete($event,'autoPrint')" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label">Auto Print </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <dropdownlist [(ListdataSource)]="autoDataSource.processingModeList" [(selectedValue)]="entity.processingModeDesc" (onValueChange)="onChangeAutoComplete($event,'processingMode')" [istoggle]="'true'" class="cust-widget"></dropdownlist>
+                        <label class="control-label">Processing Mode <span class="k-required">*</span> </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <multiselect [(dataSource)]="autoDataSource.guildList" [(selectedValues)]="entity.guildDesc" class="cust-widget" (OnValueChange)="onChangeMultiselect($event)"></multiselect>
+                        <label class="control-label">Guild <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Product </span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text data-clear-button">
+                        <input type="text" name="product" inputfocus [(ngModel)]="entity.productTitle" readonly />
+                        <label class="control-label" for="product"> Title <span class="k-required">*</span></label>
+                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'product')">
+                        </span>
+                        <span class="cust-side-btn" (click)="openFlyoffSearch('product')" title="Flyoff Search">
+                            <span class="k-icon k-i-find-and-replace"></span>
+                        </span>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Run  </span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist name="run" id="run" [(AutodataSource)]="autoDataSource.runList" [(selectedValue)]="entity.runDesc" (onValueChange)="onChangeAutoComplete($event,'run')" [istoggle]="'true'" class="cust-widget" [Disabled]="this.disableRun"></autocompletelist>
+                        <label class="control-label">Run <span *ngIf="!disableRun" class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input name="releaseToMarket" type="text" #itemCode="ngModel" [(ngModel)]="entity.releaseToMarket" class="text-danger" inputfocus />
+                        <label class="control-label">Release To Market </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input name="historical" type="text" #itemCode="ngModel" [(ngModel)]="entity.historical" class="text-danger" inputfocus />
+                        <label class="control-label">Historical </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input name="hH" type="text" #itemCode="ngModel" [(ngModel)]="entity.hH" class="text-danger" inputfocus />
+                        <label class="control-label">1/3 HH </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="kendo-panel-footer">
+    <savecancelbuttonpanel [disableSaveButton]="!entity.productTitle||!entity.guildStr|| disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+</div>
+<loader *ngIf="isLoading" (loaderActivator)="loaderActivator($event)"></loader>

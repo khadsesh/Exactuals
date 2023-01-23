@@ -1,0 +1,66 @@
+﻿    .floating-crud-btn {
+    position: absolute;
+    top: 0px;
+    height: 100%;
+    right: 0px;
+    overflow: hidden;
+    display: inline-block;
+    background: #f7f7f7;
+    }
+
+    .floating-crud-btn .fcb-btn-wrapper {
+    overflow: hidden;
+    right: 0px;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    vertical-align: middle;
+    display: flex;
+    height: 100%;
+    -webkit-box-align: stretch; 
+    -ms-flex-align: stretch;
+    align-items: stretch;
+    }
+
+    .floating-crud-btn .fcb-btn-inner {
+    text-decoration: none;
+    color: inherit;
+    text-align: center;
+    padding: 0px 5px;
+    display: inline-block;
+    }
+
+
+    .floating-crud-btn .fcb-btn-wrapper .btn-link {
+    border: none;
+    border-left: 1px solid #ddd;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    color:#000;
+    }
+
+    .floating-crud-btn .fcb-btn-wrapper .btn-link:hover {
+    color: #fff;
+    }
+
+
+    .floating-crud-btn .fcb-btn-wrapper .btn-link[disabled] {
+    cursor: not-allowed;
+    pointer-events: none;
+    color: #b5b5b5;
+    }
+
+    .floating-crud-btn .fcb-btn-wrapper .btn-link .btn-caption {
+    display: none;
+    margin-left: 10px;
+    }
+
+    .floating-crud-btn .fcb-btn-wrapper .btn-link .btn-caption {
+    display: inline-block;
+    }
+
+    .floating-crud-btn .fcb-btn-inner > i {
+    font-size: 15px;
+    top: 3px;
+    }

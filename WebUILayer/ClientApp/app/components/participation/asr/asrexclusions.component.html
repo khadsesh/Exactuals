@@ -1,0 +1,266 @@
+﻿<div class="row">
+    <div class="natural-source" #naturalSource>
+        <div class="center-block ns-all-controls two-lvl-ctrl">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <label class="control control-checkbox checkbox-inline form-group">
+                        Flagged for ASR
+                        <input type="checkbox" name="Priority" [(ngModel)]="searchModel.flaggedForASR">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text center-block ">
+                            <autocompletelist name="contractgroup"
+                                              [(AutodataSource)]="autoDataSource.contractGroupList"
+                                              [showsuggestion]="false" [isfilterable]="'true'"
+                                              [(selectedValue)]="searchModel.contractGroupName"
+                                              (onValueChange)="onChangeContractGroup($event)"
+                                              (onFilter)="onFilterContractGroup($event)"
+                                              [istoggle]="'true'" class="cust-widget">
+                            </autocompletelist>
+                            <label class="control-label"> Contract Group </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker name="filterPeriodStartDate" id="filterPeriodStartDate" [(datepickerValue)]="searchModel.periodStartDate"
+                                        (onClear)="onPeriodStartDateFilterClear()" (onChange)="onPeriodStartDateFilterChange($event)"
+                                        [(ngModel)]="searchModel.periodStartDateFormatted" ngDefaultControl class=" cust-widget">
+                            </datepicker>
+                            <label class="control-label">Period Start Date </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker name="filterPeriodEndDate" id="filterPeriodEndDate" [(datepickerValue)]="searchModel.periodEndDate"
+                                        (onClear)="onPeriodEndDateFilterClear()" (onChange)="onPeriodEndDateFilterChange($event)"
+                                        [(ngModel)]="searchModel.periodEndDateFormatted" ngDefaultControl class=" cust-widget"></datepicker>
+                            <label class="control-label">Period End Date </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3 col-md-offset-4">
+                    <div class="form-group">
+                        <searchresetbuttonpanel (onSearchClick)="onClickSearch()" (onResetClick)="onClickReset()">
+                        </searchresetbuttonpanel>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <b>Designations and Exclusions</b>
+                    <buttonpanel (onClickUpdate)="onClickUpdate()"
+                                 (onClickAdd)="onClickAdd()"
+                                 (onClickDelete)="onClickDelete()"
+                                 [PanelAccess]="buttonPanelAccess">
+                    </buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <div class="clearfix"></div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview *ngIf="gridData"
+                                      [data]="gridData"
+                                      [config]="config"
+                                      [columns]="GridModel"
+                                      [state]="state"
+                                      (onSelectrow)="onSelectGridRow($event)"
+                                      (ondblClickrow)="onDoubleClickGridRow($event)"
+                                      (resetFilter)="resetFilter()"
+                                      (dataStateChange)="dataStateChange($event)"
+                                      [(highlightedRow)]="highlightedRows">
+                            </gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Designations and Exclusions </b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return" (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class="pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">{{mode}}</span>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Contract Group:</strong>
+                                <p class="vp-value">{{entity.contractGroup}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Contract Group Desc:</strong>
+                                <p class="vp-value">{{entity.contractGroupDesc}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Period From:</strong>
+                                <p class="vp-value">{{entity.periodStartDateFormatted}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Period End:</strong>
+                                <p class="vp-value">{{entity.periodEndDateFormatted}}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6">
+                                <div class="row">
+                                    <div class="col-xs-12">
+                                        <strong class="vp-title">Participant:</strong>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-xs-12">
+                                        <!--<gridviewcomplex *ngIf="customGridData"
+                                                         [name]="'participant'"
+                                                         [data]="customGridData"
+                                                         [config]="customGridConfig"
+                                                         [columns]="GridModelParticipant"
+                                                         [state]="customGridState"
+                                                         [selectAll]="true"
+                                                         [(mySelection)]="mySelection"
+                                                         (onMultiSelect)="onMultiSelectParticipant($event)"
+                                                         (resetFilter)="resetFilterParticipant()"
+                                                         (dataStateChange)="dataStateChangeParticipant($event)"
+                                                         tooltipRequired="'true'">
+                                        </gridviewcomplex>-->
+                                        <gridview [data]="customGridData" [config]="config" [columns]="GridModelParticipantViewMode" [state]="state"
+                                                  (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" tooltipRequired="'true'"></gridview>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6">
+                                <strong class="vp-title">Comments:</strong>
+                                <p class="vp-value">{{entity.comments}}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-6 col-md-4">
+                                <div class="form-group">
+                                    <div class="mask-text center-block ">
+                                        <autocompletelist name="contractgroupCRUD"
+                                                          [(AutodataSource)]="autoDataSource.contractGroupListCRUD"
+                                                          [showsuggestion]="false" [isfilterable]="'true'"
+                                                          [(selectedValue)]="entity.contractGroupDesc"
+                                                          (onValueChange)="onChangeContractGroupCRUD($event)"
+                                                          (onFilter)="onFilterContractGroupCRUD($event)"
+                                                          [istoggle]="'true'" class="cust-widget"
+                                                          [Disabled]="mode==='Edit'" required>
+                                        </autocompletelist>
+                                        <label class="control-label"> Contract Group <span class="k-required">*</span> </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-4">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <datepicker name="periodStartDate" id="periodStartDate" [(datepickerValue)]="entity.periodStartDate"
+                                                    (onClear)="onPeriodStartDateClear()" (onChange)="onPeriodStartDateChange($event)"
+                                                    [(ngModel)]="entity.periodStartDateFormatted"
+                                                    ngDefaultControl class=" cust-widget" required>
+                                        </datepicker>
+                                        <label class="control-label">Period Start Date <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-4">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <datepicker name="periodEndDate" id="periodEndDate" [(datepickerValue)]="entity.periodEndDate"
+                                                    (onClear)="onPeriodEndDateClear()" (onChange)="onPeriodEndDateChange($event)"
+                                                    [(ngModel)]="entity.periodEndDateFormatted"
+                                                    ngDefaultControl class=" cust-widget"></datepicker>
+                                        <label class="control-label">Period End Date <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6 ">
+                                <div class="form-group">
+                                    <div>
+                                        <h5 class="h5"><span>Participant</span>></h5>
+                                        <gridviewcomplex *ngIf="customGridData"
+                                                         [name]="'participantCRUD'"
+                                                         [data]="customGridData"
+                                                         [config]="customGridConfig"
+                                                         [columns]="GridModelParticipant"
+                                                         [state]="customGridState"
+                                                         [selectAll]="true"
+                                                         [(mySelection)]="mySelection"
+                                                         (onMultiSelect)="onMultiSelectParticipant($event)"
+                                                         (resetFilter)="resetFilterParticipant()"
+                                                         (dataStateChange)="dataStateChangeParticipant($event)"
+                                                         tooltipRequired="'true'">
+                                        </gridviewcomplex>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-xs-6 ">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="comments" type="text" #ruleValue="ngModel" [(ngModel)]="entity.comments" maxlength="256" inputfocus />
+                                        <label class="control-label">Comments<span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="kendo-panel-footer" [hidden]="togglePanel.showPanelUpdate">
+                    <auditdetail [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate"
+                                 [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate ">
+                    </auditdetail>
+                </div>
+
+                <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                    <auditdetail *ngIf="mode==='Edit'"
+                                 [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate"
+                                 [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate">
+                    </auditdetail>
+
+                    <savecancelbuttonpanel [disableSaveButton]="!validateExclusions()"
+                                           (onSaveClick)="onClickSave()"
+                                           (onCancelClick)="closeChild()">
+                    </savecancelbuttonpanel>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+
+<loader *ngIf="isLoading"></loader>
+

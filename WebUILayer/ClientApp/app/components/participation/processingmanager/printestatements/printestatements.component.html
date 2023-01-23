@@ -1,0 +1,79 @@
+<div class="row">
+    <div class="natural-source" #naturalSource>
+        <div class="text-center center-block ns-all-controls">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3 col-md-offset-2">
+                    <div class="form-group">
+                        <div class="mask-text data-clear-button">
+                            <input type="text" name="contractgroupSearch" [(ngModel)]="entity.contractGroupSearch" (ngModelChange)="onContractGroupSearchChange($event)" inputfocus required />
+                            <label class="control-label" for="contractgroup"> Contract Group <span class="k-required"> * </span> </label>
+                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'contractgroupSearch')">
+                            </span>
+                            <span class="cust-side-btn" (click)="openFlyoffSearch('contractgroupSearch')" title="Flyoff Search">
+                                <span class="k-icon k-i-find-and-replace"></span>
+                            </span>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker id="period" [(datepickerValue)]="entity.periodEndDate" (onClear)="onPeriodEndDateClear($event)" (onChange)="onPeriodEndDateChange($event)" [(ngModel)]="entity.periodEndDateFormatted" ngDefaultControl name="period" class=" cust-widget" required></datepicker>
+                            <label class="control-label"> Period <span class="k-required"> * </span> </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3 ">
+                    <div class="form-group">
+                        <div class="btn-txt-grp">
+                            <button class="k-button k-primary ns-btn lt-control " [disabled]="!entity.periodEndDate || !entity.contractGroupSearch" (click)="onClickGetStatements()">Get Statements</button>
+                            <button class="k-button ns-btn btn-srch-reset rt-control" (click)="onClickReset()">Reset</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <b> Print E-Statements </b>
+                </div>
+                <div class="kendo-panel-body">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="inline-control form-group">
+                            <div class="inline-group"><button (click)="onClickApplyChanges()" kendoButton [primary]="true" [disabled]="!(entity.esdDocCount > 0 && (buttonPanelAccess.AllowEdit || buttonPanelAccess.AllowAdd))">Apply Changes</button></div>
+                            <div class="inline-group"><button (click)="onClickPrint()" kendoButton [primary]="true" [disabled]="!(GridResult?.length>0)">Print</button></div>
+                        </div>
+                        <div class="row" *ngIf="GridResult?.length>0">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <strong class="vp-title">To Transmit Status : {{entity.transmitStatus}}</strong>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridviewcomplex *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" [selectAll]="'true'" [(mySelection)]="mySelection" (onMultiSelect)="onMultiselectContract($event)" (onselectAllChange)="onSelectAllChange($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)"></gridviewcomplex>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<kendo-dialog title="Contract Group Search" *ngIf="openFlyoff" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <contractgroupsearch (ondblClickContractGroupRow)="ondblClickFlyoffRow($event)" [ContractGroup]="entity.contractGroupSearch" (onselContractGroupRow)="onClickFlyoffRow($event)"></contractgroupsearch>
+    <div class="cust-kendo-dialog-buttons text-right">
+        <button class="k-button k-primary" (click)="onFlyOffOk()">OK</button>
+        <button class="k-button" (click)="closeSearch()">Cancel</button>
+    </div>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

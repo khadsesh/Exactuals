@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<License>
+  <Data>
+    <LicensedTo>Paramount Pictures Corp</LicensedTo>
+    <LicenseType>Site Small Business</LicenseType>
+    <LicenseNote>Limited to 10 physical sites, not to exceed 10 developers</LicenseNote>
+    <OrderID>140423142214</OrderID>
+    <OEM>This is not a redistributable license</OEM>
+    <Products>
+      <Product>Aspose.Words for .NET</Product>
+    </Products>
+    <EditionType>Enterprise</EditionType>
+    <SerialNumber>a54476c7-3fd0-40df-8516-e619eb64eccf</SerialNumber>
+    <SubscriptionExpiry>20150423</SubscriptionExpiry>
+    <LicenseVersion>2.2</LicenseVersion>
+  </Data>
+  <Signature>m9zGaXSzRLnFmmPLmroL2dKPHd6uwx7Yi4uK7mPqwsz5mn/t75TJkKRwIKP5LYiTSEmDnixDHPcbkVdds3DADFZcEePDnKDB44xOxhI+8/huqc1o3gyC86gFO73jJ5bYPtSFlRtHMHEBZSr30AAokfc11rGHSbL0NlluGKlvC/c=</Signature>
+</License>

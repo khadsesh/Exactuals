@@ -1,0 +1,1066 @@
+﻿<div class="kendo-panel-body view-panel" [style.height.px]="kpScrollHeight">
+    <div class="fix-panel" *ngIf="mode== 'View'  || mode== 'Delete'">
+        <h5 class="h5"> <span>Item Detail</span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Item Code:</strong>
+                    <p class="vp-value">{{entity.itemHierCalculateProductCostInterestEntity.itemCode}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Category:</strong>
+                    <p class="vp-value">{{entity.itemHierCalculateProductCostInterestEntity.selectedCategoryData}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Description:</strong>
+                    <p class="vp-value">{{entity.itemHierCalculateProductCostInterestEntity.stmtItemDescription}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Int. Start Date:</strong>
+                    <p class="vp-value">{{entity.itemHierCalculateProductCostInterestEntity.intStartDateFormatted}}</p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Effective From: </strong>
+                    <p class="vp-value">{{entity.itemHierCalculateProductCostInterestEntity.effectiveDateFormatted}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Effective To :</strong>
+                    <p class="vp-value">{{entity.itemHierCalculateProductCostInterestEntity.expirationDateFormatted}}</p>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span>Item Options</span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <label class="control pad0">
+                        Exclude from Calculate :
+                    </label>
+                    <label class="control control-checkbox checkbox-inline">
+                        Yes
+                        <input type="checkbox" name="excludefromcalculatecheckbox" [checked]="entity.itemHierCalculateProductCostInterestEntity.excludeFromCalcIndicator" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.excludeFromCalcIndicator" [disabled]="true">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group control-inline-row">
+                    <label class="control radio-inline pad0"> Results: </label>
+                    <label class="control control-radio radio-inline">
+                        Totals
+                        <input type="radio" name="resultsradio" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.totalOnlyIndicator" [value]="true" [disabled]="true" />
+                        <div class="control-indicator"></div>
+                    </label>
+                    <label class="control control-radio radio-inline">
+                        Detail
+                        <input type="radio" name="resultsradio" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.totalOnlyIndicator" [value]="false" [disabled]="true" />
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <label class="control pad0"> Wizard Item: </label>
+                    <label class="control control-checkbox checkbox-inline">
+                        Yes
+                        <input type="checkbox" name="wizarditemcheckbox" [checked]="false" [disabled]="true">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Select Interest Calculation </span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group control-inline-row">
+                    <label class="control radio-inline pad0"> Formula: </label>
+                    <label class="control control-radio radio-inline">
+                        Mid
+                        <input type="radio" name="MidEnd" [value]="true" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.interestFormulaMidIndicator" [disabled]="true" />
+                        <div class="control-indicator"></div>
+                    </label>
+                    <label class="control control-radio radio-inline">
+                        End
+                        <input type="radio" name="MidEnd" [value]="false" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.interestFormulaMidIndicator" [disabled]="true" />
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group control-inline-row">
+                    <label class="control radio-inline pad0">
+                        Days:
+                    </label>
+                    <label class="control control-radio radio-inline">
+                        360
+                        <input type="radio" name="DaysInd" [value]="true" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.daysInYear360Indicator" [disabled]="true" />
+                        <div class="control-indicator"></div>
+                    </label>
+                    <label class="control control-radio radio-inline ">
+                        365
+                        <input type="radio" name="DaysInd" [value]="false" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.daysInYear360Indicator" [disabled]="true" />
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Identify Report Parameters</span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Report Format:</strong>
+                    <p class="vp-value">{{entity.itemHierCalculateProductCostInterestEntity.selectedReportFormat}}</p>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Select Index </span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Index: </strong>
+                    <p class="vp-value">{{entity.itemHierCalculateProductCostInterestEntity.selectedIndexData}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Frequency:</strong>
+                    <p class="vp-value">{{entity.itemHierCalculateProductCostInterestEntity.selectedFrequencyData}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Source:</strong>
+                    <p class="vp-value">{{entity.itemHierCalculateProductCostInterestEntity.selectedSourceData}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Flat Rate:</strong>
+                    <p class="vp-value">{{entity.itemHierCalculateProductCostInterestEntity.flatRate}}</p>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Margin / Variable Maximum Rate </span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Operator 1: </strong>
+                    <p class="vp-value">{{entity.itemHierCalculateProductCostInterestEntity.marginOperator1}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Rate 1:</strong>
+                    <p class="vp-value">{{entity.itemHierCalculateProductCostInterestEntity.marginRate1}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Operator 2:</strong>
+                    <p class="vp-value">{{entity.itemHierCalculateProductCostInterestEntity.marginOperator2}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Rate 2:</strong>
+                    <p class="vp-value">{{entity.itemHierCalculateProductCostInterestEntity.marginRate2}}</p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Min Rate:</strong>
+                    <p class="vp-value">{{entity.itemHierCalculateProductCostInterestEntity.minimumRate}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Max Rate: </strong>
+                    <p class="vp-value">{{entity.itemHierCalculateProductCostInterestEntity.maximumRate}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Max Operator 1: </strong>
+                    <p class="vp-value">{{entity.itemHierCalculateProductCostInterestEntity.maxoperator1}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Max Rate 1: </strong>
+                    <p class="vp-value">{{entity.itemHierCalculateProductCostInterestEntity.maxRate1}}</p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Max Operator 2: </strong>
+                    <p class="vp-value">{{entity.itemHierCalculateProductCostInterestEntity.maxoperator2}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Max Rate 2: </strong>
+                    <p class="vp-value">{{entity.itemHierCalculateProductCostInterestEntity.maxRate2}}</p>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span>Identify Interest Variables</span></h5>
+        <div class="row cameo-tbl-header">
+            <div class="visible-lg-inline visible-md-inline">
+                <div class="col-md-3 col-md-offset-3">
+                    <div class="iip-wrapper" [style.text-align]="'left'">
+                        <span data-tooltip-top="Incl. in Principal">
+                            <i class="k-icon k-i-information text-info"> </i>
+                        </span>
+                    </div>
+                    <strong class="vp-title float-none">Principal Options </strong>
+                </div>
+                <div class="col-md-3">
+                    <div class="iip-wrapper" [style.text-align]="'left'">
+                        <span data-tooltip-top="Incl. in Principal">
+                            <i class="k-icon k-i-information text-info"> </i>
+                        </span>
+                    </div>
+                    <strong class="vp-title float-none">Administrative Fees  </strong>
+                </div>
+                <div class="col-md-3">
+                    <div class="row">
+                        <div class="col-xs-10">
+                            <strong class="vp-title">Administrative Rates </strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <label class="control pad0">Direct Cost:</label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="ck-ctrl pull-left">
+                        <label class="control control-checkbox">
+                            <input type="checkbox" name="DirectCost1" [checked]="entity.itemHierCalculateProductCostInterestEntity.includeDirectCostIndicator" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.includeDirectCostIndicator" [disabled]="true">
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                    <div class="main-ctrl">
+                        <div class="form-group">
+                            <p class="vp-value">{{entity.itemHierCalculateProductCostInterestEntity.directCost}}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="ck-ctrl pull-left">
+                        <label class="control control-checkbox">
+                            <input type="checkbox" name="DirectCost2" [checked]="entity.itemHierCalculateProductCostInterestEntity.includeDirectCostFeeIndicator" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.includeDirectCostFeeIndicator" [disabled]="true">
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                    <div class="main-ctrl">
+                        <div class="form-group">
+                            <p class="vp-value">{{entity.itemHierCalculateProductCostInterestEntity.directCostAdministrativeFee}}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <p class="vp-value">{{entity.itemHierCalculateProductCostInterestEntity.directCostAdministrativeRate}}</p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <label class="control" *ngIf="entity.itemHierCalculateProductCostInterestEntity.tvIndOfBoolType== true">1st Run License:</label>
+                    <label class="control" *ngIf="entity.itemHierCalculateProductCostInterestEntity.tvIndOfBoolType== false">Gross Participations:</label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="ck-ctrl pull-left">
+                        <label class="control control-checkbox">
+                            <input type="checkbox" name="GrossCost1" [checked]="entity.itemHierCalculateProductCostInterestEntity.includeGrossPartIndicator" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.includeGrossPartIndicator" [disabled]="true">
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                    <div class="main-ctrl">
+                        <div class="form-group">
+                            <p class="vp-value">{{entity.itemHierCalculateProductCostInterestEntity.directCost}}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="ck-ctrl pull-left">
+                        <label class="control control-checkbox">
+                            <input type="checkbox" name="GrossCost2" [checked]="entity.itemHierCalculateProductCostInterestEntity.includeGrossPartFeeIndicator" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.includeGrossPartFeeIndicator" [disabled]="true">
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                    <div class="main-ctrl">
+                        <div class="form-group">
+                            <p class="vp-value">{{entity.itemHierCalculateProductCostInterestEntity.grossPartAdministrativeFee}}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <p class="vp-value">{{entity.itemHierCalculateProductCostInterestEntity.grossPartAdministrativeRate}}</p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <label class="control" *ngIf="entity.itemHierCalculateProductCostInterestEntity.tvIndOfBoolType== true">Other:</label>
+                    <label class="control" *ngIf="entity.itemHierCalculateProductCostInterestEntity.tvIndOfBoolType== false">Term Deal Costs:</label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="ck-ctrl pull-left">
+                        <label class="control control-checkbox">
+                            <input type="checkbox" name="TermDeal1" [checked]="entity.itemHierCalculateProductCostInterestEntity.includeTermDealIndicator" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.includeTermDealIndicator" [disabled]="true">
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                    <div class="main-ctrl">
+                        <div class="form-group">
+                            <p class="vp-value">{{entity.itemHierCalculateProductCostInterestEntity.termDealCosts}}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="ck-ctrl pull-left">
+                        <label class="control control-checkbox">
+                            <input type="checkbox" name="TermDeal2" [checked]="entity.itemHierCalculateProductCostInterestEntity.includeTermDealFeeIndicator" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.includeTermDealFeeIndicator" [disabled]="true">
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                    <div class="main-ctrl">
+                        <div class="form-group">
+                            <p class="vp-value">{{entity.itemHierCalculateProductCostInterestEntity.termDealAdministrativeFee}}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <p class="vp-value">{{entity.itemHierCalculateProductCostInterestEntity.termDealAdministrativeRate}}</p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <label class="control">Over Budget:</label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <p class="vp-value">{{entity.itemHierCalculateProductCostInterestEntity.overBudgetCostNoInt}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <label class="control control-checkbox">
+                        Recoup Interest
+                        <input type="checkbox" name="recoupedIndicator" [checked]="entity.itemHierCalculateProductCostInterestEntity.recoupedIndOfBoolType" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.recoupedIndOfBoolType" [disabled]="true">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title"> Recouped Date:</strong>
+                    <p class="vp-value">{{entity.itemHierCalculateProductCostInterestEntity.recoupedDateFormatted}}</p>
+                </div>
+            </div>
+        </div>
+        <div class="short-divider">
+            <hr />
+        </div>
+        <h5 class="prs-prim-text" *ngIf="entity.itemHierCalculateProductCostInterestEntity.tvIndOfBoolType== true"> <strong>Net Distribution: </strong></h5>
+        <h5 class="prs-prim-text" *ngIf="entity.itemHierCalculateProductCostInterestEntity.tvIndOfBoolType== false"> <strong>Producer Share: </strong></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <p class="vp-value">{{entity.itemHierCalculateProductCostInterestEntity.producerShare}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <p class="vp-value">{{entity.itemHierCalculateProductCostInterestEntity.producerShareAdj}}</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="ad-ed-panel" *ngIf="mode== 'Add' || mode== 'Edit'">
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input type="text" name="itemtxt" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.itemCode" maxlength="20" [disabled]="mode=='Edit'" class="input-text" inputfocus required />
+                        <label class="control-label" for="itemtxt">Item Code <span class="k-required"> * </span> </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input type="text" name="Categorytxt" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.selectedCategoryData" class="input-text" inputfocus readonly />
+                        <label class="control-label">Category</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input type="text" name="descriptiontxt" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.stmtItemDescription" maxlength="40" class="input-text" inputfocus required />
+                        <label class="control-label" for="descriptiontxt">Description <span class="k-required"> * </span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker name="intStartDate" id="intDatePicker" [(datepickerValue)]="entity.itemHierCalculateProductCostInterestEntity.intStartDate" (onClear)="onIntStartDateClear()" (onChange)="onIntStartDateChange($event)" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.intStartDateFormatted" ngDefaultControl class=" cust-widget"></datepicker>
+                        <label class="control-label">Int. Start Date </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker id="effDatePicker" [(datepickerValue)]="entity.itemHierCalculateProductCostInterestEntity.effectiveDate" (onClear)="onEffectiveDateClear()" (onChange)="onEffectiveDateChange($event)" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.effectiveDateFormatted" ngDefaultControl class=" cust-widget" [isDisabled]="mode=='Edit'" required></datepicker>
+                        <label class="control-label">Effective From <span class="k-required"> * </span> </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker name="expirationDate" id="expDatePicker" [(datepickerValue)]="entity.itemHierCalculateProductCostInterestEntity.expirationDate" (onClear)="onExpirationDateClear()" (onChange)="onExpirationDateChange($event)" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.expirationDateFormatted" ngDefaultControl class=" cust-widget"></datepicker>
+                        <label class="control-label"> Effective To </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Item Options </span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <label class="control pad0">
+                        Exclude from Calculate:
+                    </label>
+                    <label class="control control-checkbox checkbox-inline">
+                        Yes
+                        <input type="checkbox" name="ExcludeFromCalc" [checked]="entity.itemHierCalculateProductCostInterestEntity.excludeFromCalcIndicator" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.excludeFromCalcIndicator">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group control-inline-row">
+                    <label class="control radio-inline pad0">
+                        Results:
+                    </label>
+                    <label class="control control-radio radio-inline">
+                        Totals
+                        <input type="radio" name="resultsradio" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.totalOnlyIndicator" [value]="true" [disabled]="true" />
+                        <div class="control-indicator"></div>
+                    </label>
+                    <label class="control control-radio radio-inline">
+                        Detail
+                        <input type="radio" name="resultsradio" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.totalOnlyIndicator" [value]="false" [disabled]="true" />
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <label class="control pad0">
+                        Wizard Item:
+                    </label>
+                    <label class="control control-checkbox checkbox-inline">
+                        Yes
+                        <input type="checkbox" name="wizardItem " [checked]="false" [disabled]="true">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Select Interest Calculation </span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group control-inline-row">
+                    <label class="control radio-inline pad0">
+                        Formula:
+                    </label>
+                    <label class="control control-radio radio-inline">
+                        Mid
+                        <input type="radio" name="MidEnd" [value]="true" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.interestFormulaMidIndicator" />
+                        <div class="control-indicator"></div>
+                    </label>
+                    <label class="control control-radio radio-inline">
+                        End
+                        <input type="radio" name="MidEnd" [value]="false" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.interestFormulaMidIndicator" />
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group control-inline-row">
+                    <label class="control radio-inline pad0">
+                        Days:
+                    </label>
+                    <label class="control control-radio radio-inline">
+                        360
+                        <input type="radio" name="DaysInd" [value]="true" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.daysInYear360Indicator" />
+                        <div class="control-indicator"></div>
+                    </label>
+                    <label class="control control-radio radio-inline">
+                        365
+                        <input type="radio" name="DaysInd" [value]="false" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.daysInYear360Indicator" />
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Identify Report Parameters</span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.ReportFormatData" (onValueChange)="onReportFormatDataChange($event)" [selectedValue]="entity.itemHierCalculateProductCostInterestEntity.selectedReportFormat" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                        <label class="control-label"> Report Format <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Select Index </span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-3 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.IndexData" (onValueChange)="onIndexChange($event)" [selectedValue]="entity.itemHierCalculateProductCostInterestEntity.selectedIndexData" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                        <label class="control-label"> Index <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-3 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.frequencyData" (onValueChange)="onFrequencyChange($event)" [Disabled]="entity.itemHierCalculateProductCostInterestEntity.disableFrequency" [selectedValue]="entity.itemHierCalculateProductCostInterestEntity.selectedFrequencyData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label"> Frequency <span class="k-required" *ngIf="entity.itemHierCalculateProductCostInterestEntity.selectedIndexData != 'FLAT RATE'">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-3 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.SourceData" (onValueChange)="onSourceChange($event)" [Disabled]="entity.itemHierCalculateProductCostInterestEntity.disableSource" [selectedValue]="entity.itemHierCalculateProductCostInterestEntity.selectedSourceData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label"> Source <span class="k-required" *ngIf="entity.itemHierCalculateProductCostInterestEntity.selectedIndexData != 'FLAT RATE'">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-3 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-widget cust-text-focus">
+                        <kendo-numerictextbox name="FlatRate" [format]="'n6'" [value]="entity.itemHierCalculateProductCostInterestEntity.flatRate" [autoCorrect]="true" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.flatRate" [disabled]="entity.itemHierCalculateProductCostInterestEntity.selectedIndexData != 'FLAT RATE'" [min]="0" [max]="99999999" inputfocus>
+                        </kendo-numerictextbox>
+                        <label class="control-label" for="FlatRate"> Flat Rate </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Margin / Variable Maximum Rate </span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="row">
+                    <div class="col-xs-6">
+                        <div class="form-group">
+                            <div class="mask-text">
+                                <autocompletelist name="marginOperator1" [(AutodataSource)]="autoDataSource.OperatorData" (onValueChange)="onOperator1Change($event)" [selectedValue]="entity.itemHierCalculateProductCostInterestEntity.marginOperator1" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                <label class="control-label"> Operator1 </label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-6">
+                        <div class="form-group">
+                            <div class="mask-text cust-widget cust-text-focus">
+                                <kendo-numerictextbox name="marginRate1" [format]="'n4'" [value]="entity.itemHierCalculateProductCostInterestEntity.marginRate1" [autoCorrect]="true" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.marginRate1" [min]="0" [max]="99999999" inputfocus>
+                                </kendo-numerictextbox>
+                                <label class="control-label" for="Rate1">  Rate1 </label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="row">
+                    <div class="col-xs-6">
+                        <div class="form-group">
+                            <div class="mask-text">
+                                <autocompletelist name="marginOperator2" [(AutodataSource)]="autoDataSource.OperatorData" (onValueChange)="onOperator2Change($event)" [selectedValue]="entity.itemHierCalculateProductCostInterestEntity.marginOperator2" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                <label class="control-label"> Operator2 </label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-6">
+                        <div class="form-group">
+                            <div class="mask-text cust-widget cust-text-focus">
+                                <kendo-numerictextbox name="Rate2" [format]="'n4'" [value]="entity.itemHierCalculateProductCostInterestEntity.marginRate2" [autoCorrect]="true" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.marginRate2" [min]="0" [max]="99999999" inputfocus>
+                                </kendo-numerictextbox>
+                                <label class="control-label" for="Rate2">  Rate2 </label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="row">
+                    <div class="col-xs-6">
+                        <div class="form-group">
+                            <div class="mask-text cust-widget cust-text-focus">
+                                <kendo-numerictextbox name="MinRate" [format]="'n6'" [value]="entity.itemHierCalculateProductCostInterestEntity.minimumRate" [autoCorrect]="false" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.minimumRate" [min]="0" [max]="999999" inputfocus>
+                                </kendo-numerictextbox>
+                                <label class="control-label" for="MinRate">  MinRate </label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-6">
+                        <div class="form-group">
+                            <div class="mask-text cust-widget cust-text-focus">
+                                <kendo-numerictextbox name="MaxRate" [format]="'n6'" [value]="entity.itemHierCalculateProductCostInterestEntity.maximumRate" [autoCorrect]="false" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.maximumRate" [min]="0" [max]="999999" inputfocus>
+                                </kendo-numerictextbox>
+                                <label class="control-label" for="MaxRate">  MaxRate </label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="row">
+                    <div class="col-xs-6">
+                        <div class="form-group">
+                            <div class="mask-text">
+                                <autocompletelist name="maxoperator1" [(AutodataSource)]="autoDataSource.OperatorData" (onValueChange)="onMaxOperator1Change($event)" [selectedValue]="entity.itemHierCalculateProductCostInterestEntity.maxoperator1" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                <label class="control-label"> Max Operator1 </label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-6">
+                        <div class="form-group">
+                            <div class="mask-text cust-widget cust-text-focus">
+                                <kendo-numerictextbox name="maxRate1" [format]="'n4'" [value]="entity.itemHierCalculateProductCostInterestEntity.maxRate1" [autoCorrect]="true" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.maxRate1" [min]="0" [max]="99999999" inputfocus>
+                                </kendo-numerictextbox>
+                                <label class="control-label" for="maxRate1">  Max Rate1 </label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="row">
+                    <div class="col-xs-6">
+                        <div class="form-group">
+                            <div class="mask-text">
+                                <autocompletelist name="maxoperator2" [(AutodataSource)]="autoDataSource.OperatorData" (onValueChange)="onMaxOperator2Change($event)" [selectedValue]="entity.itemHierCalculateProductCostInterestEntity.maxoperator2" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                <label class="control-label"> Max Operator2 </label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-6">
+                        <div class="form-group">
+                            <div class="mask-text cust-widget cust-text-focus">
+                                <kendo-numerictextbox name="MaxRate2" [format]="'n4'" [value]="entity.itemHierCalculateProductCostInterestEntity.maxRate2" [autoCorrect]="true" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.maxRate2" [min]="0" [max]="99999999" inputfocus>
+                                </kendo-numerictextbox>
+                                <label class="control-label" for="MaxRate2"> Max Rate2 </label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span>Identify Interest Variables </span></h5>
+        <div class="row cameo-tbl-header">
+            <div class="visible-lg-inline visible-md-inline">
+                <div class="col-md-3 col-md-offset-3">
+                    <div class="iip-wrapper" [style.text-align]="'left'">
+                        <span data-tooltip-top="Incl. in Principal">
+                            <i class="k-icon k-i-information text-info"> </i>
+                        </span>
+                    </div>
+                    <strong class="vp-title float-none">Principal Options </strong>
+                </div>
+                <div class="col-md-3">
+                    <div class="iip-wrapper" [style.text-align]="'left'">
+                        <span data-tooltip-top="Incl. in Principal">
+                            <i class="k-icon k-i-information text-info"> </i>
+                        </span>
+                    </div>
+                    <strong class="vp-title float-none">Administrative Fees  </strong>
+                </div>
+                <div class="col-md-3">
+                    <div class="row">
+                        <div class="col-xs-10">
+                            <strong class="vp-title">Administrative Rates </strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <label class="control">Direct Cost:</label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="ck-ctrl pull-left">
+                        <label class="control control-checkbox">
+                            <input type="checkbox" name="DirectCostInd1" [checked]="entity.itemHierCalculateProductCostInterestEntity.includeDirectCostIndicator" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.includeDirectCostIndicator">
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                    <div class="main-ctrl">
+                        <div class="mask-text data-clear-button">
+                            <input type="text" name="directCost" [class.text-danger]="entity.itemHierCalculateProductCostInterestEntity.applyRedDirectCost" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.directCost" inputfocus readonly />
+                            <label class="control-label" for="directCost"> Direct Cost</label>
+                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'directCost')">
+                            </span>
+                            <span class="cust-side-btn" (click)="openFlyoffSearch('directCost')" title="Flyoff Search">
+                                <span class="k-icon k-i-find-and-replace"></span>
+                            </span>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="ck-ctrl pull-left">
+                        <label class="control control-checkbox">
+                            <input type="checkbox" name="DirectCostInd2" [checked]="entity.itemHierCalculateProductCostInterestEntity.includeDirectCostFeeIndicator" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.includeDirectCostFeeIndicator">
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                    <div class="main-ctrl">
+                        <div class="mask-text data-clear-button">
+                            <input type="text" name="directCostAdministrativeFee" [class.text-danger]="entity.itemHierCalculateProductCostInterestEntity.applyRedDirectCostAdmFee == true" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.directCostAdministrativeFee" inputfocus readonly />
+                            <label class="control-label" for="directCostAdministrativeFee"> Direct Cost Administrative Fee</label>
+                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'directCostAdministrativeFee')">
+                            </span>
+                            <span class="cust-side-btn" (click)="openFlyoffSearch('directCostAdministrativeFee')" title="Flyoff Search">
+                                <span class="k-icon k-i-find-and-replace"></span>
+                            </span>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text data-clear-button">
+                        <input type="text" name="directCostAdministrativeRate" [class.text-danger]="entity.itemHierCalculateProductCostInterestEntity.applyRedDirectCostAdmRate ==true" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.directCostAdministrativeRate" inputfocus readonly />
+                        <label class="control-label" for="directCostAdministrativeRate"> Direct Cost Administrative Rate</label>
+                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'directCostAdministrativeRate')">
+                        </span>
+                        <span class="cust-side-btn" (click)="openFlyoffSearch('directCostAdministrativeRate')" title="Flyoff Search">
+                            <span class="k-icon k-i-find-and-replace"></span>
+                        </span>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <label class="control" *ngIf="entity.itemHierCalculateProductCostInterestEntity.tvIndOfBoolType == true">1st Run License:</label>
+                    <label class="control" *ngIf="entity.itemHierCalculateProductCostInterestEntity.tvIndOfBoolType == false">Gross Participations:</label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="ck-ctrl pull-left">
+                        <label class="control control-checkbox">
+                            <input type="checkbox" name="GrossCost" [checked]="entity.itemHierCalculateProductCostInterestEntity.includeGrossPartIndicator" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.includeGrossPartIndicator">
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                    <div class="main-ctrl">
+                        <div class="mask-text data-clear-button">
+                            <input type="text" name="grossPart" [class.text-danger]="entity.itemHierCalculateProductCostInterestEntity.applyRedGrossPart" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.grossPart" inputfocus readonly />
+                            <label class="control-label" for="grossPart"> Gross Part</label>
+                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'grossPart')">
+                            </span>
+                            <span class="cust-side-btn" (click)="openFlyoffSearch('grossPart')" title="Flyoff Search">
+                                <span class="k-icon k-i-find-and-replace"></span>
+                            </span>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="ck-ctrl pull-left">
+                        <label class="control control-checkbox">
+                            <input type="checkbox" name="GrossFee" [checked]="entity.itemHierCalculateProductCostInterestEntity.includeGrossPartFeeIndicator" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.includeGrossPartFeeIndicator">
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                    <div class="main-ctrl">
+                        <div class="mask-text data-clear-button">
+                            <input type="text" name="grossPartAdministrativeFee" [class.text-danger]="entity.itemHierCalculateProductCostInterestEntity.applyRedGrossPartAdmFee == true" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.grossPartAdministrativeFee" inputfocus readonly />
+                            <label class="control-label" for="grossPartAdministrativeFee"> Gross Part Administrative Fee</label>
+                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'grossPartAdministrativeFee')">
+                            </span>
+                            <span class="cust-side-btn" (click)="openFlyoffSearch('grossPartAdministrativeFee')" title="Flyoff Search">
+                                <span class="k-icon k-i-find-and-replace"></span>
+                            </span>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text data-clear-button">
+                        <input type="text" name="grossPartAdministrativeRate" [class.text-danger]="entity.itemHierCalculateProductCostInterestEntity.applyRedGrossPartAdmRate" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.grossPartAdministrativeRate" inputfocus readonly />
+                        <label class="control-label" for="grossPartAdministrativeRate"> Gross Part Administrative Rate</label>
+                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'grossPartAdministrativeRate')">
+                        </span>
+                        <span class="cust-side-btn" (click)="openFlyoffSearch('grossPartAdministrativeRate')" title="Flyoff Search">
+                            <span class="k-icon k-i-find-and-replace"></span>
+                        </span>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <label class="control" *ngIf="entity.itemHierCalculateProductCostInterestEntity.tvIndOfBoolType == true">Other:</label>
+                    <label class="control" *ngIf="entity.itemHierCalculateProductCostInterestEntity.tvIndOfBoolType == false">Term Deal Costs:</label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="ck-ctrl pull-left">
+                        <label class="control control-checkbox">
+                            <input type="checkbox" name="TermsCost" [checked]="entity.itemHierCalculateProductCostInterestEntity.includeTermDealIndicator" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.includeTermDealIndicator">
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                    <div class="main-ctrl">
+                        <div class="mask-text data-clear-button">
+                            <input type="text" name="termDealCosts" [class.text-danger]="entity.itemHierCalculateProductCostInterestEntity.applyRedTermDealCosts" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.termDealCosts" inputfocus readonly />
+                            <label class="control-label" for="termDealCosts"> Term Deal Costs</label>
+                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'termDealCosts')">
+                            </span>
+                            <span class="cust-side-btn" (click)="openFlyoffSearch('termDealCosts')" title="Flyoff Search">
+                                <span class="k-icon k-i-find-and-replace"></span>
+                            </span>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="ck-ctrl pull-left">
+                        <label class="control control-checkbox">
+                            <input type="checkbox" name="TermsFee" [checked]="entity.itemHierCalculateProductCostInterestEntity.includeTermDealFeeIndicator" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.includeTermDealFeeIndicator">
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                    <div class="main-ctrl">
+                        <div class="mask-text data-clear-button">
+                            <input type="text" name="termDealAdministrativeFee" [class.text-danger]="entity.itemHierCalculateProductCostInterestEntity.applyRedTermDealAdmFee" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.termDealAdministrativeFee" inputfocus readonly />
+                            <label class="control-label" for="termDealAdministrativeFee"> Term Deal Administrative Fee</label>
+                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'termDealAdministrativeFee')">
+                            </span>
+                            <span class="cust-side-btn" (click)="openFlyoffSearch('termDealAdministrativeFee')" title="Flyoff Search">
+                                <span class="k-icon k-i-find-and-replace"></span>
+                            </span>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text data-clear-button">
+                        <input type="text" name="termDealAdministrativeRate" [class.text-danger]="entity.itemHierCalculateProductCostInterestEntity.applyRedTermDealAdmRate" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.termDealAdministrativeRate" inputfocus readonly />
+                        <label class="control-label" for="termDealAdministrativeRate"> Term Deal Administrative Rate </label>
+                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'termDealAdministrativeRate')">
+                        </span>
+                        <span class="cust-side-btn" (click)="openFlyoffSearch('termDealAdministrativeRate')" title="Flyoff Search">
+                            <span class="k-icon k-i-find-and-replace"></span>
+                        </span>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <label class="control"> Over Budget:</label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="main-ctrl">
+                        <div class="mask-text data-clear-button">
+                            <input type="text" name="overBudget" [class.text-danger]="entity.itemHierCalculateProductCostInterestEntity.applyRedOverBudgetCostNoInt" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.overBudgetCostNoInt" inputfocus readonly />
+                            <label class="control-label" for="overBudget"> Over Budget</label>
+                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'overBudgetCostNoInt')">
+                            </span>
+                            <span class="cust-side-btn" (click)="openFlyoffSearch('overBudgetCostNoInt')" title="Flyoff Search">
+                                <span class="k-icon k-i-find-and-replace"></span>
+                            </span>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <label class="control control-checkbox">
+                        Recoup Interest
+                        <input type="checkbox" name="recoupedInd" [checked]="entity.itemHierCalculateProductCostInterestEntity.recoupedIndOfBoolType" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.recoupedIndOfBoolType">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker name="recoupedDate" id="recoupedDate" [(datepickerValue)]="entity.itemHierCalculateProductCostInterestEntity.recoupedDate" (onChange)="onRecoupedDateChange($event)" (onClear)="onRecoupedDateClear($event)" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.recoupedDateFormatted" ngDefaultControl class=" cust-widget"></datepicker>
+                        <label class="control-label"> Recouped Date </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="short-divider row">
+            <hr />
+        </div>
+        <h5 class="prs-prim-text" *ngIf="entity.itemHierCalculateProductCostInterestEntity.tvIndOfBoolType == true"> <strong> Net Distribution: </strong></h5>
+        <h5 class="prs-prim-text" *ngIf="entity.itemHierCalculateProductCostInterestEntity.tvIndOfBoolType == false"> <strong> Producer Share: </strong></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text data-clear-button">
+                        <input type="text" name="producerShare" [class.text-danger]="entity.itemHierCalculateProductCostInterestEntity.applyRedProducerShare" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.producerShare" inputfocus readonly />
+                        <label *ngIf="entity.itemHierCalculateProductCostInterestEntity.tvIndOfBoolType == false" class="control-label" for="producerShare">Producer Share</label>
+                        <label *ngIf="entity.itemHierCalculateProductCostInterestEntity.tvIndOfBoolType == true" class="control-label" for="producerShare">Net Distribution Share</label>
+                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'producerShare')">
+                        </span>
+                        <span class="cust-side-btn" (click)="openFlyoffSearch('producerShare')" title="Flyoff Search">
+                            <span class="k-icon k-i-find-and-replace"></span>
+                        </span>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text data-clear-button">
+                        <input type="text" name="producerShareAdj" [class.text-danger]="entity.itemHierCalculateProductCostInterestEntity.applyRedProducerShareAdj" [(ngModel)]="entity.itemHierCalculateProductCostInterestEntity.producerShareAdj" inputfocus readonly />
+                        <label *ngIf="entity.itemHierCalculateProductCostInterestEntity.tvIndOfBoolType == false" class="control-label" for="producerShareAdj">Producer Share Adj</label>
+                        <label *ngIf="entity.itemHierCalculateProductCostInterestEntity.tvIndOfBoolType == true" class="control-label" for="producerShareAdj">Net Distribution Share Adj</label>
+                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'producerShareAdj')">
+                        </span>
+                        <span class="cust-side-btn" (click)="openFlyoffSearch('producerShareAdj')" title="Flyoff Search">
+                            <span class="k-icon k-i-find-and-replace"></span>
+                        </span>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<div class="kendo-panel-footer text-right" *ngIf="mode== 'Delete'">
+    <deletecancelbuttonpanel (onOkClick)="onClickDelete()" (onCancelClick)="closeChild()"></deletecancelbuttonpanel>
+</div>
+<div class="kendo-panel-footer" *ngIf="mode== 'Add' || mode== 'Edit'">
+    <auditdetail *ngIf="mode== 'Edit'" [CreatedBy]="entity.itemHierCalculateProductCostInterestEntity.createdby" [CreatedOn]="entity.itemHierCalculateProductCostInterestEntity.createdDate"></auditdetail>
+    <savecancelbuttonpanel [disableSaveButton]="checkFormValid()" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()" class="text-right"></savecancelbuttonpanel>
+</div>
+<kendo-dialog title="Select Item" *ngIf="flyOffMode =='directCost' || flyOffMode =='directCostAdministrativeFee'|| flyOffMode =='directCostAdministrativeRate'|| flyOffMode =='grossPart'|| flyOffMode =='grossPartAdministrativeFee'|| flyOffMode =='grossPartAdministrativeRate'|| flyOffMode =='termDealCosts'|| flyOffMode =='termDealAdministrativeFee'|| flyOffMode =='termDealAdministrativeRate'|| flyOffMode =='overBudgetCostNoInt'|| flyOffMode =='producerShare'|| flyOffMode =='producerShareAdj'" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <glitemcodesearch [GLIndicator]="'0'" [statementId]="entity.statementId" [GLSearchModuleType]="'2'" (onselGLItemRow)="onClickFlyoff($event)" (ondblClickGLItemRow)="ondblClickflyoff($event)"></glitemcodesearch>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="onClickFlyoffOk()">OK</button>
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+<kendo-dialog title="Item Deletion - Dependency List" *ngIf="showDependency" (close)="onClickClose()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <setupstmtItemHier-deletiondependency [itemCode]="itemCode" [stmtItemCode]="entity.itemHierCalculateProductCostInterestEntity.itemCode" [header]="header" [statementId]="entity.statementId" (onclickClose)="onClickClose($event)"></setupstmtItemHier-deletiondependency>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

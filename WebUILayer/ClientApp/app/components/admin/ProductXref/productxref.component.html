@@ -1,0 +1,133 @@
+﻿
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [hidden]="globalSettings.mySelections.ProductId==undefined" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Product Xref Result</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" (onClickDelete)="onClickDelete()"
+                                 (onClickSearch)="onClickSearch()" (onClickReset)="onClickReset()" [PanelAccess]="buttonPanelAccess" *ngIf="!pageIsInAddEditMode"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult ">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <productname></productname>
+                        <div class="kendo-panel kendo-panel-default prod-title xref-prod-title" *ngIf="editXrefDetailsEntity.ProductDetail">
+                            <div class="kendo-panel-body">
+                                <p>PARIS PRODUCT ID: <strong>{{globalSettings.mySelections.ProductId}}</strong> &nbsp; &nbsp; SYS GEN NUMBER(SysGenno): <strong> {{editXrefDetailsEntity.ProductDetail.sGenNo}}</strong></p>
+                            </div>
+                        </div>
+                        <section class="top-result-ctrl" #topResultCtrl>
+                            <div class="inline-control form-group">
+                                <div [hidden]="!gridData" class="inline-group">
+                                    <button (click)="onClickUpdate()" kendoButton [primary]="true" class="k-button">Eff/Exp Date Maint</button>
+                                </div>
+                            </div>
+                        </section>
+                    </section>
+                    <div class="row">
+                        <div class="col-sm-12 view-panel">
+                            <div class="fix-panel" *ngIf="!pageIsInAddEditMode ||togglePanel.ShowPanelResult">
+                                <div *ngIf="gridData; else loading;">
+                                    <gridview [data]="gridData" [config]="config" [excelExportData]="GridResult" [columns]="columns" [state]="state"
+                                              (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)"></gridview>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Xref Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class="pull-right mode-label"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+                <div class="kendo-panel-body view-panel" *ngIf="togglePanel.showPanelUpdate">
+                    <div class="ad-ed-panel">
+                        <h5 class="h5"><span>Product</span></h5>
+                        <table class="responsive-tbl">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Product Name</th>
+                                    <th scope="col">Paris ID</th>
+                                    <th scope="col">SysGenno</th>
+                                    <th scope="col">Eff Date</th>
+                                    <th scope="col" style="width:150px">Exp Date</th>
+                                    <th scope="col">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td data-label="Product Name">{{globalSettings.mySelections.MPMNumber}} - {{globalSettings.mySelections.ProductTitle}}</td>
+                                    <td data-label="Paris ID">{{globalSettings.mySelections.ProductId}}</td>
+                                    <td data-label="SysGenno">{{editXrefDetailsEntity.ProductDetail.sGenNo}}</td>
+                                    <td data-label="Eff Date">
+                                        <datepicker id="effDate" [(datepickerValue)]="editXrefDetailsEntity.ProductDetail.productEffDate" (onChange)="onProductEffDateChange($event)" (onClear)="onProductEffDateClear($event)" [(ngModel)]="editXrefDetailsEntity.ProductDetail.formattedProductEffDate" ngDefaultControl name="effectiveDate" class=" cust-widget"></datepicker>
+                                    </td>
+                                    <td data-label="Exp Date">
+                                        <datepicker id="expDate" [(datepickerValue)]="editXrefDetailsEntity.ProductDetail.productExpDate" (onChange)="onProductExpDateChange($event)" (onClear)="onProductExpDateClear($event)" [(ngModel)]="editXrefDetailsEntity.ProductDetail.formattedProductExpDate" ngDefaultControl name="expiryDate" class=" cust-widget"></datepicker>
+                                    </td>
+                                    <td data-label="Action">
+                                        <label class="control control-checkbox">
+                                            Apply to xref
+                                            <input type="checkbox" name="applyXrefIndicator" [(ngModel)]="editXrefDetailsEntity.ProductDetail.applyXrefIndicator">
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <h5 class="h5"><span>Product Cross Reference</span></h5>
+                        <table class="responsive-tbl">
+                            <thead>
+                                <tr>
+                                    <th scope="col">SysNum</th>
+                                    <th scope="col">SysProd</th>
+                                    <th scope="col">UpdNum</th>
+                                    <th scope="col">MPM Number</th>
+                                    <th scope="col">Format</th>
+                                    <th scope="col">Label</th>
+                                    <th scope="col">Xref Num</th>
+                                    <th scope="col" style="width:150px">Eff Date</th>
+                                    <th scope="col" style="width:150px">Exp Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor=" let xrefProd of editXrefDetailsEntity.ProductXrefDetails; let rowIndex = index ">
+                                    <td data-label="SysNum">{{xrefProd.systemNumberId}}</td>
+                                    <td data-label="SysProd">{{xrefProd.systemProduct}}</td>
+                                    <td data-label="UpdNum">{{xrefProd.updNumber}}</td>
+                                    <td data-label="MPM Number">{{xrefProd.picNumber}}</td>
+                                    <td data-label="Format">{{xrefProd.selectionFormatCode}}</td>
+                                    <td data-label="Label">{{xrefProd.selectionLabelCode}}</td>
+                                    <td data-label="Xref Num">{{xrefProd.crossRefrenceNumber }}</td>
+                                    <td data-label="Eff Date">
+                                        <datepicker id="xrefEffDate" [(datepickerValue)]="xrefProd.effectiveDate" (onChange)="onXrefEffDateChange(rowIndex, $event)" (onClear)="onXrefEffDateClear(rowIndex, $event)" [(ngModel)]="xrefProd.formattedEffectiveDate" ngDefaultControl name="xrefEffDate" class=" cust-widget"></datepicker>
+                                    </td>
+                                    <td data-label="Exp Date">
+                                        <datepicker id="xrefExpDate" [(datepickerValue)]="xrefProd.expiryDate" (onChange)="onXrefExpDateChange(rowIndex, $event)" (onClear)="onXrefExpDateClear(rowIndex, $event)" [(ngModel)]="xrefProd.formattedExpiryDate" ngDefaultControl name="xrefExpDate" class=" cust-widget"></datepicker>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="cust-kendo-dialog-buttons">
+                            <div class="text-right">
+                                <savecancelbuttonpanel (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()" [disableSaveButton]="disableSaveButton"></savecancelbuttonpanel>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<ng-template #loading>
+    <loader></loader>
+</ng-template>
+<loader *ngIf="isLoading"></loader>
+

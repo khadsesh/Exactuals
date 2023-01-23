@@ -1,0 +1,16 @@
+﻿.prs-audti-details {
+    padding-top: 5px;
+    padding-bottom: 5px;
+    margin-bottom: 5px;
+}
+.prs-audti-details .prs-ad-sp:nth-of-type(1) {
+    margin-right:10px;
+}
+
+.kendo-panel-footer .prs-audti-details
+{
+   margin-top:-10px;
+}
+:host-context(.kendo-panel-footer) .prs-audti-details {
+    margin-top: -10px;
+}

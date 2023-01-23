@@ -1,0 +1,1408 @@
+﻿import { NgModule, Component, ViewContainerRef, Router, ViewChild, NgZone, Input, Output, EventEmitter } from '../../angular.component';
+import { DialogService, GridDataResult, DataStateChangeEvent, process, State, PDFExportModule } from '../../kendo.component';
+import { BaseComponent, ItemData, ItemDataInteger } from '../../common/base.component';
+import { ParisDBService, AuthenticationService, AutocompleteService, FlyOffSearchService, GlobalProdSearch } from '../../../../providers/providers.component';
+import { GlobalSettings } from '../../../config/global-settings';
+import { ToastsManager, ToastOptions } from 'ng2-toastr/ng2-toastr';
+import { ApiActionName, UserMessages, Formats, ActionFlags, ToasterType } from '../../common/constants';
+import { MenuItems } from "../../common/contextmenu.component";
+import { forkJoin } from 'rxjs/observable/forkJoin';
+import { ViewEncapsulation } from '@angular/core';
+
+
+
+@Component({
+    encapsulation: ViewEncapsulation.None,
+    selector: 'opsc-opsccontractreport',
+    templateUrl: './opsccontractreport.component.html',
+    host: { '(window:resize)': 'onWindowResize($event)' },
+    styleUrls: ['./pdfexport.css']
+
+})
+
+export class OPSCContractReport extends BaseComponent {
+
+    @Input("windoFlag") windoFlag: any;
+    @Input('mode') mode: any;
+
+    @Input("contract_entity") contract_entity: any;
+
+    private flyOffMode: string = '';
+    private tempFlyoffRow: any;
+    private autoDataSource: AutoDataSource;
+
+    private opscStatementResult: any[];
+    private opscStatementData: GridDataResult;
+    private opscStatementState: State = { skip: this.state.skip, take: this.state.take };
+
+    private opscUsersResult: any[];
+    private opscUsersData: GridDataResult;
+    private opscUsersState: State = { skip: this.state.skip, take: this.state.take };
+
+    private opscPaymentTypeResult: any[];
+    private opscPaymentTypeData: GridDataResult;
+    private opscPaymentTypeState: State = { skip: this.state.skip, take: this.state.take };
+
+    private opscScheduleTypeResult: any[];
+    private opscScheduleTypeData: GridDataResult;
+    private opscScheduleTypeState: State = { skip: this.state.skip, take: this.state.take };
+
+    private opscPrioritiesResult: any[];
+    private opscPrioritiesData: GridDataResult;
+    private opscPrioritiesState: State = { skip: this.state.skip, take: this.state.take };
+
+    private localVariables: LocalVariables;
+
+    //private opscProductOwnerResults: any[];
+    //private opscProductOwnerData: GridDataResult;
+    //private opscProductOwnerState: State = { skip: this.state.skip, take: this.state.take };
+
+    private opscProductDivisionResults: any[];
+    private opscProductDivisionData: GridDataResult;
+    private opscProductDivisionState: State = { skip: this.state.skip, take: this.state.take };
+
+
+    private opscStatementCycleResults: any[];
+    private opscStatementCycleData: GridDataResult;
+    private opscStatementCycleState: State = { skip: this.state.skip, take: this.state.take };
+
+
+    private opscStatementConfig = this.cloneGridConfig();
+
+    private searchEntity: Entity;
+
+    private fetchDetailEntity: FetchDetailEntity;
+
+    private blnShowAddPanel: boolean;
+
+    private myTestEntity: any;
+
+    private myEditEntity: any;
+
+    private varInterval: any;
+
+    isOpenedAddStatement: boolean;
+    private statementPopupPageMode: any;
+
+    private isOpenViewStatement: boolean = false;
+
+    private statement_entity: any;
+
+    private lastTabIndex: any;
+
+    private bReturnFromStatementView: boolean = false;
+
+    private bShowContractReport: boolean = true;
+
+    constructor(public _router: Router, public aservice: AuthenticationService, public _message: DialogService, public toastr: ToastsManager, public vcr: ViewContainerRef, public toastrOptions: ToastOptions, private globalSettings: GlobalSettings, public service: ParisDBService, private autoservice: AutocompleteService, public fservice: FlyOffSearchService, private zone: NgZone, private globalProdSearch: GlobalProdSearch, public pdfexport: PDFExportModule) {
+        super(_router, aservice, _message, toastr, vcr, toastrOptions, service);
+
+        this.statementPopupPageMode = UserMessages.PageModeAdd;
+
+        
+
+        //this.isLoading = true;
+//        this.entity = this.contract_entity;
+
+        this.blnShowAddPanel = false;
+
+        this.autoDataSource = new AutoDataSource();
+
+        this.searchEntity = new Entity();
+
+        this.localVariables = new LocalVariables();
+
+        this.localVariables.priorityList = new Array<ItemData>();
+
+        this.localVariables.specificationAssignment = new Array<ItemData>();
+
+        this.localVariables.preparationAssginment = new Array<ItemData>();
+
+        this.localVariables.managerAssginment = new Array<ItemData>();
+
+        this.localVariables.paymentType = new Array<ItemData>();
+
+        //this.localVariables.productOwner = new Array<ItemData>();
+
+        this.localVariables.productDivision = new Array<ItemData>();
+
+        this.localVariables.opscScheduleTypes = new Array<ItemData>();
+
+        this.localVariables.opscScheduleCycles = new Array<ItemData>();
+
+        this.fetchDetailEntity = new FetchDetailEntity();
+
+        //this.unwindEntity();
+
+
+
+    }
+
+    private onSelectStatementRow(value)
+    {
+        console.log("onSelectStatementRow(value)");
+        console.log(value);
+
+    }
+
+    private printPage() {
+        window.print();
+    }
+
+    private onDoubleClickStatementRow(value)
+    {
+
+        this.isLoading = true;
+
+
+        console.log("onDoubleClickStatementRow(value)");
+        console.log(value);
+
+        
+
+        let myfetchdetailentity = new FetchDetailEntity();
+        myfetchdetailentity.CONTRACTID = value.dataItem.contractid;
+        myfetchdetailentity.IS_PARIS_ONLY = value.dataItem.iS_PARIS_ONLY;
+        myfetchdetailentity.PARIS_CONTRACT_ID = value.dataItem.pariS_CONTRACT_ID;
+        myfetchdetailentity.PAYEE_ID = value.dataItem.payeE_ID;
+        myfetchdetailentity.STATEMENTKEY = value.dataItem.statementkey;
+        myfetchdetailentity.STATEMENT_DAY_ID = value.dataItem.statemenT_DAY_ID;
+        myfetchdetailentity.FREE_FORM_CONTRACT_ID = value.dataItem.freE_FORM_CONTRACT_ID;
+        myfetchdetailentity.FREEFORMSTATEMENTID = value.dataItem.freeformstatementid;
+
+
+
+        console.log("myfetchdetailentity");
+        console.log(myfetchdetailentity);
+
+
+        console.log("this.about to do the fetch.");
+
+
+        this.statement_entity = this.service.SearchDataForDetail(myfetchdetailentity, "OPSCStatementQueue").subscribe(
+
+            result => {
+
+                console.log(result.json().entity);
+
+                this.statement_entity = result.json().entity;
+
+                this.isOpenViewStatement = true;
+
+                console.log("completed the fetch");
+                console.log("this.statement_entity");
+                console.log(this.statement_entity);
+                
+                this.isLoading = false;
+
+            });
+
+
+
+
+        //this.isOpenViewStatement = true;
+
+
+        //this.isLoading = false;
+
+        
+
+        
+
+    }
+
+
+    public hideAllTabsShowIndex(index: any) {
+
+        console.log("hideAllTabsShowIndex: index");
+
+        let i = 0;
+
+        // Get all elements with class="tabcontent" and hide them
+        let tabcontent = document.getElementsByClassName("tabcontent");
+        for (i = 0; i < tabcontent.length; i++) {
+
+            let thiselement = <any>tabcontent[i];
+
+            thiselement.style.display = "none";
+        }
+
+        // Get all elements with class="tablinks" and remove the class "active"
+        let tablinks = document.getElementsByClassName("tablinks");
+        for (i = 0; i < tablinks.length; i++) {
+            tablinks[i].className = tablinks[i].className.replace(" active", "");
+        }
+
+        document.getElementsByClassName("tablinks")[index].className += " active";
+
+        let topelement = <any>document.getElementsByClassName("tabcontent")[index];
+
+        topelement.style.display = "block";
+
+
+
+    }
+
+
+    private closeViewStatementDialog()
+    {
+
+        
+        this.isOpenViewStatement = false;
+        this.bReturnFromStatementView = true;
+        this.getGridSelectedRecord(this.fetchDetailEntity);
+
+
+        
+    }
+
+    private onAssignmentChange(value) {
+        
+        this.entity.prep = value;
+        this.entity.specassignment = this.getItemDataFromContainer(this.localVariables.specificationAssignment, value);
+
+        //console.log("onAssignmentChange");
+        //console.log(this.entity.prep);
+        //console.log(this.entity.specassignment);
+
+    }
+
+    private onPrepChange(value) {
+
+        this.entity.prepuserid = value;
+        this.entity.prepassignment = this.getItemDataFromContainer(this.localVariables.preparationAssginment, value);
+
+        //console.log("onPrepChange");
+        //console.log(this.entity.prepuserid);
+        //console.log(this.entity.prepassignment);
+
+    }
+
+    // (onChange)="onManagerChange(value)"
+    private onManagerChange(value) {
+
+        this.entity.manuserid = value;
+        this.entity.mgr = value;
+        this.entity.manassignment = this.getItemDataFromContainer(this.localVariables.managerAssginment, value);
+
+        //console.log("onManagerChange");
+        //console.log(this.entity.manuserid);
+        //console.log(this.entity.manassignment);
+
+
+    }
+    
+    private onPriorityChange(value) {
+
+        this.entity.priority= value;
+
+    }
+
+    //(onValueChange)="onOwnerChange($value)"
+    //private onOwnerChange(value) {
+
+        //this.entity.owner = value;
+
+        //console.log("onOwnerChange(value)");
+        //console.log(value);
+        //console.log(this.entity.owner);
+
+    //}
+
+    // (onValueChange)="onPaymentTypeChange($event)"
+    private onPaymentTypeChange(value) {
+
+        //console.log("onPaymentTypeChange(value)");
+
+        //console.log(value);
+
+        this.entity.paymenttype = value;
+        this.entity.paytypedesc = this.getItemDataFromContainer(this.localVariables.paymentType, value);
+
+        //console.log("this.entity.paymenttype");
+        //console.log(this.entity.paymenttype);
+        //console.log("this.entity.paytypedesc");
+        //console.log(this.entity.paytypedesc);
+
+
+    }
+
+
+    private isValidDate(date) {
+    return date && Object.prototype.toString.call(date) === "[object Date]" && !isNaN(date);
+    }
+
+    // (onChange) = "onChangeReleaseDate($event)"
+    private onChangeReleaseDate(value)
+    {
+
+        try {
+
+            
+            console.log("onChangeReleaseDate(value)");
+
+            if (!this.isValidDate(value))
+            {
+                console.log(value);
+                console.log("is not a valid date");
+                return;
+            }
+            else
+            {
+                console.log(value);
+            }
+            //this.localVariables.AddReleaseDate = value;
+        }
+        catch (Error) {
+
+            let bozo = Error.message;
+            console.log("error in onChangeReleaseDate(value)");
+            console.log(bozo);
+
+        }
+
+
+    }
+
+
+    // (onChange) = "onInitialPeriodChange($event)"
+    private onInitialPeriodChange(value)
+    {
+
+        try {
+
+
+            console.log("onInitialPeriodChange(value)");
+
+            if (!this.isValidDate(value) && !(value > (new Date("01/01/1901")) ) ) {
+                console.log(value);
+                console.log("is not a valid date");
+                return;
+            }
+            else {
+                console.log(value);
+            }
+            //this.localVariables.AddReleaseDate = value;
+
+
+            if (!(value > (new Date("01/01/1901"))))
+            {
+
+                console.log("Date is less than: 01/01/1901");
+                return;
+
+            }
+
+
+        }
+        catch (Error) {
+
+            let bozo = Error.message;
+            console.log("error in onInitialPeriodChange(value)");
+            console.log(bozo);
+            return;
+        }
+
+
+        if (!(value > (new Date("01/01/1901")))) {
+
+            console.log("Date is less than: 01/01/1901");
+            return;
+
+        }
+        else
+        {
+            console.log("VALUE IS GREATER THAN: 01/01/1901");
+
+            console.log(value);
+
+            //this.localVariables.AddReleaseDate = value;
+
+            console.log("this.localVariables.AddReleaseDate");
+
+            //console.log(this.localVariables.AddReleaseDate);
+
+            let myinterval = setInterval(() => {
+                this.setFutureDatesBasedOnEndPeriod(value);
+                clearInterval(myinterval);
+
+            }, 2000); // check every 2sec
+
+        }
+
+        
+
+
+
+    }
+
+
+    setFutureDatesBasedOnEndPeriod(value)
+    {
+
+        if (value == null)
+        {
+            return;
+        }
+
+        console.log("setFutureDatesBasedOnEndPeriod(value)");
+
+        console.log(value);
+        
+        this.localVariables.FIRSTPERIODEND = value;
+
+        console.log("this.localVariables.FIRSTPERIODEND");
+
+        console.log(this.localVariables.FIRSTPERIODEND);
+
+        this.localVariables.FIRSTPERIODDUEDATE =  new Date(this.localVariables.FIRSTPERIODEND) ;
+
+        this.localVariables.FIRSTPERIODDUEDATE.setDate(this.localVariables.FIRSTPERIODEND.getDate() + parseInt(this.entity.mthlydays));
+
+        console.log("this.localVariables.FIRSTPERIODDUEDATE");
+
+        console.log(this.localVariables.FIRSTPERIODDUEDATE);
+
+        this.localVariables.FIRSTPERIODEND_S = this.datePipe.transform(this.localVariables.FIRSTPERIODEND, 'MM/dd/yyyy');
+
+        console.log("this.localVariables.FIRSTPERIODEND_S");
+
+        console.log(this.localVariables.FIRSTPERIODEND_S);
+
+        this.localVariables.FIRSTPERIODDUEDATE_S = this.datePipe.transform(this.localVariables.FIRSTPERIODDUEDATE, 'MM/dd/yyyy');
+
+        console.log("this.localVariables.FIRSTPERIODDUEDATE_S");
+
+        console.log(this.localVariables.FIRSTPERIODDUEDATE_S);
+        
+
+        this.localVariables.SECONDPERIODEND = new Date( this.addMonths(this.localVariables.FIRSTPERIODEND, 1) );
+
+        console.log("this.localVariables.SECONDPERIODEND");
+
+        console.log(this.localVariables.SECONDPERIODEND);
+
+        this.localVariables.SECONDPERIODEND_S = this.datePipe.transform(this.localVariables.SECONDPERIODEND, 'MM/dd/yyyy');
+
+        console.log("this.localVariables.SECONDPERIODEND_S");
+
+        console.log(this.localVariables.SECONDPERIODEND_S);
+
+
+        this.localVariables.SECONDPERIODDUEDATE = new Date(this.localVariables.SECONDPERIODEND);
+
+        this.localVariables.SECONDPERIODDUEDATE.setDate(this.localVariables.SECONDPERIODEND.getDate() + parseInt(this.entity.mthlydays));
+        
+        this.localVariables.SECONDPERIODDUEDATE_S = this.datePipe.transform(this.localVariables.SECONDPERIODDUEDATE, 'MM/dd/yyyy');
+
+        console.log("this.localVariables.SECONDPERIODDUEDATE");
+
+        console.log(this.localVariables.SECONDPERIODDUEDATE);
+
+        console.log("this.localVariables.SECONDPERIODDUEDATE_S");
+
+        console.log(this.localVariables.SECONDPERIODDUEDATE_S);
+
+
+        this.localVariables.THIRDPERIODEND = new Date(this.addMonths(this.localVariables.SECONDPERIODEND, 1));
+
+        console.log("this.localVariables.THIRDPERIODEND");
+
+        console.log(this.localVariables.THIRDPERIODEND);
+
+        this.localVariables.THIRDPERIODEND_S = this.datePipe.transform(this.localVariables.THIRDPERIODEND, 'MM/dd/yyyy');
+
+        console.log("this.localVariables.THIRDPERIODEND_S");
+
+        console.log(this.localVariables.THIRDPERIODEND_S);
+
+
+
+        this.localVariables.THIRDPERIODDUEDATE = new Date(this.localVariables.THIRDPERIODEND);
+
+        this.localVariables.THIRDPERIODDUEDATE.setDate(this.localVariables.THIRDPERIODEND.getDate() + parseInt(this.entity.mthlydays));
+
+        console.log("this.localVariables.THIRDPERIODDUEDATE");
+
+        console.log(this.localVariables.THIRDPERIODDUEDATE);
+
+
+        this.localVariables.THIRDPERIODDUEDATE_S = this.datePipe.transform(this.localVariables.THIRDPERIODDUEDATE, 'MM/dd/yyyy');
+
+        console.log("this.localVariables.THIRDPERIODDUEDATE_S");
+
+        console.log(this.localVariables.THIRDPERIODDUEDATE_S);
+
+
+
+        console.log("end of dealio");
+
+
+        
+
+    }
+
+    private addMonths(date, months) {
+    let d = date.getDate();
+    date.setMonth(date.getMonth() + +months);
+    if (date.getDate() != d) {
+        date.setDate(0);
+    }
+    return date;
+}
+    
+
+    // (onValueChange)="onDivisionChange($event)"
+    private onDivisionChange(value) {
+
+        console.log("onDivisionChange(value)");
+
+        this.entity.division = value;
+
+        console.log(value);
+
+    }
+
+
+    // (onValueChange)="onStatementScheduleTypeChange($event)"
+    private onStatementScheduleTypeChange(value)
+    {
+        this.entity.scheduletype = value;
+
+        //alert(this.entity.scheduletype);
+
+    }
+
+
+    // (onValueChange) = "onStatementCycleChange($event)"
+    private onStatementCycleChange(value) {
+
+
+        this.entity.firststatementcycle = value;
+
+
+        //alert(this.entity.firststatementcycle);
+        
+
+
+    }
+
+    public saveFreeFormContract()
+    {
+
+        this.isLoading = true;
+
+        console.log("a this.entity a");
+
+        console.log("this.localVariables.InitialReleasedate");
+        console.log(this.localVariables.InitialReleasedate);
+
+        console.log("this.localVariables.AddReleaseDate");
+        console.log(this.localVariables.AddReleaseDate);
+
+        console.log("localVariables.DUEDATE");
+        console.log(this.localVariables.DUEDATE);
+
+        console.log("localVariables.RELEASEDATE");
+        console.log(this.localVariables.RELEASEDATE);
+
+
+        this.entity.initialperiodend    = new Date(this.localVariables.DUEDATE);
+        this.entity.releasedate         = new Date(this.localVariables.RELEASEDATE);
+        this.entity.stmtschedtype       = this.entity.scheduletype;
+
+
+        console.log(this.entity);
+
+        // set the flag to 1 for update.
+        this.entity.flag = 1;
+
+        //add contract 
+        this.entity.saveupdateflag = "afc";
+
+        try {
+
+
+            this.service.InsertUpdateData(this.entity, this.controllerName).subscribe(result => {
+                this.message = result.json();
+
+
+                if (this.message.status) {
+
+                    setTimeout(() => {
+                        this.showToastrMessage(this.message.lastUserMessage, '', ToasterType.Success);
+                    }, 1000);
+
+                    this.onReturn();
+                    this.clearCriteria();
+
+                    this.searchEntity.PRODUCTNAME = this.entity.productname;
+
+                    this.performSearch();
+
+
+
+                }
+                else {
+                    this.showMessage(this.message.lastUserMessage, UserMessages.showMessageTitle, this.message.userMessages);
+                    this.disableSaveButton = false;
+                }
+                this.isLoading = false;
+            },
+                function (error) { this.isLoading = false; });
+
+        }
+        catch (Error) {
+
+            let bozo = Error.message;
+
+            console.log(bozo);
+
+        }
+
+
+        
+
+
+
+    }
+
+    public onClickAdd()
+    {
+
+
+        this.blnShowAddPanel = true;
+
+        this.mode = UserMessages.PageModeAdd;
+        this.entity = new Entity();
+        this.entity.Flag = this.ActionFlags.Add;
+        this.setTogglePanel(true, true, true);
+
+        console.log("this.togglePanel.ShowPanelResult");
+        console.log(this.togglePanel.ShowPanelResult);
+
+        console.log("this.togglePanel.showPanelDetail");
+        console.log(this.togglePanel.showPanelDetail);
+
+        console.log("this.togglePanel.showPanelUpdate");
+        console.log(this.togglePanel.showPanelUpdate);
+
+
+        let checkExist = setInterval(function () {
+
+            if ($('#Specification').length) {
+
+                document.getElementsByClassName("tablinks")[0].className += " active";
+
+                let topelement = <any>document.getElementsByClassName("tabcontent")[0];
+
+                topelement.style.display = "block";
+
+                console.log("Exists!");
+                clearInterval(checkExist);
+
+            }
+
+        }, 100); // check every 100ms
+
+        
+
+        this.myTestEntity = new Entity();
+
+        this.myEditEntity = new Entity();
+
+        this.myTestEntity.FREE_FORM_CONTRACT_ID = 0;
+        this.myTestEntity.CONTRACTID = 0;
+        this.myTestEntity.IS_PARIS_ONLY = 0;
+        this.myTestEntity.PARIS_CONTRACT_ID = 0;
+        this.myTestEntity.PAYEE_ID = 0;
+
+
+
+        this.isLoading = true;
+        this.myEditEntity = this.service.SearchDataForDetail(this.myTestEntity, this.controllerName).subscribe(
+
+            result => {
+
+                console.log(result.json().entity);
+
+                this.myEditEntity = result.json().entity;
+
+                this.entity = this.myEditEntity;
+
+                console.log("This entity");
+
+                console.log(this.entity);
+
+                this.unwindEntity();
+
+                this.entity.mthlytil = 24;
+                this.entity.mthlydays = 30;
+                this.entity.qtrlytil = 8;
+                this.entity.qtrlydays = 30;
+                this.entity.semitil = 4;
+                this.entity.semidays = 30;
+                this.entity.anntil = 999;
+                this.entity.anndays = 90;
+
+                this.isLoading = false;
+        
+            });
+
+
+        this.ChangePanSizeToMin();
+
+    }
+
+
+
+    public postonSelectGridRow(e) {
+
+        this.handleGridRowSelect(e);
+
+    }
+
+    public postSelectedRecord() {
+
+        document.getElementsByClassName("tablinks")[0].className += " active";
+
+        let topelement = <any>document.getElementsByClassName("tabcontent")[0];
+
+        topelement.style.display = "block";
+
+        this.unwindEntity();
+
+        this.ChangePanSizeToMin();
+
+        if (this.bReturnFromStatementView)
+        {
+            this.hideAllTabsShowIndex(4);
+            this.bReturnFromStatementView = false;
+        }
+
+
+    }
+
+    public unwindEntity()
+    {
+
+        this.opscStatementResult = this.entity.opscStatementQueueRecords;
+
+        console.log("DUMPING STATEMENT RESULTS:");
+        console.log(this.opscStatementResult);
+
+        this.opscStatementData = { data: this.opscStatementResult, total: this.opscStatementResult.length };
+
+        //am here
+        //this.opscStatementConfig.height = 200;
+
+        this.opscUsersResult = this.entity.opscUsers;
+
+        this.opscUsersData = { data: this.opscUsersResult, total: this.opscUsersResult.length };
+
+        this.opscPaymentTypeResult = this.entity.opscPaymentTypes;
+
+        this.opscPaymentTypeData = { data: this.opscPaymentTypeResult, total: this.opscPaymentTypeResult.length };
+
+        //this.opscPrioritiesResult = this.entity.opscPriorities;
+
+        //this.opscPrioritiesData = { data: this.opscPrioritiesResult, total: this.opscPrioritiesResult.length };
+
+        this.opscScheduleTypeResult = this.entity.opscScheduleTypes;
+
+        this.opscScheduleTypeData = { data: this.opscScheduleTypeResult, total: this.opscScheduleTypeResult.length };
+
+        //this.opscProductOwnerResults = this.entity.opscProductOwners;
+
+        //this.opscProductOwnerData = { data: this.opscProductOwnerResults, total: this.opscProductOwnerResults.length };
+
+        this.opscProductDivisionResults = this.entity.opscProductDivisions;
+
+        this.opscProductDivisionData = { data: this.opscProductDivisionResults, total: this.opscProductDivisionResults.length };
+
+        this.localVariables.ReleaseDate = this.datePipe.transform(this.ConvertToDateFormat(this.entity.releasedate), 'MM/dd/yyyy');
+
+        this.localVariables.AddReleaseDate = this.ConvertToDateFormat(this.entity.releasedate);
+
+        this.localVariables.InitialReleasedate = this.ConvertToDateFormat(this.entity.initialperiodend);
+
+        this.opscStatementCycleResults = this.entity.opscStatementCycles;
+
+        this.opscStatementCycleData = { data: this.opscStatementCycleResults, total: this.opscStatementCycleResults.length };
+
+        this.PopDropDownData();
+        
+        this.setFutureDatesBasedOnEndPeriod(new Date(this.entity.initialperiodend));
+
+    }
+
+    
+    private onclickSaveCheckSuccess(message) {
+        if (message.status && (message.userMessages.indexOf("ItemRef-Apply") >= 0 || message.userMessages.indexOf("ItemRef-Remove") >= 0)) {
+            if (message.userMessages.indexOf("ItemRef-Apply") >= 0) {
+                //this.isOpenedItemRefDlg = false;
+                this.isOpenedAddStatement = false;
+                setTimeout(() => {
+                    this.showToastrMessage(message.lastUserMessage, '', ToasterType.Success);
+                }, 1000);
+
+                //this.iSelectedTab = 2;
+                //this.getGridSelectedRecord(this.fetchDetailEntity);
+                //this.hideAllTabsShowIndex(1);
+            }
+            else
+
+                this.isOpenedAddStatement = false;
+
+            //this.iSelectedTab = 2;
+            //this.getGridSelectedRecord(this.fetchDetailEntity);
+            //this.hideAllTabsShowIndex(1);
+
+            return;
+        }
+        if (message.status) {
+
+            //this.isOpenedAddCheckDlg = false;
+
+            this.isOpenedAddStatement = false;
+
+            setTimeout(() => {
+                this.showToastrMessage(message.lastUserMessage, '', ToasterType.Success);
+            }, 1000);
+
+
+            //this.iSelectedTab = 2;
+            //this.getGridSelectedRecord(this.fetchDetailEntity);
+            //this.hideAllTabsShowIndex(1);
+
+
+        }
+    }
+
+
+
+    public PopDropDownData() {
+
+        //for (var _i = 0; _i < this.opscPrioritiesResult.length; _i++) {
+
+        //    var mitemData = new ItemData();
+
+        //    mitemData.itemData = this.entity.opscPriorities[_i].priority;
+
+        //    mitemData.itemValue = this.entity.opscPriorities[_i].priority;
+
+        //    this.localVariables.priorityList.push(mitemData);
+
+        //}
+
+        for (var _i = 0; _i < this.opscProductDivisionResults.length; _i++) {
+
+            var mitemData = new ItemData();
+
+            mitemData.itemData = this.entity.opscProductDivisions[_i].division;
+
+            mitemData.itemValue = this.entity.opscProductDivisions[_i].division;
+
+            this.localVariables.productDivision.push(mitemData);
+
+        }
+
+        //for (var _i = 0; _i < this.opscProductOwnerResults.length; _i++) {
+
+        //    var mitemData = new ItemData();
+
+        //    mitemData.itemData = this.entity.opscProductOwners[_i].owner;
+
+        //    mitemData.itemValue = this.entity.opscProductOwners[_i].owner;
+
+        //    this.localVariables.productOwner.push(mitemData);
+
+        //}
+
+
+        for (var _i = 0; _i < this.opscStatementCycleResults.length; _i++) {
+
+            var mitemData = new ItemData();
+
+            mitemData.itemData = this.entity.opscStatementCycles[_i].sdescription;
+
+            mitemData.itemValue = this.entity.opscStatementCycles[_i].stype;
+
+            this.localVariables.opscScheduleCycles.push(mitemData);
+
+            if (this.entity.firststatementcycle != null) {
+
+                if (mitemData.itemValue.toString().toLowerCase() == this.entity.firststatementcycle.toString().toLowerCase()) {
+
+                    this.localVariables.statementcycle = this.entity.opscStatementCycles[_i].sdescription;
+
+                }
+            }
+
+        }
+
+
+
+        for (var _i = 0; _i < this.opscUsersResult.length; _i++) {
+
+            var mitemData = new ItemData();
+
+
+            try {
+
+                let lastfirstfull = this.entity.opscUsers[_i].lastname.toString().trim() + ", " + this.entity.opscUsers[_i].firstname.toString().trim();
+
+                mitemData.itemData = lastfirstfull;
+
+                mitemData.itemValue = this.entity.opscUsers[_i].eid;
+
+                this.localVariables.specificationAssignment.push(mitemData);
+
+                this.localVariables.preparationAssginment.push(mitemData);
+
+                this.localVariables.managerAssginment.push(mitemData);
+
+            }
+            catch (Error) {
+
+                let bozo = Error.message;
+                console.log("error in popdropdowndataforsearch");
+                console.log(bozo);
+                console.log("position");
+                console.log(_i);
+
+            }
+
+
+
+        }
+
+        for (var _i = 0; _i < this.opscPaymentTypeResult.length; _i++) {
+
+            var mitemData = new ItemData();
+
+            mitemData.itemData = this.entity.opscPaymentTypes[_i].paytypedesc;
+
+            mitemData.itemValue = this.entity.opscPaymentTypes[_i].paymenttype;
+
+            //let myvalue = mitemData.itemValue.toString();
+
+            if (this.entity.paymenttype != null) {
+
+                if (mitemData.itemValue.toString().toLowerCase() == this.entity.paymenttype.toString().toLowerCase()) {
+                    this.localVariables.paymenttype = this.entity.opscPaymentTypes[_i].paytypedesc;
+                }
+            }
+            this.localVariables.paymentType.push(mitemData);
+        }
+
+        for (var _i = 0; _i < this.opscScheduleTypeResult.length; _i++) {
+
+            var mitemData = new ItemData();
+
+            mitemData.itemData = this.entity.opscScheduleTypes[_i].sdescription;
+
+            mitemData.itemValue = this.entity.opscScheduleTypes[_i].stype;
+
+            //let myvalue = mitemData.itemValue.toString();
+            if (this.entity.stmtschedtype != null) {
+                if (mitemData.itemValue.toString().toLowerCase() == this.entity.stmtschedtype.toString().toLowerCase()) {
+
+                    this.localVariables.scheduletype = this.entity.opscScheduleTypes[_i].sdescription;
+
+                }
+            }
+            this.localVariables.opscScheduleTypes.push(mitemData);
+        }
+
+
+
+    }
+
+    
+
+    public postonDoubleClickGridRow(e) {
+        this.handleGridRowSelect(e);
+    }
+
+    private handleGridRowSelect(e) {
+
+        console.log("handleGridRowSelect(e)");
+        console.log("e.dataItem");
+        console.log(e.dataItem);
+
+
+        this.fetchDetailEntity.FREE_FORM_CONTRACT_ID = e.dataItem.freE_FORM_CONTRACT_ID;
+        this.fetchDetailEntity.CONTRACTID = e.dataItem.contractid;
+        this.fetchDetailEntity.IS_PARIS_ONLY = e.dataItem.iS_PARIS_ONLY;
+        this.fetchDetailEntity.PARIS_CONTRACT_ID = e.dataItem.pariS_CONTRACT_ID;
+        this.fetchDetailEntity.PAYEE_ID = e.dataItem.payeE_ID;
+        this.fetchDetailEntity.STATEMENTKEY = e.dataItem.statementkey;
+        this.fetchDetailEntity.STATEMENT_DAY_ID = e.dataItem.statemenT_DAY_ID;
+
+
+        this.getGridSelectedRecord(this.fetchDetailEntity);
+
+
+        //this.localVariables.selectedCallLetterId = e.dataItem.callLetterId;
+
+
+    }
+
+    public performSearch() {
+
+
+
+        this.blnShowAddPanel = false;
+
+
+
+        try {
+
+            let resultdiv = <any>document.getElementById("resultsgridrow");
+
+            resultdiv.style.display = "block";
+        }
+        catch (Error) {
+            let bozo = Error.message;
+        }
+
+
+        console.log(this.searchEntity);
+
+
+        //save the thing into the browser local storage
+        if (localStorage.getItem("savedContractSearch")) {
+            localStorage.removeItem("savedContractSearch");
+            localStorage.setItem("savedContractSearch", JSON.stringify(this.searchEntity));
+        }
+        else {
+            localStorage.setItem("savedContractSearch", JSON.stringify(this.searchEntity));
+        }
+
+
+        this.getGridData(this.searchEntity);
+
+    }
+
+    private closeAddStatementDialog() {
+
+
+        this.isOpenedAddStatement = false;
+
+        this.hideAllTabsShowIndex(4);
+
+    }
+
+
+    private emitSuccessfulCycle(message)
+    {
+
+        console.log("emitSuccessfulCycle");
+
+        
+
+        if (message.status && (message.userMessages.indexOf("ItemRef-Apply") >= 0 || message.userMessages.indexOf("ItemRef-Remove") >= 0)) {
+            if (message.userMessages.indexOf("ItemRef-Apply") >= 0) {
+                setTimeout(() => {
+                    this.showToastrMessage(message.lastUserMessage, '', ToasterType.Success);
+                }, 1000);
+
+                console.log("in here");
+
+                this.getGridSelectedRecord(this.fetchDetailEntity);
+                this.hideAllTabsShowIndex(4);
+            }
+            else
+
+                this.getGridSelectedRecord(this.fetchDetailEntity);
+            this.hideAllTabsShowIndex(4);
+
+            this.isOpenViewStatement = false;
+
+            return;
+        }
+        if (message.status) {
+
+            this.isOpenViewStatement = false;
+
+            setTimeout(() => {
+                this.showToastrMessage(message.lastUserMessage, '', ToasterType.Success);
+            }, 1000);
+
+            this.getGridSelectedRecord(this.fetchDetailEntity);
+
+            this.hideAllTabsShowIndex(4);
+
+        }
+
+
+
+    }
+
+    private onClickAddStatementSuccess(message) {
+
+        this.bReturnFromStatementView = true;
+
+        if (message.status && (message.userMessages.indexOf("ItemRef-Apply") >= 0 || message.userMessages.indexOf("ItemRef-Remove") >= 0)) {
+            if (message.userMessages.indexOf("ItemRef-Apply") >= 0) {
+                setTimeout(() => {
+                    this.showToastrMessage(message.lastUserMessage, '', ToasterType.Success);
+                }, 1000);
+
+                this.getGridSelectedRecord(this.fetchDetailEntity);
+                this.hideAllTabsShowIndex(4);
+            }
+            else
+
+            this.getGridSelectedRecord(this.fetchDetailEntity);
+            this.hideAllTabsShowIndex(4);
+            return;
+        }
+        if (message.status) {
+
+            this.isOpenedAddStatement = false;
+
+            setTimeout(() => {
+                this.showToastrMessage(message.lastUserMessage, '', ToasterType.Success);
+            }, 1000);
+
+            this.getGridSelectedRecord(this.fetchDetailEntity);
+
+            this.hideAllTabsShowIndex(4);
+
+        }
+
+
+    }
+
+
+    public displayAddOffCycleStatement() {
+
+        this.isOpenedAddStatement = true;
+
+    }
+
+
+    public clearCriteria() {
+
+        this.searchEntity = new Entity();
+
+        localStorage.removeItem("savedContractSearch");
+
+
+    }
+
+
+
+    ngOnInit() {
+
+
+        this.setWindowAccessId(this.globalSettings);
+
+        this.SetSpliterHeight(window.innerHeight);
+
+        this.customGridConfig = this.cloneGridConfig();
+
+        this.entity = this.contract_entity;
+        console.log("in the constructor");
+        console.log("about to unwind the entity");
+        console.log(this.entity);
+        console.log("calling this.unwindEntity();");
+
+        this.unwindEntity();
+
+
+    }
+
+    ngDoCheck() {
+        this.zone.runOutsideAngular(() => {
+            this.config.height = this.setGridViewHeight(50);
+        });
+    }
+
+    GridModel = [
+
+        { field: 'is_paris_only', title: 'Only In Paris', width: 300, filterable: true, hidden: true },
+        { field: 'payee_id', title: 'Payee Id', width: 300, filterable: true, hidden: true },
+        { field: 'group_id', title: 'Group ID', width: 300, filterable: true, hidden: true },
+        { field: 'paris_contract_id', title: 'Paris Contract ID', width: 300, filterable: true, hidden: true },
+        { field: 'contractid', title: 'ContractID', width: 300, filterable: true, hidden: true },
+        { field: 'productname', title: 'Product Name', width: 300, filterable: true },
+        { field: 'productno', title: 'Product No', width: 200, filterable: true },
+        { field: 'partid', title: 'Part ID', width: 250, filterable: true },
+        { field: 'lastname', title: 'Last Name', width: 150, filterable: true },
+        { field: 'firstname', title: 'First Name', width: 150, filterable: true },
+        { field: 'parttype', title: 'Part Type', width: 100, filterable: true },
+        { field: 'stmttype', title: 'Stmt Type', width: 100, filterable: true },
+        { field: 'company', title: 'Company', width: 360, filterable: true },
+        { field: 'vendor', title: 'Vendor', width: 100, filterable: true },
+        { field: 'payee', title: 'Payee', width: 300, filterable: true }
+
+
+    ]
+
+    public OPSCStatementGridModel = [
+
+
+        { field: 'free_form_contract_id', title: 'free form contract id', width: 300, filterable: true, hidden: true },
+        { field: 'is_paris_only', title: 'Only In Paris', width: 300, filterable: true, hidden: true },
+        { field: 'payee_id', title: 'Payee Id', width: 300, filterable: true, hidden: true },
+        { field: 'group_id', title: 'Group ID', width: 300, filterable: true, hidden: true },
+        { field: 'paris_contract_id', title: 'Paris Contract ID', width: 300, filterable: true, hidden: true },
+        { field: 'statementkey', title: 'statementkey', width: 40, filterable: true, hidden: true },
+        { field: 'contractid', title: 'contractid', width: 40, filterable: true, hidden: true },
+        { field: 'status', title: 'Status', width: 75, filterable: true, hidden: true },
+        { field: 'periodend', title: 'Period End', width: 74, filterable: true, filter: 'date', format:'{0:MM/dd/yyyy}' },
+        { field: 'duedate', title: 'Due Date', width: 74, filterable: true, filter: 'date', format: '{0:MM/dd/yyyy}' },
+        { field: 'productname', title: 'ProductName', width: 300, filterable: true, hidden: true },
+        { field: 'productno', title: 'ProductNo', width: 200, filterable: true, hidden: true },
+        { field: 'partid', title: 'PartID', width: 250, filterable: true, hidden: true },
+        { field: 'grossamount', title: 'Gross Amount', width: 120, filterable: false, format: "{0:c}" },
+        { field: 'negativetype', title: 'NegativeType', width: 90, filterable: true, hidden: true },
+        { field: 'priority', title: 'Priority', width: 88, filterable: true, hidden: true },
+        { field: 'parttype', title: 'PartType', width: 88, filterable: true, hidden: true },
+        { field: 'stmttype', title: 'Stmt Type', width: 80, filterable: true },
+        { field: 'prep', title: 'Prep', width: 88, filterable: true, hidden: true },
+        { field: 'mgr', title: 'Mgr', width: 88, filterable: true, hidden: true },
+        { field: 'curr', title: 'Curr', width: 88, filterable: true, hidden: true },
+        { field: 'stmtlvl', title: 'Stmt Level', width: 80, filterable: true },
+        { field: 'owner', title: 'Owner', width: 70, filterable: true, hidden: true },
+        { field: 'producttype', title: 'ProductType', width: 100, filterable: true, hidden: true },
+        { field: 'cycle', title: 'Cycle', width: 70, filterable: true, hidden: true },
+        { field: 'offschedreason', title: 'OffSchedReason', width: 120, filterable: true, hidden: true },
+        { field: 'forecast', title: 'Forecast', width: 120, filterable: false, format: "{0:c}", hidden: true },
+        { field: 'payee', title: 'Payee', width: 300, filterable: true, hidden: true },
+        { field: 'paytype', title: 'PayType', width: 120, filterable: true, hidden: true },
+        { field: 'cbspendingdate', title: 'cbspendingdate', width: 40, filterable: true, filter: "date", format: "{0:MM/dd/yyyy}", hidden: true },
+        { field: 'receivabledate', title: 'receivabledate', width: 40, filterable: true, filter: "date", format: "{0:MM/dd/yyyy}", hidden: true },
+        { field: 'maileddate', title: 'maileddate', width: 40, filterable: true, filter: "date", format: "{0:MM/dd/yyyy}", hidden: true },
+        { field: 'checknumber', title: 'Check Number', width: 40, filterable: true },
+        { field: 'checkdate', title: 'checkdate', width: 40, filterable: true, filter: "date", format: "{0:MM/dd/yyyy}", hidden: true },
+        { field: 'checknumber', title: 'checknumber', width: 40, filterable: true, format: "{0:c}", hidden: true },
+        { field: 'checkamount', title: 'checkamount', width: 40, filterable: true, format: "{0:c}", hidden: true },
+        { field: 'notes', title: 'notes', width: 40, filterable: true, hidden: true }
+
+
+    ]
+
+
+
+
+}
+
+class FetchDetailEntity {
+
+    FREE_FORM_CONTRACT_ID: any;
+    IS_PARIS_ONLY: any;
+    PAYEE_ID: any;
+    GROUP_ID: any;
+    PARIS_CONTRACT_ID: any;
+    CONTRACTID: any;
+    STATEMENTKEY: any;
+    STATEMENT_DAY_ID: any;
+    FREEFORMSTATEMENTID: any;
+
+}
+
+class Entity {
+
+    FREE_FORM_CONTRACT_ID: any;
+    IS_PARIS_ONLY: any;
+    PAYEE_ID: any;
+    GROUP_ID: any;
+    PARIS_CONTRACT_ID: any;
+    CONTRACTID: any;
+    INITIALPERIODEND: Date;
+    RELEASEDATE: Date;
+    PRODUCTNAME: string;
+    STMTSCHEDTYPE: string;
+    PRODUCTNO: string;
+    PARTID: string;
+    PRIORITY: string;
+    PARTTYPE: string;
+    STMTTYPE: string;
+    SPECUSERID: string;
+    SPECASSIGNMENT: string;
+    PREPUSERID: string;
+    PREPASSIGNMENT: string;
+    MANUSERID: string;
+    MANASSIGNMENT: string;
+    MGR: string;
+    DIVISION: string;
+    PAYMENTTYPE: string;
+    PAYTYPEDESC: string;
+    owner: string;
+    PRODUCTTYPE: string;
+    COFIFLAG: string;
+    BRIEFFLAG: string;
+    STMTONQUEUEFLAG: string;
+    PLANSELECTION: string;
+    PAYEE: string;
+    COMPANY: string;
+    PARTNAME: string;
+    VENDOR: string;
+    MTHLYTIL: any;
+    MTHLYDAYS: any;
+    QTRLYTIL: any;
+    QTRLYDAYS: any;
+    SEMITIL: any;
+    SEMIDAYS: any;
+    ANNTIL: any;
+    ANNDAYS: any;
+    FIRSTSTATEMENTCYCLE: any;
+    NOTES: string;
+    FIRSTNAME: string;
+    LASTNAME: string;
+
+}
+
+class AutoDataSource {
+    statementList: Array<ItemData>;
+
+}
+
+class LocalVariables {
+
+    FIRSTPERIODEND: Date;
+    FIRSTPERIODEND_S: string;
+    FIRSTPERIODDUEDATE: Date;
+    FIRSTPERIODDUEDATE_S: string;
+    SECONDPERIODEND: Date;
+    SECONDPERIODEND_S: string;
+    SECONDPERIODDUEDATE: Date;
+    SECONDPERIODDUEDATE_S: string;
+    THIRDPERIODEND: Date;
+    THIRDPERIODEND_S: string;
+    THIRDPERIODDUEDATE: Date;
+    THIRDPERIODDUEDATE_S: string;
+
+
+    RELEASEDATE: Date;
+    PERIODEND: Date;
+    DUEDATE: Date;
+    MAILEDDATE: Date;
+
+    AddReleaseDate: Date;
+
+    ReleaseDate: string;
+    InitialReleasedate: Date;
+
+    paymenttype: string;
+
+    scheduletype: string;
+
+    statementcycle: string;
+
+    priorityList: Array<ItemData>;
+    specificationAssignment: Array<ItemData>;
+    preparationAssginment: Array<ItemData>;
+    managerAssginment: Array<ItemData>;
+    paymentType: Array<ItemData>;
+    //productOwner: Array<ItemData>;
+    productDivision: Array<ItemData>;
+    opscScheduleTypes: Array<ItemData>;
+    opscScheduleCycles: Array<ItemData>;
+
+}
+

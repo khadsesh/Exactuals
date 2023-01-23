@@ -1,0 +1,174 @@
+﻿<form #f="ngForm">
+    <div class="row">
+        <div class="natural-source" #naturalSource>
+            <div class="text-center center-block ns-all-controls two-lvl-ctrl">
+                <div class="row">
+                    <div class="col-xs-6 col-md-3">
+                        <div class="form-group">
+                            <div class="mask-text">
+                                <autocompletelist [(AutodataSource)]="sourceCodeTypeData" (onValueChange)="onSourceCodeTypeChange($event)" [istoggle]="'true'" [(selectedValue)]="localVariables.selectedSourceCodeTypeData" class="cust-widget" [AutoReset]="'true'"></autocompletelist>
+                                <label class="control-label">Source Code <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-3">
+                        <div class="form-group">
+                            <div class="mask-text center-block ">
+                                <autocompletelist [(AutodataSource)]="scheduleDateTypeData" (onValueChange)="onScheduleDateTypeChange($event)" [istoggle]="'true'" [showsuggestion]="false" [isfilterable]="'true'" [(selectedValue)]="localVariables.selectedScheduleDateTypeData" class="cust-widget" [AutoReset]="'true'"></autocompletelist>
+                                <label class="control-label">Schedule Date <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-3">
+                        <div class="form-group">
+                            <div class="mask-text center-block ">
+                                <autocompletelist [(AutodataSource)]="scheduleDateTimeTypeData" (onValueChange)="onScheduleDateTimeTypeChange($event)" [istoggle]="'true'" [showsuggestion]="false" [isfilterable]="'true'" [(selectedValue)]="localVariables.selectedScheduleDateTimeTypeData" class="cust-widget" [AutoReset]="'true'"></autocompletelist>
+                                <label class="control-label">Schedule Date/Time <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-3">
+                        <div class="form-group">
+                            <div class="mask-text center-block ">
+                                <autocompletelist [(AutodataSource)]="sortTypeData" (onValueChange)="onSortTypeChange($event)" [istoggle]="'true'" [(selectedValue)]="localVariables.selectedSortTypeData" class="cust-widget" [AutoReset]="'true'"></autocompletelist>
+                                <label class="control-label">Sort Type <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-xs-offset-3 col-sm-6 col-sm-offset-0 col-md-3 col-md-offset-3">
+                        <div class="form-group">
+                            <label class="control control-checkbox">
+                                Show Only Active Suspense
+                                <input type="checkbox" name="deleteIndicator" [checked]="searchModel.DeleteIndicator" [(ngModel)]="searchModel.DeleteIndicator">
+                                <div class="control-indicator"></div>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                        <div class="form-group">
+                            <searchresetbuttonpanel [AllowSearch]="!searchModel.SourceCode || !searchModel.ScheduleId || !searchModel.SourceScheduleId || !searchModel.SortColumnName" (onSearchClick)="onClickSearch()" (onResetClick)="onClickReset()"></searchresetbuttonpanel>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Suspended Source Result</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" (onClickDelete)="onClickDelete()"
+                                 [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <div class="view-panel">
+                        <section [hidden]="!suspendedStatusEntity" class="top-result-ctrl" #topResultCtrl>
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-condensed">
+                                    <tr>
+                                        <th></th>
+                                        <th class="text-center">Suspend DB (+)</th>
+                                        <th class="text-center">Suspend CR (-)</th>
+                                        <th class="text-center">Suspend Total</th>
+                                    </tr>
+                                    <tr>
+                                        <td>Dollars</td>
+                                        <td class="text-right">{{suspendedStatusEntity?.debitDollar | minusSignToParens }}</td>
+                                        <td class="text-right">{{suspendedStatusEntity?.creditDollar | minusSignToParens }}</td>
+                                        <td class="text-right">{{suspendedStatusEntity?.debitDollar + suspendedStatusEntity?.creditDollar | minusSignToParens }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Dollar Count</td>
+                                        <td class="text-right">{{suspendedStatusEntity?.debitDollarCount | minusSignToParens | number }}</td>
+                                        <td class="text-right">{{suspendedStatusEntity?.creditDollarCount | minusSignToParens | number }}</td>
+                                        <td class="text-right">{{suspendedStatusEntity?.debitDollarCount + suspendedStatusEntity?.creditDollarCount | minusSignToParens | number }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Units</td>
+                                        <td class="text-right">{{suspendedStatusEntity?.debitUnit | minusSignToParens}}</td>
+                                        <td class="text-right">{{suspendedStatusEntity?.creditUnit | minusSignToParens}}</td>
+                                        <td class="text-right">{{suspendedStatusEntity?.debitUnit+suspendedStatusEntity?.creditUnit | minusSignToParens}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Unit Count</td>
+                                        <td class="text-right">{{suspendedStatusEntity?.debitUnitCount  | minusSignToParens | number }}</td>
+                                        <td class="text-right">{{suspendedStatusEntity?.creditUnitCount | minusSignToParens | number }}</td>
+                                        <td class="text-right">{{suspendedStatusEntity?.creditUnitCount + suspendedStatusEntity?.debitUnitCount | minusSignToParens | number }}</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </section>
+                        <div class="clearfix"> </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" [state]="state" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows"></gridview>
+                                <section class="top-result-ctrl" #topResultCtrl>
+                                    <div class="inline-control text-right" [hidden]="!gridData">
+                                        <div class="inline-group form-group-reverse">
+                                            <button class="k-button k-primary " (click)="onClickFirst()" [disabled]="!gridData?.total>0"><i class="k-icon k-i-arrow-end-left"> </i></button>
+                                        </div>
+                                        <div class="inline-group form-group-reverse">
+                                            <button class="k-button k-primary " (click)="onClickPrevious()" [disabled]="!gridData?.total>0"><i class="k-icon k-i-arrow-60-left"> </i></button>
+                                        </div>
+                                        <div class="inline-group form-group-reverse">
+                                            <button class="k-button k-primary " (click)="onClickNext()" [disabled]="!gridData?.total>0"><i class="k-icon k-i-arrow-60-right"> </i></button>
+                                        </div>
+                                        <div class="inline-group form-group-reverse">
+                                            <button class="k-button k-primary " (click)="onClickLast()" [disabled]="!gridData?.total>0"><i class="k-icon k-i-arrow-end-right"> </i></button>
+                                        </div>
+                                    </div>
+                                </section>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Suspend Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">
+                            {{mode}}
+                        </span> &nbsp;
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" *ngIf="!togglePanel.showPanelUpdate && togglePanel.showPanelDetail">
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Error Code:</strong>
+                                <p class="vp-value">{{entity?.errorCode}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Error Description:</strong>
+                                <p class="vp-value">{{entity?.errorDescription}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3" *ngFor="let item of entity.fieldSourceColumnListEntity">
+                                <strong class="vp-title">{{item?.columnHeading}}:</strong>
+                                <p class="vp-value">{{item?.fieldValue}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Amount:</strong>
+                                <p class="vp-value">{{entity.amount}}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

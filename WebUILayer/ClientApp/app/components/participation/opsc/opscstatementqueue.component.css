@@ -1,0 +1,81 @@
+﻿
+:host ::ng-deep .record-picker > ul {
+overflow-y: auto;
+overflow-x: hidden;
+min-height: auto !important;
+height: 100px !important;
+}
+
+:host ::ng-deep #DualListViewProduct > dual-list form[class~="filter"] {
+display: none !important;
+}
+
+:host ::ng-deep #DualListViewProduct > dual-list input[name="filterSource"] {
+display: none !important;
+}
+
+:host ::ng-deep #DualListViewProduct > dual-list input[name="filterDestination"] {
+display: none !important;
+}
+
+:host ::ng-deep #DualListViewLevels > dual-list form[class~="filter"] {
+display: none !important;
+}
+
+:host ::ng-deep #DualListViewLevels > dual-list input[name="filterSource"] {
+display: none !important;
+}
+
+:host ::ng-deep #DualListViewLevels > dual-list input[name="filterDestination"] {
+display: none !important;
+}
+
+:host ::ng-deep .cust-widget .k-numerictextbox .k-select {
+display: none !important;
+}
+
+.tab {
+overflow: hidden;
+border: 1px solid #ccc;
+background-color: #f1f1f1;
+}
+
+.tab button {
+background-color: inherit;
+float: left;
+border: none;
+outline: none;
+cursor: pointer;
+padding: 14px 16px;
+transition: 0.3s;
+}
+
+.tab button:hover {
+background-color: #ddd;
+}
+
+.tab button.active {
+background-color: #ccc;
+}
+
+.tabcontent {
+display: none;
+padding: 6px 12;
+border-top: none;
+}
+
+.mt-10
+{
+margin-top:10px;
+}
+
+.align-itm {
+display: inline-flex;
+align-items: center;
+}
+
+.align-itm > span
+{
+    font-size: 11px;
+    margin-right:5px;
+}

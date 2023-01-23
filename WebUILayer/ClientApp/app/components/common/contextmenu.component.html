@@ -1,0 +1,13 @@
+﻿<kendo-popup *ngIf="show && !showHeaderMenu" [offset]="offset" [popupClass]="'popup context-menu-wrapper'">
+    <ul class="menu">
+        <li *ngFor="let item of menuItems" (click)="menuItemSelected(item)" class="menu-item" [class.disabled]="!item.isEnable">
+            <ng-template *ngIf="menuItemTemplate" [ngTemplateOutlet]="menuItemTemplate"
+                         [ngTemplateOutletContext]="{ item: item}">
+            </ng-template>
+            <ng-container *ngIf="!menuItemTemplate">
+                {{ item?.displayName }} <strong class="short-cut-key pull-right font" *ngIf="item?.shortCutKey"><i> {{item?.shortCutKey}} </i></strong>
+            </ng-container>
+        </li>
+    </ul>
+</kendo-popup>
+<shortcutkeyspanel [screenName]="screenName"></shortcutkeyspanel>

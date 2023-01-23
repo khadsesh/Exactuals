@@ -1,0 +1,37 @@
+﻿<div class="cust-kendo-content view-panel">
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="form-group">
+                <div class="mask-text">
+                    <autocompletelist [(AutodataSource)]="reasonTypeList" [(selectedValue)]="entity.reasonTypeData" (onValueChange)="onReasonTypeChange($event)" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                    <label class="control-label"> {{entity.reasonTitle}}  </label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="form-group">
+                <div class="mask-text">
+                    <textarea rows="2" id="comments" [(ngModel)]="entity.comments" name="comments" maxlength="255" inputfocus></textarea>
+                    <label class="control-label">Comments </label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="cust-kendo-dialog-buttons">
+        <div class="inline-control text-right">
+            <div class="inline-group">
+                <button class="k-button k-primary" type="button" [disabled]="disableSaveButton" (click)="onClickSave()">Ok</button>
+            </div>
+            <div class="inline-group">
+                <button class="k-button" type="button" (click)="closeChild()">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+<loader *ngIf="isLoading"></loader>

@@ -1,0 +1,375 @@
+﻿<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b> Product Report Filters</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdateRecord()" (onClickDelete)="onClickDeleteRecord()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body view-panel" [hidden]="!togglePanel.ShowPanelResult">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="inline-control form-group">
+                            <div class="inline-group">
+                                <strong class="vp-title">Filter : </strong>
+                                <p class="vp-value">{{filterDescription}}</p>
+                            </div>
+                            <div class="inline-group vertical-divider">
+                                <i class="k-icon k-i-more-vertical"></i>
+                                <i class="k-icon k-i-more-vertical"></i>
+                            </div>
+                            <div class="inline-group">
+                                <button (click)="onClickBack()" kendoButton>Back</button>
+                            </div>
+                            <div class="inline-group">
+                                <button (click)="onClickReport()" kendoButton [primary]="true" [disabled]="(GridResult == null) || (GridResult.length == 0)">Report</button>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Include/Exclude Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">{{mode}}</span>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <h5 class="h5"> <span> General </span></h5>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group control-inline-row">
+                                    <label class="control control-radio radio-inline">
+                                        Include
+                                        <input type="radio" name="includeIndicator1" [(ngModel)]="entity.includeIndicator" [value]="1" disabled />
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                    <label class="control control-radio radio-inline">
+                                        Exclude
+                                        <input type="radio" name="includeIndicator1" [(ngModel)]="entity.includeIndicator" [value]="0" disabled />
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Description:</strong>
+                                    <p class="vp-value">{{entity.excludeDescription}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Market Group:</strong>
+                                    <p class="vp-value">{{entity.r2mGroupDescription ? entity.r2mGroupDescription : 'None'}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Territory:</strong>
+                                    <p class="vp-value">{{entity.shortName}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Financial Sources:</strong>
+                                    <p class="vp-value">{{entity.sourceDescription ? entity.sourceDescription : 'None'}}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Sales Category:</strong>
+                                    <p class="vp-value">{{entity.salesCategoryDescription ? entity.salesCategoryDescription : 'None'}}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <h5 class="h5"> <span> Video Specific </span></h5>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <label class="control control-checkbox">
+                                        Video
+                                        <input type="checkbox" [checked]="entity.videoIndicator" disabled>
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Label:</strong>
+                                    <p class="vp-value">{{entity.labelDescription? entity.labelDescription : 'None'}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">License Source Code:</strong>
+                                    <p class="vp-value">{{entity.dataOriginSourceCode}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">License Source Description:</strong>
+                                    <p class="vp-value">{{entity.dataOriginDescription}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Collection Type:</strong>
+                                    <p class="vp-value">{{entity.collectionTypeDescription? entity.collectionTypeDescription : 'None'}}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Revenue Type:</strong>
+                                    <p class="vp-value">{{entity.revenueTypeDescription? entity.revenueTypeDescription : 'None'}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Dist Channel:</strong>
+                                    <p class="vp-value">{{entity.distChannelDescription? entity.distChannelDescription : 'None'}}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <h5 class="h5"> <span> General </span></h5>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group control-inline-row">
+                                    <label class="control control-radio radio-inline">
+                                        Include
+                                        <input type="radio" name="includeIndicator" [(ngModel)]="entity.includeIndicator" [value]="1" [disabled]="mode=='Edit'">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                    <label class="control control-radio radio-inline">
+                                        Exclude
+                                        <input type="radio" name="includeIndicator" [(ngModel)]="entity.includeIndicator" [value]="0" [disabled]="mode=='Edit'">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="Description" type="text" [(ngModel)]="entity.excludeDescription" inputfocus maxlength="40" required />
+                                        <label class="control-label">Description <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 ">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist name="marketGroup" [(AutodataSource)]="autoDataSource.marketGroupList" [(selectedValue)]="entity.r2mGroupDescription" (onValueChange)="onMarketGroupTypeChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label">Market Group<span class="k-required" *ngIf="entity.videoIndicator">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text data-clear-button">
+                                        <input type="text" name="TerritoryName" #TerritoryName="ngModel" [(ngModel)]="entity.shortName" readonly />
+                                        <label class="control-label" for="TerritoryName"> Territory </label>
+                                        <span class="cust-side-btn" (click)="openFlyoffSearch('Territory')" title="Flyoff Search">
+                                            <span class="k-icon k-i-find-and-replace"></span>
+                                        </span>
+                                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'Territory')">
+                                        </span>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="autoDataSource.financialSourcesList" [(selectedValue)]="entity.sourceDescription" (onValueChange)="onFinancialSourcesTypeChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label">Financial Sources </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="autoDataSource.salesCategoryList" [(selectedValue)]="entity.salesCategoryDescription" (onValueChange)="onSalesCategoryTypeChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label">Sales Category </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <h5 class="h5"> <span> Video Specific </span></h5>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <label class="control control-checkbox">
+                                        Video
+                                        <input type="checkbox" name="videoIndicator" [checked]="entity.videoIndicator" [value]=true [(ngModel)]="entity.videoIndicator" (change)="onVideoChange(entity.videoIndicator)">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="autoDataSource.labelList" [(selectedValue)]="entity.labelDescription" (onValueChange)="onLabelTypeChange($event)" [Disabled]="!entity.videoIndicator" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label">Label </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6">
+                                <div class="row coupling">
+                                    <div class="col-xs-6 ">
+                                        <div class="form-group">
+                                            <div class="mask-text">
+                                                <input type="text" name="DataSource" [disabled]="!entity.videoIndicator" inputfocus [(ngModel)]="entity.dataOriginSourceCode" readonly />
+                                                <label class="control-label"> License Source   </label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-6 ">
+                                        <div class="form-group">
+                                            <div class="mask-text data-clear-button">
+                                                <input type="text" name="DataSourceOrigin" #DataSource="ngModel" inputfocus [disabled]="!entity.videoIndicator" [(ngModel)]="entity.dataOriginDescription" readonly />
+                                                <label class="control-label" for="DataSource">License Source Description </label>
+                                                <span class="cust-side-btn" (click)="openFlyoffSearch('License Source')" title="Flyoff Search" [class.disable-flyoff]="!entity.videoIndicator">
+                                                    <span class="k-icon k-i-find-and-replace"></span>
+                                                </span>
+                                                <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'License Source')">
+                                                </span>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="autoDataSource.collectionTypeList" [(selectedValue)]="entity.collectionTypeDescription" (onValueChange)="onCollectionTypeChange($event)" [Disabled]="!entity.videoIndicator" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label">Collection Type </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="autoDataSource.revenueTypeList" [(selectedValue)]="entity.revenueTypeDescription" (onValueChange)="onRevenueTypeChange($event)" [Disabled]="!entity.videoIndicator" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label">Revenue Type </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="autoDataSource.distChannelList" [(selectedValue)]="entity.distChannelDescription" (onValueChange)="onDistChannelTypeChange($event)" [Disabled]="!entity.videoIndicator" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label">Distance Channel</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                    <savecancelbuttonpanel [disableSaveButton]="checkFormValid()" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<kendo-dialog title="{{flyOffTitle}}" *ngIf="flyOffMode !=''" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <div class="cust-kendo-content">
+        <datasourceoriginsearch [DefaultSource]="'VP-SRCE'" *ngIf="flyOffMode =='License Source'" (ondblClickDataSourceSearch)="ondblClickflyoff($event)" (onselDataSourceRow)="onClickflyoff($event)"></datasourceoriginsearch>
+        <territorycodesearch *ngIf="flyOffMode =='Territory'" [selectedNode]="selectedNode" (onDestinationNodeClick)="onClickflyoff($event)" (onDestinationRootNodeSelected)="onClickflyoff($event)"></territorycodesearch>
+    </div>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="onFlyOffOk()">OK</button>
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+<kendo-pdf-export #pdf paperSize="legal" landscape="true" [scale]="0.8"
+                  [margin]="{ top: '3cm', left: '0.1cm', right: '0.1cm', bottom: '0.5cm' }" [repeatHeaders]="true">
+    <div class="export-pdf-wrapper">
+        <ng-template kendoPDFTemplate let-pageNum="pageNum" let-totalPages="totalPages">
+            <div class="pageNum">
+                <div class="text-center pdf-heading">
+                    <p> <strong>Product Filter Report </strong></p>
+                </div>
+                <div class="row">
+                    <div class="col-xs-12">
+                        <div class="pull-left">
+                            <table class="table table-condensed pp-left-content">
+                                <tr>
+                                    <td style="padding:0px; border:none;font-size:9px"> <strong> Filter : </strong></td>
+                                    <td style="padding:0px; border:none;font-size:9px"> {{ filterDescription}} </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:0px; border:none;font-size:9px"> <strong> Page : </strong></td>
+                                    <td style="padding:0px; border:none;font-size:9px"> {{ pageNum }} of {{ totalPages }} </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12">
+                    <table class="table table-condensed table-no-border">
+                        <tbody>
+                            <tr class="rpt-header">
+                            <tr>
+                                <td style="font-size: 9px; color: black; font-family: Arial; border-bottom: black 1px solid; text-align: left;" valign=bottom>Include/Exclude</td>
+                                <td style="font-size: 9px; color: black; font-family: Arial; border-bottom: black 1px solid; text-align: left;" valign=bottom>Description</td>
+                                <td style="font-size: 9px; color: black; font-family: Arial; border-bottom: black 1px solid; text-align:left;" valign=bottom>Details</td>
+                            </tr>
+                            <tr *ngFor="let record of GridResult">
+                                <td style="font-size: 9px; color: black; font-family: Arial; text-align:left;">{{record["includeType"]}}</td>
+                                <td style="font-size: 9px; color: black; font-family: Arial; text-align:left;">{{record["excludeDescription"]}}</td>
+                                <td style="font-size: 9px; color: black; font-family: Arial; text-align:left;">{{record["detail"]}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </ng-template>
+    </div>
+</kendo-pdf-export>
+<loader *ngIf="isLoading"></loader>

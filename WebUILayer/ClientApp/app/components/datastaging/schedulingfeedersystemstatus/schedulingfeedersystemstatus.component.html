@@ -1,0 +1,132 @@
+﻿<div class="row">
+    <div class="natural-source" #naturalSource>
+        <div class="text-center center-block ns-all-controls lg-ns-ctrl two-lvl-ctrl">
+            <div class="row">
+                <div class="col-xs-12 col-md-4 col-md-offset-1">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="calendarSourceTypeData" (onValueChange)="onCalendarSourceTypeChange($event)" [istoggle]="'true'" [(selectedValue)]="localvariables.selectedCalenderSourceTypeData" class="cust-widget" [AutoReset]="'true'"></autocompletelist>
+                            <label class="control-label">Calendar Source</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="feederSystemSourceTypeData" (onValueChange)="onFeederSystemSourceTypeChange($event)" [istoggle]="'true'" [(selectedValue)]="localvariables.selectedFeederSystemSourceTypeData" class="cust-widget" [AutoReset]="'true'"></autocompletelist>
+                            <label class="control-label">Feeder System Code</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="frequencySourceTypeData" (onValueChange)="onFrequencySourceTypeChange($event)" [istoggle]="'true'" [(selectedValue)]="localvariables.selectedFrequencySourceTypeData" class="cust-widget" [AutoReset]="'true'"></autocompletelist>
+                            <label class="control-label">Frequency Code</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-6 col-md-2 col-md-offset-1">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker id="fromDate" [(datepickerValue)]="searchModel.FromDate" (onClear)="onClearFromDate()" (onChange)="onFromDateChange($event)" [(ngModel)]="searchModel.FormatedFromDate" ngDefaultControl class=" cust-widget"></datepicker>
+                            <label class="control-label"> From Date <span class="k-required">*</span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker id="toDate" [(datepickerValue)]="searchModel.ToDate" (onClear)="onClearToDate()" (onChange)="onToDateChange($event)" [(ngModel)]="searchModel.FormatedToDate" ngDefaultControl class=" cust-widget"></datepicker>
+                            <label class="control-label"> To Date <span class="k-required">*</span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-sm-3 col-md-2">
+                    <div class="form-group text-left">
+                        <div class="mask-text ">
+                            <label class="control control-radio">
+                                Financial Data
+                                <input type="radio" (click)="onRdFinancialDataClick()" [(ngModel)]="searchModel.FinancialIndicator" [value]="1" />
+                                <div class="control-indicator"></div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-sm-4 col-md-2">
+                    <div class="form-group  text-left">
+                        <div class="mask-text ">
+                            <label class="control control-radio">
+                                Non-Financial Data
+                                <input type="radio" [(ngModel)]="searchModel.FinancialIndicator" (click)="onRdNonFinancialDataClick()" [value]="0" />
+                                <div class="control-indicator"></div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-offset-4 col-xs-12 col-sm-5 col-sm-offset-0 col-md-3">
+                    <searchresetbuttonpanel [AllowSearch]="validateSearch()" (onSearchClick)="onClickSearch()" (onResetClick)="onClickReset()"></searchresetbuttonpanel>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight" *ngIf="gridData">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Feeder System Status Result</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickDelete)="onClickDelete()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body ">
+                    <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onSelectGridRow($event)" [state]="state" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows"></gridview>
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="inline-control text-right" [hidden]="!gridData">
+                            <div class="inline-group form-group-reverse">
+                                <button class="k-button k-primary " (click)="onClickFirst()" [disabled]="!gridData?.total>0"><i class="k-icon k-i-arrow-end-left"> </i></button>
+                            </div>
+                            <div class="inline-group form-group-reverse">
+                                <button class="k-button k-primary " (click)="onClickPrevious()" [disabled]="!gridData?.total>0"><i class="k-icon k-i-arrow-60-left"> </i></button>
+                            </div>
+                            <div class="inline-group form-group-reverse">
+                                <button class="k-button k-primary " (click)="onClickNext()" [disabled]="!gridData?.total>0"><i class="k-icon k-i-arrow-60-right"> </i></button>
+                            </div>
+                            <div class="inline-group form-group-reverse">
+                                <button class="k-button k-primary " (click)="onClickLast()" [disabled]="!gridData?.total>0"><i class="k-icon k-i-arrow-end-right"> </i></button>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Feeder System Status Details</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">
+                            {{mode}}
+                        </span> &nbsp;
+                    </span>
+                </div>
+                <div class="kendo-panel-body ">
+                    <div *ngIf="!togglePanel.showPanelUpdate && togglePanel.showPanelDetail">
+                        <gridview *ngIf="customGridData;" [data]="customGridData" [config]="sourceStatusConfig" [columns]="DetailGridModel" [state]="stateDetailGrid" (resetFilter)="resetFilterDetailGrid()" (dataStateChange)="dataStateChangeDetailGrid($event)" (onSelectrow)="onSelectCustomGridRow($event)" (ondblClickrow)="onDoubleClickCustomGridRow($event)" [(highlightedRow)]="highlightedRows"></gridview>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

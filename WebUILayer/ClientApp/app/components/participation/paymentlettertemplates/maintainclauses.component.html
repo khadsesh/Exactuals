@@ -1,0 +1,112 @@
+﻿<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default">
+                <div class="kendo-panel-heading">
+                    <b>Cover Letter Clauses</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdateRecord()" (onClickDelete)="onClickDeleteRecord()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="form-group">
+                            <button (click)="onClickBack()" kendoButton [disabled]="(GridResult == null) || (GridResult.length == 0)">Back</button>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" preserveWhiteSpace [(highlightedRow)]="highlightedRows"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Clause Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">{{mode}}</span>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Clause Name:</strong>
+                                    <p class="vp-value">{{entity.clauseName}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <label class="control control-checkbox">
+                                    Bold
+                                    <input type="checkbox" disabled="disabled" name="boldIndicator" [checked]="entity.boldIndicator" [(ngModel)]="entity.boldIndicator">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group dynamic-textarea">
+                                    <div class="mask-text">
+                                        <strong class="vp-title">Clause Text:</strong>
+                                        <p class="vp-value" [innerHTML]="entity.clauseText"></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="ClauseName" type="text" #Template="ngModel" [(ngModel)]="entity.clauseName" inputfocus required />
+                                        <label class="control-label" for="ClauseName"> Clause Name <span class="k-required">*</span> </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <label class="control control-checkbox form-group">
+                                    Bold
+                                    <input type="checkbox" name="boldIndicator" [checked]="entity.boldIndicator" [(ngModel)]="entity.boldIndicator">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <strong class="vp-title">Clause Text: <span class="k-required">*</span></strong>
+                                        <textarea rows="8" cols="70" id="clauseText" [(ngModel)]="entity.clauseText" name="clauseText" (focus)="onfocusClauseText()" inputfocus class="txtarea-noresize" #clauseNameTxt></textarea>
+                                        <i class="bar"></i>
+                                    </div>
+                                    <span class="cust-side-btn" (click)="openMergeFields()" title="Merge Fields">
+                                        <span class="k-icon k-i-find-and-replace"></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                    <savecancelbuttonpanel [disableSaveButton]="!entity.clauseName || !entity.clauseText || disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<kendo-dialog title="Merge Fields" *ngIf="isOpenMergeFields" (close)="closeMergeFields()" class="cust-kendo-dialog edit-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <gridview *ngIf="customGridResult" [data]="customGridResult" [config]="customGridConfig" [columns]="CustomGridModel" [state]="customGridState" (onSelectrow)="onSelectGridRowCustom($event)" (ondblClickrow)="onDoubleClickGridRowCustom($event)" (resetFilter)="resetFilterCustom()" (dataStateChange)="dataStateChangeCustom($event)"></gridview>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="mergeFieldsOk()">OK</button>
+            <button class="k-button" (click)="closeMergeFields()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

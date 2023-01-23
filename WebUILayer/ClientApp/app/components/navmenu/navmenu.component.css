@@ -1,0 +1,247 @@
+.main-nav {
+    position: fixed;
+    top: 38px;
+    left: 0;
+    right: 0;
+    z-index: 12;
+    height: 100%;
+    width: 190px;
+    -moz-transition: left 0.5s;
+    -webkit-transition: left 0.5s;
+    transition: left 0.5s;
+    -webkit-box-shadow: 4px 0px 4px 0px rgba(0,0,0,0.2);
+    box-shadow: 4px 0px 4px 0px rgba(0,0,0,0.2);
+    background: #fff;
+}
+
+.navbar {
+    height: 100%;
+    border: none;
+}
+
+.temp-nav {
+    max-height: calc(100vh - 100px);
+}
+
+    .temp-nav:hover {
+        overflow-x: hidden !important;
+        overflow-y: scroll !important;
+    }
+
+.main-nav .navbar-header {
+    float: none;
+    position: relative;
+    z-index: 1;
+}
+
+#accordian {
+    height: calc(100% - 40px);
+    overflow: auto;
+}
+
+    #accordian h3 {
+        margin: 0px;
+    }
+
+        #accordian h3:hover a, #accordian li.active h3 a {
+            color: #fff;
+        }
+
+    #accordian ul {
+        padding: 0px;
+        margin-bottom: 0px;
+    }
+
+    #accordian h3 a {
+        padding: 5px 10px;
+        font-size: 12px;
+        line-height: 20px;
+        display: block;
+        color: #000;
+        text-decoration: none;
+        border-radius: 0px;
+    }
+
+        #accordian h3 a i {
+            margin: 0px;
+            line-height: 20px;
+        }
+
+            #accordian h3 a i.glyphicon-menu-down, #accordian li.active h3 a i.glyphicon-menu-left,
+            #accordian > ul > li.active ul li[class*='sub-group'] h3 a i.glyphicon-menu-down,
+            #accordian > ul > li.active ul li[class*='sub-group'].active h3 a i.glyphicon-menu-left {
+                display: none;
+            }
+
+    #accordian li.active h3 a i.glyphicon-menu-down,
+    #accordian > ul > li.active ul li[class*='sub-group'] h3 a i.glyphicon-menu-left,
+    #accordian > ul > li.active ul li[class*='sub-group'].active h3 a i.glyphicon-menu-down {
+        display: block;
+    }
+
+    #accordian li {
+        list-style-type: none;
+        margin: 0px;
+        cursor: pointer;
+        border-bottom: 1px solid #ddd;
+        position: relative;
+    }
+
+        #accordian li.active, .cls-favourite li:not(:first-child) {
+            background: #e8e8e8;
+        }
+
+    #accordian ul ul li {
+        border-bottom: none;
+    }
+
+        #accordian ul ul li a,
+        #accordian h4, .cls-favourite li + li a, #accordian ul li.link-active ul li[class*='sub-sub-group'] a {
+            color: #000    ;
+            text-decoration: none;
+            font-size: 12px;
+            line-height: 19px;
+            display: block;
+            padding: 3px 15px;
+            position: relative;
+            border-radius: 0px;
+            position: relative;
+            overflow: hidden;
+            background: none;
+        }
+            
+    #accordian ul li[class*='sub-group'] h3 a {
+        color: #000;
+    }
+
+    #accordian ul ul li[class*="sub-group"] a {
+        padding: 3px 10px;
+    }
+
+
+    #accordian ul ul li a:hover,
+    #accordian ul li[class*='sub-group'].link-active a, #accordian ul li[class*='sub-group'].active h3 a, #accordian ul li.link-active.active ul li[class*='sub-sub-group'] a:hover {
+        color: #fff;
+        border-top: 1px solid #e8e8e8;
+    }
+
+
+    #accordian ul ul li a:after, .cls-favourite li + li a:after {
+        background: #1f5a80;
+        content: "";
+        height: 155px;
+        left: -75px;
+        opacity: 0;
+        position: absolute;
+        top: -50px;
+        -webkit-transform: rotate(35deg);
+        transform: rotate(35deg);
+        -webkit-transition: all 550ms cubic-bezier(0.19, 1, 0.22, 1);
+        transition: all 550ms cubic-bezier(0.19, 1, 0.22, 1);
+        width: 50px;
+    }
+
+    #accordian ul ul li a:hover:after, #accordian ul ul li.link-active a:after, .cls-favourite li + li a:hover:after {
+        left: 75%;
+        opacity: 0.2;
+        -webkit-transition: all 550ms cubic-bezier(0.19, 1, 0.22, 1);
+        transition: all 550ms cubic-bezier(0.19, 1, 0.22, 1);
+        right: 10px;
+        top: -5px;
+    }
+
+    #accordian ul li.link-active ul li[class*='sub-sub-group'] a:after {
+        content: none;
+    }
+
+    #accordian ul li.link-active ul li[class*='sub-sub-group'].link-active a:after, #accordian ul li.link-active ul li[class*='sub-sub-group'] a:hover:after {
+        content: "";
+    }
+
+    #accordian ul ul {
+        display: none;
+    }
+
+    #accordian li.active > ul {
+        display: block;
+    }
+
+    #accordian ul ul ul {
+        border-left: 1px dotted rgba(0, 0, 0, 0.5);
+    }
+
+    #accordian ul li ul li[class*='sub-sub-group'] a {
+        padding-left: 30px !important;
+    }
+
+li.link-active a,
+li.link-active a:hover,
+li.link-active a:focus {
+    color: #fff;
+    border-top: 1px solid #e8e8e8;
+}
+
+#accordian li i.glyphicon[class*='glyphicon-star'] {
+    line-height: 25px;
+    z-index: 1;
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    margin-top: -12px;
+}
+
+#accordian li i.glyphicon.glyphicon-star {
+    color: #045ac4;
+}
+
+.cls-favourite span {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    font-size: 6px;
+    color: #fff;
+    line-height: 10px;
+    text-align: center;
+    z-index: 11;
+}
+
+    .cls-favourite span:after {
+        content: "";
+        position: absolute;
+        border-top: 15px solid #045ac4;
+        border-right: 15px solid transparent;
+        left: 0px;
+        top: 0px;
+        height: 0px;
+        width: 0px;
+        z-index: -1;
+    }
+
+#accordian li .glyphicon[class*='glyphicon-star']:hover {
+    -moz-transform: scale(1.2);
+    -webkit-transform: scale(1.2);
+    transform: scale(1.2);
+}
+
+.menu-overlay {
+    content: "";
+    position: fixed;
+    background: rgba(0, 0, 0, 0.25);
+    right: 0px;
+    bottom: 0px;
+    top: 40px;
+    left: 0px;
+    z-index: 11;
+    display: none;
+}
+
+
+@media only screen and (max-width : 768px) {
+    .menu-overlay {
+        display: block;
+    }
+
+    .sidebar-active .menu-overlay {
+        display: none;
+    }
+}

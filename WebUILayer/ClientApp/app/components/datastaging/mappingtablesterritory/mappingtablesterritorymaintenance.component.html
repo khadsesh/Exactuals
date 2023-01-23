@@ -1,0 +1,217 @@
+﻿<div class="row">
+    <div class="natural-source" #naturalSource>
+        <div class="text-center center-block ns-all-controls two-lvl-ctrl">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="feederSystemCodeTypeData" (onValueChange)="onMappingTablesTerritoryIndicatorChange($event)" [selectedValue]="searchModel.SelectedTableIndicator" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label">Feeder System</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Territory Maintenance</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdateRecord()" (onClickDelete)="onClickDelete()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <section class="top-result-ctrl " #topResultCtrl>
+                        <div class="row">
+                            <div class="col-xs-12 form-group">
+                                <button (click)="onClickBack()" kendoButton [primary]="true" [disabled]="(GridResult == null) || (GridResult.length == 0)">Back</button>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="columns" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)"  [(highlightedRow)]="highlightedRows"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Feeder System Territory</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">{{mode}}</span>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Territory Code:</strong>
+                                <p class="vp-value">{{entity.newValues.territoryCode}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Territory Description:</strong>
+                                <p class="vp-value">{{entity.newValues.territoryCodeDescription}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Sub Branch</strong>
+                                <p class="vp-value">{{entity.newValues.subBranch}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Sub Branch Description</strong>
+                                <p class="vp-value">{{entity.newValues.subBranchDescription}}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Business Unit</strong>
+                                <p class="vp-value">{{entity.newValues.businessUnit}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Begin Date:</strong>
+                                <p class="vp-value">{{entity.effectiveDate}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Region:</strong>
+                                <p class="vp-value">{{entity.newValues.region}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Counrty:</strong>
+                                <p class="vp-value">{{entity.newValues.country}}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">State:</strong>
+                                <p class="vp-value">{{entity.newValues.state}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Language:</strong>
+                                <p class="vp-value">{{entity.newValues.language}}</p>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="TerritoryCode" type="text" #TerritoryCode="ngModel" [(ngModel)]="entity.newValues.territoryCode" maxlength="3" inputfocus required />
+                                        <label class="control-label" for="TerritoryCode"> Territory Code <span class="k-required">*</span> <i class="max-length-controller text-info"> (max length 3) </i></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="TerritoryCodeDescription" type="text" #Route="ngModel" maxlength="20" [(ngModel)]="entity.newValues.territoryCodeDescription" inputfocus required />
+                                        <label class="control-label" for="TerritoryCodeDescription"> Territory Description  <span class="k-required">*</span> <i class="max-length-controller text-info"> (max length 20) </i></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="Subranch" type="text" #Subranch="ngModel" [(ngModel)]="entity.newValues.subBranch" [disabled]="searchModel.TableIndicator != feederSystemSelection.RCTerritory" maxlength="2" inputfocus required />
+                                        <label class="control-label" for="Subranch"> Sub Branch <span class="k-required" *ngIf="searchModel.TableIndicator == feederSystemSelection.RCTerritory">*</span> <i *ngIf="searchModel.TableIndicator == feederSystemSelection.RCTerritory" class="max-length-controller text-info"> (max length 2) </i></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="SubBranchDescription" type="text" #Route="ngModel" [(ngModel)]="entity.newValues.subBranchDescription" maxlength="20" [disabled]="searchModel.TableIndicator != feederSystemSelection.RCTerritory" inputfocus required />
+                                        <label class="control-label" for="SubBranchDescription"> Sub Branch Description <span class="k-required" *ngIf="searchModel.TableIndicator == feederSystemSelection.RCTerritory">*</span> <i class="max-length-controller text-info"> (max length 20) </i> </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="BusUnit" type="text" #BusUnit="ngModel" [(ngModel)]="entity.newValues.businessUnit" maxlength="1" [disabled]="searchModel.TableIndicator == feederSystemSelection.RCTerritory || searchModel.TableIndicator == feederSystemSelection.VPTerritory || searchModel.TableIndicator ==feederSystemSelection.TVTerritory" inputfocus required />
+                                        <label class="control-label" for="BusUnit"> Business Unit <span class="k-required" *ngIf="searchModel.TableIndicator == feederSystemSelection.SAPCTerritory || searchModel.TableIndicator == feederSystemSelection.SAPFTerritory || searchModel.TableIndicator == feederSystemSelection.SAPUTerritory">*</span> <i *ngIf="searchModel.TableIndicator == feederSystemSelection.SAPCTerritory || searchModel.TableIndicator == feederSystemSelection.SAPFTerritory || searchModel.TableIndicator == feederSystemSelection.SAPUTerritory" class="max-length-controller text-info"> (max length 1) </i></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <datepicker id="effectiveDate" [(datepickerValue)]="entity.selectedBeginDate" (onChange)="onChangeBeginDate($event)" (onClear)="onClearBeginDate($event)"
+                                                    [(ngModel)]="entity.effectiveDate" ngDefaultControl name="effectiveDate" class=" cust-widget"></datepicker>
+                                        <label class="control-label"> Begin Date <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="Region" type="text" #Region="ngModel" [(ngModel)]="entity.newValues.region" maxlength="3" [disabled]="searchModel.TableIndicator == feederSystemSelection.RCTerritory || searchModel.TableIndicator == feederSystemSelection.VPTerritory || searchModel.TableIndicator == feederSystemSelection.TVTerritory " inputfocus required />
+                                        <label class="control-label" for="Region"> Region <span class="k-required" *ngIf="searchModel.TableIndicator == feederSystemSelection.SAPCTerritory || searchModel.TableIndicator == feederSystemSelection.SAPFTerritory || searchModel.TableIndicator == feederSystemSelection.SAPUTerritory">*</span><i *ngIf="searchModel.TableIndicator == feederSystemSelection.SAPCTerritory || searchModel.TableIndicator == feederSystemSelection.SAPFTerritory || searchModel.TableIndicator == feederSystemSelection.SAPUTerritory" class="max-length-controller text-info"> (max length 3) </i></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="Country" type="text" #Country="ngModel" [(ngModel)]="entity.newValues.country" maxlength="3" [disabled]="searchModel.TableIndicator == feederSystemSelection.RCTerritory || searchModel.TableIndicator == feederSystemSelection.VPTerritory || searchModel.TableIndicator == feederSystemSelection.TVTerritory " inputfocus required />
+                                        <label class="control-label" for="Country"> Country <span class="k-required" *ngIf="searchModel.TableIndicator == feederSystemSelection.SAPCTerritory || searchModel.TableIndicator == feederSystemSelection.SAPFTerritory || searchModel.TableIndicator == feederSystemSelection.SAPUTerritory">*</span><i *ngIf="searchModel.TableIndicator == feederSystemSelection.SAPCTerritory || searchModel.TableIndicator == feederSystemSelection.SAPFTerritory || searchModel.TableIndicator == feederSystemSelection.SAPUTerritory" class="max-length-controller text-info"> (max length 3) </i></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="State" type="text" #State="ngModel" [(ngModel)]="entity.newValues.state" maxlength="10" [disabled]="searchModel.TableIndicator == feederSystemSelection.RCTerritory || searchModel.TableIndicator == feederSystemSelection.VPTerritory || searchModel.TableIndicator == feederSystemSelection.TVTerritory " inputfocus required />
+                                        <label class="control-label" for="State"> State <i *ngIf="searchModel.TableIndicator == feederSystemSelection.SAPCTerritory || searchModel.TableIndicator == feederSystemSelection.SAPFTerritory || searchModel.TableIndicator == feederSystemSelection.SAPUTerritory" class="max-length-controller text-info"> (max length 10) </i></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="Language" type="text" #Language="ngModel" [(ngModel)]="entity.newValues.language" maxlength="10" [disabled]="searchModel.TableIndicator == feederSystemSelection.RCTerritory || searchModel.TableIndicator == feederSystemSelection.VPTerritory || searchModel.TableIndicator == feederSystemSelection.TVTerritory " inputfocus required />
+                                        <label class="control-label" for="Language"> Language <i *ngIf="searchModel.TableIndicator == feederSystemSelection.SAPCTerritory || searchModel.TableIndicator == feederSystemSelection.SAPFTerritory || searchModel.TableIndicator == feederSystemSelection.SAPUTerritory" class="max-length-controller text-info"> (max length 10) </i></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" [hidden]="togglePanel.showPanelUpdate">
+                    <auditdetail [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                    <auditdetail *ngIf="mode==='Edit'" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate " [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                    <savecancelbuttonpanel [disableSaveButton]="checkFormValid()  || disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>
+

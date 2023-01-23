@@ -1,0 +1,163 @@
+﻿<div class="row">
+    <div class="natural-source" #naturalSource>
+        <div class="center-block ns-all-controls two-lvl-ctrl">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="menuList" (onValueChange)="onChangeMenu($event)" [(selectedValue)]="searchModel.selectedMenu" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label"> Menu </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <b> Subscriber History</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdateRecord()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="inline-control form-group">
+                            <div class="inline-group"><button (click)="onClickExtract()" [primary]="true" kendoButton class="k-button">Extract</button></div>
+                        </div>
+                    </section>
+                    <div class="clearfix"></div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows" tooltipRequired="'true'"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Subscriber Maintenance</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">{{mode}}</span>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel ctrl-align-nrml">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <div class="col-xs-12">
+                            <h5 class="h5"> <span>Criteria</span></h5>
+                        </div>
+                        <div class="row">
+                            <div class="form-group">
+                                <strong class="vp-title">Period Ending : {{entity.dayId}}</strong>
+                            </div>
+                        </div>
+                        <div class="col-xs-12">
+                            <h5 class="h5"> <span>Subscriber Count</span></h5>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-1">
+                                <strong class="vp-title"></strong>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <strong class="vp-title">Service</strong>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <strong class="vp-title">Count </strong>
+                            </div>
+                        </div>
+                        <div *ngIf="entity.detailLength">
+                            <div class="row" *ngFor="let item of [].constructor(entity.detailLength ? entity.detailLength : null); let rowIndex=index;">
+                                <div class="col-xs-1">
+                                    <div class="form-group">
+                                        <p class="control">{{rowIndex+1}}
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <p class="vp-value">{{entity.processPayTVSubscriberDetail[rowIndex].serviceType}}
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <p class="vp-value">{{entity.processPayTVSubscriberDetail[rowIndex].subscriberCount}}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="col-xs-12">
+                            <h5 class="h5"> <span>Criteria</span></h5>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-md-3 col-sm-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <datepicker name="periodEnding" id="periodEnding" [(datepickerValue)]="searchModel.selectedPeriodEndDate" (onClear)="onClearPeriodEnding()" (onChange)="onChangePeriodEnding($event)" [(ngModel)]="searchModel.periodEndDate" ngDefaultControl class=" cust-widget"></datepicker>
+                                        <label class="control-label">Period Ending <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="inline-group">
+                                    <searchresetbuttonpanel class="sr-notfor-ns" [AllowSearch]="!searchModel.selectedPeriodEndDate" (onSearchClick)="onClickSearch()" (onResetClick)="onClickReset()"></searchresetbuttonpanel>
+                                </div>
+                            </div>
+                        </div>
+                        <div *ngIf="searchModel.showDetail" class="row">
+                            <div class="col-xs-12">
+                                <h5 class="h5"> <span>Subscriber Count</span></h5>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-1">
+                                    <strong class="vp-title"></strong>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <strong class="vp-title">Service</strong>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <strong class="vp-title">Count </strong>
+                                </div>
+                            </div>
+                            <div *ngFor=" let item of [].constructor(entity.detailLength); let rowIndex = index;">
+                                <div class="row">
+                                    <div class="col-xs-1">
+                                        <div class="form-group">
+                                            <p class="control">{{rowIndex+1}}
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3">
+                                        <div class="form-group">
+                                            <p class="vp-value">{{entity.processPayTVSubscriberDetail[rowIndex].serviceType}}
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3">
+                                        <div class="form-group">
+                                            <div class="mask-text cust-widget cust-text-focus">
+                                                <kendo-numerictextbox attr.name="subscriberCount{{rowIndex}}" [format]="'n6'" [value]="entity.processPayTVSubscriberDetail[rowIndex].subscriberCount" [step]="1" [(ngModel)]="entity.processPayTVSubscriberDetail[rowIndex].subscriberCount" #Description="ngModel"> </kendo-numerictextbox>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="searchModel.showDetail && togglePanel.showPanelUpdate">
+                    <savecancelbuttonpanel [disableSaveButton]="!entity.subscriberDetail || disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

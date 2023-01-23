@@ -1,0 +1,64 @@
+﻿<div class="row">
+    <div class="natural-source" #naturalSource>
+        <div class="center-block ns-all-controls two-lvl-ctrl lg-ns-ctrl">
+            <div class="view-panel">
+                <div class="row">
+                    <div class="col-xs-6 col-md-2" [class.col-md-offset-1]="selectedStmtNode?.nodeType!='STMT'">
+                        <div class="form-group">
+                            <strong class="vp-title">Contract Group Name:  </strong>
+                            <p class="vp-value">{{selectedContractGroup?.contractGroupName}}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-2">
+                        <div class="form-group">
+                            <strong class="vp-title">Contract:</strong>
+                            <p class="vp-value"> {{selectedContractGroup?.contractNumber}} </p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-2" *ngIf="selectedStmtNode?.nodeType=='STMT'">
+                        <div class="form-group">
+                            <strong class="vp-title"> Obligation:</strong>
+                            <p class="vp-value"> {{ selectedStmtNode.nodeDescription.substring( 0, selectedStmtNode.nodeDescription.indexOf(' ')) }}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-2">
+                        <div class="form-group">
+                            <strong class="vp-title">Participant(s) : </strong>
+                            <p class="vp-value"> {{ (selectedContractGroup?.stakeHolderName ? selectedContractGroup.stakeHolderName : '' ) + '      '  + (selectedContractGroup?.parJobCategoryDesc ? selectedContractGroup.parJobCategoryDesc : '') }} </p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-3">
+                        <div class="row">
+                            <div class="col-xs-10" *ngIf="selectedMenuValue">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <combobox [(dataSource)]="menuData" [textFieldName]="'itemData'" [valueFieldName]="'itemValue'" [(selectedItem)]="selectedMenuValue"
+                                                  (onValueChange)="onMenuTypeChange($event)" class="cust-widget"></combobox>
+                                        <label class="control-label">Menu <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-2" *ngIf="isSearchRequired==true">
+                                <button kendoButton [icon]="'find-and-replace'" [primary]="true" (click)="!isContractDisabled && openStmtFlyoffSearch()" class="ns-btn align-mc"> </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <ng-content select="[cp-extra-control]"></ng-content>
+            </div>
+        </div>
+    </div>
+</div>
+
+<kendo-dialog title="Statement Search" *ngIf="isOpenedSearch" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <statementsearch (ondblClickRow)="ondblClickStmt($event)" (onselRow)="selectStmt($event)"></statementsearch>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="onclickOk()">OK</button>
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>

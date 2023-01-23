@@ -1,0 +1,72 @@
+0 info it worked if it ends with ok
+1 verbose cli [ 'c:\\Program Files (x86)\\Microsoft Visual Studio\\2017\\Professional\\Web\\External\\Node.exe',
+1 verbose cli   'c:\\Program Files (x86)\\Microsoft Visual Studio\\2017\\Professional\\Web\\External\\node_modules\\npm\\bin\\npm-cli.js',
+1 verbose cli   'install' ]
+2 info using npm@3.3.4
+3 info using node@v5.4.1
+4 silly loadCurrentTree Starting
+5 silly install loadCurrentTree
+6 silly install readLocalPackageData
+7 silly install normalizeTree
+8 silly loadCurrentTree Finishing
+9 silly loadIdealTree Starting
+10 silly install loadIdealTree
+11 silly cloneCurrentTree Starting
+12 silly install cloneCurrentTreeToIdealTree
+13 silly cloneCurrentTree Finishing
+14 silly loadShrinkwrap Starting
+15 silly install loadShrinkwrap
+16 silly loadShrinkwrap Finishing
+17 silly loadAllDepsIntoIdealTree Starting
+18 silly install loadAllDepsIntoIdealTree
+19 silly fetchNamedPackageData jquery
+20 silly mapToRegistry name jquery
+21 silly mapToRegistry using default registry
+22 silly mapToRegistry registry https://registry.npmjs.org/
+23 silly mapToRegistry uri https://registry.npmjs.org/jquery
+24 verbose request uri https://registry.npmjs.org/jquery
+25 verbose request no auth needed
+26 info attempt registry request try #1 at 2:54:03 PM
+27 verbose request id a3ad18acb88122e1
+28 http request GET https://registry.npmjs.org/jquery
+29 info retry will retry, error on last attempt: Error: connect ETIMEDOUT 151.101.64.162:443
+30 info attempt registry request try #2 at 2:54:34 PM
+31 http request GET https://registry.npmjs.org/jquery
+32 info retry will retry, error on last attempt: Error: connect ETIMEDOUT 151.101.0.162:443
+33 info attempt registry request try #3 at 2:55:56 PM
+34 http request GET https://registry.npmjs.org/jquery
+35 silly fetchPackageMetaData Error: connect ETIMEDOUT 151.101.0.162:443
+35 silly fetchPackageMetaData     at Object.exports._errnoException (util.js:856:11)
+35 silly fetchPackageMetaData     at exports._exceptionWithHostPort (util.js:879:20)
+35 silly fetchPackageMetaData     at TCPConnectWrap.afterConnect [as oncomplete] (net.js:1062:14)
+35 silly fetchPackageMetaData  error for jquery@<=3 { [Error: connect ETIMEDOUT 151.101.0.162:443]
+35 silly fetchPackageMetaData   code: 'ETIMEDOUT',
+35 silly fetchPackageMetaData   errno: 'ETIMEDOUT',
+35 silly fetchPackageMetaData   syscall: 'connect',
+35 silly fetchPackageMetaData   address: '151.101.0.162',
+35 silly fetchPackageMetaData   port: 443 }
+36 silly rollbackFailedOptional Starting
+37 silly rollbackFailedOptional Finishing
+38 silly runTopLevelLifecycles Starting
+39 silly runTopLevelLifecycles Finishing
+40 silly install printInstalled
+41 verbose stack Error: connect ETIMEDOUT 151.101.0.162:443
+41 verbose stack     at Object.exports._errnoException (util.js:856:11)
+41 verbose stack     at exports._exceptionWithHostPort (util.js:879:20)
+41 verbose stack     at TCPConnectWrap.afterConnect [as oncomplete] (net.js:1062:14)
+42 verbose cwd D:\Latest Paris\WebUILayer
+43 error Windows_NT 6.1.7601
+44 error argv "c:\\Program Files (x86)\\Microsoft Visual Studio\\2017\\Professional\\Web\\External\\Node.exe" "c:\\Program Files (x86)\\Microsoft Visual Studio\\2017\\Professional\\Web\\External\\node_modules\\npm\\bin\\npm-cli.js" "install"
+45 error node v5.4.1
+46 error npm  v3.3.4
+47 error code ETIMEDOUT
+48 error errno ETIMEDOUT
+49 error syscall connect
+50 error network connect ETIMEDOUT 151.101.0.162:443
+50 error network This is most likely not a problem with npm itself
+50 error network and is related to network connectivity.
+50 error network In most cases you are behind a proxy or have bad network settings.
+50 error network
+50 error network If you are behind a proxy, please make sure that the
+50 error network 'proxy' config is set properly.  See: 'npm help config'
+51 verbose exit [ 1, true ]

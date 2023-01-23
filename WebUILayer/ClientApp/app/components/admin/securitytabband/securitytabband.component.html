@@ -1,0 +1,110 @@
+﻿<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight  >
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Security Tab/Band</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" (onClickDelete)="onClickDelete()"
+                                 (onClickSearch)="onClickSearch()" (onClickReset)="onClickReset()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="windowTypeData" (onValueChange)="onWindowTypeChange($event)" [selectedValue]="localvariables.selectedWindowValue" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label">Window Type</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="windowNameTypeData" (onValueChange)="onWindowNameTypeChange($event)" [selectedValue]="localvariables.selectedWindowNameValue" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label">Window Name</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3" *ngIf="gridData;">
+                                <div class="inline-control form-group" [hidden]="localvariables.window==localvariables.selectedWindowData">
+                                    <div class="inline-group">
+                                        <button *ngIf="gridData;" (click)="onAssignRemoveClick()" kendoButton [primary]="true" class="k-button">Assign / Remove</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="row">
+                        <div class="col-sm-12 view-panel">
+                            <div class="fix-panel">
+                                <gridview *ngIf="gridData;" [data]="gridData" [config]="config" [columns]="columns" [excelExportData]="GridResult" [state]="state" (resetFilter)="resetFilter()" tooltipRequired="'true'" (dataStateChange)="dataStateChange($event)"  [(highlightedRow)]="highlightedRows"></gridview>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+
+    </split>
+</div>
+
+<kendo-dialog title="Assign User" *ngIf="showAssignRemove" (close)="onCloseAssignRemove()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle" >
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <div class="cust-kendo-content">
+        <div class="row">
+            <div class="col-md-4 view-panel">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input name="TagLike" type="text" #TagLike="ngModel" [(ngModel)]="entity.tagLike" />
+                        <label class="control-label" for="TagLike"> Window Tag Like </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 view-panel">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input name="NameLike" type="text" #NameLike="ngModel" [(ngModel)]="entity.nameLike" />
+                        <label class="control-label" for="NameLike"> Window Name Like </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 view-panel">
+                <div class="inline-control form-group">
+                    <div class="inline-group">
+                        <button (click)="onAssignRemoveSearch()" kendoButton [primary]="true" class="k-button">Search</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="row">
+            <div class="col-md-6 view-panel">
+                <h5 class="h5"> <span> Unassigned Items </span> </h5>
+            </div>
+            <div class="col-md-6 view-panel">
+                <h5 class="h5"> <span> Assigned Items </span> </h5>
+            </div>
+        </div>
+
+        <duallistview [dataSource]="dualDataSource"
+                      name="DualListView"
+                      [filter]="'true'"
+                      [(selectedDataSource)]="dualSelectedDataSource">
+        </duallistview>
+
+    </div>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button  k-primary" (click)="onOkAssignRemove()">Save</button>
+            <button class="k-button" (click)="onCloseAssignRemove()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+
+<loader *ngIf="isLoading"></loader>

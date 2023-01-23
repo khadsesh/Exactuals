@@ -1,0 +1,102 @@
+<div class="row">
+    <div class="natural-source" #naturalSource>
+        <div class="center-block ns-all-controls">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3 ">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <input type="text" name="ContractGroup" inputfocus [(ngModel)]="entity.contractGroup" />
+                            <label class="control-label" for="ContractGroup"> Contract Group </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                    <div class="col-xs-6">
+                        <div class="form-group">
+                            <div class="mask-text ">
+                                <autocompletelist [(AutodataSource)]="autoDataSource.period" (onValueChange)="onPeriodTypeChange($event)" [selectedValue]="entity.period" [istoggle]="'true'" class="cust-widget "></autocompletelist>
+                                <label class="control-label"> Period</label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-6">
+                        <div class="form-group">
+                            <div class="mask-text ">
+                                <autocompletelist [(AutodataSource)]="autoDataSource.status" (onValueChange)="onStatusTypeChange($event)" [selectedValue]="entity.status" [istoggle]="'true'" class="cust-widget "></autocompletelist>
+                                <label class="control-label"> Status</label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-2 col-lg-3">
+                    <div class="form-group">
+                        <div class="mask-text ">
+                            <input type="text" name="Manager" inputfocus [(ngModel)]="entity.manager" />
+                            <label class="control-label form-inlin"> Manager</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-xs-offset-4 col-sm-6 col-sm-offset-0 col-md-3 col-lg-3">
+                    <searchresetbuttonpanel (onSearchClick)="onClickSearch()" (onResetClick)="onClickReset()"></searchresetbuttonpanel>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <b> Processing Queue </b>
+                </div>
+                <div class="kendo-panel-body">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <label>Batch Submission: </label>
+
+
+                                    <button (click)="onClickStartStop('ON')" kendoButton [primary]="true" [disabled]="((entity.onOffIndicator)|| !(enableButtonAccess))">Start</button>
+                                    <button (click)="onClickStartStop('OFF')" kendoButton [primary]="true" [disabled]="((!entity.onOffIndicator)|| !(enableButtonAccess))">Stop</button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state"
+                                      (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onSelectGridRow($event)" (resetFilter)="resetFilter()"
+                                      (dataStateChange)="dataStateChange($event)" (onClickContextMenu)="onMenuItemClicked($event)" [isContextMenu]="true" [menuItems]="menuItems"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<kendo-dialog title="Move To Position" *ngIf="openDailog" (close)="closeDlg()" class="cust-kendo-dialog edit-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <div class="cust-kendo-content">
+        <div class="col-xs-12 col-md-6">
+            <div class="form-group">
+                <div class="mask-text focused cust-widget">
+                    <kendo-numerictextbox [value]="entity.position" [autoCorrect]="false" [(ngModel)]="entity.position" [format]="'#'"></kendo-numerictextbox>
+                    <label class="control-label">Enter New Processing Order</label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="cust-kendo-dialog-buttons text-right">
+        <button (click)="onClickAction('Move To Position')" kendoButton [primary]="true">Update Queue</button>
+    </div>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

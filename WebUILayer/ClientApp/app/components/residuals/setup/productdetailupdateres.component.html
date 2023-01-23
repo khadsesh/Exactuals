@@ -1,0 +1,301 @@
+﻿<div class="kendo-panel-body view-panel" [style.height.px]="kpScrollHeight" style="overflow-y:auto">
+    <div class="ad-ed-panel">
+        <h5 class="h5"> <span>Product Detail</span></h5>
+        <ng-container *ngIf="!calledFrom">
+            <div class="row">
+                <div class="col-xs-12 col-md-6" #siblingHeight>
+                    <div class="row dsp-flex">
+                        <div class="col-xs-12 col-sm-6">
+                            <div class="form-group">
+                                <div class="mask-text">
+                                    <autocompletelist name="analystList" [(AutodataSource)]="autoDataSource.analystList" (onValueChange)="onChangeAutoComplete($event,'analystList')" [(selectedValue)]="entity.updateProductDetailEntity.selectedAnalystData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                    <label class="control-label">Analyst</label>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-6" *ngIf="entity.updateProductDetailEntity.productType != 'EPISODE'">
+                            <div class="form-group">
+                                <label class="control control-checkbox">
+                                    Auto Calc Priority
+                                    <input type="checkbox" name="autoCalcPriority" [checked]="entity.updateProductDetailEntity.autoCalcPriorityIndicator" [(ngModel)]="entity.updateProductDetailEntity.autoCalcPriorityIndicator">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-6">
+                            <div class="form-group">
+                                <div class="mask-text">
+                                    <input type="text" name="mpmNumber" inputfocus [(ngModel)]="entity.updateProductDetailEntity.mpmNumber">
+                                    <label class="control-label"> MPM Number  </label>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-6" *ngIf="seriesIndicator == '1'">
+                            <div class="form-group">
+                                <div class="mask-text">
+                                    <input type="text" name="episodeNumber" inputfocus [(ngModel)]="entity.updateProductDetailEntity.episodeNumber">
+                                    <label class="control-label"> Episode Number  </label>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-6" *ngIf="seriesIndicator != '1'">
+                            <div class="form-group">
+                                <div class="mask-text">
+                                    <input type="text" name="pictureNumber" inputfocus [(ngModel)]="entity.updateProductDetailEntity.pictureNumber">
+                                    <label class="control-label"> Picture Number  </label>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-6" *ngIf="entity.updateProductDetailEntity.productType != 'SERIES'">
+                            <div class="form-group">
+                                <div class="mask-text">
+                                    <autocompletelist name="productionNumberList" [(AutodataSource)]="autoDataSource.productionNumberList" (onValueChange)="onChangeAutoComplete($event,'productionNumberList')" [(selectedValue)]="entity.updateProductDetailEntity.selectedProductionNumberData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                    <label class="control-label">Production Number</label>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-6">
+                            <div class="form-group">
+                                <div class="mask-text">
+                                    <autocompletelist name="updNumberList" [(AutodataSource)]="autoDataSource.updNumberList" (onValueChange)="onChangeAutoComplete($event,'updNumberList')" [(selectedValue)]="entity.updateProductDetailEntity.selectedUPDNumberData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                    <label class="control-label">UPD Number</label>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-6">
+                            <div class="form-group">
+                                <div class="mask-text">
+                                    <autocompletelist name="obligationList" [(AutodataSource)]="autoDataSource.obligationList" (onValueChange)="onChangeAutoComplete($event,'obligationList')" [(selectedValue)]="entity.updateProductDetailEntity.selectedObligationData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                    <label class="control-label">Obligation</label>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-6">
+                            <div class="form-group">
+                                <div class="mask-text">
+                                    <autocompletelist name="mediaTypeList" [(AutodataSource)]="autoDataSource.mediaTypeList" (onValueChange)="onChangeAutoComplete($event,'mediaTypeList')" [(selectedValue)]="entity.updateProductDetailEntity.selectedMediaTypeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                    <label class="control-label">Media Type</label>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-6">
+                            <div class="form-group">
+                                <div class="mask-text">
+                                    <autocompletelist name="showTypeList" [(AutodataSource)]="autoDataSource.showTypeList" (onValueChange)="onChangeAutoComplete($event,'showTypeList')" [(selectedValue)]="entity.updateProductDetailEntity.selectedShowTypeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                    <label class="control-label">Show Type</label>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-6">
+                            <div class="form-group">
+                                <div class="mask-text">
+                                    <autocompletelist name="reportGroupList" [(AutodataSource)]="autoDataSource.reportGroupList" (onValueChange)="onChangeAutoComplete($event,'reportGroupList')" [(selectedValue)]="entity.updateProductDetailEntity.selectedReportGroupData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                    <label class="control-label">Report Group <span class="k-required"> * </span></label>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-6">
+                            <div class="form-group cust-widget">
+                                <div class="mask-text">
+                                    <kendo-numerictextbox name="budgetAmount" #budgetAmount="ngModel" [format]="'n2'" [value]="entity.updateProductDetailEntity.budgetAmount" [(ngModel)]="entity.updateProductDetailEntity.budgetAmount" [step]="1">
+                                    </kendo-numerictextbox>
+                                    <label class="control-label">Budget Amount </label>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-6">
+                            <div class="form-group">
+                                <label class="control control-checkbox">
+                                    Dramatic
+                                    <input type="checkbox" name="dramatic" [checked]="entity.updateProductDetailEntity.dramaticIndicator" [(ngModel)]="entity.updateProductDetailEntity.dramaticIndicator">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>
+                        <ng-container *ngIf="entity.updateProductDetailEntity.productType != 'SERIES' && entity.updateProductDetailEntity.productType != 'SEASON'">
+                            <div class="col-xs-12 col-sm-6">
+                                <div class="form-group">
+                                    <label class="control control-checkbox">
+                                        Active
+                                        <input type="checkbox" name="active" [checked]="entity.updateProductDetailEntity.activeIndicator" [(ngModel)]="entity.updateProductDetailEntity.activeIndicator">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6">
+                                <div class="form-group">
+                                    <label class="control control-checkbox">
+                                        Active Mini-Series
+                                        <input type="checkbox" name="activeMiniSeries" [checked]="entity.updateProductDetailEntity.activeMiniSeriesIndicator" [(ngModel)]="entity.updateProductDetailEntity.activeMiniSeriesIndicator">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6">
+                                <div class="form-group">
+                                    <label class="control control-checkbox">                                        
+                                        <input type="checkbox" name="revenueAllocation" [checked]="entity.updateProductDetailEntity.revenueAllocationIndicator" [(ngModel)]="entity.updateProductDetailEntity.revenueAllocationIndicator" [disabled]="true">
+                                        <span>Revenue Allocation</span>
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </ng-container>
+                        <div class="col-xs-12 col-sm-6" *ngIf="entity.updateProductDetailEntity.productType == 'SERIES'">
+                            <div class="form-group">
+                                <label class="control control-checkbox">
+                                    No AFTRA Discount
+                                    <input type="checkbox" name="noAFTRADiscount" [checked]="entity.updateProductDetailEntity.noRearrangeRunIndicator" [(ngModel)]="entity.updateProductDetailEntity.noRearrangeRunIndicator">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-xs-12" *ngIf="entity.updateProductDetailEntity.productType != 'SERIES' && entity.updateProductDetailEntity.productType != 'SEASON'">
+                            <div class="row">
+                                <div class="col-xs-6">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Time Slot:</strong>
+                                        <p class="vp-value text-danger">TM Time Slot {{entity.updateProductDetailEntity.productLength ? entity.updateProductDetailEntity.productLength:''}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-6">
+                                    <div class="form-group cust-widget">
+                                        <div class="mask-text">
+                                            <kendo-numerictextbox name="overrideTimeSlot" #overrideTimeSlot="ngModel" [format]="'#'" [decimals]="0" [value]="entity.updateProductDetailEntity.runTimeOverride" [(ngModel)]="entity.updateProductDetailEntity.runTimeOverride" [step]="1" >
+                                            </kendo-numerictextbox>
+                                            <label class="control-label">Override Time Slot </label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-6">
+                            <div class="form-group">
+                                <div class="mask-text">
+                                    <autocompletelist name="freeWindowOverrideList" [(AutodataSource)]="autoDataSource.freeWindowOverrideList" (onValueChange)="onChangeAutoComplete($event,'freeWindowOverrideList')" [(selectedValue)]="entity.updateProductDetailEntity.selectedFreeWindowOverrideData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                    <label class="control-label">Free Window Override</label>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-6">
+                            <div class="form-group">
+                                <div class="mask-text">
+                                    <autocompletelist name="newMediaProductionList" [(AutodataSource)]="autoDataSource.newMediaProductionList" (onValueChange)="onChangeAutoComplete($event,'newMediaProductionList')" [(selectedValue)]="entity.updateProductDetailEntity.selectedNewMediaProductionData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                    <label class="control-label">New Media Production</label>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-6">
+                            <div class="form-group">
+                                <div class="mask-text">
+                                    <input type="text" name="signatory" inputfocus MaxLength="30" [(ngModel)]="entity.updateProductDetailEntity.resSignatory">
+                                    <label class="control-label"> Signatory  </label>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <div class="form-group resetMarg">
+                                <div class="mask-text">
+                                    <textarea rows="2" id="comments" [(ngModel)]="entity.updateProductDetailEntity.resComments" name="comments" maxlength="1000" inputfocus></textarea>
+                                    <label class="control-label">Comments </label>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" *ngIf="entity.updateProductDetailEntity.productType == 'SEASON'">
+                        <div class="col-xs-12">
+                            <div class="col-xs-12 col-sm-6 col-md-4">
+                                <div class="form-group">
+                                    <strong class="vp-title">Contracted:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-4">
+                                <div class="form-group cust-widget">
+                                    <div class="mask-text">
+                                        <kendo-numerictextbox name="ContractedEpisode" #ContractedEpisode="ngModel" [format]="'#'" [decimals]="0" [value]="entity.updateProductDetailEntity.contractEpisodeCount" [(ngModel)]="entity.updateProductDetailEntity.contractEpisodeCount" [step]="1" >
+                                        </kendo-numerictextbox>
+                                        <label class="control-label">Episodes </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-4">
+                                <div class="form-group cust-widget">
+                                    <div class="mask-text">
+                                        <kendo-numerictextbox name="ContractedHours" #ContractedHours="ngModel" [format]="'n6'" [value]="entity.updateProductDetailEntity.contractEpisodeHours" [(ngModel)]="entity.updateProductDetailEntity.contractEpisodeHours" [step]="1" >
+                                        </kendo-numerictextbox>
+                                        <label class="control-label">Hours </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12">
+                            <div class="col-xs-12 col-sm-6 col-md-4">
+                                <div class="form-group">
+                                    <strong class="vp-title">Actual:</strong>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-4">
+                                <div class="form-group cust-widget">
+                                    <div class="mask-text">
+                                        <kendo-numerictextbox name="ActualEpisode" #ActualEpisode="ngModel" [value]="entity.updateProductDetailEntity.actualEpisodeCount" [(ngModel)]="entity.updateProductDetailEntity.actualEpisodeCount" [disabled]="true">
+                                        </kendo-numerictextbox>
+                                        <label class="control-label">Episodes </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-4">
+                                <div class="form-group cust-widget">
+                                    <div class="mask-text">
+                                        <kendo-numerictextbox name="ActualHours" #ActualHours="ngModel" [value]="entity.updateProductDetailEntity.actualEpisodeHours" [(ngModel)]="entity.updateProductDetailEntity.actualEpisodeHours" [disabled]="true">
+                                        </kendo-numerictextbox>
+                                        <label class="control-label">Hours </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-md-6">
+                    <div class="" *ngIf="entity.updateProductDetailEntity.productType != 'SERIES' && entity.updateProductDetailEntity.productType != 'SEASON'">
+                        <h5 class="h5"> <span>Allocation Excludes </span></h5>
+                        <gridviewcomplex *ngIf="gridData" [name]="'AllocationExcludes'" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" [selectAll]="true" [(mySelection)]="mySelection" (onMultiSelect)="onMultiselect($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" tooltipRequired="'true'"></gridviewcomplex>
+                    </div>
+                </div>
+            </div>
+        </ng-container>
+    </div>
+</div>
+<div class="kendo-panel-footer">    
+    <div class="prs-audti-details row">
+        <div class="col-md-12">            
+            <span class="prs-ad-sp">
+                Revised by <strong>{{entity.updateProductDetailEntity.revisedBy}} </strong> on <strong>{{entity.updateProductDetailEntity.revisedDate}}</strong>
+            </span>
+        </div>
+    </div>
+    <savecancelbuttonpanel *ngIf="!calledFrom" [disableSaveButton]="!entity.updateProductDetailEntity.selectedReportGroupData || disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+    <savecancelbuttonpanel *ngIf="calledFrom=='streamingDate'" [disableSaveButton]="disableSaveButton" (onSaveClick)="onClickStreamingDateSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+</div>
+<loader *ngIf="isLoading"></loader>

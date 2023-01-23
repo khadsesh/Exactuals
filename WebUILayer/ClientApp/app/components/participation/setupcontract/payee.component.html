@@ -1,0 +1,553 @@
+﻿<div class="kendo-panel-body view-panel" [style.height.px]="kpScrollHeight">
+    <div class="fix-panel" *ngIf="mode== 'View'  || mode== 'Delete'">
+        <div class="Payee Detail">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Payee:</strong>
+                        <p class="vp-value">{{entity.payeeEntity.payeeName}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Payee Item Name:</strong>
+                        <p class="vp-value">{{entity.payeeEntity.payeeItemCode}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Percentage:</strong>
+                        <p class="vp-value">{{entity.payeeEntity.payeepct}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Effective Date:</strong>
+                        <p class="vp-value">{{entity.payeeEntity.effectiveDateFormatted}}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">EMPL ID:</strong>
+                        <p class="vp-value badge badge-highlight">{{entity.payeeEntity.employeeId}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">SAP Vendor ID:</strong>
+                        <p class="vp-value badge badge-highlight">{{entity.payeeEntity.sapVendorId}}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Expiration Date:</strong>
+                        <p class="vp-value">{{entity.payeeEntity.expirationDateFormatted}}</p>
+                    </div>
+                </div>
+
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Payout Currency:</strong>
+                        <p class="vp-value">{{entity.payeeEntity.payoutCurrencyData}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Payment Delivery:</strong>
+                        <p class="vp-value">{{entity.payeeEntity.paymentDeliveryData}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Payment Method:</strong>
+                        <p class="vp-value">{{entity.payeeEntity.paymentMethodData}}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Work State:</strong>
+                        <p class="vp-value">{{entity.payeeEntity.workStateData}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <label class="control control-checkbox">
+                            Hold Payment
+                            <input type="checkbox" disabled name="paymentHoldIndicator" [checked]="entity.payeeEntity.paymentHoldIndicator" [(ngModel)]="entity.payeeEntity.paymentHoldIndicator">
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Hold Reason:</strong>
+                        <p class="vp-value">{{entity.payeeEntity.paymentHoldcomment}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <label class="control control-checkbox">
+                            Single Check
+                            <input type="checkbox" disabled name="singleCheckIndicatorDefault" [checked]="entity.payeeEntity.singleCheckIndicatorDefault" [(ngModel)]="entity.payeeEntity.singleCheckIndicatorDefault">
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Cover Letter:</strong>
+                        <p class="vp-value">{{entity.payeeEntity.coverLetterData}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">EBSC Signature:</strong>
+                        <p class="vp-value">{{entity.payeeEntity.ebcsSignatureData}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">On Behalf Of:</strong>
+                        <p class="vp-value">{{entity.payeeEntity.onBehalfOfData}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Tax Form Type:</strong>
+                        <p class="vp-value">{{entity.payeeEntity.taxFormTypeData}}</p>
+                    </div>
+                </div>
+            </div>
+            <h5 class="h5"> <span> Statement C/O </span></h5>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Statement C/O:</strong>
+                        <p class="vp-value">{{entity.payeeEntity.statementStakeholdername}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title"> Statement C/O Address:</strong>
+                        <p class="vp-value">{{maskInd=='true' ? maskAddress(entity.payeeEntity.stmtCOAddressData) : entity.payeeEntity.stmtCOAddressData   }}</p>
+                    </div>
+                </div>
+            </div>
+            <h5 class="h5"> <span> Statement Contact </span></h5>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Statement Contact:</strong>
+                        <p class="vp-value">{{entity.payeeEntity.statementContact}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title"> Statement Contact Email:</strong>
+                        <p class="vp-value">{{maskInd=='true' ? maskEmail(entity.payeeEntity.stmtContactEmailData) : entity.payeeEntity.stmtContactEmailData }}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title"> Statement Delivery Method:</strong>
+                        <p class="vp-value">{{entity.payeeEntity.stmtDeliveryMethodData}}</p>
+                    </div>
+                </div>
+            </div>
+            <h5 class="h5"> <span> Payment C/O </span></h5>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Payment C/O:</strong>
+                        <p class="vp-value">{{entity.payeeEntity.paymentStakeholderMailName}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title"> Payment C/O Address:</strong>
+                        <p class="vp-value">{{ maskInd=='true' ? maskAddress(entity.payeeEntity.pymtCOAddressData) : entity.payeeEntity.pymtCOAddressData }}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">ABA Number:</strong>
+                        <p class="vp-value">{{entity.payeeEntity.wireABANumber}}</p>
+                    </div>
+                </div>
+            </div>
+            <h5 class="h5"> <span> Payment Contact </span></h5>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title"> Payment Contact:</strong>
+                        <p class="vp-value">{{entity.payeeEntity.paymentContactName}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title"> Payment Contact Email:</strong>
+                        <p class="vp-value">{{ maskInd=='true' ? maskEmail(entity.payeeEntity.pymtContactEmailData) : entity.payeeEntity.pymtContactEmailData  }}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title"> Statement Delivery Method:</strong>
+                        <p class="vp-value">{{entity.payeeEntity.pymtStmtDeliveryMethodData}}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="ad-ed-panel" *ngIf="mode== 'Add' || mode== 'Edit'">
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text data-clear-button">
+                        <input type="text" name="payee" [ngModel]="entity.payeeEntity.payeeName" inputfocus required readonly />
+                        <label class="control-label" for="payee"> Payee <span class="k-required"> * </span></label>
+                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'Payee')">
+                        </span>
+                        <span class="cust-side-btn" (click)="openFlyoffSearch('Payee')" title="Flyoff Search">
+                            <span class="k-icon k-i-find-and-replace"></span>
+                        </span>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input name="payeeItemName" type="text" #payeeItemName="ngModel" [(ngModel)]="entity.payeeEntity.payeeItemCode" inputfocus />
+                        <label class="control-label">Payee Item Name </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text focused cust-widget">
+                        <kendo-numerictextbox name="payeepct" [value]="entity.payeeEntity.payeepct" [min]="0.01" [max]="100" [autoCorrect]="true" [(ngModel)]="entity.payeeEntity.payeepct"></kendo-numerictextbox>
+                        <label class="control-label">Percentage <span class="k-required"> * </span> </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker id="periodEndDate" [(datepickerValue)]="entity.payeeEntity.effectiveDate" (onClear)="onEffectiveDateClear()" (onChange)="onEffectiveDateChange($event)" [(ngModel)]="entity.payeeEntity.effectiveDateFormatted" ngDefaultControl class=" cust-widget" required></datepicker>
+                        <label class="control-label"> Effective Date <span class="k-required"> * </span> </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row form-group">
+            <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="entity.payeeEntity.employeeId && entity.payeeEntity.employeeId >0">
+                <div class="form-group">
+                    <strong class="vp-title">Employee ID:</strong>
+                    <p class="vp-value badge badge-highlight">{{entity.payeeEntity.employeeId}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="entity.payeeEntity.sapVendorId">
+                <div class="form-group">
+                    <strong class="vp-title">SAP Vendor ID:</strong>
+                    <p class="vp-value badge badge-highlight">{{entity.payeeEntity.sapVendorId}}</p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker name="expirationDate" id="expirationDate" [(datepickerValue)]="entity.payeeEntity.expirationDate" (onClear)="onExpirationDateClear()" (onChange)="onExpirationDateChange($event)" [(ngModel)]="entity.payeeEntity.expirationDateFormatted" ngDefaultControl class=" cust-widget"></datepicker>
+                        <label class="control-label"> Expiration Date </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text center-block ">
+                        <combobox [(dataSource)]="autoDataSource.payoutCurrency" [textFieldName]="'itemData'" [valueFieldName]="'itemValue'" [(selectedItem)]="entity.payeeEntity.curruncyCode"
+                                  (onValueChange)="onPayoutCurrencyChange($event)" class="cust-widget"></combobox>
+                        <label class="control-label">Payout Currency  <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist name="paymentDelivery" [(AutodataSource)]="autoDataSource.paymentDelivery" [(selectedValue)]="entity.payeeEntity.paymentDeliveryData" (onValueChange)="onPaymentDeliveryChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget" required></autocompletelist>
+                        <label class="control-label">Payment Delivery <span class="k-required"> * </span> </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [Disabled]="'true'" [(AutodataSource)]="autoDataSource.paymentMethod" [(selectedValue)]="entity.payeeEntity.paymentMethodData" (onValueChange)="onPaymentMethodChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label">Payment Method </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.workState" [(selectedValue)]="entity.payeeEntity.workStateData" (onValueChange)="onWorkStateChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label">Work State </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <label class="control control-checkbox">
+                        Hold Payment
+                        <input type="checkbox" name="paymentHoldIndicator" [checked]="entity.payeeEntity.paymentHoldIndicator" [(ngModel)]="entity.payeeEntity.paymentHoldIndicator">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input name="holdreason" type="text" #holdreason="ngModel" [(ngModel)]="entity.payeeEntity.paymentHoldcomment" inputfocus />
+                        <label class="control-label">Hold Reason </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <label class="control control-checkbox">
+                        Single Check
+                        <input type="checkbox" name="singleCheckIndicatorDefault" [checked]="entity.payeeEntity.singleCheckIndicatorDefault" [(ngModel)]="entity.payeeEntity.singleCheckIndicatorDefault">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.coverLetter" [(selectedValue)]="entity.payeeEntity.coverLetterData" (onValueChange)="onCoverLetterChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label">Cover Letter </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist name="ebcsSignatureData" [(AutodataSource)]="autoDataSource.ebcsSignature" [(selectedValue)]="entity.payeeEntity.ebcsSignatureData" (onValueChange)="onEBCSSignatureChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label">EBSC Signature </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist name="onBehalfOf" [(AutodataSource)]="autoDataSource.onBehalfOf" [(selectedValue)]="entity.payeeEntity.onBehalfOfData" (onValueChange)="onOnBehalfOfChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label">On Behalf Of </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist name="taxFormType" [(AutodataSource)]="autoDataSource.taxFormType" [(selectedValue)]="entity.payeeEntity.taxFormTypeData" (onValueChange)="onTaxFormTypeChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label">Tax Form Type </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Statement C/O </span></h5>
+        <div class="row coupling">
+            <div class="col-xs-12 col-md-6">
+                <div class="form-group">
+                    <div class="mask-text data-clear-button">
+                        <input type="text" name="stmtCO" [ngModel]="entity.payeeEntity.statementStakeholdername" inputfocus readonly />
+                        <label class="control-label" for="stmtco"> Statement C/O </label>
+                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'StmtCO')">
+                        </span>
+                        <span class="cust-side-btn" (click)="openFlyoffSearch('StmtCO')" title="Flyoff Search">
+                            <span class="k-icon k-i-find-and-replace"></span>
+                        </span>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-6">
+                <div class="form-group">
+                    <div class="mask-text data-clear-button">
+                        <input type="text" name="stmtCOAddress" [ngModel]="entity.payeeEntity.stmtCOAddressData" inputfocus readonly />
+                        <label class="control-label" for="stmtcoAddress"> Statement C/O Address</label>
+                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'StmtCOAddress')">
+                        </span>
+                        <span class="cust-side-btn" (click)="openFlyoffSearch('StmtCOAddress')" title="Flyoff Search">
+                            <span class="k-icon k-i-find-and-replace"></span>
+                        </span>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Statement Contact </span></h5>
+        <div class="row coupling">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text data-clear-button">
+                        <input type="text" name="stmtContact" [ngModel]="entity.payeeEntity.statementContact" inputfocus readonly />
+                        <label class="control-label" for="contractgroup"> Statement Contact</label>
+                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'StmtContact')">
+                        </span>
+                        <span class="cust-side-btn" (click)="openFlyoffSearch('StmtContact')" title="Flyoff Search">
+                            <span class="k-icon k-i-find-and-replace"></span>
+                        </span>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.stmtContactEmail" [(selectedValue)]="entity.payeeEntity.stmtContactEmailData" (onValueChange)="onStmtContactEmailChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label">Statement Contact Email</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.stmtDeliveryMethod" [(selectedValue)]="entity.payeeEntity.stmtDeliveryMethodData" (onValueChange)="onStmtDeliveryMethodChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label">Statement Delivery Method</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Payment C/O </span></h5>
+        <div class="row coupling">
+            <div class="col-xs-12 col-md-6">
+                <div class="form-group">
+                    <div class="mask-text data-clear-button">
+                        <input type="text" name="paymentCO" [ngModel]="entity.payeeEntity.paymentStakeholderMailName" inputfocus readonly />
+                        <label class="control-label" for="paymentCO"> Payment C/O</label>
+                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'PymtCO')">
+                        </span>
+                        <span class="cust-side-btn" (click)="openFlyoffSearch('PymtCO')" title="Flyoff Search">
+                            <span class="k-icon k-i-find-and-replace"></span>
+                        </span>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-6">
+                <div class="form-group">
+                    <div class="mask-text data-clear-button">
+                        <input type="text" name="paymentCOAddress" [ngModel]="entity.payeeEntity.pymtCOAddressData" inputfocus readonly />
+                        <label class="control-label" for="contractgroup"> Payment C/O Address</label>
+                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'PymtCOAddress')">
+                        </span>
+                        <span class="cust-side-btn" (click)="openFlyoffSearch('PymtCOAddress')" title="Flyoff Search">
+                            <span class="k-icon k-i-find-and-replace"></span>
+                        </span>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input name="abaNumber" type="text" #abanumber="ngModel" [(ngModel)]="entity.payeeEntity.wireABANumber" inputfocus maxlength="25" />
+                        <label class="control-label">ABA Number</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Payment Contact </span></h5>
+        <div class="row coupling">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text data-clear-button">
+                        <input type="text" name="paymentContact" [ngModel]="entity.payeeEntity.paymentContactName" inputfocus readonly />
+                        <label class="control-label" for="paymentContact"> Payment Contact </label>
+                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'PymtContact')">
+                        </span>
+                        <span class="cust-side-btn" (click)="openFlyoffSearch('PymtContact')" title="Flyoff Search">
+                            <span class="k-icon k-i-find-and-replace"></span>
+                        </span>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.pymtContactEmail" [(selectedValue)]="entity.payeeEntity.pymtContactEmailData" (onValueChange)="onPymtContactEmailChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label">Payment Contact Email</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.stmtDeliveryMethod" [(selectedValue)]="entity.payeeEntity.pymtStmtDeliveryMethodData" (onValueChange)="onPaymentStmtDeliveryMethodChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label">Statement Delivery Method</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="kendo-panel-footer" *ngIf="mode== 'View'  || mode== 'Delete'">
+    <auditdetail [CreatedBy]="entity.payeeEntity.createdby" [CreatedOn]="entity.payeeEntity.createdDate | date" [ModifiedBy]="entity.payeeEntity.revisedBy" [ModifiedOn]="entity.payeeEntity.revisedDate | date"></auditdetail>
+    <div class="text-right" *ngIf="mode == 'Delete'">
+        <deletecancelbuttonpanel (onOkClick)="onClickDelete()" (onCancelClick)="closeChild()"></deletecancelbuttonpanel>
+    </div>
+</div>
+
+<div class="kendo-panel-footer" *ngIf="mode== 'Add' || mode== 'Edit'">
+    <auditdetail *ngIf="mode== 'Edit'" [CreatedBy]="entity.payeeEntity.createdby" [CreatedOn]="entity.payeeEntity.createdDate | date" [ModifiedBy]="entity.payeeEntity.revisedBy" [ModifiedOn]="entity.payeeEntity.revisedDate | date"></auditdetail>
+    <savecancelbuttonpanel [disableSaveButton]="checkFormValid()" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()" class="text-right"></savecancelbuttonpanel>
+</div>
+
+<kendo-dialog title="Stackholder Search" *ngIf="flyOffMode !=''" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <stakeholdersearch *ngIf="flyOffMode =='Payee' || flyOffMode =='StmtCO' || flyOffMode =='StmtContact' || flyOffMode =='PymtCO' || flyOffMode =='PymtContact'" (ondblClickStakeholderRow)="ondblClickflyoff($event)" (onselStakeholderRow)="onClickflyoff($event)" [ScreenId]="'2'" [RoleCode]="(flyOffMode =='StmtCO' || flyOffMode =='PymtCO')? 'DESTINATION' : (flyOffMode == 'Payee' ? 'PAYEE' : 'CONTACT')" [Caller]="'P'"></stakeholdersearch>
+    <stakeholderaddresslist *ngIf="flyOffMode =='StmtCOAddress' || flyOffMode =='PymtCOAddress'" (ondblClickRow)="ondblClickflyoff($event)" (onselRow)="onClickflyoff($event)" [StackeholderName]=" flyOffMode =='StmtCOAddress'? entity.payeeEntity.statementStakeholdername : entity.payeeEntity.paymentStakeholderMailName" [StackeholderRoleId]="flyOffMode =='StmtCOAddress'? entity.payeeEntity.statementMailStakeholderRoleId : entity.payeeEntity.paymentMailStakeholdeRoleId"></stakeholderaddresslist>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="onFlyOffOk()">OK</button>
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

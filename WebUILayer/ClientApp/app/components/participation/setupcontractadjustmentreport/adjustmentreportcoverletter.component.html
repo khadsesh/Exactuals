@@ -1,0 +1,272 @@
+﻿<div class="row">
+    <div class="natural-source" #naturalSource>
+        <div class="center-block ns-all-controls view-panel">
+            <div class="row">
+                <div class="col-xs-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Contract group :</strong>
+                        <p class="vp-value">{{this.searchModel.contractGroupName}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Period ending : </strong>
+                        <p class="vp-value">{{this.searchModel.periodEnding}}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default">
+                <div class="kendo-panel-heading">
+                    <b>Payees</b>
+                    <buttonpanel (onClickUpdate)="onClickUpdateRecord()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows" (onClickContextMenu)="onMenuItemClicked($event)" [isContextMenu]="true" [menuItems]="menuItems"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Cover Letter Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">{{mode}}</span>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Letter:</strong>
+                                    <p class="vp-value">{{entity.letter}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Logo:</strong>
+                                    <p class="vp-value">{{entity.logo ? entity.logo : 'None'}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Salutation:</strong>
+                                    <p class="vp-value">{{entity.salutation}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Closing:</strong>
+                                <p class="vp-value">{{entity.closing}}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Signature:</strong>
+                                    <p class="vp-value">{{entity.signature}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Transmittal Type:</strong>
+                                    <p class="vp-value">{{entity.transmittal}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Transmittal Number:</strong>
+                                    <p class="vp-value">{{entity.deliveryNumber}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Letter Date:</strong>
+                                    <p class="vp-value">{{entity.letterDate}}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Delivery Date:</strong>
+                                    <p class="vp-value">{{entity.deliveryDate}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Delivery Comment:</strong>
+                                    <p class="vp-value">{{entity.deliveryComment}}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text ">
+                                        <autocompletelist [(AutodataSource)]="autoDataSource.letterTypeData" (onValueChange)="onLetterChange($event)" [(selectedValue)]="entity.letter" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                                        <label class="control-label"> Letter <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text ">
+                                        <autocompletelist [(AutodataSource)]="autoDataSource.logoTypeData" (onValueChange)="onLogoChange($event)" [(selectedValue)]="entity.logo" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label"> Logo </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text ">
+                                        <autocompletelist [(AutodataSource)]="autoDataSource.salutationTypeData" (onValueChange)="onSalutationChange($event)" [(selectedValue)]="entity.salutation" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                                        <label class="control-label"> Salutation <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text ">
+                                        <autocompletelist [(AutodataSource)]="autoDataSource.closingTypeData" (onValueChange)="onClosingChange($event)" [(selectedValue)]="entity.closing" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                                        <label class="control-label"> Closing <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text ">
+                                        <autocompletelist [(AutodataSource)]="autoDataSource.signatureTypeData" (onValueChange)="onSignatureChange($event)" [(selectedValue)]="entity.signature" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                                        <label class="control-label"> Signature <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text ">
+                                        <autocompletelist [(AutodataSource)]="autoDataSource.transmittalTypeData" (onValueChange)="onTransmittalTypeChange($event)" [(selectedValue)]="entity.transmittal" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label"> Transmittal Type </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="TransmittalNumber" type="text" #Template="ngModel" [(ngModel)]="entity.deliveryNumber" maxlength="40" inputfocus required />
+                                        <label class="control-label" for="TransmittalNumber"> Transmittal Number </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="DeliveryComment" type="text" #Description="ngModel" [(ngModel)]="entity.deliveryComment" inputfocus required />
+                                        <label class="control-label" for="DeliveryComment"> Delivery Comment </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <datepicker id="LetterDate" [(datepickerValue)]="entity.selectedLetterDate" (onChange)="onLetterDateChange($event)" (onClear)="onLetterDateClear($event)"
+                                                    [(ngModel)]="entity.letterDate" ngDefaultControl name="LetterDate" class=" cust-widget"></datepicker>
+                                        <label class="control-label"> Letter Date  </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <datepicker id="DeliveryDate" [(datepickerValue)]="entity.selectedDeliveryDate" (onChange)="onDeliveryDateChange($event)" (onClear)="onDeliveryDateClear($event)"
+                                                    [(ngModel)]="entity.deliveryDate" ngDefaultControl name="DeliveryDate" class=" cust-widget"></datepicker>
+                                        <label class="control-label"> Delivery Date  </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" [hidden]="togglePanel.showPanelUpdate">
+                    <auditdetail [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                    <auditdetail *ngIf="mode=='Edit'" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                    <savecancelbuttonpanel [disableSaveButton]="!entity.letter || !entity.salutation || !entity.closing || !entity.signature || disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<kendo-dialog title="MergeValues" *ngIf="isOpenMergeDlg" (close)="closeDlg()" class="cust-kendo-dialog edit-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <div class="cust-kendo-content">
+        <div class="row" *ngFor=" let item of mergeDataList; let rowIndex = index ">
+            <div class="col-xs-12 col-sm-6" *ngIf="item.mergeField == '<Period Ending>' || item.mergeField == '<Payment Date>'">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker id="field{{rowIndex}}" [(datepickerValue)]="item.selectedDate" (onChange)="onDateChange($event, rowIndex)" (onClear)="onDateClear($event, rowIndex)"
+                                    [(ngModel)]="item.mergeValue" ngDefaultControl attr.name="field{{rowIndex}}" class=" cust-widget" required></datepicker>
+                        <label class="control-label"> {{item.mergeField}} <span class="k-required">*</span> </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6" *ngIf="item.mergeField != '<Payment Date>' && item.mergeField != '<Period Ending>'">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input attr.name="field{{rowIndex}}" type="text" #Description="ngModel" [(ngModel)]="item.mergeValue" inputfocus required />
+                        <label class="control-label" for="Description"> {{item.mergeField }}</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="cust-kendo-dialog-buttons text-right">
+        <button class="k-button k-primary" (click)="onClickOkMerge()">OK</button>
+        <button class="k-button" (click)="closeDlg()">Cancel</button>
+    </div>
+</kendo-dialog>
+<kendo-dialog title="Copy" *ngIf="isOpenCopyDlg" (close)="closeDlg()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <div class="cust-kendo-content minHeight">
+        <section class="top-result-ctrl" #topResultDlgCtrl></section>
+        <gridviewcomplex [name]="'Copy'" [data]="customGridData" [excelExportData]="customGridData" [selectAll]="'true'" [(mySelection)]="customGridArray" [config]="customGridConfig" [columns]="CustomGridModel" [state]="customGridState" (onMultiSelect)="onMultiselectCustom($event)" (dataStateChange)="dataStateChangeCustom($event)" (resetFilter)="resetFilterCustom()"></gridviewcomplex>
+    </div>
+    <div class="cust-kendo-dialog-buttons text-right">
+        <button class="k-button k-primary" [disabled]="customGridArray.length == 0 || !customGridData" (click)="onClickCopyDlg()">Copy</button>
+        <button class="k-button" (click)="closeDlg()">Cancel</button>
+    </div>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

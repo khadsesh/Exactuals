@@ -1,0 +1,699 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{4018ABBE-7990-4A26-88BD-210C5F47FE7D}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>DataAccessLayer</RootNamespace>
+    <AssemblyName>DataAccessLayer</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+    <SccProjectName>
+    </SccProjectName>
+    <SccLocalPath>
+    </SccLocalPath>
+    <SccAuxPath>
+    </SccAuxPath>
+    <SccProvider>
+    </SccProvider>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Common\DBEntities\Autocomplete_Result.cs" />
+    <Compile Include="Common\DBEntities\SharedServicesSP_Result.cs" />
+    <Compile Include="Common\DBEntities\npc_sp_stg_getmap_d1tlblelst_Result.cs" />
+    <Compile Include="Common\Interfaces\IProductSearchRepository.cs" />
+    <Compile Include="Common\Interfaces\ISharedServicesRepository.cs" />
+    <Compile Include="Common\Repositories\ProductSearchRepository.cs" />
+    <Compile Include="Common\Repositories\SharedServicesRepository.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getds_revexptot_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getds_revexpdetail_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getds_RevExphvLst_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getds_revexplst_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getds_revexpPClst_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_com_getprod_lvlvals_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getcal_caldetail_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getcal_callist_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getcal_daydetail_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getcal_daylist_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getdsa_console_rollforward_detail_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getmap_custdetail_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getmap_custlst_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getmap_EraTerrlst_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getmap_labeldtl_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getmap_othterrlst_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getmap_ProfitCenterlst_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getmap_ProfitCentertdetail_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getmap_r2mdetail_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getmap_r2mlst_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getmap_r2m_maintenancedtl_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getmap_r2m_maintenancelst_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getmap_HvMarketMapdtl_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getmap_HvMarketMaplst_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getmap_labellst_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getmap_TerrDetail_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getmap_terr_maintenancedtl_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getmap_terr_maintenancelst_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getrpt_source_feed_status_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getrpt_sum_table_recon_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getsrctab_calltrdetail_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getsrctab_calltrlst_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getsrc_dodetail_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getsrc_dosrcdetail_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getsrctab_liccontlst_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getsum_email_reports_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getsrctab_licdetail_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getsrctab_liclst_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getsrctab_licsrcdetail_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_gettds_revexpsrch_lst_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_updcal_caldetail_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_updcal_daydetail_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_upddsa_console_list_close_period_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getdsa_console_action_list_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getdsa_console_list_close_period_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getdsa_console_list_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getdsa_console_request_list_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getdsa_console_req_error_list_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getdsa_console_status_list_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getdsa_console_user_list_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_com_getmkt_glcodeall_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getds_adjfileupload_lst_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getprod_eraprodtype_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getprod_pisysnumid_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getprod_prodsearch_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getsrctab_licsrclst_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getsrc_dolst_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getsrc_dosrclst_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getsrc_headingdetail_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getsrc_lytlst_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_upddsa_console_chk_Dependency_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_upddsa_console_list_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getsum_unglreplst_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getsum_dspareplst_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getsum_dsparep_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_updmap_labeldetail_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_updmap_ProfitCenterdetail_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_updmap_custdetail_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_updmap_r2mdetail_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_updmap_terrdetail_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_updmap_terr_maintenancedtl_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_updsrc_callltrdetail_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_updmap_HvMarketMapdetail_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_updsrc_dodetail_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_updsrc_dosrcdetail_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_updmap_r2m_maintenancedtl_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_updsrctab_licdetail_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_updsrctab_licsrcdetail_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_updsrc_lytseqdetail_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getsrc_lytseqlst_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getsrc_lytdetail_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_gettds_dist_channel_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_gettds_fileuploadlst_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_upddsa_console_list_change_mode_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_upddsa_console_list_change_status_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_gettds_revexpscheddatetime_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_gettds_revexpscheddate_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_gettds_revexpsrccode_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_gettds_schdttot_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_gettds_me_source_cd_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_updds_adjfileupload_detail_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_updsrc_lytdetail_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getsrc_scheddetail_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getsrc_lytseqdetail_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_updsrc_scheddetail_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getsrc_schedlist_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_updsrc_notifydetail_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getsrc_notifydetail_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getsrc_notifylist_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_updsrc_lytreseq_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_updsrc_srcdetail_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getsrc_srcdetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_updmkt_matrix_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getcolumns_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getfin_langdetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getgl_dblocdetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getgl_updatedetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getfin_langlst_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getfin_typedetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getfin_typelst_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_updque_routeactivitydetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_updfin_langdetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_updfin_excratedetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getfin_excratenextday_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getfin_excratedetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getfin_excratelst_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getfin_intratecalper_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_updque_routeactivity_dept_user_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getsrc_source_Result.cs" />
+    <Compile Include="Common\DBEntities\npc_sp_com_getsec_userapplid_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_HVARMaintGLSrcUpd_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_HVARMaintOPGLSave_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_HVARMaintgetGLItem_Result.cs" />
+    <Compile Include="DataStaging\Interfaces\IDataStagingConsoleRepository.cs" />
+    <Compile Include="DataStaging\Interfaces\IDataStagingRequestStatusRepository.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_updtds_fileupload_Result.cs" />
+    <Compile Include="DataStaging\Interfaces\IDataStagingAdjustmentsRepository.cs" />
+    <Compile Include="DataStaging\Interfaces\IMappingTablesCustomerRepository.cs" />
+    <Compile Include="DataStaging\Interfaces\IMappingTablesLicensorRepository.cs" />
+    <Compile Include="DataStaging\Interfaces\IMappingTablesR2MRepository.cs" />
+    <Compile Include="DataStaging\Interfaces\IMappingTablesHVMarketRepository.cs" />
+    <Compile Include="DataStaging\Interfaces\IMappingTablesLabelRepository.cs" />
+    <Compile Include="DataStaging\Interfaces\IMappingTablesTerritoryRepository.cs" />
+    <Compile Include="DataStaging\Interfaces\IReportsFeedStatusRepository.cs" />
+    <Compile Include="DataStaging\Interfaces\IReportsSummaryReconRepository.cs" />
+    <Compile Include="DataStaging\Interfaces\IReportsUnmappedRepository.cs" />
+    <Compile Include="DataStaging\Interfaces\IReportsPictureReconRepository.cs" />
+    <Compile Include="DataStaging\Interfaces\ISchedulingCalcMasterGLCodeRepository.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_par_gettemp_terrLst_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_par_get_territoryListAll_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getfdr_systemdetail_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getfdr_syslst_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getsuspnd_errdetail_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getsuspend_errors_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_GetSavedTerritory_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getfldsrc_srcerrcollist_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getsuspnd_codelist_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getsuspnd_schedlist_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getsuspnd_status_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_SaveTerritory_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_updfdr_systemdetail_Result.cs" />
+    <Compile Include="DataStaging\Interfaces\ISchedulingSourceRepository.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_ProdGrpSave_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_ProdGrpSel_Result.cs" />
+    <Compile Include="DataStaging\Interfaces\ISchedulingCalcMasterProductSourceRepository.cs" />
+    <Compile Include="DataStaging\Interfaces\ISchedulingCalcMasterRatesRepository.cs" />
+    <Compile Include="Common\DBEntities\npc_sp_com_getque_activitylist_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getque_routeactivity_dept_user_Result.cs" />
+    <Compile Include="Common\DBEntities\npc_sp_com_getque_userlst_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getque_routeactivitydetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_updque_routeactivityseq_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getque_routeactivitylist_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_updque_routedetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getque_routedetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getque_routelst_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_updfin_terrlstcm_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_flysrc_glacctsrch_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getfin_intratedetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getfin_intratelst_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getfin_intratenextdayedit_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getfin_intratenextday_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getgl_cddetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getgl_dbloclst_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getgl_srcdetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getgl_srclst_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getmkt_codetypeall_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getmkt_itemcodeglActivityDtLst_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getmkt_itemcodeglassign_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getmkt_itemcodegldetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getmkt_itemcodegllst_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getmkt_itemcodeglunassign_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getmkt_itemcodeothdetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getmkt_itemcodeothlist_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getmkt_itemcodesrchlst_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getmkt_syscodedetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getmkt_grpassign_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getmkt_grpmatrix_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getmkt_matrix_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getsec_roleassign_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getsec_winbytype_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getsec_wintab_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getsec_winobjassign_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getsec_windetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_flysrc_eraterr_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_updfin_intratedetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_updgl_dblocdetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_updgl_cddetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_updfin_typedetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_updgl_srcdetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getfin_terrlst_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getfin_terrdetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_updfin_terrdetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_get_product_product_title_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_updgl_updatedetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_updmkt_itemcodeothdetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_updmkt_itmexpression_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_updsec_windetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_updsec_winassign_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_updmkt_itemcodeglassign_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_updsec_roleassign_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_updsec_roledetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_updmkt_grpmatrix_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_updmkt_grpassign_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_updmkt_itemcodeglActivityDtLst_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_updmkt_itemcodegldetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_updmkt_itemcodeglmove_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_updmkt_sys_codedetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_updmkt_grpdetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getmkt_grpdetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getmkt_grplistall_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getmkt_grplist_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getstk_addrdetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getstk_holdaddrlst_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getstk_emaildetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getstk_prodlst_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getstk_roleassign_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getprd_locdetail_result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getprd_locdetail_taxdesc_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getprd_RelStk_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getstk_roledetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getstk_stkrole_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getmkt_codelist_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getmkt_r2m_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getmkt_syscode_net_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getmkt_syscode_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getprd_budgetdetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getprd_keyxref_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getprd_location_result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getprd_productres_detail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getprd_productsel_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getprd_product_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getsec_role_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getsec_userdetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getsec_userreassignlst_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getsec_userreassignlst_residuals_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getsec_user_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getsec_winuserassign_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getstk_commondetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getstk_hldrdetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getstk_vendorid_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getsys_code_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getmkt_codedetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_updmkt_codedetail_Result .cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_geteraterr_typelang_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_updprd_budgetdetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_updprd_keyxrefdtl_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_updprd_locdetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_updprd_proddtl_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_updsec_userreassignlst_residuals_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_updsec_userreassignlst_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_updstk_addrdetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_updstk_emaildetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_updstk_hldrdetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_updsec_userdetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_updsec_appl_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_updsec_winuserassign_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_updstk_roledetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_par_getcont_header_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_par_getset_conpayeelst_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_par_getset_con_onholddetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_par_getset_con_onholdlst_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_par_getset_con_onhold_extend_nextperiodend_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_par_getset_con_onhold_extend_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_par_getset_con_onhold_release_asofdate_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_par_getset_con_onhold_release_hdr_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_par_getset_con_onhold_release_lst_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_par_getset_con_onhold_stkactivedates_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_par_getset_con_onhold_stkinfo_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_par_updset_con_onholddetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_par_updset_con_onhold_extend_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_par_updset_con_onhold_release_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_res_getproc_reporting_group_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_res_get_product_guild_completed_status_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_stg_getsrc_sourcecodes_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_stg_getusr_search_Result.cs" />
+    <Compile Include="Admin\DBEntities\sp_com_expression_Result.cs" />
+    <Compile Include="Admin\Interfaces\IFinancialDBLocationRepository.cs" />
+    <Compile Include="Admin\Interfaces\IFinancialTblsCurrencyRate.cs" />
+    <Compile Include="Admin\Interfaces\IFinancialTblsLangCodesRepository.cs" />
+    <Compile Include="Admin\Interfaces\IApprovalQueueSetupRouteActivitiesRepository.cs" />
+    <Compile Include="Admin\Interfaces\IApprovalQueueSetupRouteRepository.cs" />
+    <Compile Include="Admin\Interfaces\IFinancialTblsTerritoryCodes.cs" />
+    <Compile Include="Admin\Interfaces\ICodesOtherItemRepository.cs" />
+    <Compile Include="Admin\Interfaces\IFinancalInterestRateRepository.cs" />
+    <Compile Include="Admin\Interfaces\IFinancialGLCodesRepository.cs" />
+    <Compile Include="Admin\Interfaces\IFinancialGLSourceRepository.cs" />
+    <Compile Include="Admin\Interfaces\IFinancialTblsTerrTypeCdsRepository.cs" />
+    <Compile Include="Admin\Interfaces\ISecurityTabBandRepository.cs" />
+    <Compile Include="Admin\Interfaces\ICodesGLItemRepository.cs" />
+    <Compile Include="Admin\Interfaces\ICodesMarketGroupMatrixRepository.cs" />
+    <Compile Include="Admin\Interfaces\ICodesSystemCodeRepository.cs" />
+    <Compile Include="Admin\Interfaces\ICodesMarketGroupRepository.cs" />
+    <Compile Include="Admin\Interfaces\ICodesMarketListRepository.cs" />
+    <Compile Include="Admin\Interfaces\IContractGroupRepository.cs" />
+    <Compile Include="Admin\Interfaces\IContractRepository.cs" />
+    <Compile Include="Admin\Interfaces\IProductLocationRepository.cs" />
+    <Compile Include="Admin\Interfaces\IProductRelStakeholderRepository.cs" />
+    <Compile Include="Admin\Interfaces\IProductXrefRepository.cs" />
+    <Compile Include="Admin\Interfaces\ISecurityRoleRepository.cs" />
+    <Compile Include="Admin\Interfaces\IStakeHolderOnHoldRepository.cs" />
+    <Compile Include="Admin\Interfaces\IStakeHolderRelProductRepository.cs" />
+    <Compile Include="Admin\Interfaces\IStakeHolderRoleRepository.cs" />
+    <Compile Include="Admin\Interfaces\IStakeHolderRepository.cs" />
+    <Compile Include="Admin\Repositories\FinancialDBLocationRepository.cs" />
+    <Compile Include="Admin\Repositories\FinancialTblsCurrencyRateRepository.cs" />
+    <Compile Include="Admin\Repositories\FinancialTblsLangCodesRepository.cs" />
+    <Compile Include="Admin\Repositories\ApprovalQueueSetupRouteActivitiesRepository.cs" />
+    <Compile Include="Admin\Repositories\ApprovalQueueSetupRouteRepository.cs" />
+    <Compile Include="Admin\Repositories\FinancialTblsTerritoryCodesRepository.cs" />
+    <Compile Include="Admin\Repositories\CodesGLItemRepository.cs" />
+    <Compile Include="Admin\Repositories\CodesMarketGroupMatrixRepository.cs" />
+    <Compile Include="Admin\Repositories\CodesOtherItemRepository.cs" />
+    <Compile Include="Admin\Repositories\CodesSystemCodeRepository.cs" />
+    <Compile Include="Admin\Repositories\CodesMarketGroupRepository.cs" />
+    <Compile Include="Admin\Repositories\CodesMarketListRepository.cs" />
+    <Compile Include="Admin\Repositories\ContractSearchRepository.cs" />
+    <Compile Include="Admin\Repositories\ContractGroupSearchRepository.cs" />
+    <Compile Include="Admin\Repositories\FinancialGLCodesRepository.cs" />
+    <Compile Include="Admin\Repositories\FinancialGLSourceRepository.cs" />
+    <Compile Include="Admin\Repositories\FinancialInterestRateRepository.cs" />
+    <Compile Include="Admin\Repositories\FinancialTblsTerrTypeCdsRepository.cs" />
+    <Compile Include="Admin\Repositories\ProductLocationRepository.cs" />
+    <Compile Include="Admin\Repositories\ProductRelStakeholderRepository.cs" />
+    <Compile Include="Admin\Repositories\ProductTitleRepository.cs" />
+    <Compile Include="Admin\Repositories\ProductXref.cs" />
+    <Compile Include="Admin\Repositories\SecurityTabBandRepository.cs" />
+    <Compile Include="Admin\Repositories\SecurityRoleRepository.cs" />
+    <Compile Include="Admin\Repositories\SecurityWindowRepository.cs" />
+    <Compile Include="Admin\Repositories\StakeHolderOnHoldRepository.cs" />
+    <Compile Include="Admin\Repositories\StakeHolderRelProductRepository.cs" />
+    <Compile Include="Admin\Repositories\StakeHolderRoleRepository.cs" />
+    <Compile Include="Admin\Repositories\StakeHolderRepository.cs" />
+    <Compile Include="Common\DBEntities\npc_sp_com_geterrmsg_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getstk_stkhldr_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_par_getset_congrpsrch_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_par_getset_consrch_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getsec_winassign_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getsec_win_Result.cs" />
+    <Compile Include="Common\DBEntities\npc_sp_com_tc_user_preference_Result.cs" />
+    <Compile Include="Common\DBEntities\npc_sp_stg_getsrc_caldate_Result.cs" />
+    <Compile Include="Common\DBEntities\tc_user_preferences.cs" />
+    <Compile Include="Admin\Interfaces\IProductBudgetRepository.cs" />
+    <Compile Include="Admin\Interfaces\IProductDetailRepository.cs" />
+    <Compile Include="Admin\Interfaces\ISecurityUserRepository.cs" />
+    <Compile Include="Admin\Interfaces\ISecurityApplicationRepository.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getsec_appl_Result.cs" />
+    <Compile Include="Admin\Repositories\ProductBudgetRepository.cs" />
+    <Compile Include="Admin\Repositories\ProductDetailRepository.cs" />
+    <Compile Include="Admin\Repositories\SecurityUserRepository.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_getstk_phonedetail_Result.cs" />
+    <Compile Include="Admin\DBEntities\npc_sp_com_updstk_phonedetail_Result.cs" />
+    <Compile Include="Admin\AdminProcNames.cs" />
+    <Compile Include="Common\DBEntities\npc_sp_com_gethomeaccess_processmgr_Result.cs" />
+    <Compile Include="Common\DBEntities\npc_sp_com_get_winaccess_Result.cs" />
+    <Compile Include="Common\DBEntities\npc_sp_com_getwin_access_Result.cs" />
+    <Compile Include="Common\DBEntities\npc_sp_com_gethomeaccess_Result.cs" />
+    <Compile Include="Common\DBEntities\npc_sp_com_getsec_userapplid_processmgr_Result.cs" />
+    <Compile Include="Common\Interfaces\ICalendarRepository.cs" />
+    <Compile Include="Common\Interfaces\IErrorMessageRepository.cs" />
+    <Compile Include="Common\Interfaces\IAutocompleteRepository.cs" />
+    <Compile Include="Common\Interfaces\IGenericTableRepository.cs" />
+    <Compile Include="Admin\Interfaces\ISecurityWindowRepository.cs" />
+    <Compile Include="Common\Interfaces\IHomeAccessRepository.cs" />
+    <Compile Include="Common\Interfaces\IMenuSubMenuRepository.cs" />
+    <Compile Include="Common\Interfaces\IUserPreferencesRepository.cs" />
+    <Compile Include="Common\Repositories\AutocompleteGenericRepository.cs" />
+    <Compile Include="Common\Repositories\AutocompleteRepository.cs" />
+    <Compile Include="Common\Repositories\BaseRepository.cs" />
+    <Compile Include="Common\Repositories\CalendarRepository.cs" />
+    <Compile Include="Common\Repositories\ErrorMessageRepository.cs" />
+    <Compile Include="Common\Repositories\HomeAccessRepository.cs" />
+    <Compile Include="Common\Repositories\MenuSubMenuRepository.cs" />
+    <Compile Include="Common\CommonProcNames.cs" />
+    <Compile Include="Common\Repositories\UserPreferencesRepository.cs" />
+    <Compile Include="DataStaging\DataStagingProcNames.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_HVARMaintRatesSave_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_HVARMaintRatesDisp_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getsrcst_statusdetail_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_getsrcst_StatusLstNw_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_HVARMaintR2MScreenData_Result.cs" />
+    <Compile Include="DataStaging\DBEntities\npc_sp_stg_HVARMaint_sourcecds_Result.cs" />
+    <Compile Include="DataStaging\Interfaces\ISchedulingCalcMasterR2MRepository.cs" />
+    <Compile Include="DataStaging\Interfaces\ISchedulingCalcMasterTerritoryRepository.cs" />
+    <Compile Include="DataStaging\Interfaces\ISchedulingFeederSystemStatusRepository.cs" />
+    <Compile Include="DataStaging\Interfaces\ISchedulingFeederSystemRepository.cs" />
+    <Compile Include="DataStaging\Interfaces\ISchedulingSourceStatusRepository.cs" />
+    <Compile Include="DataStaging\Interfaces\ISourceTablesCalendarRepository.cs" />
+    <Compile Include="DataStaging\Interfaces\ISourceTablesCallLetterRepository.cs" />
+    <Compile Include="DataStaging\Interfaces\ISourceTablesDataOriginRepository.cs" />
+    <Compile Include="DataStaging\Interfaces\ISourceTablesDataOriginSourceRepository.cs" />
+    <Compile Include="DataStaging\Interfaces\ISourceTablesLicensorRepository.cs" />
+    <Compile Include="DataStaging\Interfaces\ISourceTablesLicenseeContractRepository.cs" />
+    <Compile Include="DataStaging\Interfaces\ITmpDatastagingRevenueExpRepository.cs" />
+    <Compile Include="DataStaging\Interfaces\ITmpDataStagingUploadRepository.cs" />
+    <Compile Include="DataStaging\Repositories\DataStagingAdjustmentsRepository.cs" />
+    <Compile Include="DataStaging\Repositories\DataStagingConsoleRepository.cs" />
+    <Compile Include="DataStaging\Repositories\DataStagingRequestStatusRepository.cs" />
+    <Compile Include="DataStaging\Repositories\MappingTablesCustomerRepository.cs" />
+    <Compile Include="DataStaging\Repositories\MappingTablesLicensorRepository.cs" />
+    <Compile Include="DataStaging\Repositories\MappingTablesR2MRepository.cs" />
+    <Compile Include="DataStaging\Repositories\MappingTablesHVMarketRepository.cs" />
+    <Compile Include="DataStaging\Repositories\MappingTablesLabelRepository.cs" />
+    <Compile Include="DataStaging\Repositories\MappingTablesTerritoryRepository.cs" />
+    <Compile Include="DataStaging\Repositories\ReportsFeedStatusRepository.cs" />
+    <Compile Include="DataStaging\Repositories\ReportsSummaryReconRepository.cs" />
+    <Compile Include="DataStaging\Repositories\ReportsUnmappedRepository.cs" />
+    <Compile Include="DataStaging\Repositories\ReportsPictureReconRepository.cs" />
+    <Compile Include="DataStaging\Repositories\SchedulingCalcMasterGLCodeRepository.cs" />
+    <Compile Include="DataStaging\Interfaces\ISchedulingSuspendedSourceRepository.cs" />
+    <Compile Include="DataStaging\Repositories\SchedulingSourceRepository.cs" />
+    <Compile Include="DataStaging\Repositories\SchedulingCalcMasterProductSourceRepository.cs" />
+    <Compile Include="DataStaging\Repositories\SchedulingCalcMasterRatesRepository.cs" />
+    <Compile Include="DataStaging\Repositories\SchedulingCalcMasterR2MRepository.cs" />
+    <Compile Include="DataStaging\Repositories\SchedulingCalcMasterTerritoryRepository.cs" />
+    <Compile Include="DataStaging\Repositories\SchedulingFeederSystemStatusRepository.cs" />
+    <Compile Include="DataStaging\Repositories\SchedulingFeederSystemRepository.cs" />
+    <Compile Include="DataStaging\Repositories\SchedulingSourceStatusRepository.cs" />
+    <Compile Include="DataStaging\Repositories\SchedulingSuspendedSourceRepository.cs" />
+    <Compile Include="DataStaging\Repositories\SourceTablesCalendarRepository.cs" />
+    <Compile Include="DataStaging\Repositories\SourceTablesCallLetterRepository.cs" />
+    <Compile Include="DataStaging\Repositories\SourceTablesDataOriginRepository.cs" />
+    <Compile Include="DataStaging\Repositories\SourceTablesDataOriginSourceRepository.cs" />
+    <Compile Include="DataStaging\Repositories\SourceTablesLicensorRepository.cs" />
+    <Compile Include="DataStaging\Repositories\SourceTablesLicenseeContractRepository.cs" />
+    <Compile Include="DataStaging\Repositories\TmpDataStagingRevenueExpRepository.cs" />
+    <Compile Include="DataStaging\Repositories\TmpDataStagingUploadRepository.cs" />
+    <Compile Include="Participations\DBEntities\AuditDSDrillDown_Result.cs" />
+    <Compile Include="Participations\DBEntities\AuditMapping_Result.cs" />
+    <Compile Include="Participations\DBEntities\AutomatedStmtReview_Result.cs" />
+    <Compile Include="Participations\DBEntities\BatchRequestListQueue_Result.cs" />
+    <Compile Include="Participations\DBEntities\BatchRequestModifyQueue_Result.cs" />
+    <Compile Include="Participations\DBEntities\DeliveryManager_Result.cs" />
+    <Compile Include="Participations\DBEntities\OPSC.cs" />
+    <Compile Include="Participations\DBEntities\PictureAnalysisFilters_Result.cs" />
+    <Compile Include="Participations\DBEntities\PictureAnalysisResiduals_Result.cs" />
+    <Compile Include="Participations\DBEntities\PictureAnalysisProductReport_Result.cs" />
+    <Compile Include="Participations\DBEntities\ProcessingManager_Result.cs" />
+    <Compile Include="Participations\DBEntities\RouteContract_Result.cs" />
+    <Compile Include="Participations\DBEntities\RouteQueue_Result.cs" />
+    <Compile Include="Participations\DBEntities\SetupAdjustmentReport_Result.cs" />
+    <Compile Include="Participations\DBEntities\SetupAdjustments_Result.cs" />
+    <Compile Include="Participations\DBEntities\ItemSnapshot_Result.cs" />
+    <Compile Include="Participations\DBEntities\PaymentLetterTemplates_Result.cs" />
+    <Compile Include="Participations\DBEntities\SetupContractStmtWizard_Result.cs" />
+    <Compile Include="Participations\DBEntities\SetupContract_Result.cs" />
+    <Compile Include="Participations\DBEntities\SetupContractStmtProcOrder_Result.cs" />
+    <Compile Include="Participations\DBEntities\SetupFootnotes_Result.cs" />
+    <Compile Include="Participations\DBEntities\SetupPictureAnalysis_Result.cs" />
+    <Compile Include="Participations\DBEntities\SetupTemplates_Result.cs" />
+    <Compile Include="Participations\DBEntities\StatementProcessStmt_Result.cs" />
+    <Compile Include="Participations\DBEntities\StmtConversion_Result.cs" />
+    <Compile Include="Participations\DBEntities\StmtChangeCalculateReason_Result.cs" />
+    <Compile Include="Participations\DBEntities\StmtIncomingGroup_Result.cs" />
+    <Compile Include="Participations\Interfaces\IAuditDSDrillDownRepository.cs" />
+    <Compile Include="Participations\Interfaces\IAuditMappingRepository.cs" />
+    <Compile Include="Participations\Interfaces\IAutomatedStmtReviewRepository.cs" />
+    <Compile Include="Participations\Interfaces\IBatchRequestModifyQueueRepository.cs" />
+    <Compile Include="Participations\Interfaces\IBatchRequestsRequestRepository.cs" />
+    <Compile Include="Participations\Interfaces\IDeliveryManagerRepository.cs" />
+    <Compile Include="Participations\Interfaces\IOPSCRepository.cs" />
+    <Compile Include="Participations\Interfaces\IPictureAnalysisFiltersRepository.cs" />
+    <Compile Include="Participations\Interfaces\IPictureAnalysisResidualsRepository.cs" />
+    <Compile Include="Participations\Interfaces\IBatchRequestListQueueRepository.cs" />
+    <Compile Include="Participations\Interfaces\IItemSnapshotRepository.cs" />
+    <Compile Include="Participations\Interfaces\IPictureAnalysisProductReportRepository.cs" />
+    <Compile Include="Participations\Interfaces\IProcessingManagerRepository.cs" />
+    <Compile Include="Participations\Interfaces\IRouteContractRepository.cs" />
+    <Compile Include="Participations\Interfaces\IRouteQueueRepository.cs" />
+    <Compile Include="Participations\Interfaces\ISetupAdjustmentReportRepository.cs" />
+    <Compile Include="Participations\Interfaces\ISetupAdjustmentsRepository.cs" />
+    <Compile Include="Participations\DBEntities\SetupStmt_Result.cs" />
+    <Compile Include="Participations\Interfaces\IPaymentLetterTemplatesRepository.cs" />
+    <Compile Include="Participations\Interfaces\ISetupContractRepository.cs" />
+    <Compile Include="Participations\Interfaces\ISetupContractStmtWizardRepository.cs" />
+    <Compile Include="Participations\Interfaces\ISetupFootnotesRepository.cs" />
+    <Compile Include="Participations\Interfaces\ISetupPictureAnalysisRepository.cs" />
+    <Compile Include="Participations\Interfaces\ISetupTemplatesRepository.cs" />
+    <Compile Include="Participations\Interfaces\IStatementProcessStmtRepository.cs" />
+    <Compile Include="Participations\Interfaces\IStmtConversionRepository.cs" />
+    <Compile Include="Participations\Interfaces\ISetupStmtRepository.cs" />
+    <Compile Include="Participations\Interfaces\IStmtChangeCalculateReason.cs" />
+    <Compile Include="Participations\Interfaces\IStmtIncomingGroupRepository.cs" />
+    <Compile Include="Participations\ParticipationsProcNames.cs" />
+    <Compile Include="Participations\Repositories\AutomatedStmtReviewRepository.cs" />
+    <Compile Include="Participations\Repositories\AuditDSDrillDownRepository.cs" />
+    <Compile Include="Participations\Repositories\AuditMappingRepository.cs" />
+    <Compile Include="Participations\Repositories\BatchRequestListQueueRepository.cs" />
+    <Compile Include="Participations\Repositories\BatchRequestModifyQueueRepository.cs" />
+    <Compile Include="Participations\Repositories\BatchRequestsRequestRepository.cs" />
+    <Compile Include="Participations\Repositories\DeliveryManagerRepository.cs" />
+    <Compile Include="Participations\Repositories\ItemSnapshotRepository.cs" />
+    <Compile Include="Participations\Repositories\OPSCRepository.cs" />
+    <Compile Include="Participations\Repositories\PictureAnalysisFiltersRepository.cs" />
+    <Compile Include="Participations\Repositories\PictureAnalysisResidualsRepository.cs" />
+    <Compile Include="Participations\Repositories\PictureAnalysisProductReportRepository.cs" />
+    <Compile Include="Participations\Repositories\ProcessingManagerRepository.cs" />
+    <Compile Include="Participations\Repositories\RouteContractRepository.cs" />
+    <Compile Include="Participations\Repositories\RouteQueueRepository.cs" />
+    <Compile Include="Participations\Repositories\SetupAdjustmentReportRepository.cs" />
+    <Compile Include="Participations\Repositories\SetupAdjustmentsRepository.cs" />
+    <Compile Include="Participations\Repositories\PaymentLetterTemplatesRepository.cs" />
+    <Compile Include="Participations\Repositories\SetupContractRepository.cs" />
+    <Compile Include="Participations\Repositories\SetupContractStmtWizardRepository.cs" />
+    <Compile Include="Participations\Repositories\SetupFootnotesRepository.cs" />
+    <Compile Include="Participations\Repositories\SetupPictureAnalysisRepository.cs" />
+    <Compile Include="Participations\Repositories\SetupTemplatesRepository.cs" />
+    <Compile Include="Participations\Repositories\StatementProcessStmtRepository.cs" />
+    <Compile Include="Participations\Repositories\StmtConversionRepository.cs" />
+    <Compile Include="Participations\Repositories\SetupStmtRepository.cs" />
+    <Compile Include="Participations\Repositories\StmtChangeCalculateReasonRepository.cs" />
+    <Compile Include="Participations\Repositories\StmtIncomingGroupRepository.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Common\Interfaces\IGenericSPRepository.cs" />
+    <Compile Include="Admin\Repositories\SecurityApplicationRepository.cs" />
+    <Compile Include="Common\Repositories\GenericSPRepository.cs" />
+    <Compile Include="Residuals\DBEntities\AvailabilityDates_Result.cs" />
+    <Compile Include="Residuals\DBEntities\ProcessAdvancesEarned_Result.cs" />
+    <Compile Include="Residuals\DBEntities\ProcessHVAllocation_Result.cs" />
+    <Compile Include="Residuals\DBEntities\ProcessPayTV_Result.cs" />
+    <Compile Include="Residuals\DBEntities\ProcessPymt_Result.cs" />
+    <Compile Include="Residuals\DBEntities\ProcessReports_Result.cs" />
+    <Compile Include="Residuals\DBEntities\QueueUsage_Result.cs" />
+    <Compile Include="Residuals\DBEntities\RevMatrixExtractReport_Result.cs" />
+    <Compile Include="Residuals\DBEntities\RulesContract_Result.cs" />
+    <Compile Include="Residuals\DBEntities\RulesMinimums_Result.cs" />
+    <Compile Include="Residuals\DBEntities\RulesPension_Result.cs" />
+    <Compile Include="Residuals\DBEntities\RulesTablesCalcFormulas_Result.cs" />
+    <Compile Include="Residuals\DBEntities\RulesTemplates_Result.cs" />
+    <Compile Include="Residuals\DBEntities\SetupProductDetailTalentList_Result.cs" />
+    <Compile Include="Residuals\DBEntities\SetupProductDetail_Result.cs" />
+    <Compile Include="Residuals\DBEntities\SetupTalentLookup_Result.cs" />
+    <Compile Include="Residuals\Interfaces\IAvailabilityDatesRepository.cs" />
+    <Compile Include="Residuals\Interfaces\IProcessAdvancesEarnedRepository.cs" />
+    <Compile Include="Residuals\Interfaces\IProcessHVAllocationRepository.cs" />
+    <Compile Include="Residuals\DBEntities\RulesGuildObligation_Result.cs" />
+    <Compile Include="Residuals\Interfaces\IProcessPayTVRepository.cs" />
+    <Compile Include="Residuals\Interfaces\IProcessPymtRepository.cs" />
+    <Compile Include="Residuals\Interfaces\IProcessReportsRepository.cs" />
+    <Compile Include="Residuals\Interfaces\IQueueUsageRepository.cs" />
+    <Compile Include="Residuals\Interfaces\IRevMatrixExtractReportRepository.cs" />
+    <Compile Include="Residuals\Interfaces\IRulesContractRepository.cs" />
+    <Compile Include="Residuals\Interfaces\IRulesMinimumsRepository.cs" />
+    <Compile Include="Residuals\Interfaces\IRulesPensionRepository.cs" />
+    <Compile Include="Residuals\Interfaces\IRulesTablesCalcFormulasRepository.cs" />
+    <Compile Include="Residuals\Interfaces\IRulesTemplatesRepository.cs" />
+    <Compile Include="Residuals\Interfaces\ISetupProductDetailRepository.cs" />
+    <Compile Include="Residuals\Interfaces\ISetupProductDetailTalentListRepository.cs" />
+    <Compile Include="Residuals\Repositories\AvailabilityDatesRepository.cs" />
+    <Compile Include="Residuals\Repositories\ProcessAdvancesEarnedRepository.cs" />
+    <Compile Include="Residuals\Repositories\ProcessReportsRepository.cs" />
+    <Compile Include="Residuals\Interfaces\ISetupTalentLookupRepository.cs" />
+    <Compile Include="Residuals\Repositories\QueueUsageRepository.cs" />
+    <Compile Include="Residuals\Repositories\RulesContractRepository.cs" />
+    <Compile Include="Residuals\Repositories\ProcessHVAllocationRepository.cs" />
+    <Compile Include="Residuals\Interfaces\IRulesGuildObligationRepository.cs" />
+    <Compile Include="Residuals\Repositories\ProcessPayTVRepository.cs" />
+    <Compile Include="Residuals\Repositories\ProcessPymtRepository.cs" />
+    <Compile Include="Residuals\DBEntities\ProcessMonitor_Result.cs" />
+    <Compile Include="Residuals\Interfaces\IProcessMonitorRepository.cs" />
+    <Compile Include="Residuals\Repositories\ProcessMonitorRepository.cs" />
+    <Compile Include="Residuals\DBEntities\ProcessInitiate_Result.cs" />
+    <Compile Include="Residuals\DBEntities\ProcessPymtAdjustments_Result.cs" />
+    <Compile Include="Residuals\Interfaces\IProcessInitiateRepository.cs" />
+    <Compile Include="Residuals\Interfaces\IProcessPymtAdjustmentsRepository.cs" />
+    <Compile Include="Residuals\Repositories\ProcessInitiateRepository.cs" />
+    <Compile Include="Residuals\Repositories\ProcessPymtAdjustmentsRepository.cs" />
+    <Compile Include="Residuals\DBEntities\SetupStatus_Result.cs" />
+    <Compile Include="Residuals\Interfaces\ISetupStatusRepository.cs" />
+    <Compile Include="Residuals\Repositories\RevMatrixExtractReportRepository.cs" />
+    <Compile Include="Residuals\Repositories\RulesMinimumsRepository.cs" />
+    <Compile Include="Residuals\Repositories\RulesPensionRepository.cs" />
+    <Compile Include="Residuals\Repositories\RulesTablesCalcFormulasRepository.cs" />
+    <Compile Include="Residuals\Repositories\RulesTemplatesRepository.cs" />
+    <Compile Include="Residuals\Repositories\SetupProductDetailRepository.cs" />
+    <Compile Include="Residuals\Repositories\SetupProductDetailTalentListRepository.cs" />
+    <Compile Include="Residuals\Repositories\SetupStatusRepository.cs" />
+    <Compile Include="Residuals\Repositories\RulesGuildObligationRepository.cs" />
+    <Compile Include="Residuals\Repositories\SetupTalentLookupRepository.cs" />
+    <Compile Include="Residuals\ResidualsProcNames.cs" />
+    <Compile Include="Residuals\DBEntities\SetupTalent_Result.cs" />
+    <Compile Include="Residuals\Interfaces\ISetupTalentRepository.cs" />
+    <Compile Include="Residuals\Repositories\SetupTalentRepository.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BusinessModelEntities\BusinessModelEntities.csproj">
+      <Project>{a8cee936-a542-4243-a2e9-256c44d99401}</Project>
+      <Name>BusinessModelEntities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ExceptionHandler\ExceptionHandler.csproj">
+      <Project>{06df82cb-1ebf-47e4-92ff-36ba5c7a5e49}</Project>
+      <Name>ExceptionHandler</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Infrastructure\Infrastructure.csproj">
+      <Project>{3B4BC05B-3999-4681-BAAD-83D50DFC64F5}</Project>
+      <Name>Infrastructure</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="HelperClasses\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

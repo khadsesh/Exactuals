@@ -1,0 +1,10 @@
+﻿<div class="prs-audti-details row">
+    <div class="col-md-12">
+        <span class="prs-ad-sp">
+            Created by <strong>{{CreatedBy}} </strong> on <strong>{{CreatedOn | date}}</strong>
+        </span>
+        <span class="prs-ad-sp" *ngIf="ModifiedBy">
+            Revised by <strong>{{ModifiedBy}} </strong> on <strong>{{ModifiedOn | date}}</strong>
+        </span>
+    </div>
+</div>

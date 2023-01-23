@@ -1,0 +1,157 @@
+﻿<contract-search [isSearchRequired]="'false'" (getNaturalSourceHeight)="getNaturalSourceHeight($event)"></contract-search>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <div class="row">
+                        <div class="col-xs-4"><b>Contract Statement List</b></div>
+                        <div class="col-xs-4">
+                            <multistate-progressbar [listItems]="listItems"> </multistate-progressbar>
+                        </div>
+                    </div>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdateRecord()" (onClickDelete)="onClickDeleteRecord()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body ">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="inline-control form-group">
+                            <div class="inline-group"><button (click)="onClickCancel()" kendoButton class="k-button">Cancel</button></div>
+                            <div class="inline-group"><button (click)="onClickBack()" kendoButton [primary]="true" class="k-button">Back </button></div>
+                            <div class="inline-group"><button (click)="onClickNext()" kendoButton [primary]="true" class="k-button">Next</button></div>
+                            <div class="inline-group vertical-divider">
+                                <i class="k-icon k-i-more-vertical"></i>
+                                <i class="k-icon k-i-more-vertical"></i>
+                            </div>
+                            <div class="inline-group"><button (click)="onClickAssignProd()" kendoButton [primary]="true" class="k-button">Assign Product </button></div>
+                            <div class="inline-group"><button (click)="onClickUpdPercent()" kendoButton [primary]="true" class="k-button">Update % to Apply </button></div>
+                            <div class="inline-group"><button (click)="onClickUpdInterest()" kendoButton [primary]="true" class="k-button">Update Interest </button></div>
+                        </div>
+                    </section>
+                    <div class="clearfix"></div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview [data]="gridData" [excelExportData]="GridResult" [config]="config" [columns]="GridModel" [state]="state" (resetFilter)="resetFilter()" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel  kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b> Statement Maintenance </b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <strong class="vp-title">Statement Name :</strong>
+                                <p class="vp-value">{{entity.stmtDesc}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <strong class="vp-title">Rollup to : </strong>
+                                <p class="vp-value">{{localVariables.selectedRollupTo}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <strong class="vp-title">Same Term as :  </strong>
+                                <p class="vp-value">{{localVariables.selectedSameTermAs}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <strong class="vp-title">Like Statement :</strong>
+                                <p class="vp-value">{{localVariables.selectedLikeStatement}}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <strong class="vp-title">Statement Template : </strong>
+                                <p class="vp-value">{{localVariables.selectedStatementTemplate}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <strong class="vp-title">Fee Template : </strong>
+                                <p class="vp-value">{{localVariables.selectedFeeTemplate}}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <form>
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <input name="Description" type="text" #Description="ngModel" [(ngModel)]="entity.stmtDesc" required inputfocus maxlength="40" />
+                                            <label class="control-label" for="Description"> Statement Name <span class="k-required">*</span></label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <autocompletelist [(AutodataSource)]="autoDataSource.rollupToTypeData" (onValueChange)="onRollupToTypeDataChange($event)" [(selectedValue)]="localVariables.selectedRollupTo" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                            <label class="control-label"> Rollup to </label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <autocompletelist [(AutodataSource)]="autoDataSource.sameTermAsTypeData" (onValueChange)="onSameTermAsTypeDataChange($event)" [(selectedValue)]="localVariables.selectedSameTermAs" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                            <label class="control-label"> Same Term as </label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <autocompletelist [(AutodataSource)]="autoDataSource.likeStatementTypeData" (onValueChange)="onLikeStatementTypeDataChange($event)" [(selectedValue)]="localVariables.selectedLikeStatement" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                            <label class="control-label">  Like Statement </label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <autocompletelist [(AutodataSource)]="autoDataSource.statementTemplateTypeData" (onValueChange)="onStatementTypeDataChange($event)" [(selectedValue)]="localVariables.selectedStatementTemplate" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                                            <label class="control-label">  Statement Template <span class="k-required">*</span></label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <autocompletelist [(AutodataSource)]="autoDataSource.feeTemplateTypeData" (onValueChange)="onFeeTemplateTypeDataChange($event)" [(selectedValue)]="localVariables.selectedFeeTemplate" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                                            <label class="control-label">  Fee Template <span class="k-required">*</span></label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                    <savecancelbuttonpanel [disableSaveButton]=" (!entity.stmtDesc)|| (!localVariables.selectedStatementTemplate) ||(!localVariables.selectedFeeTemplate)" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()" class="text-right"></savecancelbuttonpanel>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>
+
+<kendo-dialog title="Select Item" *ngIf="isOpenUpdatePercent || isOpenUpdateInterest || isOpenAssignProd" (close)="onClickCancelDialog()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <stmtwizardtvupdatepercent *ngIf="isOpenUpdatePercent" [wizardTvStmtId]="localVariables.wizardTvStmtId" (onSaveSuccess)="onSaveSuccess()" (onClickCancel)="onClickCancelDialog()"></stmtwizardtvupdatepercent>
+    <stmtwizardtvupdateinterest *ngIf="isOpenUpdateInterest" [WizardInterestItemId]="localVariables.wizardInterestItemId" [StmtId]="localVariables.stmtId" (onSaveSuccess)="onSaveSuccess()" (onClickCancel)="onClickCancelDialog()"></stmtwizardtvupdateinterest>
+    <stmtwizardtvproductassign *ngIf="isOpenAssignProd" [wizardTVStmtId]="localVariables.wizardTvStmtId" (onSaveSuccess)="onSaveSuccess()" (onclickCancel)="onClickCancelDialog()"></stmtwizardtvproductassign>
+</kendo-dialog>

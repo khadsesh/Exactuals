@@ -1,0 +1,154 @@
+﻿<div class="split-example" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Market Group</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" (onClickDelete)="onClickDelete()"
+                                 (onClickSearch)="onClickSearch()" (onClickReset)="onClickReset()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="row">
+                            <div class="col-xs-6 col-sm-6 col-md-2 col-lg-2">
+                                <div class="form-group">
+                                    <div class="mask-text ">
+                                        <label class="control control-radio">
+                                            Residuals
+                                            <input type="radio" name="application" [(ngModel)]="localvariables.selectedIndicator" (click)="onRdResidualClick()" [value]="'1'" />
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-sm-6 col-md-2 col-lg-2">
+                                <div class="form-group">
+                                    <div class="mask-text ">
+                                        <label class="control control-radio">
+                                            Participations
+                                            <input type="radio" name="application" [(ngModel)]="localvariables.selectedIndicator" (click)="onRdParticipationsClick()" [value]="'2'" />
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <div class="form-group">
+                                    <div class="btn-txt-grp ">
+                                        <div class="lt-control full-width">
+                                            <div class="mask-text ">
+                                                <autocompletelist [(AutodataSource)]="marketGroupTypeData" (onValueChange)="onMarketGroupeChange($event)" [(selectedValue)]="localvariables.selectedMarketGroupData" [istoggle]="'true'" [listHeightInput]="400" [showsuggestion]="'true'" class="cust-widget"></autocompletelist>
+                                                <label class="control-label"> Market Group Description </label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                        <div class="rt-control">
+                                            <span data-tooltip-top="Export To Excel"> <button class="prs-excel btn btn-link" (click)="excelexport.save()"> </button></span>
+                                        </div>
+                                        <kendo-excelexport [data]="marketGroupTypeData" fileName="{{localvariables.selectedIndicator==1? 'Residuals-' + 'Market-Groups.xlsx' : 'Participations-' + 'Market-Groups.xlsx'}}" #excelexport>
+                                            <kendo-excelexport-column field="itemValue" [locked]="true" title="Market Group Code" [width]="200">
+                                            </kendo-excelexport-column>
+                                            <kendo-excelexport-column field="sort" title="Market Group Description" [width]="350">
+                                            </kendo-excelexport-column>
+                                        </kendo-excelexport>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <div class="form-group">
+                                    <div class="inline-group">
+                                        <button (click)="onAssignRemoveClick()" kendoButton [primary]="true" class="k-button" [disabled]="!localvariables.selectedMarketGroupData">Assign / Remove</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="row">
+                        <div class="col-sm-12 view-panel">
+                            <div class="fix-panel">
+                                <gridview *ngIf="gridData;" [data]="gridData" [config]="config" [columns]="columns" [excelExportData]="GridResult" [state]="state" (resetFilter)="resetFilter()" tooltipRequired="'true'" (dataStateChange)="dataStateChange($event)"></gridview>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Market Group Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return" (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class="pull-right mode-label"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+                <div class="kendo-panel-body">
+                    <div class="fix-panel" *ngIf="!togglePanel.showPanelUpdate && togglePanel.showPanelDetail">
+
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4 ">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="GroupCode" type="text" #GroupCode="ngModel" [(ngModel)]="entity.r2mGroupCode" maxlength="4" required inputfocus />
+                                        <label class="control-label" for="GroupCode"> Group Code <span class="k-required">*</span> <i class="max-length-controller text-info"> (max length 4) </i> </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4 ">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="GroupDescription" type="text" #GroupDescription="ngModel" [(ngModel)]="entity.r2mGroupDescription" maxlength="20" required inputfocus />
+                                        <label class="control-label" for="GroupDescription">  Group Description <span class="k-required">*</span> <i class="max-length-controller text-info"> (max length 20) </i> </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <auditdetail *ngIf="entity.Flag == ActionFlags.Update;" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+
+                        <div class="cust-kendo-dialog-buttons">
+                            <div class="text-right">
+                                <savecancelbuttonpanel [disableSaveButton]=" !GroupCode.valid || !GroupDescription.valid" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+
+    </split>
+</div>
+
+<kendo-dialog title="Assign to Market Group" *ngIf="showAssignRemove" (close)="onCloseAssignRemove()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <div class="cust-kendo-content">
+        <div class="row">
+            <div class="col-xs-6 view-panel">
+                <h5 class="h5"><span> Unassigned Items </span></h5>
+            </div>
+            <div class="col-xs-6 view-panel">
+                <h5 class="h5"><span> Assigned Items </span></h5>
+            </div>
+        </div>
+
+        <duallistview [dataSource]="dualDataSource"
+                      name="DualListView"
+                      [filter]="'true'"
+                      [(selectedDataSource)]="dualSelectedDataSource">
+        </duallistview>
+
+    </div>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button  k-primary" (click)="onOkAssignRemove()">Save</button>
+            <button class="k-button" (click)="onCloseAssignRemove()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+
+<loader *ngIf="isLoading"></loader>

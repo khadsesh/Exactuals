@@ -1,0 +1,330 @@
+﻿<div class="row">
+    <div class="natural-source" #naturalSource>
+        <div class="center-block ns-all-controls">
+            <div class="view-panel">
+                <div class="row form-group">
+                    <div class="col-xs-6 col-md-3" *ngIf="this.calledFrom == 'territory_hierarchy'">
+                        <div class="form-group">
+                            <strong class="vp-title">Territory Template: </strong>
+                            <p class="vp-value">{{searchModel.territoryTemplateDescription}}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-3" *ngIf="this.calledFrom == 'statement_hierarchy'">
+                        <div class="form-group">
+                            <strong class="vp-title">Contract Group Name: </strong>
+                            <p class="vp-value"> {{contractGroupName}}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-3" *ngIf="this.calledFrom == 'statement_hierarchy'">
+                        <div class="form-group">
+                            <strong class="vp-title">Statement Template Nbr: </strong>
+                            <p class="vp-value"> {{statementTemplateDesc}} </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <b>Template Management</b>
+                    <buttonpanel [PanelAccess]="buttonPanelAccess" (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdateRecord()" (onClickDelete)="onClickDeleteRecord()"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="inline-control form-group">
+                            <div class="inline-group">
+                                <button (click)="onClickButtonAction('Back')" kendoButton>Back</button>
+                            </div>
+                            <div class="inline-group">
+                                <button (click)="onClickButtonAction('List Management')" [disabled]="(GridResult == null || GridResult.length == 0)" kendoButton [primary]="true">List Management</button>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Template Change Manager Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">{{ mode }}</span>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Description:</strong>
+                                    <p class="vp-value">{{entity.changeDesc}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Changes Applied: </strong>
+                                    <p class="vp-value">{{entity.changesAppliedIndicator}}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <h5 class="h5"> <span> Statement Item</span></h5>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Item:</strong>
+                                    <p class="vp-value">{{entity.existItemCode}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">New Item Code for Comparison:</strong>
+                                    <p class="vp-value">{{entity.newItemCode}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group control-inline-row">
+                                    <label class="control checkbox-inline pad0">
+                                        Includes/Excludes:
+                                    </label>
+                                    <label class="control control-checkbox checkbox-inline">
+                                        Compare
+                                        <input type="checkbox" disabled name="incexcCompare" [checked]="entity.incExcCompareIndicator" [(ngModel)]="entity.incExcCompareIndicator">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                    <label class="control control-checkbox checkbox-inline">
+                                        Update
+                                        <input type="checkbox" disabled name="incexcCompareUpdate" [checked]="entity.incExcUpdateIndicator" [(ngModel)]="entity.incExcUpdateIndicator">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group control-inline-row">
+                                    <label class="control checkbox-inline pad0">
+                                        Minimums/Maximums:
+                                    </label>
+                                    <label class="control control-checkbox checkbox-inline">
+                                        Compare
+                                        <input type="checkbox" disabled name="maxminCompare" [checked]="entity.minMaxCompareIndicator" [(ngModel)]="entity.minMaxCompareIndicator">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                    <label class="control control-checkbox checkbox-inline">
+                                        Update
+                                        <input type="checkbox" disabled name="maxminUpdate" [checked]="entity.minMaxUpdateIndicator" [(ngModel)]="entity.minMaxUpdateIndicator">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <h5 class="h5"> <span> Statement Layout</span></h5>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Row:</strong>
+                                    <p class="vp-value">{{entity.cellRowLabel}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Column:</strong>
+                                    <p class="vp-value">{{entity.cellColumnLabel}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Cell:</strong>
+                                    <p class="vp-value">{{entity.cellItemCode}}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <h5 class="h5"> <span> Territory Template</span></h5>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Territory:</strong>
+                                    <p class="vp-value">{{entity.terrName}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">New Territory Code for Comparison:</strong>
+                                    <p class="vp-value">{{entity.newTerrCode}}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="description" [disabled]="entity.changesAppliedIndicator == 'Yes'" type="text" #description="ngModel" [(ngModel)]="entity.changeDesc" inputfocus maxlength="40" required />
+                                        <label class="control-label">Description <span class="k-required"> * </span> </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Changes Applied: </strong>
+                                    <p class="vp-value">{{entity.changesAppliedIndicator}}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <h5 class="h5"> <span> Statement Item</span></h5>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text data-clear-button">
+                                        <input type="text" [disabled]="disableStmtCtrl" name="existItemCode" [ngModel]="entity.existItemCode" inputfocus readonly />
+                                        <label class="control-label" for="existItemCode"> Item </label>
+                                        <span *ngIf="!disableStmtCtrl" class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'item')">
+                                        </span>
+                                        <span *ngIf="!disableStmtCtrl" class="cust-side-btn" (click)="openFlyoffSearch('item')" title="Flyoff Search">
+                                            <span class="k-icon k-i-find-and-replace"></span>
+                                        </span>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="newItemCode" [disabled]="disableStmtCtrl" type="text" #newItemCode="ngModel" [(ngModel)]="entity.newItemCode" inputfocus maxlength="40" />
+                                        <label class="control-label">New Item Code for Comparison: </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group control-inline-row">
+                                    <label class="control checkbox-inline pad0">
+                                        Includes/Excludes:
+                                    </label>
+                                    <label class="control control-checkbox checkbox-inline">
+                                        Compare
+                                        <input type="checkbox" [disabled]="disableStmtCtrl" name="incexcCompare" [checked]="entity.incExcCompareIndicator" [(ngModel)]="entity.incExcCompareIndicator">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                    <label class="control control-checkbox checkbox-inline">
+                                        Update
+                                        <input type="checkbox" [disabled]="disableStmtCtrl" name="incexcCompareUpdate" [checked]="entity.incExcUpdateIndicator" [(ngModel)]="entity.incExcUpdateIndicator">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group control-inline-row">
+                                    <label class="control checkbox-inline pad0">
+                                        Minimums/Maximums:
+                                    </label>
+                                    <label class="control control-checkbox checkbox-inline">
+                                        Compare
+                                        <input type="checkbox" [disabled]="disableStmtCtrl" name="maxminCompare" [checked]="entity.minMaxCompareIndicator" [(ngModel)]="entity.minMaxCompareIndicator">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                    <label class="control control-checkbox checkbox-inline">
+                                        Update
+                                        <input type="checkbox" [disabled]="disableStmtCtrl" name="maxminUpdate" [checked]="entity.minMaxUpdateIndicator" [(ngModel)]="entity.minMaxUpdateIndicator">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <h5 class="h5"> <span> Statement Layout</span></h5>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text focused cust-widget">
+                                        <input name="cellRowLabel" readonly type="text" #cellRowLabel="ngModel" [(ngModel)]="entity.cellRowLabel" inputfocus />
+                                        <label class="control-label">Row </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text focused cust-widget">
+                                        <input name="cellColumnLabel" readonly type="text" #cellColumnLabel="ngModel" [(ngModel)]="entity.cellColumnLabel" inputfocus />
+                                        <label class="control-label">Column </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text data-clear-button">
+                                        <input type="text" [disabled]="disableStmtCtrl" name="cellItemCode" [ngModel]="entity.cellItemCode" inputfocus />
+                                        <label class="control-label" for="cellItemCode"> Cell </label>
+                                        <span *ngIf="!disableStmtCtrl" class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'layoutitem')">
+                                        </span>
+                                        <span *ngIf="!disableStmtCtrl" class="cust-side-btn" (click)="openFlyoffSearch('layoutitem')" title="Flyoff Search">
+                                            <span class="k-icon k-i-find-and-replace"></span>
+                                        </span>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <h5 class="h5"> <span> Territory Template</span></h5>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text data-clear-button">
+                                        <input type="text" [disabled]="disableTerrCtrl" name="terrName" [(ngModel)]="entity.terrName" inputfocus />
+                                        <label class="control-label" for="terrName"> Territory </label>
+                                        <span *ngIf="!disableTerrCtrl" class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'terrName')">
+                                        </span>
+                                        <span *ngIf="!disableTerrCtrl" class="cust-side-btn" (click)="openFlyoffSearch('terrName')" title="Flyoff Search">
+                                            <span class="k-icon k-i-find-and-replace"></span>
+                                        </span>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="newTerrCode" [disabled]="disableTerrCtrl" type="text" #newTerrCode="ngModel" [(ngModel)]="entity.newTerrCode" inputfocus maxlength="40" />
+                                        <label class="control-label">New Territory Code for Comparison: </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                    <savecancelbuttonpanel [disableSaveButton]="!entity.changeDesc || (entity.changesAppliedIndicator== 'Yes') || disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="onClickCancel()"></savecancelbuttonpanel>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<kendo-dialog title="Search" *ngIf="flyOffMode !=''" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <template-territory-search *ngIf="flyOffMode=='terrName'" [TerritoryName]="entity.terrName" [TerrTemplateId]="searchModel.territoryTemplateId" (ondblClickTerritoryRow)="ondblClickflyoff($event)" (onselTerritoryRow)="onClickflyoff($event)"></template-territory-search>
+    <glitemcodesearch *ngIf="flyOffMode=='item'" [GLIndicator]="'0'" [statementId]="statementId" [GLSearchModuleType]="'2'" (ondblClickGLItemRow)="ondblClickflyoff($event)" (onselGLItemRow)="onClickflyoff($event)"></glitemcodesearch>
+    <layoutitem-search *ngIf="flyOffMode=='layoutitem'" [statementId]="statementId" (ondblClick)="ondblClickflyoff($event)" (onSelect)="onClickflyoff($event)"></layoutitem-search>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="onFlyOffOk()">OK</button>
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

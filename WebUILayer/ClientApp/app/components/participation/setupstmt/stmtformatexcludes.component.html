@@ -1,0 +1,54 @@
+﻿<stmt-search [menuData]="statementSetupMenuData" [isSearchRequired]="false" (getNaturalSourceHeight)="getNaturalSourceHeight($event)" [(selectedContractGroup)]=selectedContractGroup>
+    <ng-container cp-extra-control>
+        <div class="row">
+            <div class="col-xs-6 col-md-2">
+                <div class="form-group">
+                    <strong class="vp-title">Column Heading  :</strong>
+                    <p class="vp-value">{{excludesLocalStorage?.columnHeading}}</p>
+                </div>
+            </div>
+        </div>
+    </ng-container>
+</stmt-search>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <b>Column Exclude List</b>
+                    <buttonpanel (onClickAdd)="onClickAddRecord()" (onClickUpdate)="onClickUpdateRecord()" (onClickDelete)="onDeleteClick()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="inline-control form-group">
+                            <div class="inline-group"><button (click)="onClickBack()" kendoButton class="k-button">Back </button></div>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Include Exclude Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">{{mode}}</span>
+                    </span>
+                </div>
+                <div>
+                    <includeexclude [excludeId]="entity.excludeId" [calledFrom]="'C'" [mode]=mode [columnNumber]="excludesLocalStorage.columnIndex" (onclickCancel)="closeChild()" (onSaveSuccess)="onClickSaveSuccess($event)" (onDeleteSuccess)="onClickSaveSuccess($event)"></includeexclude>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

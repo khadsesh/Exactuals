@@ -1,0 +1,293 @@
+﻿<div class="kendo-panel-body view-panel" [style.height.px]="kpScrollHeight">
+    <div class="fix-panel" *ngIf="mode== 'View'  || mode== 'Delete'">
+        <h5 class="h5"> <span>Item Detail</span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Item:</strong>
+                    <p class="vp-value">{{entity.itemHierCalculateResidualsEntity.stmtItemCode}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Description:</strong>
+                    <p class="vp-value">{{entity.itemHierCalculateResidualsEntity.stmtItemDescription}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Effective Date:</strong>
+                    <p class="vp-value">{{entity.itemHierCalculateResidualsEntity.effectiveDateFormatted}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Expiration Date:</strong>
+                    <p class="vp-value">{{entity.itemHierCalculateResidualsEntity.expirationDateFormatted}}</p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Unit Of Measurement:</strong>
+                    <p class="vp-value">{{entity.itemHierCalculateResidualsEntity.selectedDbLoc}}</p>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span>Residuals Detail</span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Residuals Amount :</strong>
+                    <p class="vp-value">{{entity.itemHierCalculateResidualsEntity.selectedSystemCode}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Guild : </strong>
+                    <p class="vp-value">{{entity.itemHierCalculateResidualsEntity.selectedGuild}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group control-inline-row">
+                    <label class="control control-radio radio-inline">
+                        Paid
+                        <input type="radio" name="paymentradio" [(ngModel)]="entity.itemHierCalculateResidualsEntity.residualsPaidIndicator" [value]="true" [disabled]="true" />
+                        <div class="control-indicator"></div>
+                    </label>
+                    <label class="control control-radio radio-inline">
+                        Accrued
+                        <input type="radio" name="paymentradio" [(ngModel)]="entity.itemHierCalculateResidualsEntity.residualsPaidIndicator" [value]="false" [disabled]="true" />
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <label class="control control-checkbox">
+                    Contract Participants Only
+                    <input type="checkbox" name="contractparticipantcheckbox" [checked]="entity.itemHierCalculateResidualsEntity.participantIndicator" [(ngModel)]="entity.itemHierCalculateResidualsEntity.participantIndicator" [disabled]="true">
+                    <div class="control-indicator"></div>
+                </label>
+            </div>
+        </div>
+        <h5 class="h5"> <span>Item Options</span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <label class="control pad0">
+                        Exclude from Calculate:
+                    </label>
+                    <label class="control control-checkbox">
+                        Yes
+                        <input type="checkbox" name="excludefromcalculatecheckbox" [checked]="entity.itemHierCalculateResidualsEntity.excludeFromCalcIndicator" [(ngModel)]="entity.itemHierCalculateResidualsEntity.excludeFromCalcIndicator" [disabled]="true">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group control-inline-row">
+                    <label class="control radio-inline pad0">
+                        Results:
+                    </label>
+                    <label class="control control-radio radio-inline">
+                        Totals
+                        <input type="radio" name="resultsradio" [(ngModel)]="entity.itemHierCalculateResidualsEntity.totalOnlyIndicator" [value]="true" [disabled]="true" />
+                        <div class="control-indicator"></div>
+                    </label>
+                    <label class="control control-radio radio-inline">
+                        Detail
+                        <input type="radio" name="resultsradio" [(ngModel)]="entity.itemHierCalculateResidualsEntity.totalOnlyIndicator" [value]="false" [disabled]="true" />
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <label class="control pad0">
+                        Wizard Item:
+                    </label>
+                    <label class="control control-checkbox">
+                        Yes
+                        <input type="checkbox" name="wizarditemcheckbox" [checked]="entity.itemHierCalculateResidualsEntity.wizardIndicator" [(ngModel)]="entity.itemHierCalculateResidualsEntity.wizardIndicator" [disabled]="true">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Report in Schedule A column :</strong>
+                    <p class="vp-value">{{entity.itemHierCalculateResidualsEntity.selectedSchedA}}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="ad-ed-panel" *ngIf="mode== 'Add' || mode== 'Edit'">
+        <h5 class="h5"> <span>Item Detail</span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input type="text" name="itemCode" [(ngModel)]="entity.itemHierCalculateResidualsEntity.stmtItemCode" [disabled]="mode=='Edit'" class="input-text" maxlength="20" inputfocus required />
+                        <label class="control-label" for="itemtxt">Item <span class="k-required"> * </span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input type="text" name="descriptiontxt" [(ngModel)]="entity.itemHierCalculateResidualsEntity.stmtItemDescription" class="input-text" maxlength="40" inputfocus required />
+                        <label class="control-label" for="descriptiontxt">Description <span class="k-required"> * </span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker id="effDatePicker" [(datepickerValue)]="entity.itemHierCalculateResidualsEntity.effectiveDate" (onClear)="onEffectiveDateClear()" (onChange)="onEffectiveDateChange($event)" [(ngModel)]="entity.itemHierCalculateResidualsEntity.effectiveDateFormatted" ngDefaultControl class=" cust-widget" [isDisabled]="mode=='Edit'" required></datepicker>
+                        <label class="control-label"> Effective Date <span class="k-required"> * </span> </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker name="expirationDate" id="expDatePicker" [(datepickerValue)]="entity.itemHierCalculateResidualsEntity.expirationDate" (onClear)="onExpirationDateClear()" (onChange)="onExpirationDateChange($event)" [(ngModel)]="entity.itemHierCalculateResidualsEntity.expirationDateFormatted" ngDefaultControl class=" cust-widget"></datepicker>
+                        <label class="control-label"> Expiration Date </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.DbLocData" [(selectedValue)]="entity.itemHierCalculateResidualsEntity.selectedDbLoc" (onValueChange)="onDbLocDataChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget" required></autocompletelist>
+                        <label class="control-label">Unit Of Measurement <span class="k-required"> * </span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span>Residuals Detail</span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.SystemCodeData" [(selectedValue)]="entity.itemHierCalculateResidualsEntity.selectedSystemCode" (onValueChange)="onSystemCodeDataChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget" required></autocompletelist>
+                        <label class="control-label">Residuals Amount <span class="k-required"> * </span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.GuildData" [(selectedValue)]="entity.itemHierCalculateResidualsEntity.selectedGuild" (onValueChange)="onGuildDataChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label">Guild </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group control-inline-row">
+                    <label class="control control-radio radio-inline">
+                        Paid
+                        <input type="radio" name="paymentupdradio" [(ngModel)]="entity.itemHierCalculateResidualsEntity.residualsPaidIndicator" [value]="true" />
+                        <div class="control-indicator"></div>
+                    </label>
+                    <label class="control control-radio radio-inline">
+                        Accrued
+                        <input type="radio" name="paymentupdradio" [(ngModel)]="entity.itemHierCalculateResidualsEntity.residualsPaidIndicator" [value]="false" />
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <label class="control control-checkbox">
+                        Contract Participants Only
+                        <input type="checkbox" name="contpartCheckbox" [checked]="entity.itemHierCalculateResidualsEntity.participantIndicator" [(ngModel)]="entity.itemHierCalculateResidualsEntity.participantIndicator">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span>Item Options</span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <label class="control pad0">
+                        Exclude from Calculate :
+                    </label>
+                    <label class="control control-checkbox">
+                        Yes
+                        <input type="checkbox" name="excludeFromCalculateCheckbox" [checked]="entity.itemHierCalculateResidualsEntity.excludeFromCalcIndicator" [(ngModel)]="entity.itemHierCalculateResidualsEntity.excludeFromCalcIndicator">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group control-inline-row">
+                    <label class="control radio-inline pad0">
+                        Results:
+                    </label>
+                    <label class="control control-radio radio-inline">
+                        Totals
+                        <input type="radio" name="resultsupdradio" [(ngModel)]="entity.itemHierCalculateResidualsEntity.totalOnlyIndicator" [value]="true" />
+                        <div class="control-indicator"></div>
+                    </label>
+                    <label class="control control-radio radio-inline">
+                        Detail
+                        <input type="radio" name="resultsupdradio" [(ngModel)]="entity.itemHierCalculateResidualsEntity.totalOnlyIndicator" [value]="false" />
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <label class="control pad0">
+                        Wizard Item :
+                    </label>
+                    <label class="control control-checkbox">
+                        Yes
+                        <input type="checkbox" name="wizardItemCheckbox" [checked]="entity.itemHierCalculateResidualsEntity.wizardIndicator" [(ngModel)]="entity.itemHierCalculateResidualsEntity.wizardIndicator" [disabled]="entity.contractId>10">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.SchedATypeData" [(selectedValue)]="entity.itemHierCalculateResidualsEntity.selectedSchedA" (onValueChange)="onSchedAtypeDataChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget" [Disabled]="true" ></autocompletelist>
+                        <label class="control-label">Report in Schedule A column </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="kendo-panel-footer text-right" *ngIf="mode== 'View'  || mode== 'Delete'">
+    <deletecancelbuttonpanel *ngIf="mode== 'Delete'" (onOkClick)="onClickDelete()" (onCancelClick)="closeChild()"></deletecancelbuttonpanel>
+</div>
+<div class="kendo-panel-footer" *ngIf="mode== 'Add' || mode== 'Edit'">
+    <div class="inline-control text-right">
+        <div class="inline-group">
+            <button (click)="onClickClear()" kendoButton [primary]="true" class="k-button">Clear</button>
+        </div>
+        <div class="inline-group">
+            <savecancelbuttonpanel [disableSaveButton]="(!entity.itemHierCalculateResidualsEntity.stmtItemCode || !entity.itemHierCalculateResidualsEntity.stmtItemDescription|| !entity.itemHierCalculateResidualsEntity.effectiveDateFormatted|| !entity.itemHierCalculateResidualsEntity.selectedDbLoc|| !entity.itemHierCalculateResidualsEntity.selectedSystemCode )" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+        </div>
+    </div>
+</div>
+<kendo-dialog title="Item Deletion - Dependency List" *ngIf="showDependency" (close)="onClickClose()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <setupstmtItemHier-deletiondependency [itemCode]="itemCode" [stmtItemCode]="entity.itemHierCalculateResidualsEntity.stmtItemCode" [header]="header" [statementId]="entity.statementId" (onclickClose)="onClickClose($event)"></setupstmtItemHier-deletiondependency>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

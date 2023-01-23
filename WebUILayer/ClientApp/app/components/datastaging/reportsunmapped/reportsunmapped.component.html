@@ -1,0 +1,169 @@
+﻿<div class="row">
+    <div class="natural-source pdf-container" #naturalSource>
+        <div class="text-center center-block ns-all-controls two-lvl-ctrl">
+            <div class="row">
+                <div class="col-xs-4 col-sm-3">
+                    <div class="form-group text-left">
+                        <label class="control control-radio">
+                            Rev/Exp
+                            <input type="radio" name="sourceIndicator" (click)="onRdClickRevExp()" [(ngModel)]="searchModel.SourceIndicator" [value]="'R'" />
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-xs-4 col-sm-3">
+                    <div class="form-group text-left">
+                        <label class="control control-radio">
+                            Prod Cost
+                            <input type="radio" name="sourceIndicator" disabled="disabled" [(ngModel)]="searchModel.SourceIndicator" [value]="'P'" />
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-xs-4 col-sm-3">
+                    <div class="form-group text-left">
+                        <label class="control control-radio">
+                            Home Video
+                            <input type="radio" name="sourceIndicator" disabled="disabled" [(ngModel)]="searchModel.SourceIndicator" [value]="'H'" />
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-6 col-sm-3 ">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker id="periodEndDate" [(datepickerValue)]="searchModel.PeriodEndDate" (onChange)="onPeriodEndDateChange($event)" (onClear)="onPeriodEndDateClear()" [(ngModel)]="searchModel.FormattedPeriodEndDate" ngDefaultControl name="periodEndDate" class=" cust-widget"></datepicker>
+                            <label class="control-label"> Period End <span class="k-required"> * </span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-sm-3 col-md-2 ">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="glSourceCodeTypeData" (onValueChange)="onGlSourceCodeTypeChange($event)" [(selectedValue)]="searchModel.GlSourceCode" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label" for="glsource">GL Source Code <span class="k-required"> * </span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-sm-3 col-md-2 ">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="sortTypeData" (onValueChange)="onSortTypeChange($event)" [(selectedValue)]="searchModel.SortType" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label" for="glsource">Sort Type <span class="k-required"> * </span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-sm-3 col-md-2 ">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="sourceCodeTypeData" (onValueChange)="onSourceCodeTypeChange($event)" [(selectedValue)]="searchModel.SourceCode" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label" for="glsource">Source Code <span class="k-required"> * </span> </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-md-3">
+                    <div class="form-group">
+                        <label class="control control-checkbox text-right">
+                            Only Show Accounts for Item Mapping
+                            <input type="checkbox" name="itemMappingIndicator" [checked]="searchModel.ItemMappingIndicator" [(ngModel)]="searchModel.ItemMappingIndicator">
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 text-center hidden-xs hidden-sm">
+                    <div class="form-group">
+                        <button (click)="onClickProduceReport()" kendoButton [primary]="true" [disabled]="!searchModel.PeriodEndDate || !searchModel.SourceCode || !searchModel.GlSourceCode || !searchModel.SortType" class="k-button ns-btn float-none">Produce Report</button>
+                        <button (click)="pdf.saveAs('UnmappedReport.pdf')" [disabled]="(reportData == null) || (reportData.length == 0)" class="k-button ns-btn float-none">Save As PDF</button>
+                        <button (click)="onClickEmailReport()" [disabled]="!searchModel.PeriodEndDate || !searchModel.SourceCode || !searchModel.GlSourceCode || !searchModel.SortType" kendoButton class="k-button ns-btn btn-srch-reset float-none">Email Report</button>
+                        <button (click)="onClickReset()" kendoButton class="k-button ns-btn btn-srch-reset float-none">Reset</button>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-md-4 hidden-md hidden-lg text-center">
+                    <div class="form-group">
+                        <span data-tooltip-right="Produce Report">
+                            <button kendoButton (click)="onClickProduceReport()" [icon]="'config'" [disabled]="!searchModel.PeriodEndDate || !searchModel.SourceCode || !searchModel.GlSourceCode || !searchModel.SortType" [primary]="true" class="ns-btn float-none"></button>
+                        </span>
+                        <span data-tooltip-right="Save As PDF">
+                            <button kendoButton (click)="pdf.saveAs('UnmappedReport.pdf')" [disabled]="(reportData == null) || (reportData.length == 0)" [icon]="'pdf'" [primary]="true" class="ns-btn float-none"></button>
+                        </span>
+                        <span data-tooltip-right="Email Report">
+                            <button kendoButton (click)="onClickEmailReport()" [icon]="'email'" [disabled]="!searchModel.PeriodEndDate || !searchModel.SourceCode || !searchModel.GlSourceCode || !searchModel.SortType" [primary]="true" class="ns-btn btn-srch-reset float-none"></button>
+                        </span>
+                        <span data-tooltip-right="Reset">
+                            <button kendoButton (click)="onClickReset()" [icon]="'reset'" [primary]="true" class="ns-btn btn-srch-reset float-none"></button>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel  kendo-panel-default" [hidden]="!reportData">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Report Detail </b>
+                </div>
+                <div class="kendo-panel-body">
+                    <kendo-pdf-export #pdf paperSize="A3" landscape="true" [scale]="0.9"
+                                      [margin]="{ top: '4cm', left: '0.1cm', right: '0.1cm', bottom: '0.5cm' }" [repeatHeaders]="true">
+                        <div class="export-pdf-wrapper">
+                            <ng-template kendoPDFTemplate let-pageNum="pageNum" let-totalPages="totalPages">
+                                <div class="pageNum">
+                                    <div class="text-center pdf-heading">
+                                        <p> <strong>P.A.R.I.S </strong></p>
+                                        <p> <strong>Data Staging UnMapped G/L Account Codes </strong></p>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-xs-12">
+                                            <div class="pull-left">
+                                                <table class="table table-condensed pp-left-content">
+                                                    <tr>
+                                                        <td style="padding:0px; border:none;font-size:9px"> <strong> Source Code : </strong></td>
+                                                        <td style="padding:0px; border:none;font-size:9px"> {{ searchModel.SourceCode}} </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td style="padding:0px; border:none;font-size:9px"> <strong> Period End Date : </strong></td>
+                                                        <td style="padding:0px; border:none;font-size:9px"> {{ ConvertToStringDateFormatFullLength(searchModel.PeriodEndDate)}} </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td style="padding:0px; border:none;font-size:9px"> <strong> Picture Number : </strong></td>
+                                                        <td style="padding:0px; border:none;font-size:9px"> {{ searchModel.SortType}} </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td style="padding:0px; border:none;font-size:9px"> <strong> G/L Source Code : </strong></td>
+                                                        <td style="padding:0px; border:none;font-size:9px"> {{ searchModel.GlSourceCode}} </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td style="padding:0px; border:none;font-size:9px"> <strong> Page : </strong></td>
+                                                        <td style="padding:0px; border:none;font-size:9px"> {{ pageNum }} of {{ totalPages }} </td>
+                                                    </tr>
+                                                </table>
+                                            </div>
+                                            <div class="pull-right">
+                                                <span style="font-size:9px"> {{ today | date: 'dd/MM/yyyy hh:mm'}}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </ng-template>
+                            <div class="table-responsive">
+                                <reporttemplate *ngIf="reportData" [columns]="GridModel" [data]="reportData" [dynamicHeight]="dynamicHeight"></reporttemplate>
+                            </div>
+                        </div>
+                    </kendo-pdf-export>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

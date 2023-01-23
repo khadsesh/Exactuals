@@ -1,0 +1,13 @@
+﻿<div class="inline-control">
+    <div class="inline-group col-xs-12 col-sm-6 col-sm-3 row">
+        <div class="form-group">
+            <div class="mask-text">
+                <autocompletelist [(AutodataSource)]="menuList" [(selectedValue)]="selectedMenuData" (onValueChange)="onMenuChange($event)" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                <label class="control-label">Menu</label>
+                <i class="bar"></i>
+            </div>
+        </div>
+    </div>
+    <ng-content select="[cp-extra-control]">
+    </ng-content>
+</div>

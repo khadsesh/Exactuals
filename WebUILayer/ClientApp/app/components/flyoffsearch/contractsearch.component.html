@@ -1,0 +1,85 @@
+﻿<div class="cust-kendo-content minHeight">
+    <section class="top-result-ctrl" #topResultCtrl>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text center-block ">
+                        <autocompletelist name="contractgroup" [(AutodataSource)]="contractGroupList" [manupulateValueOnChange]="false" [showsuggestion]="false" [isfilterable]="'true'" [(selectedValue)]="entity.contractGroupName" (onValueChange)="onChangeContractGroup($event)" (onFilter)="onFilterContractGroup($event)" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label">Contract Group</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text data-clear-button ">
+                        <input type="text" [ngModel]="entity.stakeHolderName" (ngModelChange)="onStakeHolderChange($event)" class="input-text" inputfocus readonly />
+                        <label class="control-label"> Stakeholder</label>
+                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'stakeHolderName')">
+                        </span>
+                        <span class="cust-side-btn" (click)="openStakeholderFlyoffSearch()" title="Flyoff Search">
+                            <span class="k-icon k-i-find-and-replace"></span>
+                        </span>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text ">
+                        <multiselect [(dataSource)]="rolesData" (OnValueChange)="onRoleChange($event)" class="cust-widget"></multiselect>
+                        <label class="control-label"> Roles</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text ">
+                        <autocompletelist [(AutodataSource)]="groupTypeData" [placeholderText]="'Group Type'" (onValueChange)="onGroupTypeChange($event)" [selectedValue]="localvariables.selectedGroupName" [istoggle]="'true'" class="cust-widget "></autocompletelist>
+                        <label class="control-label"> Group Type</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text ">
+                        <autocompletelist [(AutodataSource)]="jobCategoryData" [placeholderText]="'JobCategory'" (onValueChange)="onJobCategoryChange($event)" [selectedValue]="localvariables.selectedJobCategoryName" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label">Job Category</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text ">
+                        <autocompletelist [(AutodataSource)]="participationDeptData" [placeholderText]="'Participation Dept'" (onValueChange)="onParticipationDeptChange($event)" [selectedValue]="localvariables.selectedParticipantName" [istoggle]="'true'" class="cust-widget "></autocompletelist>
+                        <label class="control-label">Participation Dept</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <button class="k-button k-primary" (click)="onClickSearch()">Search</button>
+            </div>
+        </div>
+    </section>
+    <div class="row">
+        <div class="col-xs-12">
+            <gridview [data]="gridData" [config]="gridConfig" [columns]="columns" [state]="state" (dataStateChange)="dataStateChange($event)" (onSelectrow)="onSelectrow($event)" (ondblClickrow)="ondblClickrow($event)"></gridview>
+        </div>
+    </div>
+</div>
+<kendo-dialog title="Search StakeHolder" *ngIf="isOpenedSearch" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <stakeholdersearch *ngIf="isStakeHolderOpenSearch" [ScreenId]="'2'" (ondblClickStakeholderRow)="ondblClickStakeHolder($event)" (onselStakeholderRow)="selectStakeHolder($event)" [RoleCode]="''"></stakeholdersearch>
+    <div class="cust-kendo-dialog-buttons text-right">
+        <button class="k-button k-primary" (click)="selectSearchStakeHolder()">OK</button>
+        <button class="k-button" (click)="closeSearch()">Cancel</button>
+    </div>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

@@ -1,0 +1,14 @@
+﻿<div class="cust-kendo-content minHeight">
+    <section class="top-result-ctrl" #topResultCtrl></section>
+    <div class="row">
+        <div class="col-sm-12">
+            <gridview [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (dataStateChange)="dataStateChange($event)" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)"></gridview>
+        </div>
+    </div>
+</div>
+
+<div class="cust-kendo-dialog-buttons">
+    <savecancelbuttonpanel [disableSaveButton]="disableSaveButton || !selectedRow" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+</div>
+
+<loader *ngIf="isLoading"></loader>

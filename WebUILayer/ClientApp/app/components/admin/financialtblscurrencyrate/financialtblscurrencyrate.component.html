@@ -1,0 +1,211 @@
+﻿<div class="row">
+    <div class="natural-source" #naturalSource>
+        <div class="text-center center-block ns-all-controls">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-2 col-md-offset-1">
+                    <div class="form-group">
+                        <div class="mask-text ">
+                            <autocompletelist [(AutodataSource)]="exchangeRateFrequencyTypeData" (onValueChange)="onExchangeRateFrequencyChange($event)" [(selectedValue)]="localvariables.selectedSearchExchangeRateFrequencyData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label"> Exchange Rate Frequency <span class="k-required">*</span> </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text ">
+                            <autocompletelist [(AutodataSource)]="exchangeRateSourceTypeData" (onValueChange)="onExchangeRateSourceChange($event)" [(selectedValue)]="localvariables.selectedSearchExchangeRateSourceData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label"> Exchange Rate Source <span class="k-required">*</span> </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text data-clear-button">
+                            <input type="text" name="searchStartingPeriod" [ngModel]="localvariables.selectedSearchStartingPeriodData" class="input-text" inputfocus readonly />
+                            <label class="control-label" for="period"> Starting Search Period <span class="k-required">*</span></label>
+                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'searchStartingPeriod')">
+                            </span>
+                            <span class="cust-side-btn" (click)="openCalendarFlyoffSearch('s')" title="Flyoff Search">
+                                <span class="k-icon k-i-find-and-replace"></span>
+                            </span>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-xs-offset-4 col-sm-6 col-sm-offset-0 col-md-3 ">
+                    <div class="form-group">
+                        <button (click)="onClickRetrieve()" kendoButton [primary]="true" class="k-button ns-btn" [disabled]="!this.localvariables.selectedSearchExchangeRateFrequencyValue || !this.localvariables.selectedSearchExchangeRateSourceValue || !this.localvariables.selectedSearchStartingPeriodValue">Search</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight" *ngIf="gridData;">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Currency Rate</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" (onClickDelete)="onClickDelete()"
+                                 (onClickSearch)="onClickSearch()" (onClickReset)="onClickReset()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <div class="row">
+                        <div class="col-sm-12 view-panel">
+                            <div class="fix-panel">
+                                <gridview *ngIf="gridData;" [data]="gridData" [config]="config" [columns]="columns" (onSelectrow)="onSelectrow($event)" (ondblClickrow)="onDoubleClick($event)" [excelExportData]="GridResult" [state]="state" (resetFilter)="resetFilter()" tooltipRequired="'true'" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows"></gridview>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Exchange Rate Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return" (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class="pull-right mode-label"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" *ngIf="!togglePanel.showPanelUpdate && togglePanel.showPanelDetail">
+                        <h5 class="h5"><span>Currency Rate Details</span></h5>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <strong class="vp-title">Exchange Rate Frequency:</strong>
+                                <p class="vp-value">{{entity.exchangeRateFrequencyDescription}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <strong class="vp-title">Exchange Rate Source:</strong>
+                                <p class="vp-value">{{entity.exchangeRateSourceDescription}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <strong class="vp-title">Period:</strong>
+                                <p class="vp-value">{{localvariables.selectedStartingPeriodData}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <strong class="vp-title">Currency Symbol:</strong>
+                                <p class="vp-value">{{entity.commonCode}}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <strong class="vp-title">Currency Symbol Description:</strong>
+                                <p class="vp-value">{{entity.systemCodeDescription}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <strong class="vp-title">USD to Other Currency:</strong>
+                                <p class="vp-value">{{entity.usdEquivalent}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <strong class="vp-title">Other Currency to USD:</strong>
+                                <p class="vp-value">{{entity.otherCurrency}}</p>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text ">
+                                        <autocompletelist [(AutodataSource)]="exchangeRateFrequencyTypeData" [Disabled]="entity.Flag == ActionFlags.Update" (onValueChange)="onExchangeRateFrequencyChangeUpdate($event)" [(selectedValue)]="localvariables.selectedExchangeRateFrequencyData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label"> Exchange Rate Frequency <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text ">
+                                        <autocompletelist [(AutodataSource)]="exchangeRateSourceTypeData" [Disabled]="entity.Flag == ActionFlags.Update" (onValueChange)="onExchangeRateSourceChangeUpdate($event)" [(selectedValue)]="localvariables.selectedExchangeRateSourceData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label"> Exchange Rate Source <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text data-clear-button">
+                                        <input type="text" name="startingPeriod" [ngModel]="localvariables.selectedStartingPeriodData" inputfocus readonly />
+                                        <label class="control-label" for="period"> Period <span class="k-required">*</span></label>
+                                        <span *ngIf="isPeriodVisible" class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'startingPeriod')">
+                                        </span>
+                                        <span *ngIf="isPeriodVisible" class="cust-side-btn" (click)="openCalendarFlyoffSearch('o')" title="Flyoff Search">
+                                            <span class="k-icon k-i-find-and-replace"></span>
+                                        </span>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text ">
+                                        <autocompletelist [(AutodataSource)]="currencySymbolTypeData" [Disabled]="entity.Flag == ActionFlags.Update" (onValueChange)="onCurrencySymbolChange($event)" [(selectedValue)]="localvariables.selectedCurrencySymbolData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label">Currency Symbol <span *ngIf="localvariables.currencyDescription">{{"-"+localvariables.currencyDescription}}</span> <span class="k-required">*</span>  </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text focused">
+                                        <!-- <masktextbox [includeLiterals]="false" [value]="entity.usdEquivalent" [maskFormat]="maskFormat" (onValueChange)="onBlurUsdToCurrencyChange($event)" class="cust-widget"></masktextbox>-->
+                                        <input name="UsdEquivalent" inputfocus #UsdEquivalent="ngModel" type="number" (blur)="onBlurUsdToCurrencyChange($event)" [(ngModel)]="entity.usdEquivalent" required />
+                                        <label class="control-label" for="UsdEquivalent"> USD to Other Currency <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text focused">
+                                        <!--<masktextbox [includeLiterals]="false" [value]="entity.otherCurrency" [maskFormat]="maskFormat" (onValueChange)="onBlurCurrencyToUsdChange($event)" class="cust-widget"></masktextbox>-->
+                                        <input name="OtherCurrency" inputfocus #OtherCurrency="ngModel" type="number" (blur)="onBlurCurrencyToUsdChange($event)" [(ngModel)]="entity.otherCurrency" required />
+                                        <label class="control-label" for="OtherCurrency"> Other Currency To USD <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cust-kendo-dialog-buttons">
+                            <div class="text-right">
+                                <div class="inline-control">
+                                    <div class="inline-group">
+                                        <savecancelbuttonpanel [disableSaveButton]="checkFormValid()" (onSaveClick)="onClickSave()" (onCancelClick)="close()"></savecancelbuttonpanel>
+                                    </div>
+                                    <div class="inline-group">
+                                        <button class="k-button k-primary" type="button" (click)="onClickApply()">Apply</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<kendo-dialog title="Select Schedule Date" *ngIf="isOpenedSearch" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <calendarsearch *ngIf="isCalendarOpenSearch" [CalendarSource]="'PARIS'" [SourceFrequency]="selectedFrequency" (ondblClickCalendarRow)="selectCalendarDate($event)" (onselCalendarRow)="onSelectCalendar($event)"></calendarsearch>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="currencyRateSelect()">OK</button>
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+
+<loader *ngIf="isLoading"></loader>

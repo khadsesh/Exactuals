@@ -1,0 +1,388 @@
+﻿<div class="row">
+    <div class="natural-source main-ns-wrap" #naturalSource>
+        <div class="center-block ns-all-controls lg-ns-ctrl">
+            <stmt-search [menuData]="statementSetupMenuData" (ondblClick)="onStmtFlyoffSelect($event)" [selectedMenuValue]="selectedMenuValue" [isSearchRequired]="false" [isOpenedSearch]="false" [(selectedContractGroup)]=selectedContractGroup></stmt-search>
+            <div class="row" *ngIf="feeLocalStorage.calledFrom == 'StmtFormat'">
+                <div class="row view-panel">
+                    <div class="col-xs-6 col-md-3">
+                        <strong class="vp-title">Statement Line Desc:  </strong>
+                        <p class="vp-value">{{feeHeader?.rowLabel}}</p>
+                    </div>
+                    <div class="col-xs-6 col-md-3">
+                        <strong class="vp-title">Item Code :</strong>
+                        <p class="vp-value"> {{entity?.itemCode}}</p>
+                    </div>
+                    <div class="col-xs-6 col-md-3">
+                        <strong class="vp-title">Fee Template :</strong>
+                        <p class="vp-value"> {{feeHeader?.feeTemplateDesc}} </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate || isOpenReplace">
+                <div class="kendo-panel-heading">
+                    <b>Statement Item Fee List</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()"
+                                 [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="inline-control form-group">
+                            <div class="inline-group"><button (click)="onClickBack()" kendoButton class="k-button">Back </button></div>
+                            <div class="inline-group"><button (click)="onClickApply()" [disabled]="!gridData || !enableButtonAccess" kendoButton [primary]="true" class="k-button">Apply</button></div>
+                            <div class="inline-group"><button (click)="onClickReplace()" [disabled]="!gridData || !enableButtonAccess" kendoButton [primary]="true" class="k-button">Replace</button></div>
+                            <div class="inline-group"><button (click)="onClickReverse()" [disabled]="!gridData || !enableButtonAccess" kendoButton [primary]="true" class="k-button">Reverse</button></div>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows" [amtFieldsIds]="amtFieldsIds"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading">
+                    <b>Statement Fee Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">{{mode}}</span>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3 ">
+                                <strong class="vp-title">Fee Item :</strong>
+                                <p class="vp-value">{{entity.itemHierarchyFeesEntity.feeItemCode}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 ">
+                                <strong class="vp-title">Period End :</strong>
+                                <p class="vp-value">{{entity.itemHierarchyFeesEntity.periodEndDate}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 ">
+                                <strong class="vp-title">End Amount :</strong>
+                                <p class="vp-value" *ngIf="!entity.itemHierarchyFeesEntity.periodEndAmount === '0'">{{entity.itemHierarchyFeesEntity.periodEndAmount}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 ">
+                                <strong class="vp-title">Territory :</strong>
+                                <p class="vp-value">{{entity.itemHierarchyFeesEntity.shortName}}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3 ">
+                                <strong class="vp-title">Made For Market :</strong>
+                                <p class="vp-value">{{entity.itemHierarchyFeesEntity.selectedMFM}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 ">
+                                <strong class="vp-title">Release Group :</strong>
+                                <p class="vp-value">{{entity.itemHierarchyFeesEntity.selectedR2M}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 ">
+                                <strong class="vp-title">Distribution Fee % :</strong>
+                                <p class="vp-value">{{entity.itemHierarchyFeesEntity.feePercent}} <strong *ngIf="entity.itemHierarchyFeesEntity.feeNumerator">OR</strong> {{entity.itemHierarchyFeesEntity.feeNumerator}} <strong *ngIf="entity.itemHierarchyFeesEntity.feeNumerator">/</strong> {{entity.itemHierarchyFeesEntity.feeDenominator}}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3 ">
+                                <div class="form-group">
+                                    <div class="mask-text data-clear-button">
+                                        <input type="text" name="glItemCode" inputfocus [(ngModel)]="entity.itemHierarchyFeesEntity.feeItemCode" readonly required />
+                                        <label class="control-label">Fee Item <span class="k-required">*</span></label>
+                                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'glitem')"></span>
+                                        <span class="cust-side-btn " (click)="openFlyoffSearch('glitem')" title="Flyoff Search">
+                                            <span class="k-icon k-i-find-and-replace"></span>
+                                        </span>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 ">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <datepicker name="periodEndDate" id="PeriodEnd" [(datepickerValue)]="entity.itemHierarchyFeesEntity.selectedPeriodEnd" (onChange)="onPeriodEndDateChange($event)" (onClear)="onClearPeriodEndDate($event)"
+                                                    [(ngModel)]="entity.itemHierarchyFeesEntity.periodEndDate" ngDefaultControl class=" cust-widget"></datepicker>
+                                        <label class="control-label"> Period End  </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 ">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox [value]="entity.itemHierarchyFeesEntity.periodEndAmount" [format]="'n2'" [min]="-999999999999.99" [max]="999999999999.99" [autoCorrect]="true" [(ngModel)]="entity.itemHierarchyFeesEntity.periodEndAmount">
+                                        </kendo-numerictextbox>
+                                        <label class="control-label" for="periodEndAmount"> End Amount </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 ">
+                                <div class="form-group">
+                                    <div class="mask-text data-clear-button">
+                                        <input type="text" name="Territory" [(ngModel)]="entity.itemHierarchyFeesEntity.shortName" inputfocus />
+                                        <label class="control-label" for="Territory">  Territory  </label>
+                                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'territory')">
+                                        </span>
+                                        <span class="cust-side-btn" (click)="openFlyoffSearch('territory')" title="Flyoff Search">
+                                            <span class="k-icon k-i-find-and-replace"></span>
+                                        </span>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="autoDataSource.madeForMarketTypeData" (onValueChange)="onMadeForMarketChange($event)" [selectedValue]="entity.itemHierarchyFeesEntity.selectedMFM" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label"> Made For Market <span *ngIf="entity.itemHierarchyFeesEntity.periodEndAmount" class="k-required">*</span> </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="autoDataSource.releaseGroupTypeData" (onValueChange)="onReleaseGroupChange($event)" [selectedValue]="entity.itemHierarchyFeesEntity.selectedR2M" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label"> Release Group </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-xs-12 col-sm-12 col-md-6 or-operator-wrap">
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-4">
+                                        <div class="form-group">
+                                            <span class="k-icon k-i-percent icon-placeholder">
+                                            </span>
+                                            <div class="mask-text cust-widget cust-text-focus">
+                                                <kendo-numerictextbox name="feePercent" [format]="'n2'" [value]="entity.itemHierarchyFeesEntity.feePercent" [min]="0" [max]="100" [autoCorrect]="true" [(ngModel)]="entity.itemHierarchyFeesEntity.feePercent">
+                                                </kendo-numerictextbox>
+                                                <label class="control-label" for="Description">Distribution Fee<span class="k-required"> * </span></label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                        <span class="or-operator">
+                                            <strong>OR</strong>
+                                        </span>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-4 more-or-operator">
+                                        <div class="form-group">
+                                            <div class="mask-text cust-widget cust-text-focus">
+                                                <kendo-numerictextbox name="feeNumerator" [value]="entity.itemHierarchyFeesEntity.feeNumerator" [min]="1" [max]="100" [format]="'#'" [autoCorrect]="true" [(ngModel)]="entity.itemHierarchyFeesEntity.feeNumerator">
+                                                </kendo-numerictextbox>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                        <span class="or-operator">
+                                            <strong>/</strong>
+                                        </span>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-4">
+                                        <div class="form-group">
+                                            <div class="mask-text cust-widget cust-text-focus">
+                                                <kendo-numerictextbox name="feeDenominator" [value]="entity.itemHierarchyFeesEntity.feeDenominator" [format]="'#'" [min]="1" [max]="100" [autoCorrect]="true" [(ngModel)]="entity.itemHierarchyFeesEntity.feeDenominator">
+                                                </kendo-numerictextbox>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                    <savecancelbuttonpanel [disableSaveButton]="!entity.itemHierarchyFeesEntity.feeItemCode || (!entity.itemHierarchyFeesEntity.feePercent<0 && !entity.itemHierarchyFeesEntity.feeNumerator && !entity.itemHierarchyFeesEntity.feeDenominator)" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+
+<kendo-dialog title="Select Item" *ngIf="isOpenItemSearch" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <glitemcodesearch [GLIndicator]="'0'" [statementId]="entity.statementId" [GLSearchModuleType]="'2'" (onselGLItemRow)="onSelFlyoffRow($event)" (ondblClickGLItemRow)="onDblClickFlyoffRow($event)"></glitemcodesearch>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="onClickFlyoffOk()">OK</button>
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+
+<kendo-dialog title="Select Territory" *ngIf="isOpenTerritorySearch" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <territorysearch [TerritoryName]="entity.itemHierarchyFeesEntity.shortName" [ContractId]="entity.contractId" (ondblClickTerritoryRow)="onDblClickFlyoffRow($event)" (onselTerritoryRow)="onSelFlyoffRow($event)"></territorysearch>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="onClickFlyoffOk()">OK</button>
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+
+<kendo-dialog title="Statement Fee Replace" *ngIf="isOpenReplace" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <div class="row form-group-reverse">
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="mask-text cust-widget cust-text-focus">
+                    <kendo-numerictextbox name="fromFeePercent" [format]="'n4'" [value]="entity.itemHierarchyFeesEntity.fromFeePercent" [min]="0" [max]="100" [autoCorrect]="true" [(ngModel)]="entity.itemHierarchyFeesEntity.fromFeePercent">
+                    </kendo-numerictextbox>
+                    <label class="control-label" for="fromFeePercent"> From Percent </label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="mask-text cust-widget cust-text-focus">
+                    <kendo-numerictextbox name="toFeePercent" [format]="'n2'" [value]="entity.itemHierarchyFeesEntity.toFeePercent" [min]="0" [max]="100" [autoCorrect]="true" [(ngModel)]="entity.itemHierarchyFeesEntity.toFeePercent">
+                    </kendo-numerictextbox>
+                    <label class="control-label" for="toFeePercent"> To Percent <span class="k-required">*</span></label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" [disabled]="entity.itemHierarchyFeesEntity.toFeePercent == null" (click)="onClickReplaceSave()">OK</button>
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+
+<kendo-dialog title="Statement Fee Reverse" *ngIf="isOpenReverse" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <div class="cust-kendo-content form-group-reverse">
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3 ">
+                <div class="form-group">
+                    <div class="mask-text data-clear-button">
+                        <input type="text" name="glItemCode" inputfocus [(ngModel)]="entity.itemHierarchyFeesEntity.feeItemCode" readonly />
+                        <label class="control-label">Fee Item </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3 ">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker name="periodEndDateDlg" id="PeriodEnd" [(datepickerValue)]="entity.itemHierarchyFeesEntity.selectedPeriodEnd" (onChange)="onPeriodEndDateChange($event)" (onClear)="onClearPeriodEndDate($event)"
+                                    [(ngModel)]="entity.itemHierarchyFeesEntity.periodEndDate" [isDisabled]="entity.itemHierarchyFeesEntity.action == 'd'" ngDefaultControl class=" cust-widget"></datepicker>
+                        <label class="control-label"> Period End  </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3 ">
+                <div class="form-group">
+                    <div class="mask-text cust-widget cust-text-focus">
+                        <kendo-numerictextbox [value]="entity.itemHierarchyFeesEntity.periodEndAmount" [format]="'n2'" [min]="-999999999999.99" [max]="999999999999.99" [autoCorrect]="true" [(ngModel)]="entity.itemHierarchyFeesEntity.periodEndAmount" [disabled]="entity.itemHierarchyFeesEntity.action == 'd'">
+                        </kendo-numerictextbox>
+                        <label class="control-label" for="periodEndAmount"> End Amount </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3 ">
+                <div class="form-group">
+                    <div class="mask-text data-clear-button">
+                        <input type="text" name="Territory" [(ngModel)]="entity.itemHierarchyFeesEntity.shortName" inputfocus readonly />
+                        <label class="control-label" for="Territory">  Territory  </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.madeForMarketReverse" (onValueChange)="onMadeForMarketChange($event)" [selectedValue]="entity.itemHierarchyFeesEntity.selectedMFM" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label"> Made For Market </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.releaseGroupReverse" (onValueChange)="onReleaseGroupChange($event)" [selectedValue]="entity.itemHierarchyFeesEntity.selectedR2M" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label"> Release Group </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-12 col-md-6 or-operator-wrap">
+                <div class="row">
+                    <div class="col-xs-12 col-sm-4">
+                        <div class="form-group">
+                            <span class="k-icon k-i-percent icon-placeholder">
+                            </span>
+                            <div class="mask-text cust-widget cust-text-focus">
+                                <kendo-numerictextbox [value]="entity.itemHierarchyFeesEntity.feePercent" [format]="'n2'" [min]="0" [max]="100" [autoCorrect]="true" [(ngModel)]="entity.itemHierarchyFeesEntity.feePercent" [disabled]="entity.itemHierarchyFeesEntity.action == 'd'">
+                                </kendo-numerictextbox>
+                                <label class="control-label" for="Description">Distribution Fee<span class="k-required"> * </span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                        <span class="or-operator">
+                            <strong>OR</strong>
+                        </span>
+                    </div>
+                    <div class="col-xs-12 col-sm-4 more-or-operator">
+                        <div class="form-group">
+                            <div class="mask-text cust-widget cust-text-focus">
+                                <kendo-numerictextbox name="feeNumeratorReverse" [value]="entity.itemHierarchyFeesEntity.feeNumerator" [format]="'#'" [min]="1" [max]="100" [autoCorrect]="true" [(ngModel)]="entity.itemHierarchyFeesEntity.feeNumerator" [disabled]="entity.itemHierarchyFeesEntity.action == 'd'">
+                                </kendo-numerictextbox>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                        <span class="or-operator">
+                            <strong>/</strong>
+                        </span>
+                    </div>
+                    <div class="col-xs-12 col-sm-4">
+                        <div class="form-group">
+                            <div class="mask-text cust-widget cust-text-focus">
+                                <kendo-numerictextbox name="feeDenominatorReverse" [value]="entity.itemHierarchyFeesEntity.feeDenominator" [format]="'#'" [min]="1" [max]="100" [autoCorrect]="true" [(ngModel)]="entity.itemHierarchyFeesEntity.feeDenominator" [disabled]="entity.itemHierarchyFeesEntity.action == 'd'">
+                                </kendo-numerictextbox>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="onClickSave()">OK</button>
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+
+<loader *ngIf="isLoading"></loader>

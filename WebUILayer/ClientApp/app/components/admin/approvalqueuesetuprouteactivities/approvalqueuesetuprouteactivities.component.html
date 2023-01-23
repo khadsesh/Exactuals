@@ -1,0 +1,307 @@
+﻿<div class="split-example" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b> Activities </b>
+                    <buttonpanel (onClickUpdate)="onClickUpdate()" (onClickReset)="onClickReset()" (onClickAdd)="onClickAdd()" (onClickDelete)="onClickDelete()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="inline-control form-group">
+                            <div class="inline-group">
+                                <button (click)="onBack()" kendoButton [primary]="true">Back</button>
+                            </div>
+                            <div class="inline-group">
+                                <button (click)="onReSequenceClick()" kendoButton [primary]="true">Resequence</button>
+                            </div>
+                            <div class="inline-group">
+                                <button (click)="onAssignRespUserClick()" kendoButton [primary]="true">Assign Resp User</button>
+                            </div>
+                        </div>
+                        <div class="row form-group">
+                            <div class="col-sm-12 view-panel">
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-6 col-md-3">
+                                        <strong class="vp-title">Route:</strong>
+                                        <p class="vp-value">{{headerEntity.routeDescription}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3">
+                                        <strong class="vp-title">Department:</strong>
+                                        <p class="vp-value">{{headerEntity.departmentDescription}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3">
+                                        <strong class="vp-title">Route Type:</strong>
+                                        <p class="vp-value">{{headerEntity.routeType}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3">
+                                        <strong class="vp-title">Skill Required :</strong>
+                                        <p class="vp-value">{{headerEntity.skillDescription}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3">
+                                        <strong class="vp-title">Review By:</strong>
+                                        <p class="vp-value">{{headerEntity.reviewBy}}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <gridviewdraggable *ngIf="gridData" [data]="gridData" [excelExportData]="GridResult" [config]="config" [columns]="columns" [state]="state" (resetFilter)="resetFilter()"
+                                       (onSelectrow)="onSelectrow($event)" [IsDraggable]="'true'" (ondblClickrow)="onDoubleClick($event)" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows"></gridviewdraggable>
+
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel  kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b> Route Template Detail </b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn()">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" *ngIf="!togglePanel.showPanelUpdate && togglePanel.showPanelDetail">
+                        <div class="row">
+                            <div class="col-sm-12 ">
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-6 col-md-3">
+                                        <strong class="vp-title">Activity :</strong>
+                                        <p class="vp-value">{{localVariables.selectedActivityTypeData}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3">
+                                        <strong class="vp-title">Department :</strong>
+                                        <p class="vp-value">{{localVariables.selectedDepartmentTypeData}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3">
+                                        <strong class="vp-title">Role :</strong>
+                                        <p class="vp-value">{{localVariables.selectedRoleTypeData}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3">
+                                        <strong class="vp-title">Approval Level :</strong>
+                                        <p class="vp-value">{{localVariables.selectedApprovalTypeData}}</p>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-6 col-md-3">
+                                        <strong class="vp-title">In Status :</strong>
+                                        <p class="vp-value">{{localVariables.selectedInStatusTypeData}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3">
+                                        <strong class="vp-title">In Progress Status :</strong>
+                                        <p class="vp-value">{{localVariables.selectedStatusInProgTypeData}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3">
+                                        <strong class="vp-title">Assigned User :</strong>
+                                        <p class="vp-value">{{localVariables.selectedAssignedUserTypeData}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3">
+                                        <strong class="vp-title">Approval Limit :</strong>
+                                        <p class="vp-value">{{entity.approvalLimit | number : decimalFormatingForPipe}}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="activityTypeData" (onValueChange)="onActivityTypeChange($event)" [(selectedValue)]="localVariables.selectedActivityTypeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label"> Activity <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="departmentTypeData" (onValueChange)="onDepartmentTypeChange($event)" [(selectedValue)]="localVariables.selectedDepartmentTypeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label"> Department <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="jobTypeData" (onValueChange)="onJobTypeChange($event)" [(selectedValue)]="localVariables.selectedRoleTypeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label"> Role <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="approvalTypeData" (onValueChange)="onApprovalTypeChange($event)" [(selectedValue)]="localVariables.selectedApprovalTypeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label"> Approval Level </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="initialTypeData" (onValueChange)="onInitialTypeChange($event)" [(selectedValue)]="localVariables.selectedInStatusTypeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label"> In Status <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="statusInProgTypeData" (onValueChange)="onStatusInProgTypeChange($event)" [(selectedValue)]="localVariables.selectedStatusInProgTypeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label"> In Progress Status <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="userTypeData" (onValueChange)="onUserTypeChange($event)" [(selectedValue)]="localVariables.selectedAssignedUserTypeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label"> Assigned User </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3 ">
+                                <div class="form-group">
+                                    <div class="mask-text focused cust-widget">
+                                        <kendo-numerictextbox name="Route" [value]="entity.approvalLimit" [autoCorrect]="false" [min]="0.01" [max]="999999999999.99" [step]="0.01" [(ngModel)]="entity.approvalLimit" #Route="ngModel">
+                                        </kendo-numerictextbox>
+                                        <label class="control-label" for="ApprovalLimit"> Approval Limit </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <auditdetail *ngIf="mode == 'Edit';" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                        <div class="cust-kendo-dialog-buttons">
+                            <div class="text-right">
+                                <savecancelbuttonpanel [disableSaveButton]="!(localVariables.selectedActivityTypeData && localVariables.selectedDepartmentTypeData && localVariables.selectedRoleTypeData && localVariables.selectedInStatusTypeData && localVariables.selectedStatusInProgTypeData ) || disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+
+</div>
+
+
+
+<kendo-dialog title="Assign Resp User" *ngIf="showAssignWindow" (close)="onCloseAssignWindow()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <div class="cust-kendo-content view-panel">
+        <div class="row form-group">
+            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                <strong class="vp-title">Route :</strong>
+                <p class="vp-value">{{approvalQueueActivitiesAssignRespUser.routeDescription}}</p>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                <strong class="vp-title">Activity :</strong>
+                <p class="vp-value">{{approvalQueueActivitiesAssignRespUser.activityDescription}}</p>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                <strong class="vp-title">Activity Dept :</strong>
+                <p class="vp-value">{{approvalQueueActivitiesAssignRespUser.activityDepartment}}</p>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                <strong class="vp-title">Activity Role :</strong>
+                <p class="vp-value">{{approvalQueueActivitiesAssignRespUser.activityJobTitle}}</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 view-panel">
+                <h5 class="h5"> <span> Assign Responsible Department User </span>  </h5>
+            </div>
+        </div>
+        <table class="responsive-tbl cust-grid-ctrl">
+            <thead>
+                <tr>
+                    <th scope="col">Department</th>
+                    <th scope="col">Job Title</th>
+                    <th scope="col">Default User</th>
+
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td data-label="Department"> TH Participations </td>
+                    <td data-label="job Title">{{approvalQueueActivitiesAssignRespUser.activityJobTitle}}</td>
+                    <td data-label="Default User">
+                        <div class="form-group">
+                            <div class="mask-text">
+                                <autocompletelist [(AutodataSource)]="thUserListTypeData" [(selectedValue)]="localVariables.selectedTHUserList" (onValueChange)="onthUserTypeChange($event)" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-label="Department"> HV Participations </td>
+                    <td data-label="job Title">{{approvalQueueActivitiesAssignRespUser.activityJobTitle}}</td>
+                    <td data-label="Default User">
+                        <div class="form-group">
+                            <div class="mask-text">
+                                <autocompletelist [(AutodataSource)]="hvUserListTypeData" [(selectedValue)]="localVariables.selectedHVUserList" (onValueChange)="onhvUserTypeChange($event)" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-label="Department"> TV Participations </td>
+                    <td data-label="job Title">{{approvalQueueActivitiesAssignRespUser.activityJobTitle}}</td>
+                    <td data-label="Default User">
+                        <div class="form-group">
+                            <div class="mask-text">
+                                <autocompletelist [(AutodataSource)]="tvUserTypeData" [(selectedValue)]="localVariables.selectedTVUserList" (onValueChange)="ontvUserTypeChange($event)" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td data-label="Department"> LN Participations </td>
+                    <td data-label="job Title">{{approvalQueueActivitiesAssignRespUser.activityJobTitle}}</td>
+                    <td data-label="Default User">
+                        <div class="form-group">
+                            <div class="mask-text">
+                                <autocompletelist [(AutodataSource)]="lnUserTypeData" [(selectedValue)]="localVariables.selectedLNUserList" (onValueChange)="onlnUserTypeChange($event)" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td data-label="Department"> CP Participations </td>
+                    <td data-label="job Title">{{approvalQueueActivitiesAssignRespUser.activityJobTitle}}</td>
+                    <td data-label="Default User">
+                        <div class="form-group">
+                            <div class="mask-text">
+                                <div class="mask-text">
+                                    <autocompletelist [(AutodataSource)]="cpUserTypeData" [(selectedValue)]="localVariables.selectedCPUserList" (onValueChange)="oncpUserTypeChange($event)" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button  k-primary" (click)="onOkAssignRespUserWindow()">Save</button>
+            <button class="k-button" (click)="onCloseAssignUnassignedWindow()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+<ng-template #loading>
+    <loader></loader>
+</ng-template>
+<loader *ngIf="isLoading"></loader>

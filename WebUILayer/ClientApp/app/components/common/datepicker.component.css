@@ -1,0 +1,33 @@
+﻿.cust-datepicker .k-datepicker 
+{
+    background: red;
+}
+
+.date-clear
+{
+    position:relative;
+}
+
+.date-clear .k-clear-value.k-icon {
+    position: absolute;
+    right: 35px;
+    top: 50%;
+    cursor: pointer;
+    margin-top: -8px;
+    height: 20px;
+    outline: 0;
+    opacity: .5;
+    display: none;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+.date-clear:hover .k-clear-value.k-icon, .date-clear:focus .k-clear-value.k-icon
+{
+    display:block;
+}
+
+.date-clear .k-clear-value.k-icon:hover {
+        opacity: 1;
+}

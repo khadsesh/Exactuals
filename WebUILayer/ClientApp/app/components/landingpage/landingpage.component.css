@@ -1,0 +1,366 @@
+﻿.app-landing-page nav-menu, .app-landing-page .hamburger-menu, .app-landing-page .window-tag {
+    display: none;
+}
+
+.app-landing-page .main-area {
+margin-left: 0px;
+}
+
+.app-landing-page .main-header {
+left: 0px;
+}
+
+.app-landing-page {
+background: url(../../../assets/half-bg.png);
+background-position: bottom;
+background-repeat: no-repeat;
+background-size: 100%;
+}
+
+.app-landing-page .h-l-wrapper
+{
+    box-shadow:none;
+}
+
+.paris-menu .paris-menu-list {
+list-style-type: none;
+padding-left: 0px;
+padding-bottom: 70px;
+background: #edecf1;
+position: relative;
+margin: 0px;
+height: 240px;
+overflow: hidden;
+box-shadow: 0 1px 2px rgba(25,25,25,0.2);
+}
+
+.paris-menu > h4
+{
+white-space:nowrap;
+margin-top:0px;
+color:#000;
+}
+
+.paris-menu:hover > h4 {
+width: 90%;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+
+.paris-menu .pm-listwrapper {
+        
+}
+
+.paris-menu .paris-menu-list:after {
+content: "";
+position: absolute;
+right: 5px;
+bottom: 5px;
+height: 55px;
+width: 55px;
+-webkit-transition: all 300ms linear;
+transition: all 300ms linear;
+background: url(../../../assets/paris_sprite.png);
+}
+
+.paris-menu.cls-data-stagging .paris-menu-list:after {
+background-position:0px 0px;
+}
+
+.paris-menu.cls-residuals .paris-menu-list:after {
+background-position: -53px 0px;
+}
+
+.paris-menu.cls-participations .paris-menu-list:after {
+background-position: -113px 0px;
+}
+
+.paris-menu.cls-administration .paris-menu-list:after {
+background-position: -170px 0px;
+}
+.paris-menu.cls-processing-manager .paris-menu-list:after {
+background-position: -227px 0px;
+}
+.paris-menu.cls-mgmt-reports .paris-menu-list:after {
+background-position: -285px 0px;
+}
+
+.paris-menu:hover .paris-menu-list:after {
+right: -5px;
+bottom: -5px;
+}
+
+.paris-menu .glyphicon-play-circle {
+-moz-transform: scale(0);
+-webkit-transform: scale(0);
+transform: scale(0);
+-webkit-transition: all 300ms linear;
+transition: all 300ms linear;
+margin-left: -24px;
+}
+
+.paris-menu:hover .glyphicon-play-circle {
+-webkit-animation: zoom 300ms ease-in-out forwards;
+animation: zoom 300ms ease-in-out forwards;
+margin-left: 0px;
+}
+
+
+@-webkit-keyframes zoom {
+from {
+opacity: 0;
+-webkit-transform: scale(0);
+}
+
+to {
+opacity: 1;
+-webkit-transform: scale(1);
+}
+}
+
+@-moz-keyframes zoom {
+from {
+opacity: 0;
+-moz-transform: scale(0);
+}
+
+to {
+opacity: 1;
+-moz-transform: scale(1);
+}
+}
+
+@-ms-keyframes zoom {
+from {
+opacity: 0;
+-ms-transform: scale(0);
+}
+
+to {
+opacity: 1;
+-ms-transform: scale(1);
+}
+}
+
+@keyframes zoom {
+    from {
+        opacity: 0;
+        transform: scale(0);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+.paris-menu .paris-menu-list li
+{
+overflow:hidden;
+position:relative;
+margin-bottom: 1px;
+}
+
+.paris-menu .paris-menu-list li a:after {
+background: #1f5a80;
+content: "";
+height: 155px;
+left: -75px;
+opacity: 0;
+position: absolute;
+top: -50px;
+-webkit-transform: rotate(35deg);
+transform: rotate(35deg);
+-webkit-transition: all 550ms cubic-bezier(0.19, 1, 0.22, 1);
+transition: all 550ms cubic-bezier(0.19, 1, 0.22, 1);
+width: 50px;
+}
+
+.paris-menu .paris-menu-list li a:hover:after {
+opacity: 0.2;
+left: 90%;
+-webkit-transition: all 550ms cubic-bezier(0.19, 1, 0.22, 1);
+transition: all 550ms cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.paris-menu .paris-menu-list li a {
+padding: 5px 10px;
+color: #fff;
+cursor:pointer;
+display:block;
+line-height:22px;
+}
+
+.paris-menu .menu-initials {
+border-radius: 50%;
+border: 1px solid #fff;
+display: inline-block;
+width: 22px;
+height: 22px;
+text-align: center;
+line-height: inherit;
+font-size: 10px;
+margin-right: 5px;
+-webkit-transition: all 300ms linear;
+-moz-transition: all 300ms linear;
+-o-transition: all 300ms linear;
+-ms-transition: all 300ms linear;
+transition: all 300ms linear;
+float:left;
+}
+
+.paris-menu .paris-menu-list li a {
+-webkit-transition: all 300ms linear;
+-moz-transition: all 300ms linear;
+-o-transition: all 300ms linear;
+-ms-transition: all 300ms linear;
+transition: all 300ms linear;
+}
+
+.paris-menu .paris-menu-list li a:hover {
+text-decoration: none;
+}
+
+.paris-menu .paris-menu-list li .menu-text {
+margin:0px 0px 0px 0px;
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+
+.paris-menu .paris-menu-list li:hover .menu-text {
+opacity: 1;
+-webkit-animation: moveFromTop 300ms ease-in-out;
+-moz-animation: moveFromTop 300ms ease-in-out;
+-ms-animation: moveFromTop 300ms ease-in-out;
+}
+
+.paris-menu .paris-menu-list li:hover .menu-initials {
+font-size: 10px;
+color: #fff;
+opacity: 0.8;
+border: 1px solid #fff;
+text-shadow: 0px 0px 13px #fff;
+}
+
+@-webkit-keyframes moveFromTop {
+from {
+opacity: 0;
+-webkit-transform: translateX(200%);
+}
+
+to {
+opacity: 1;
+-webkit-transform: translateX(0%);
+}
+}
+
+@-moz-keyframes moveFromTop {
+from {
+opacity: 0;
+-moz-transform: translateX(200%);
+}
+
+to {
+opacity: 1;
+-moz-transform: translateX(0%);
+}
+}
+
+@-ms-keyframes moveFromTop {
+from {
+opacity: 0;
+-ms-transform: translateY(200%);
+}
+
+to {
+opacity: 1;
+-ms-transform: translateY(0%);
+}
+}
+
+
+.app-footer {
+border-top: 2px solid #ddd;
+position: fixed;
+left: 0px;
+bottom: 0px;
+right: 0px;
+background:#fff;
+}
+
+.app-footer span > img
+{
+max-width:200px;
+}
+
+.paris-menu.menu-disable:after 
+{
+    content: "";
+    position: absolute;
+    left: 0px;
+    right: 0px;
+    top: 0px;
+    bottom: 0px;
+    background: rgba(252, 252, 252, 0.46);
+    pointer-events:none;
+}
+
+.paris-menu.menu-disable:hover .paris-menu-list:after {
+    right: 5px;
+    bottom: 5px;
+}
+
+.paris-menu.menu-disable .paris-menu-list li
+{
+    pointer-events:none;
+}
+
+.paris-menu.menu-disable:hover > h4 {
+    overflow: visible;
+}
+
+.paris-menu.menu-disable .paris-menu-list:after {
+    -webkit-transition: none;
+    transition: none;
+}
+
+.paris-menu.menu-disable:hover .glyphicon-play-circle {
+    -webkit-animation: none;
+    animation: none;
+    margin-left: -24px;
+}
+
+@media only screen and (max-width : 992px) {
+.app-footer {
+position: static;
+margin-top: 15px;
+}
+
+.app-landing-page
+{
+background:none;
+}
+}
+
+@media screen and (max-width:500px)
+{
+
+landingpage [class*="col"]
+{
+width:100%;
+}
+
+.paris-menu .paris-menu-list
+{
+height:auto;
+}
+}
+
+
+
+    
+
+
+

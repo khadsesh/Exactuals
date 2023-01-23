@@ -1,0 +1,652 @@
+﻿<div class="row">
+    <div class="natural-source" #naturalSource>
+        <div class="center-block ns-all-controls two-lvl-ctrl full-width">
+            <div class="inline-control min-width text-center all-top">
+                <div class="inline-group">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <multiselect [(dataSource)]="autoDataSource.reportGroupList" [(selectedValues)]="searchModel.selectedreportGroup" (OnValueChange)="onChangeMultiselect($event,'ReportGrp')" class="cust-widget"></multiselect>
+                            <label class="control-label">Reporting Group</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="inline-group">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <dropdownlist [(ListdataSource)]="autoDataSource.dateTypeList" [(selectedValue)]="searchModel.selectedDateType" (onValueChange)="onChangeDateType($event)" [istoggle]="'true'" class="cust-widget"></dropdownlist>
+                            <label class="control-label">Date Type </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="inline-group">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker name="fromDate" id="fromDatePicker" [(datepickerValue)]="searchModel.fromDate" (onClear)="onClearFromDate()" (onChange)="onChangeFromDate($event)" [(ngModel)]="searchModel.fromDateFormatted" ngDefaultControl class=" cust-widget"></datepicker>
+                            <label class="control-label">From </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="inline-group">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker name="toDate" id="toDatePicker" [(datepickerValue)]="searchModel.toDate" (onClear)="onClearToDate()" (onChange)="onChangeToDate($event)" [(ngModel)]="searchModel.toDateFormatted" ngDefaultControl class=" cust-widget"></datepicker>
+                            <label class="control-label">To </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="inline-group">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <multiselect [(dataSource)]="autoDataSource.guildList" [(selectedValues)]="searchModel.selectedGuild" (OnValueChange)="onChangeMultiselect($event,'Guild')" class="cust-widget"></multiselect>
+                            <label class="control-label">Guild </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="inline-group">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <multiselect [(dataSource)]="autoDataSource.r2mGroupList" [(selectedValues)]="searchModel.selectedR2MGroup" (OnValueChange)="onChangeMultiselect($event,'R2MGrp')" class="cust-widget"></multiselect>
+                            <label class="control-label">R2M Group </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="inline-group col-xs-6 col-md-4 col-lg-3 pad0 float-none">
+                    <div class="row coupling">
+                        <div class="col-xs-4 hide">
+                            <div class="form-group">
+                                <div class="mask-text">
+                                    <input type="text" name="episodeNum" [(ngModel)]="searchModel.episodeNumber" maxlength="16" class="input-text" inputfocus />
+                                    <label class="control-label" for="episodeNum">Product</label>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12">
+                            <div class="form-group">
+                                <div class="mask-text data-clear-button">
+                                    <input type="text" name="product" inputfocus [(ngModel)]="searchModel.productTitle" readonly />
+                                    <label class="control-label" for="product">Product</label>
+                                    <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'product')">
+                                    </span>
+                                    <span class="cust-side-btn" (click)="openFlyoffSearch('product')" title="Flyoff Search">
+                                        <span class="k-icon k-i-find-and-replace"></span>
+                                    </span>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="inline-group">
+                    <div class="form-group">
+                        <searchresetbuttonpanel (onSearchClick)="onClickSearch()" (onResetClick)="onClickReset()"></searchresetbuttonpanel>
+                    </div>
+                </div>
+                <div class="inline-group">
+                    <div class="form-group">
+                        <span class="ad-search"> Advance Search </span>
+                        <kendo-switch [(ngModel)]="togglePanel.showAdvancedSearch" (click)="toggleAdvanceSearch()"></kendo-switch>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showAdvancedSearch" #advanceSearchElm>
+    <div class="kendo-panel-heading" data-panel="data-panel">
+        <b> Advance Search</b>
+    </div>
+    <div class="kendo-panel-body">
+        <div class="inline-control min-width all-top">
+            <div class="inline-group">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <multiselect [(dataSource)]="autoDataSource.reasonList" [(selectedValues)]="searchModel.selectedReason" (OnValueChange)="onChangeMultiselect($event,'Reason')" class="cust-widget"></multiselect>
+                        <label class="control-label">Reason</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="inline-group">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <multiselect [(dataSource)]="autoDataSource.statusList" [(selectedValues)]="searchModel.selectedStatus" (OnValueChange)="onChangeMultiselect($event,'Status')" class="cust-widget"></multiselect>
+                        <label class="control-label">Status </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="inline-group">
+                <div class="form-group">
+                    <div class="mask-text cust-widget cust-text-focus">
+                        <kendo-numerictextbox #runNum name="runNum" [format]="'#'" [decimals]="0" [value]="searchModel.runNumber" [(ngModel)]="searchModel.runNumber" inputfocus>
+                        </kendo-numerictextbox>
+                        <label class="control-label" for="runNum"> Run </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="inline-group">
+                <div class="form-group">
+                    <div class="mask-text cust-widget cust-text-focus">
+                        <kendo-numerictextbox name="version" [format]="'#'" [decimals]="0" [value]="searchModel.versionId" [(ngModel)]="searchModel.versionId" inputfocus>
+                        </kendo-numerictextbox>
+                        <label class="control-label" for="version"> Version </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="inline-group col-xs-6 col-md-4 col-lg-3 pad0 float-none">
+                <div class="form-group">
+                    <div class="mask-text data-clear-button">
+                        <input type="text" name="stakeholder" [ngModel]="searchModel.stakeholderName" inputfocus readonly />
+                        <label class="control-label" for="stakeholder"> Talent/Payee</label>
+                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'Stakeholder')">
+                        </span>
+                        <span class="cust-side-btn" (click)="openFlyoffSearch('Stakeholder')" title="Flyoff Search">
+                            <span class="k-icon k-i-find-and-replace"></span>
+                        </span>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight" *ngIf="gridData">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Talent Payment Adjustments List</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" (onClickDelete)="onClickDelete()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="inline-control form-group" *ngIf="gridData">
+                            <div class="inline-group">
+                                <button (click)="onClickRelease()" kendoButton [primary]="true" class="k-button" [disabled]="guildUserDetail.departmentDesc !='RESIDUALS' || !(guildUserDetail.jobTitle =='DIRECTOR' ||guildUserDetail.jobTitle =='MANAGER' || guildUserDetail.jobTitle =='CONTROLLER' || guildUserDetail.jobTitle =='EXEC DIRECTOR' || guildUserDetail.jobTitle=='VICE PRESIDENT')|| togglePanel.showPanelUpdate">Release</button>
+                            </div>
+                            <div class="inline-group"><button (click)="onClickPrint()" kendoButton [primary]="true" class="k-button" [disabled]="true">Print</button></div>
+                        </div>
+                    </section>
+                    <div class="clearfix"></div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridviewcomplex *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" [selectAll]="'true'" [(mySelection)]="mySelection" (onMultiSelect)="onMultiselect($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" [amtFieldsIds]="amtFieldsIds" tooltipRequired="'true'"></gridviewcomplex>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel  kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b> Talent Payment Adjustments Detail </b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <h5 class="h5"> <span>Adjustments Detail</span></h5>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Product:</strong>
+                                    <p class="vp-value">{{entity.processPymtAdjustmentsDetailEntity.productTitle}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Reason:</strong>
+                                    <p class="vp-value">{{entity.processPymtAdjustmentsDetailEntity.selectedReasonDetail}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Contract:</strong>
+                                    <p class="vp-value">{{entity.processPymtAdjustmentsDetailEntity.selectedContractDetail}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Comments:</strong>
+                                    <p class="vp-value">{{entity.processPymtAdjustmentsDetailEntity.comment}}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Talent:</strong>
+                                    <p class="vp-value">{{entity.processPymtAdjustmentsDetailEntity.selectedTalentDetail}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <label class="control control-checkbox">
+                                    <input type="checkbox" name="allInCast" [checked]="entity.processPymtAdjustmentsDetailEntity.allInCast" [disabled]="true">
+                                    <span>All In Cast</span>
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Period End: </strong>
+                                    <p class="vp-value">{{entity.processPymtAdjustmentsDetailEntity.periodEndDateFormatted}}
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Version :</strong>
+                                    <p class="vp-value">{{entity.processPymtAdjustmentsDetailEntity.versionId}}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Payee:</strong>
+                                    <p class="vp-value">{{entity.processPymtAdjustmentsDetailEntity.selectedPayee}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Report Date: </strong>
+                                    <p class="vp-value">{{entity.processPymtAdjustmentsDetailEntity.reportDateFormatted}}
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Run :</strong>
+                                    <p class="vp-value">{{entity.processPymtAdjustmentsDetailEntity.runNumber}}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <label class="control control-checkbox">
+                                    <input type="checkbox" name="CreatePymtInd" [checked]="entity.processPymtAdjustmentsDetailEntity.createPymtInd" [disabled]="true">
+                                    <span>Create Payment Request</span>
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <label class="control control-checkbox">
+                                    <input type="checkbox" name="ApplyTowardsPensionInd" [checked]="entity.processPymtAdjustmentsDetailEntity.applyTowardsPensionInd" [disabled]="true">
+                                    <span>Apply Toward Pension</span>
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <label class="control control-checkbox">
+                                    <input type="checkbox" name="includeinPaidITDInd" [checked]="entity.processPymtAdjustmentsDetailEntity.includeinPaidITDInd" [disabled]="true">
+                                    <span>Include in Paid ITD</span>
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <label class="control control-checkbox">
+                                    <input type="checkbox" name="NoTaxInd" [checked]="entity.processPymtAdjustmentsDetailEntity.noTaxInd" [disabled]="true">
+                                    <span>No Tax</span>
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>
+                        <h5 class="h5"> <span>R2M</span></h5>
+                        <div class="row hidden-xs cameo-tbl-header no-wrap">
+                            <div class="col-xs-1 cmo-fxd-width">
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <strong class="vp-title"> R2M Group</strong>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <strong class="vp-title">R2M</strong>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <strong class="vp-title">Amount</strong>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <strong class="vp-title">Percent</strong>
+                            </div>
+                        </div>
+                        <ng-container *ngFor="let i of [].constructor(rowCount); let rowIndex = index">
+                            <div class="row divtable-marg0 no-wrap" *ngIf="selectedR2MGroup[rowIndex] || selectedR2M[rowIndex] || amount[rowIndex] || percent[rowIndex]">
+                                <div class="col-xs-1 cmo-fxd-width">
+                                    <div class="form-group">
+                                        <p class="row-count">{{rowIndex+1}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 visible-xs">
+                                    <div class="form-group">
+                                        <strong class="vp-title"> R2M Group:</strong>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-2">
+                                    <div class="form-group">
+                                        <p class="vp-value">{{selectedR2MGroup[rowIndex]}}
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 visible-xs">
+                                    <div class="form-group">
+                                        <strong class="vp-title"> R2M:</strong>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-2">
+                                    <div class="form-group">
+                                        <p class="vp-value">{{selectedR2M[rowIndex]}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 visible-xs">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Amount: </strong>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-2">
+                                    <div class="form-group">
+                                        <p class="vp-value">{{amount[rowIndex]}}
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 visible-xs">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Percent: </strong>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-2">
+                                    <div class="form-group">
+                                        <p class="vp-value">{{percent[rowIndex]}}</p>
+                                    </div>
+                                </div>
+                                <div class="short-divider visible-xs">
+                                    <hr />
+                                </div>
+                            </div>
+                        </ng-container>
+                    </div>
+                    <div class="ad-ed-panel" [hidden]="!togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <h5 class="h5"> <span>Adjustments Detail</span></h5>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3">
+                                <div class="row coupling">
+                                    <div class="col-xs-4 hide">
+                                        <div class="form-group">
+                                            <div class="mask-text">
+                                                <input name="episodeNumber" type="text" #Description="ngModel" [(ngModel)]="entity.processPymtAdjustmentsDetailEntity.episodeNumber" (blur)="onBlurProductNumber($event)" inputfocus maxlength="10" />
+                                                <label class="control-label" for="episodeNumber">Product <span class="k-required">*</span></label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12">
+                                        <div class="form-group">
+                                            <div class="mask-text" *ngIf="mode=='Edit'">
+                                                <input name="product" type="text" #Description="ngModel" [(ngModel)]="entity.processPymtAdjustmentsDetailEntity.productTitle" inputfocus maxlength="20" readonly />
+                                                <label class="control-label" for="product">Product <span class="k-required">*</span></label>
+                                                <i class="bar"></i>
+                                            </div>
+                                            <div class="mask-text data-clear-button" *ngIf="mode=='Add'">
+                                                <input type="text" name="productDetail" inputfocus [(ngModel)]="entity.processPymtAdjustmentsDetailEntity.productTitleDetail" readonly />
+                                                <label class="control-label" for="productDetail">Product</label>
+                                                <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'productDetail')">
+                                                </span>
+                                                <span class="cust-side-btn" (click)="openFlyoffSearch('productDetail')" title="Flyoff Search">
+                                                    <span class="k-icon k-i-find-and-replace"></span>
+                                                </span>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="autoDataSource.reasonList" (onValueChange)="onChangeReasonDetail($event)" [(selectedValue)]="entity.processPymtAdjustmentsDetailEntity.selectedReasonDetail" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label">Reason <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="autoDataSource.contractList" (onValueChange)="onChangeContractDetail($event)" [(selectedValue)]="entity.processPymtAdjustmentsDetailEntity.selectedContractDetail" [istoggle]="'true'" class="cust-widget" [Disabled]="mode=='Edit' || entity.processPymtAdjustmentsDetailEntity.selectedContractDetail == 'Select One (0 Options(s))'"></autocompletelist>
+                                        <label class="control-label">Contract <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="autoDataSource.talentList" (onValueChange)="onChangeTalentDetail($event)" [(selectedValue)]="entity.processPymtAdjustmentsDetailEntity.selectedTalentDetail" [istoggle]="'true'" class="cust-widget" [Disabled]="mode=='Edit'|| entity.processPymtAdjustmentsDetailEntity.allInCast || entity.processPymtAdjustmentsDetailEntity.selectedTalentDetail == 'Select One (0 Options(s))'"></autocompletelist>
+                                        <label class="control-label">Talent <span class="k-required" *ngIf="!entity.processPymtAdjustmentsDetailEntity.allInCast">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <label class="control control-checkbox">
+                                    <input type="checkbox" name="marketDefault" [checked]="entity.processPymtAdjustmentsDetailEntity.allInCast" [(ngModel)]="entity.processPymtAdjustmentsDetailEntity.allInCast" [disabled]="entity.processPymtAdjustmentsDetailEntity.disableAllInCast">
+                                    <span>All In Cast</span>
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <datepicker id="periodEnd" [(datepickerValue)]="entity.processPymtAdjustmentsDetailEntity.periodEndDate" (onChange)="onChangePeriodEndDate($event)" (onClear)="onClearPeriodEndDate()" [(ngModel)]="entity.processPymtAdjustmentsDetailEntity.periodEndDateFormatted" ngDefaultControl name="periodEnd" class=" cust-widget"></datepicker>
+                                        <label class="control-label"> Period End </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox #versionId name="versionId" [format]="'#'" [decimals]="0" [value]="entity.processPymtAdjustmentsDetailEntity.versionId" [(ngModel)]="entity.processPymtAdjustmentsDetailEntity.versionId"> </kendo-numerictextbox>
+                                        <label class="control-label" for="versionId"> Version</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist name="paidWhen" [(AutodataSource)]="autoDataSource.payeeList" (onValueChange)="onChangePayeeDetail($event)" [(selectedValue)]="entity.processPymtAdjustmentsDetailEntity.selectedPayee" [istoggle]="'true'" class="cust-widget" [Disabled]="mode=='Edit'|| entity.processPymtAdjustmentsDetailEntity.allInCast || entity.processPymtAdjustmentsDetailEntity.selectedPayee == 'No Payee Setup' || entity.processPymtAdjustmentsDetailEntity.selectedPayee == 'Select One (0 Options(s))'"></autocompletelist>
+                                        <label class="control-label">Payee <span class="k-required" *ngIf="!entity.processPymtAdjustmentsDetailEntity.allInCast">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <datepicker id="reportDate" [(datepickerValue)]="entity.processPymtAdjustmentsDetailEntity.reportDate" (onChange)="onChangeReportDate($event)" (onClear)="onClearReportDate()" [(ngModel)]="entity.processPymtAdjustmentsDetailEntity.reportDateFormatted" ngDefaultControl name="reportDate" class=" cust-widget"></datepicker>
+                                        <label class="control-label"> Report Date </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox #runNumber name="runNumber" [format]="'#'" [decimals]="0" [value]="entity.processPymtAdjustmentsDetailEntity.runNumber" [(ngModel)]="entity.processPymtAdjustmentsDetailEntity.runNumber"> </kendo-numerictextbox>
+                                        <label class="control-label" for="Description"> Run</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-md-3">
+                                <div class="row">
+                                    <div class="col-xs-6">
+                                        <div class="form-group">
+                                            <label class="control control-checkbox">
+                                                <input type="checkbox" name="createPymt" [checked]="entity.processPymtAdjustmentsDetailEntity.createPymtInd" [(ngModel)]="entity.processPymtAdjustmentsDetailEntity.CreatePymtInd" [disabled]="entity.processPymtAdjustmentsDetailEntity.disableCreatePymtInd">
+                                                <span>Create Payment Request</span>
+                                                <div class="control-indicator"></div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-6">
+                                        <div class="form-group">
+                                            <label class="control control-checkbox">
+                                                <input type="checkbox" name="pensionInd" [checked]="entity.processPymtAdjustmentsDetailEntity.applyTowardsPensionInd" [(ngModel)]="entity.processPymtAdjustmentsDetailEntity.applyTowardsPensionInd" [disabled]="entity.processPymtAdjustmentsDetailEntity.disableApplyTowardsPensionInd">
+                                                <span>Apply Toward Pension</span>
+                                                <div class="control-indicator"></div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-md-3">
+                                <div class="row">
+                                    <div class="col-xs-6">
+                                        <label class="control control-checkbox">
+                                            <input type="checkbox" name="paidITD" [checked]="entity.processPymtAdjustmentsDetailEntity.includeinPaidITDInd" [(ngModel)]="entity.processPymtAdjustmentsDetailEntity.includeinPaidITDInd" [disabled]="entity.processPymtAdjustmentsDetailEntity.disableincludeinPaidITDInd">
+                                            <span>Include in Paid ITD</span>
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                    </div>
+                                    <div class="col-xs-6">
+                                        <div class="form-group">
+                                            <label class="control control-checkbox">
+                                                <input type="checkbox" name="noTaxInd" [checked]="entity.processPymtAdjustmentsDetailEntity.noTaxInd" [(ngModel)]="entity.processPymtAdjustmentsDetailEntity.noTaxInd" [disabled]="entity.processPymtAdjustmentsDetailEntity.disableNoTax">
+                                                <span>No Tax</span>
+                                                <div class="control-indicator"></div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <textarea rows="2" id="comments" [(ngModel)]="entity.processPymtAdjustmentsDetailEntity.comment" name="comment" maxlength="255" inputfocus></textarea>
+                                        <label class="control-label">Comments </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <h5 class="h5"> <span>R2M</span></h5>
+                        <div class="row hidden-xs cameo-tbl-header no-wrap">
+                            <div class="col-xs-1 cmo-fxd-width">
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <strong class="vp-title"> R2M Group</strong>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <strong class="vp-title">R2M</strong>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <strong class="vp-title">Amount</strong>
+                            </div>
+                            <div class="col-xs-12 col-sm-2">
+                                <strong class="vp-title">Percent</strong>
+                            </div>
+                        </div>
+                        <div class="short-divider hidden-xs">
+                            <hr />
+                        </div>
+                        <ng-container *ngFor="let i of [].constructor(rowCount); let rowIndex = index">
+                            <div class="row divtable-marg0 no-wrap">
+                                <div class="col-xs-1 cmo-fxd-width">
+                                    <div class="form-group-reverse">
+                                        <p class="row-count">{{rowIndex+1}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 visible-xs">
+                                    <div class="form-group">
+                                        <strong class="vp-title">  R2M Group:</strong>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-2">
+                                    <div class="form-group divtable-eqmarg">
+                                        <div class="mask-text">
+                                            <autocompletelist attr.name="r2mGrpLst{{rowIndex}}" [(AutodataSource)]="r2mGroupList[rowIndex]" (onValueChange)="onChangeR2mGroupDetail(rowIndex,$event)" [(selectedValue)]="selectedR2MGroup[rowIndex]" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 visible-xs">
+                                    <div class="form-group">
+                                        <strong class="vp-title"> R2M:</strong>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-2">
+                                    <div class="form-group divtable-eqmarg">
+                                        <div class="mask-text">
+                                            <autocompletelist attr.name="r2mLst{{rowIndex}}" [(AutodataSource)]="r2mList[rowIndex]" (onValueChange)="onChangeR2mDetail(rowIndex,$event)" [(selectedValue)]="selectedR2M[rowIndex]" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 visible-xs">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Amount:</strong>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-2">
+                                    <div class="form-group divtable-eqmarg">
+                                        <div class="mask-text cust-widget cust-text-focus">
+                                            <kendo-numerictextbox attr.name="amount{{rowIndex}}" [value]="amount[rowIndex]" [(ngModel)]="amount[rowIndex]"> </kendo-numerictextbox>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 visible-xs">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Percent:</strong>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-2">
+                                    <div class="form-group divtable-eqmarg">
+                                        <div class="mask-text cust-widget cust-text-focus">
+                                            <kendo-numerictextbox attr.name="percentage{{rowIndex}}" [value]="percent[rowIndex]" [(ngModel)]="percent[rowIndex]"> </kendo-numerictextbox>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="short-divider visible-xs">
+                                    <hr />
+                                </div>
+                            </div>
+                        </ng-container>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer text-right" [hidden]="!togglePanel.showPanelUpdate">
+                    <savecancelbuttonpanel [disableSaveButton]="disableSave()" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<kendo-dialog title={{dialogTitle}} *ngIf="flyOffMode =='Stakeholder' || entity.calledFrom" (close)="closeSearch()" [ngClass]="flyOffMode =='Stakeholder' ? 'cust-kendo-dialog edit-dialog lg-dialog':'cust-kendo-dialog edit-dialog'" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <stakeholdersearch *ngIf="flyOffMode =='Stakeholder'" (ondblClickStakeholderRow)="ondblClickflyoff($event)" (onselStakeholderRow)="onClickflyoff($event)"></stakeholdersearch>
+    <pymtrerelease *ngIf="entity.calledFrom" (onClickClose)="onClickClose()" (onClickCancel)="onClickCancel()" [calledFrom]="entity.calledFrom" [selectedIds]="entity.adjustmentIds"></pymtrerelease>
+    <div class="cust-kendo-dialog-buttons text-right" *ngIf="!entity.calledFrom">
+        <button class="k-button k-primary" (click)="onFlyOffOk()">OK</button>
+        <button class="k-button" (click)="closeSearch(mode)">Cancel</button>
+    </div>
+</kendo-dialog>
+<loader *ngIf="isLoading" (loaderActivator)="loaderActivator($event)"></loader>

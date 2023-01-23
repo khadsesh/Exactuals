@@ -1,0 +1,113 @@
+<div class="cust-kendo-content view-panel">
+    <h5>
+        <span class="label label-default">From:</span>
+    </h5>
+    <div class="row form-group prs-prim-text">
+        <div class="col-xs-6 col-sm-6 col-md-4 ">
+            <strong class="vp-title">Contract:  </strong>
+            <p class="vp-value">{{selectedContractGroup?.nodeDescription}}</p>
+        </div>
+        <div class="col-xs-6 col-sm-6 col-md-4">
+            <strong class="vp-title">Obligation: </strong>
+            <p class="vp-value"> {{selectedNode?.nodeDescription}}</p>
+        </div>
+    </div>
+    <h5>
+        <span class="label label-default">To:</span>
+    </h5>
+    <div class="row form-group">
+        <div class="col-xs-12 col-md-4">
+            <div class="form-group">
+                <div class="mask-text data-clear-button">
+                    <input type="text" name="contract" inputfocus [ngModel]="entity.contractName" readonly required />
+                    <label class="control-label" for="contract"> Contract <span class="k-required">*</span></label>
+                    <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'contractSearch')">
+                    </span>
+                    <span class="cust-side-btn" (click)="openContractFlyoffSearch()" title="Flyoff Search">
+                        <span class="k-icon k-i-find-and-replace"></span>
+                    </span>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-md-8 or-operator-wrap">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <input name="NewStmtName" type="text" [(ngModel)]="entity.newStmtName" maxlength="40" inputfocus required />
+                            <label class="control-label" for="NewStmtName"> New Statement Name <span class="k-required">*</span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                    <span class="or-operator">
+                        <strong>OR</strong>
+                    </span>
+                </div>
+                <div class="col-xs-12 col-sm-6">
+                    <div class="form-group">
+                        <div class="mask-text ">
+                            <autocompletelist name="existingStmt" [(AutodataSource)]="ExistingStmtAutoDataList" (onValueChange)="onExistingStmtChange($event)" [(selectedValue)]="entity.existingStmtName" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                            <label class="control-label"> Existing Stmt <span class="k-required">*</span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <h5 class="h5"><span>Copy Options</span></h5>
+    <div class="row">
+        <div class="col-xs-12 form-inline control-inline-row">
+            <label class="control control-checkbox checkbox-inline">
+                Products
+                <input type="checkbox" name="CopyProducts" [checked]="entity.copyProducts" (change)="onCopyProductsChange(entity.copyProducts)" [(ngModel)]="entity.copyProducts">
+                <div class="control-indicator"></div>
+            </label>
+
+            <label class="control control-checkbox checkbox-inline">
+                Adjustments
+                <input type="checkbox" name="CopyAdjustments" [checked]="entity.copyAdjustments" [(ngModel)]="entity.copyAdjustments">
+                <div class="control-indicator"></div>
+            </label>
+
+            <label class="control control-checkbox checkbox-inline">
+                Conversion
+                <input type="checkbox" name="CopyConversion" [checked]="entity.copyConversion" [(ngModel)]="entity.copyConversion">
+                <div class="control-indicator"></div>
+            </label>
+
+            <label class="control control-checkbox checkbox-inline">
+                Includes/Excludes
+                <input type="checkbox" name="CopyIncExc" [checked]="entity.copyIncExc" [(ngModel)]="entity.copyIncExc">
+                <div class="control-indicator"></div>
+            </label>
+
+            <label class="control control-checkbox checkbox-inline">
+                Fee Overrides
+                <input type="checkbox" name="CopyFee" [checked]="entity.copyFee" [(ngModel)]="entity.copyFee">
+                <div class="control-indicator"></div>
+            </label>
+        </div>
+
+    </div>
+</div>
+<div class="kendo-panel-footer">
+    <savecancelbuttonpanel [disableSaveButton]="!(entity.newStmtName || entity.existingStmtName) || !entity.contractName || disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+</div>
+
+
+<kendo-dialog title="Search Contract Group" *ngIf="isOpenedSearch" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <contractsearch (ondblClickContractRow)="ondblClickContract($event)" (onselContractRow)="selectContract($event)"></contractsearch>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="onclickOk()">OK</button>
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+
+<loader *ngIf="isLoading"></loader>
+

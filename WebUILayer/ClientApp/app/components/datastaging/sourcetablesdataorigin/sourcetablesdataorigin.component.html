@@ -1,0 +1,117 @@
+﻿<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>
+                        Data Origin
+                        <span *ngIf="gridData">List</span>
+                    </b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdateRecord()" (onClickDelete)="onClickDeleteRecord()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="dataOriginSourceCodeData" (onValueChange)="onDataOriginSourceCodeChange($event)" [selectedValue]="entity.dataOriginSourceCode" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label">Data Origin Source</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" [state]="state" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Data Origin Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">{{mode}}</span>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Data Origin Source Code:</strong>
+                                <p class="vp-value">{{entity.dataOriginSourceCode}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3 ">
+                                <strong class="vp-title">Data Origin Code:</strong>
+                                <p class="vp-value">{{entity.dataOriginCode}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Data Origin Type:</strong>
+                                <p class="vp-value">{{entity.selectedDataOriginTypeCodeData==''?'None': entity.selectedDataOriginTypeCodeData }}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3 ">
+                                <strong class="vp-title">Data Origin Desc:</strong>
+                                <p class="vp-value">{{entity.description}}</p>
+                            </div>
+                        </div>
+                        <auditdetail [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-6 col-sm-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input type="text" name="dataOriginSourceCode" #dataOriginSourceCode="ngModel" maxlength="8" [disabled]="true" [(ngModel)]="entity.dataOriginSourceCode" inputfocus />
+                                        <label class="control-label">Data Origin Source Code <span class="k-required">*</span><i class="max-length-controller text-info"> (max length 8) </i></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-sm-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input type="text" name="dataOriginCode" #dataOriginCode="ngModel" maxlength="8" [disabled]="mode == 'Edit'" [(ngModel)]="entity.dataOriginCode" inputfocus />
+                                        <label class="control-label">Data Origin Code <span class="k-required">*</span><i class="max-length-controller text-info"> (max length 8) </i></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="dataOriginTypeData" (onValueChange)="onDataOriginTypeChange($event)"
+                                                          [(selectedValue)]="entity.selectedDataOriginTypeCodeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label">Data Origin Type <span class="k-required" *ngIf="entity.dataOriginSourceCode =='VP-SRCE'">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-sm-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input type="text" name="description" #description="ngModel" maxlength="40" [(ngModel)]="entity.description" inputfocus />
+                                        <label class="control-label">Data Origin Desc <span class="k-required">*</span><i class="max-length-controller text-info"> (max length 40) </i></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                    <auditdetail *ngIf="entity.Flag == ActionFlags.Update;" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                    <savecancelbuttonpanel [disableSaveButton]="checkFormValid()" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

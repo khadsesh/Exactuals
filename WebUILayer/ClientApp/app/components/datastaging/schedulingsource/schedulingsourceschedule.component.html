@@ -1,0 +1,122 @@
+﻿<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>{{globalSettings.dataStagingUserSelection.sourceScheduleHeader}}</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdateRecord()" (onClickDelete)="onClickDelete()"
+                                 [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="inline-control">
+                            <div class="inline-group form-group">
+                                <button (click)="onRetrieve()" kendoButton [primary]="true">Retrieve</button>
+                            </div>
+                            <div class="inline-group form-group">
+                                <button (click)="onBack()" kendoButton [primary]="true">Back</button>
+                            </div>
+                            <div class="inline-group col-xs-6 col-sm-2">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <div class="mask-text cust-text-focus">
+                                                <datepicker id="scheduleDate" [(datepickerValue)]="searchModel.displayStartDate" (onChange)="onChangeStartDate($event)" (onClear)="onClearStartDate($event)"
+                                                            [(ngModel)]="searchModel.startDate" ngDefaultControl name="scheduleDate" class=" cust-widget"></datepicker>
+                                                <label class="control-label">Start Date</label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state"
+                                      (resetFilter)="resetFilter()" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (dataStateChange)="dataStateChange($event)" tooltipRequired="'true'"  [(highlightedRow)]="highlightedRows"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Source Schedule Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">{{mode}}</span>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Schedule Date:</strong>
+                                <p class="vp-value">{{entity.dayId}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Override Source Type Code:</strong>
+                                <p class="vp-value">{{localVariables.selectedSourceTypeData}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <label class="control control-checkbox">
+                                    No source for this schedule date
+                                    <input type="checkbox" disabled="disabled" name="scheduledate" [checked]="entity.duplicateAllowedIndicator" [(ngModel)]="entity.noSourceIndicator">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="kendo-panel-footer">
+                            <auditdetail [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate | date" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate | date"></auditdetail>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-6 col-sm-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <datepicker id="scheduleDateAUD" [(datepickerValue)]="localVariables.selectedscheduleDateAUD" (onChange)="onChangescheduleDateAUD($event)" (onClear)="onClearscheduleDateAUD($event)"
+                                                    [(ngModel)]="entity.scheduleDate" ngDefaultControl name="dayId" class=" cust-widget"></datepicker>
+                                        <label class="control-label">Schedule Date</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-sm-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="sourceTypeData" (onValueChange)="onSourceTypeChange($event)" [(selectedValue)]="localVariables.selectedSourceTypeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label">Override Source Type Code </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-sm-3">
+                                <label class="control control-checkbox">
+                                    No source for this schedule date
+                                    <input type="checkbox" name="scheduledate" [checked]="entity.noSourceIndicator" [(ngModel)]="entity.noSourceIndicator">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="kendo-panel-footer">
+                            <auditdetail  *ngIf="entity.Flag!=ActionFlags.Add" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate | date" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate | date"></auditdetail>
+                            <savecancelbuttonpanel [disableSaveButton]="disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

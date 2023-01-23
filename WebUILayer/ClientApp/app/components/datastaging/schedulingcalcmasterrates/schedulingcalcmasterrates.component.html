@@ -1,0 +1,101 @@
+﻿<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Scheduling Calc Master Rates</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdateRecord()" (onClickDelete)="onClickDelete()"
+                                 [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="sourceCodeAutoDataList" (onValueChange)="onSourceCodeAutoDataChange($event)" [selectedValue]="selectedSource" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label">Select Source</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" [state]="state" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)"  [(highlightedRow)]="highlightedRows"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Calc Master Rates Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">{{mode}}</span>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Prior Period:</strong>
+                                <p class="vp-value">{{entity.priorPeriod}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3 ">
+                                <strong class="vp-title">Rate:</strong>
+                                <p class="vp-value">{{entity.rate}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3 ">
+                                <strong class="vp-title">Effective Date:</strong>
+                                <p class="vp-value">{{entity.effectiveDate|date: 'MM/dd/yyyy'}}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-6 col-sm-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="previousPeriodsDataList" (onValueChange)="onPreviousPeriodsAutoDataChange($event)" [selectedValue]="localVariables.selectedPriorPeriodData" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label"> Prior Period <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-sm-3">
+                                <div class="form-group">
+                                    <span class="k-icon k-i-percent icon-placeholder">
+                                    </span>
+                                    <div class="mask-text focused cust-widget">
+                                        <kendo-numerictextbox name="Rate" #Rate="ngModel" [value]="entity.ratePercent" [min]="0" [max]="100" [autoCorrect]="true" [(ngModel)]="entity.ratePercent">
+                                        </kendo-numerictextbox>
+                                        <label class="control-label" for="Rate">Rate <span class="k-required">*</span> </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                    <div class="inline-control text-right">
+                        <div class="inline-group">
+                            <button class="k-button k-primary" type="button" (click)="onClickClear()">Clear</button>
+                        </div>
+                        <div class="inline-group">
+                            <savecancelbuttonpanel [disableSaveButton]="!(entity.ratePercent>=0) || !localVariables.selectedPriorPeriodData  || disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

@@ -1,0 +1,13 @@
+﻿<div [style.height.px]="treeViewHeight" class="tree-vert-scroll">
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="fix-panel">
+                <treeviewkendo *ngIf="treeEntity?.treeNodes" [treeNodes]="treeEntity.treeNodes" [config]="treeconfig" [(expandedNodeKeys)]="treeEntity.expandedKeys"
+                               [(selectedNodeKeys)]="treeEntity.selectedKeys" (onSelectNode)="onTreeNodeSelect($event)" (ondblClickNode)="onTreeNodeSelect($event)"
+                               [expandAllTreeNode]="treeEntity.expandAllNodes" (onExpandAllNodeClick)="onTreeNodeExpand($event)"
+                               [checkableSetting]="checkableSetting" (onExpandNode)="onExpandNode($event)"></treeviewkendo>
+            </div>
+        </div>
+    </div>
+</div>
+<loader *ngIf="isLoading"></loader>

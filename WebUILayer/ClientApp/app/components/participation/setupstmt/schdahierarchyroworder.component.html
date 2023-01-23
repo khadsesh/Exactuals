@@ -1,0 +1,191 @@
+﻿<stmt-search [menuData]="statementSetupMenuData" [selectedMenuValue]="selectedMenuValue" [isOpenedSearch]="false" (getNaturalSourceHeight)="getNaturalSourceHeight($event)" [(selectedContractGroup)]=selectedContractGroup></stmt-search>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <b>Schedule A Row Order</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdateRecord()" (onClickDelete)="onClickDeleteRecord()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="inline-control form-group">
+                            <div class="inline-group"><button (click)="onClickBack()" kendoButton class="k-button">Back </button></div>
+                            <div class="inline-group"><button (click)="onClickResequence()" kendoButton [primary]="true" class="k-button" [disabled]="disableResequence || !actualButtonPanelMatrix?.AllowAdd">Resequence</button></div>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridviewdraggable *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" [IsDraggable]="'true'" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows"></gridviewdraggable>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Schedule A Report Levels</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">{{mode}}</span>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <strong class="vp-title">Market Group :</strong>
+                                <p class="vp-value">{{entity.selectedMarketGroup}}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-md-1">
+                                <div class="form-group">
+                                    <label class="">Level 2:</label>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Market:</strong>
+                                <p class="vp-value">{{entity.selectedLevel2Market}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Region:</strong>
+                                <p class="vp-value">{{entity.selectedLevel2Region}}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-md-1">
+                                <div class="form-group">
+                                    <label class="">Level 3:</label>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Market:</strong>
+                                <p class="vp-value">{{entity.selectedLevel3Market}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Region:</strong>
+                                <p class="vp-value">{{entity.selectedLevel3Region}}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3 form-group">
+                                <label class="control pad0">
+                                    Default Level
+                                    &nbsp;
+                                </label>
+                                <label class="control control-checkbox">
+                                    By Territory
+                                    <input type="checkbox" name="DefaultLevel" [disabled]="true" [checked]="entity.terrDetailIndicator" [(ngModel)]="entity.terrDetailIndicator">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-12 xol-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="autoDataSource.marketgroupTypeData" (onValueChange)="onMarketGroupChange($event)" [(selectedValue)]="entity.selectedMarketGroup" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                                        <label class="control-label"> Market Group <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-md-1">
+                                <div class="form-group">
+                                    <label class="">Level 2:</label>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-md-6 or-operator-wrap">
+                                <div class="row">
+                                    <div class="col-xs-12 col-md-6">
+                                        <div class="form-group">
+                                            <div class="mask-text">
+                                                <autocompletelist [(AutodataSource)]="autoDataSource.marketgroupTypeData" (onValueChange)="onLevel2MarketChange($event)" [(selectedValue)]="entity.selectedLevel2Market" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                                <label class="control-label">Market </label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                        <span class="or-operator">
+                                            <strong> OR </strong>
+                                        </span>
+                                    </div>
+                                    <div class="col-xs-12 col-md-6">
+                                        <div class="form-group">
+                                            <div class="mask-text">
+                                                <autocompletelist name="level2Region" [(AutodataSource)]="autoDataSource.regionTypeData" (onValueChange)="onLevel2RegionChange($event)" [(selectedValue)]="entity.selectedLevel2Region" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                                <label class="control-label"> Region </label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-md-1">
+                                <div class="form-group">
+                                    <label class="">Level 3 :</label>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-md-6 or-operator-wrap">
+                                <div class="row">
+                                    <div class="col-xs-12 col-md-6">
+                                        <div class="form-group">
+                                            <div class="mask-text">
+                                                <autocompletelist [(AutodataSource)]="autoDataSource.marketgroupTypeData" (onValueChange)="onLevel3MarketChange($event)" [(selectedValue)]="entity.selectedLevel3Market" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                                <label class="control-label"> Market </label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                        <span class="or-operator">
+                                            <strong> OR </strong>
+                                        </span>
+                                    </div>
+                                    <div class="col-xs-12 col-md-6">
+                                        <div class="form-group">
+                                            <div class="mask-text">
+                                                <autocompletelist name="level3Region" [(AutodataSource)]="autoDataSource.regionTypeData" (onValueChange)="onLevel3RegionChange($event)" [(selectedValue)]="entity.selectedLevel3Region" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                                <label class="control-label"> Region </label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <label class="control pad0">
+                                    Default Level
+                                    &nbsp;
+                                </label>
+                                <label class="control control-checkbox">
+                                    By Territory
+                                    <input type="checkbox" name="DefaultLevel" [checked]="entity.terrDetailIndicator" [(ngModel)]="entity.terrDetailIndicator">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" [hidden]="togglePanel.showPanelUpdate">
+                    <auditdetail [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate "></auditdetail>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                    <auditdetail *ngIf="mode==='Edit'" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                    <savecancelbuttonpanel [disableSaveButton]="!entity.selectedMarketGroup || disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

@@ -1,0 +1,211 @@
+﻿<div class="row">
+    <div class="natural-source" #naturalSource>
+        <div class="text-center center-block ns-all-controls two-lvl-ctrl lg-ns-ctrl">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-4 col-md-offset-0 col-lg-2 col-lg-offset-1">
+                    <div class="form-group">
+                        <div class="mask-text data-clear-button">
+                            <input type="text" name="productSearch" [(ngModel)]="searchModel.productName" inputfocus readonly required />
+                            <label class="control-label" for="product"> Product <span class="k-required">*</span></label>
+                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event, 'productSearch')">
+                            </span>
+                            <span class="cust-side-btn" (click)="openFlyoffSearch('productSearch')" title="Flyoff Search">
+                                <span class="k-icon k-i-find-and-replace"></span>
+                            </span>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-2">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker name="beginDate" id="searchBeginDate" [(datepickerValue)]="searchModel.beginDate" (onClear)="onClearSearchBeginDate()" (onChange)="onChangeSearchBeginDate($event)" [(ngModel)]="searchModel.beginDayId" ngDefaultControl class=" cust-widget" [isDisabled]="!searchModel.currentPeriodIndicator" required></datepicker>
+                            <label class="control-label"> Begin Date <span class="k-required">*</span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-2">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker name="endDate" id="searchEndDate" [(datepickerValue)]="searchModel.endDate" (onClear)="onClearSearchEndDate()" (onChange)="onChangeSearchEndDate($event)" [(ngModel)]="searchModel.endDayId" ngDefaultControl class=" cust-widget" required></datepicker>
+                            <label class="control-label"> End Date <span class="k-required">*</span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3 col-md-offset-3 col-lg-2 col-lg-offset-0">
+                    <div class="form-group control-inline-row">
+                        <label class="control control-radio radio-inline">
+                            Current
+                            <input type="radio" name="currentITDSearch" [(ngModel)]="searchModel.currentPeriodIndicator" [value]="1" />
+                            <div class="control-indicator"></div>
+                        </label>
+                        <label class="control control-radio radio-inline">
+                            ITD
+                            <input type="radio" name="currentITDSearch" [(ngModel)]="searchModel.currentPeriodIndicator" [value]="0" (click)="onITDClick()" />
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-xs-offset-4 col-sm-6 col-sm-offset-4 col-md-3 col-md-offset-0">
+                    <searchresetbuttonpanel [AllowSearch]="!(searchModel.productName) || (searchModel.currentPeriodIndicator && (!searchModel.beginDate || !searchModel.endDate)) || (!searchModel.currentPeriodIndicator && (!searchModel.endDate))" (onSearchClick)="onClickSearch()" (onResetClick)="onClickReset()"></searchresetbuttonpanel>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight" *ngIf="gridData">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Product Report List</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdateRecord()" (onClickDelete)="onClickDeleteRecord()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" (ondblClickrow)="onGridRowDoubleClick($event)" [(highlightedRow)]="highlightedRows"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail ">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b> {{ scheduleMode }} Add </b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onClickReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">{{ mode }}</span>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <h5 class="h5"> <span>Search Criteria </span></h5>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text data-clear-button">
+                                        <input type="text" name="product" [(ngModel)]="entity.productName" inputfocus readonly required />
+                                        <label class="control-label" for="product"> Product <span class="k-required">*</span></label>
+                                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'product')">
+                                        </span>
+                                        <span class="cust-side-btn" (click)="openFlyoffSearch('product')" title="Flyoff Search">
+                                            <span class="k-icon k-i-find-and-replace"></span>
+                                        </span>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <datepicker id="beginDate" [(datepickerValue)]="entity.beginDate" (onClear)="onClearBeginDate()" (onChange)="onChangeBeginDate($event)" [(ngModel)]="entity.beginDayId" ngDefaultControl class=" cust-widget" [isDisabled]="!entity.currentPeriodIndicator" required></datepicker>
+                                        <label class="control-label"> Begin Date</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <datepicker id="endDate" [(datepickerValue)]="entity.endDate" (onClear)="onClearEndDate()" (onChange)="onChangeEndDate($event)" [(ngModel)]="entity.endDayId" ngDefaultControl class=" cust-widget" required></datepicker>
+                                        <label class="control-label"> End Date <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group control-inline-row">
+                                    <label class="control control-radio radio-inline">
+                                        Current
+                                        <input type="radio" name="currentITD" [(ngModel)]="entity.currentPeriodIndicator" [value]="1" />
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                    <label class="control control-radio radio-inline">
+                                        ITD
+                                        <input type="radio" name="currentITD" [(ngModel)]="entity.currentPeriodIndicator" [value]="0" (click)="onITDClick()" />
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group control-inline-row">
+                                    <label class="control control-radio radio-inline">
+                                        Country
+                                        <input type="radio" name="country" [(ngModel)]="entity.sourceIndicator" [value]="false" />
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                    <label class="control control-radio radio-inline">
+                                        Source
+                                        <input type="radio" name="source" [(ngModel)]="entity.sourceIndicator" [value]="true" />
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text data-clear-button">
+                                        <input type="text" name="selection" [(ngModel)]="entity.selectionIDs" inputfocus readonly />
+                                        <label class="control-label" for="product"> Selections </label>
+                                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event, 'selection')">
+                                        </span>
+                                        <span class="cust-side-btn" (click)="openFlyoffSearch('selection')" title="Flyoff Search">
+                                            <span class="k-icon k-i-find-and-replace"></span>
+                                        </span>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text ">
+                                        <autocompletelist [(AutodataSource)]="filterList" (onValueChange)="onFilterTypeChange($event)" [selectedValue]="entity.filter" [istoggle]="'true'" class="cust-widget "></autocompletelist>
+                                        <label class="control-label"> Filter</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <label class="control control-checkbox">
+                                        Include Related Products
+                                        <input type="checkbox" name="includeRelatedIndicator" [checked]="entity.includeRelatedIndicator" [value]=true [(ngModel)]="entity.includeRelatedIndicator">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="!togglePanel.showPanelUpdate">
+                    <auditdetail [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                    <auditdetail *ngIf="entity.Flag == ActionFlags.Update;" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                    <savecancelbuttonpanel [disableSaveButton]="!entity.productName  ||!entity.endDate || disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<kendo-dialog title="Search Detail" *ngIf="flyOffMode =='selection'" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <div class="cust-kendo-content minHeight">
+        <selectionnumberssearch *ngIf="flyOffMode =='selection'" [productId]="entity.productId" (onMultiselectGridRecord)="onMultiselectGridRecord($event)"></selectionnumberssearch>
+    </div>
+    <div class="cust-kendo-dialog-buttons text-right">
+        <button class="k-button k-primary" (click)="onFlyOffOk()">OK</button>
+        <button class="k-button" (click)="closeSearch()">Cancel</button>
+    </div>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

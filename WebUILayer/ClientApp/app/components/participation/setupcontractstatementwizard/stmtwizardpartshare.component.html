@@ -1,0 +1,507 @@
+﻿<contract-search [isSearchRequired]="'false'" (getNaturalSourceHeight)="getNaturalSourceHeight($event)"></contract-search>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <div class="row">
+                        <div class="col-xs-4"><b>Participant Share List</b></div>
+                        <div class="col-xs-4">
+                            <multistate-progressbar [listItems]="listItems"> </multistate-progressbar>
+                        </div>
+                    </div>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" (onClickDelete)="onClickDeleteRecord()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="inline-control form-group">
+                            <div class="inline-group"><button (click)="onClickCancel()" kendoButton class="k-button">Cancel</button></div>
+                            <div class="inline-group"><button (click)="onClickBack()" kendoButton [primary]="true" class="k-button">Back </button></div>
+                            <div class="inline-group"><button (click)="onClickNext()" kendoButton [primary]="true" class="k-button">Next</button></div>
+                            <div class="inline-group vertical-divider" *ngIf="this.entity.wizardType == 'TV'">
+                                <i class="k-icon k-i-more-vertical"></i>
+                                <i class="k-icon k-i-more-vertical"></i>
+                            </div>
+                            <div class="inline-group col-xs-12 col-sm-6 col-md-2 col-lg-3 float-none row" *ngIf="this.entity.wizardType == 'TV'">
+                                <div class="form-group resetMarg">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="obligationTypeData" (onValueChange)="onObligationChange($event)" [selectedValue]="entity.selectedObligation" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                                        <label class="control-label"> Obligation <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="clearfix"></div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <h5 class="h5"> <span> Flat Amount List</span></h5>
+                            <div class="form-group">
+                                <gridview [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (resetFilter)="resetFilter()" (onSelectrow)="onSelectRow($event)" (ondblClickrow)="onDoubleClickRow($event)" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows" [amtFieldsIds]="amtFieldsIds"></gridview>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <h5 class="h5"> <span> Percentage List </span></h5>
+                            <gridview [data]="customGridData" [config]="customGridConfig" [columns]="CustomGridModel" [state]="customGridState" (resetFilter)="resetFilterCustom()" (onSelectrow)="onSelectRowCustom($event)" (ondblClickrow)="onDoubleClickRowCustom($event)" (dataStateChange)="dataStateChangeCustom($event)" [(highlightedRow)]="highlightedRowsCustom" [amtFieldsIds]="customAmtFieldsIds"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel  kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b> Participant Share Maintenance </b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-12 col-md-6">
+                                <div class="row">
+                                    <div class="col-xs-12 col-md-6">
+                                        <div class="form-group">
+                                            <strong class="vp-title">Participant Amount of $:</strong>
+                                            <p class="vp-value">{{entity.participantShareAmount}}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-xs-12 col-md-6">
+                                        <div class="form-group">
+                                            <strong class="vp-title">Paid Every $:</strong>
+                                            <p class="vp-value">{{entity.paidEveryAmount}} <strong class="vp-title float-none"> Of </strong> {{entity.itemCode}}  </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-12 or-operator-wrap">
+                                        <div class="row">
+                                            <div class="col-xs-12 col-sm-4">
+                                                <div class="form-group resetMarg">
+                                                    <strong class="vp-title">Over $:</strong>
+                                                    <p class="vp-value resetMarg">
+                                                        {{entity.overAmount}}
+                                                    </p>
+                                                </div>
+                                                <span class="or-operator">
+                                                    <strong>OR</strong>
+                                                </span>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-8">
+                                                <div class="form-group resetMarg">
+                                                    <strong class="vp-title">Breakeven Event:</strong>
+                                                    <p class="vp-value resetMarg">{{localVariables.selectedBreakevenEvent}} <strong class="vp-title float-none">Occurs</strong></p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="divider row">
+                            <hr />
+                            <span><strong>OR</strong></span>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-2">
+                                <table class="full-width table-zero-style">
+                                    <tr>
+                                        <td>
+                                            <div class="form-group">
+                                                <strong class="vp-title">Participant Share:</strong>
+                                                <p class="vp-value">{{entity.participantSharePercent}}</p>
+                                            </div>
+                                        </td>
+                                        <td class="cell-vertical-align text-center"> <strong>Of</strong> </td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div class="col-xs-12 col-md-8">
+                                <div class="row">
+                                    <div class="col-xs-12 form-group">
+                                        <strong class="vp-value badge badge-highlight">{{localVariables.caption}}</strong>
+                                    </div>
+                                    <div class="col-xs-12">
+                                        <h5 class="h5"> <span>From </span>  </h5>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-12 or-operator-wrap">
+                                        <div class="row">
+                                            <div class="col-xs-12 col-sm-4">
+                                                <div class="form-group">
+                                                    <strong class="vp-title">{{localVariables.caption}} of:</strong>
+                                                    <p class="vp-value">{{entity.fromGrossProceedsAmount}}</p>
+                                                </div>
+                                                <span class="or-operator">
+                                                    <strong>OR</strong>
+                                                </span>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-8">
+                                                <div class="row">
+                                                    <div class="col-xs-6">
+                                                        <div class="form-group">
+                                                            <strong class="vp-title">{{localVariables.caption}} at:</strong>
+                                                            <p class="vp-value"></p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-xs-6">
+                                                        <div class="row">
+                                                            <div class="col-xs-6">
+                                                                <div class="form-group">
+                                                                    <strong class="vp-title">Plus/Times:</strong>
+                                                                    <p class="vp-value"> {{entity.fromActionCode}}</p>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-xs-6">
+                                                                <div class="form-group">
+                                                                    <p class="vp-value">
+                                                                        {{entity.fromPlusAmount}}
+                                                                    </p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-xs-12">
+                                        <h5 class="h5"> <span>To  </span>  </h5>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-12 or-operator-wrap">
+                                        <div class="row">
+                                            <div class="col-xs-12 col-sm-4">
+                                                <div class="form-group">
+                                                    <strong class="vp-title">{{localVariables.caption}} of:</strong>
+                                                    <p class="vp-value">{{entity.toGrossProceedsAmount}}</p>
+                                                </div>
+                                                <span class="or-operator">
+                                                    <strong>OR</strong>
+                                                </span>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-8">
+                                                <div class="row">
+                                                    <div class="col-xs-6">
+                                                        <div class="form-group">
+                                                            <strong class="vp-title">{{localVariables.caption}} at:</strong>
+                                                            <p class="vp-value"></p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-xs-6">
+                                                        <div class="row">
+                                                            <div class="col-xs-6">
+                                                                <div class="form-group">
+                                                                    <strong class="vp-title">Plus/Times:</strong>
+                                                                    <p class="vp-value"> {{entity.toActionCode}} </p>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-xs-6">
+                                                                <div class="form-group">
+                                                                    <p class="vp-value"> {{entity.toPlusAmount}}</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-12">
+                                    <h5 class="h5"><span> Participant Share Label  </span></h5>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <p class="vp-value">{{entity.labelLine1}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <p class="vp-value">{{entity.labelLine2}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <p class="vp-value">{{entity.labelLine3}}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" [hidden]="!togglePanel.showPanelUpdate">
+                        <form>
+                            <div class="row">
+                                <div class="col-xs-12 col-md-6">
+                                    <table class="full-width table-zero-style">
+                                        <tr>
+                                            <td>
+                                                <div class="form-group">
+                                                    <div class="mask-text cust-widget cust-text-focus">
+                                                        <kendo-numerictextbox name="ParticipantAmount" [value]="entity.participantShareAmount" [format]="'n2'" [min]="0.00" [max]="999999999999.99" [autoCorrect]="true" [step]="0.01" [(ngModel)]="entity.participantShareAmount">
+                                                        </kendo-numerictextbox>
+                                                        <label class="control-label">Participant Amount of $ <span class="k-required"> * </span> </label>
+                                                        <i class="bar"></i>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="form-group">
+                                                    <div class="mask-text cust-widget cust-text-focus">
+                                                        <kendo-numerictextbox name="PaidEveryAmount" [value]="entity.paidEveryAmount" [format]="'n2'" [min]="0.00" [max]="999999999999.99" [autoCorrect]="true" [step]="0.01" [(ngModel)]="entity.paidEveryAmount">
+                                                        </kendo-numerictextbox>
+                                                        <label class="control-label"> Paid Every $ </label>
+                                                        <i class="bar"></i>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="text-center cell-vertical-align"> <strong>Of</strong></td>
+                                            <td>
+                                                <div class="form-group">
+                                                    <div class="mask-text data-clear-button">
+                                                        <input type="text" name="glItemCode" inputfocus [(ngModel)]="entity.itemCode" readonly />
+                                                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'glitem')"></span>
+                                                        <span class="cust-side-btn " (click)="onClickSelectGLItem()" title="Flyoff Search">
+                                                            <span class="k-icon k-i-find-and-replace"></span>
+                                                        </span>
+                                                        <label class="control-label">Item Code</label>
+                                                        <i class="bar"></i>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="form-group">
+                                                    <div class="mask-text cust-widget cust-text-focus">
+                                                        <kendo-numerictextbox name="OverAmount" [value]="entity.overAmount" [format]="'n2'" [min]="0.00" [max]="999999999999.99" [autoCorrect]="true" [step]="0.01" [(ngModel)]="entity.overAmount">
+                                                        </kendo-numerictextbox>
+                                                        <label class="control-label">Over $</label>
+                                                        <i class="bar"></i>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="text-center cell-vertical-align"> <strong>Or</strong> </td>
+                                            <td>
+                                                <div class="form-group">
+                                                    <div class="mask-text">
+                                                        <autocompletelist name="breakevenEvent" [(AutodataSource)]="breakevenEventTypeData" (onValueChange)="onBreakevenEventChange($event)" [selectedValue]="localVariables.selectedBreakevenEvent" [istoggle]="'true'" class="cust-widget" [Disabled]="entity.ctype =='NET' || entity.ctype =='GROSS'"></autocompletelist>
+                                                        <label class="control-label"> Breakeven Event </label>
+                                                        <i class="bar"></i>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="cell-vertical-align text-center">
+                                                <strong>Occurs</strong>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="divider row">
+                                <hr />
+                                <span><strong>OR</strong></span>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-3">
+                                    <table class="full-width table-zero-style">
+                                        <tr>
+                                            <td>
+                                                <div class="form-group">
+                                                    <div class="mask-text cust-widget cust-text-focus">
+                                                        <kendo-numerictextbox name="ParticipantShare" [value]="entity.participantSharePercent" [format]="'n6'" [min]="0" [max]="100" [autoCorrect]="true" [step]="0.01" [(ngModel)]="entity.participantSharePercent">
+                                                        </kendo-numerictextbox>
+                                                        <label class="control-label">Participant Share</label>
+                                                        <i class="bar"></i>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="cell-vertical-align text-center"> <strong>Of</strong> </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                                <div class="col-xs-12 col-md-8">
+                                    <div class="row">
+                                        <div class="col-xs-12 form-group">
+                                            <strong class="vp-value badge badge-highlight">{{localVariables.caption}}</strong>
+                                        </div>
+                                        <div class="col-xs-12">
+                                            <h5 class="h5"> <span>From </span>  </h5>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-12 or-operator-wrap">
+                                            <div class="row">
+                                                <div class="col-xs-12 col-sm-4">
+                                                    <div class="form-group">
+                                                        <div class="mask-text cust-widget cust-text-focus">
+                                                            <kendo-numerictextbox name="fromGrossProceedsAmount" [value]="entity.fromGrossProceedsAmount" [format]="'n2'" [min]="0.00" [max]="999999999999.99" [autoCorrect]="true" [step]="0.01" [(ngModel)]="entity.fromGrossProceedsAmount">
+                                                            </kendo-numerictextbox>
+                                                            <label class="control-label">{{localVariables.caption}} of  </label>
+                                                            <i class="bar"></i>
+                                                        </div>
+                                                    </div>
+                                                    <span class="or-operator">
+                                                        <strong>OR</strong>
+                                                    </span>
+                                                </div>
+                                                <div class="col-xs-12 col-sm-8">
+                                                    <div class="row">
+                                                        <div class="col-xs-6">
+                                                            <div class="form-group">
+                                                                <div class="mask-text">
+                                                                    <autocompletelist [(AutodataSource)]="breakevenEventTypeData" (onValueChange)="onGrossProceedsFromChange($event)" [istoggle]="'true'" class="cust-widget" [Disabled]="entity.ctype =='NET' || entity.ctype =='GROSS'" [selectedValue]="localVariables.selectedGrossProceedsFrom"></autocompletelist>
+                                                                    <label class="control-label">{{localVariables.caption}} at </label>
+                                                                    <i class="bar"></i>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-xs-6">
+                                                            <div class="row">
+                                                                <div class="col-xs-6">
+                                                                    <div class="form-group">
+                                                                        <div class="mask-text">
+                                                                            <autocompletelist name="fromActionCode" [(AutodataSource)]="plusTimesTypeData" (onValueChange)="onPlusTimesFromChange($event)" [istoggle]="'true'" class="cust-widget" [Disabled]="entity.ctype =='NET' || entity.ctype =='GROSS'" [selectedValue]="entity.fromActionCode"></autocompletelist>
+                                                                            <label class="control-label"> Plus / Times </label>
+                                                                            <i class="bar"></i>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-xs-6">
+                                                                    <div class="form-group">
+                                                                        <div class="mask-text cust-widget cust-text-focus">
+                                                                            <kendo-numerictextbox name="fromPlusAmount" [value]="entity.fromPlusAmount" [format]="'n2'" [min]="0.00" [max]="999999999999.99" [autoCorrect]="true" [step]="0.01" [(ngModel)]="entity.fromPlusAmount">
+                                                                            </kendo-numerictextbox>
+                                                                            <i class="bar"></i>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-xs-12">
+                                            <h5 class="h5"> <span>To  </span>  </h5>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-12 or-operator-wrap">
+                                            <div class="row">
+                                                <div class="col-xs-12 col-sm-4">
+                                                    <div class="form-group">
+                                                        <div class="mask-text cust-widget cust-text-focus">
+                                                            <kendo-numerictextbox name="toGrossProceedsAmount" [value]="entity.toGrossProceedsAmount" [format]="'n2'" [min]="0.00" [max]="999999999999.99" [autoCorrect]="true" [step]="0.01" [(ngModel)]="entity.toGrossProceedsAmount">
+                                                            </kendo-numerictextbox>
+                                                            <label class="control-label">{{localVariables.caption}}of  </label>
+                                                            <i class="bar"></i>
+                                                        </div>
+                                                    </div>
+                                                    <span class="or-operator">
+                                                        <strong>OR</strong>
+                                                    </span>
+                                                </div>
+                                                <div class="col-xs-12 col-sm-8">
+                                                    <div class="row">
+                                                        <div class="col-xs-6">
+                                                            <div class="form-group">
+                                                                <div class="mask-text">
+                                                                    <autocompletelist [(AutodataSource)]="breakevenEventTypeData" (onValueChange)="onGrossProceedsToChange($event)" [istoggle]="'true'" class="cust-widget" [Disabled]="entity.ctype =='NET' || entity.ctype =='GROSS'" [selectedValue]="localVariables.selectedGrossProceedsTo"></autocompletelist>
+                                                                    <label class="control-label">{{localVariables.caption}} at </label>
+                                                                    <i class="bar"></i>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-xs-6">
+                                                            <div class="row">
+                                                                <div class="col-xs-6">
+                                                                    <div class="form-group">
+                                                                        <div class="mask-text">
+                                                                            <autocompletelist name="toActionCode" [(AutodataSource)]="plusTimesTypeData" (onValueChange)="onPlusTimesToChange($event)" [istoggle]="'true'" class="cust-widget" [Disabled]="entity.ctype =='NET' || entity.ctype =='GROSS'" [selectedValue]="entity.toActionCode"></autocompletelist>
+                                                                            <label class="control-label"> Plus / Times </label>
+                                                                            <i class="bar"></i>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-xs-6">
+                                                                    <div class="form-group">
+                                                                        <div class="mask-text cust-widget cust-text-focus">
+                                                                            <kendo-numerictextbox name="toPlusAmount" [value]="entity.toPlusAmount" [format]="'n2'" [min]="0.00" [max]="999999999999.99" [autoCorrect]="true" [step]="0.01" [(ngModel)]="entity.toPlusAmount">
+                                                                            </kendo-numerictextbox>
+                                                                            <i class="bar"></i>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-xs-12">
+                                        <h5 class="h5"><span> Participant Share Label  </span></h5>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3">
+                                        <div class="form-group">
+                                            <div class="mask-text">
+                                                <input type="text" name="Label1" inputfocus [(ngModel)]="entity.labelLine1" readonly />
+                                                <label class="control-label">Label Line 1</label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3">
+                                        <div class="form-group">
+                                            <div class="mask-text">
+                                                <input type="text" name="Label2" inputfocus [(ngModel)]="entity.labelLine2" readonly />
+                                                <label class="control-label">Label Line 2</label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3">
+                                        <div class="form-group">
+                                            <div class="mask-text">
+                                                <input type="text" name="Label3" inputfocus [(ngModel)]="entity.labelLine3" readonly />
+                                                <label class="control-label">Label Line 3</label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer text-right" [hidden]="!togglePanel.showPanelUpdate">
+                    <savecancelbuttonpanel [disableSaveButton]="disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<kendo-dialog title="Select Item" *ngIf="isOpenSearch" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <glitemcodesearch [GLIndicator]="0" [statementId]="localVariables.stmtId" [GLSearchModuleType]="2" (onselGLItemRow)="onSelGLItemRow($event)" (ondblClickGLItemRow)="onDblClickGLItemRow($event)"></glitemcodesearch>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="onClickFlyoffOk()">OK</button>
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

@@ -1,0 +1,1097 @@
+﻿<div class="kendo-panel-body view-panel" [style.height.px]="kpScrollHeight">
+    <div class="fix-panel" *ngIf="(mode== 'View'|| mode== 'Delete') && entity.detailSelEntity">
+        <h5 class="h5"> <span> Obligation Detail </span></h5>
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="inline-control ex-marg all-top">
+                    <div class="inline-group">
+                        <div class="form-group">
+                            <strong class="vp-title">Calculation:</strong>
+                            <p class="vp-value">{{entity.detailSelEntity.formulaCode +  " - " + entity.detailSelEntity.formulaDesc}}</p>
+                        </div>
+                    </div>
+                    <div class="inline-group">
+                        <div class="form-group">
+                            <strong class="vp-title">Approved:</strong>
+                            <p class="vp-value">{{entity.detailSelEntity.approvedIndicator}}</p>
+                        </div>
+                    </div>
+                    <div class="inline-group">
+                        <div class="form-group">
+                            <strong class="vp-title">Length Formula:</strong>
+                            <p class="vp-value">{{entity.detailSelEntity.lengthFormula}}</p>
+                        </div>
+                    </div>
+                    <div class="inline-group">
+                        <div class="form-group">
+                            <strong class="vp-title">Dramatic:</strong>
+                            <p class="vp-value">{{entity.detailSelEntity.dramaticIndicator}}</p>
+                        </div>
+                    </div>
+                    <div class="inline-group">
+                        <div class="form-group">
+                            <strong class="vp-title">Default:</strong>
+                            <p class="vp-value">{{entity.detailSelEntity.defaultIndicator}}</p>
+                        </div>
+                    </div>
+                    <div class="inline-group">
+                        <div class="form-group">
+                            <strong class="vp-title">Pension:</strong>
+                            <p class="vp-value">{{entity.detailSelEntity.pensionIndicator}}</p>
+                        </div>
+                    </div>
+                    <div class="inline-group">
+                        <div class="form-group">
+                            <strong class="vp-title">Inclusive:</strong>
+                            <p class="vp-value">{{entity.detailSelEntity.inclusiveIndicator}}</p>
+                        </div>
+                    </div>
+                    <div class="inline-group">
+                        <div class="form-group">
+                            <strong class="vp-title">Agg Markets:</strong>
+                            <p class="vp-value">{{entity.detailSelEntity.aggMktIndicator}}</p>
+                        </div>
+                    </div>
+                    <div class="inline-group">
+                        <div class="form-group">
+                            <strong class="vp-title">Revenue Filter Item:</strong>
+                            <p class="vp-value">{{entity.detailSelEntity.itemCode}}</p>
+                        </div>
+                    </div>
+                    <div class="inline-group">
+                        <div class="form-group">
+                            <strong class="vp-title">Comments:</strong>
+                            <p class="vp-value">{{entity.detailSelEntity.marketComment}}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12" *ngIf="entity.fullHeader">
+                <h5 class="h5"> <span> Calculation Dependent Detail</span></h5>
+            </div>
+            <div class="col-xs-12" [class.col-sm-6]="entity.AdditionalUIControls">
+                <h5 class="h5" *ngIf="!entity.fullHeader"> <span> Calculation Dependent Detail </span></h5>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES26'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <strong class="vp-title">Territory Template:</strong>
+                            <p class="vp-value">{{entity.dependentDetailEntity.detailEntity.terrTemplateData }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" *ngIf="customGridData">
+                    <div class="col-xs-12 form-group" [class.col-md-6]="entity.detailSelEntity.formulaCode == 'RES30'">
+                        <gridview class="no-toolbar" [data]="customGridData" [config]="customGridConfig" [columns]="customGridModel" [state]="customGridState" (resetFilter)="resetFilterCustom()" (dataStateChange)="dataStateChangeCustom($event)" [(highlightedRow)]="customHighlightedRows" (ondblClickrow)="onDoubleClickGridRow($event)" tooltipRequired="'true'"></gridview>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6">
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES28'">
+                    <div class="col-xs-12">
+                        <div class="form-group">
+                            <strong class="vp-title">Download Unit Item:</strong>
+                            <p class="vp-value">{{entity.dependentDetailEntity.detailEntity.revenueItemData}}</p>
+                        </div>
+                    </div>
+                </div>
+                <ng-container *ngIf="entity.customGridSecondHeader">
+                    <h5 class="h5"> <span> {{entity.customGridSecondHeader}} </span></h5>
+                </ng-container>
+                <div class="row" *ngIf="customGridDataSecond">
+                    <div class="col-xs-12 form-group">
+                        <gridview class="no-toolbar" [data]="customGridDataSecond" [config]="customGridConfigSecond" [columns]="customGridModelSecond" [state]="customGridStateSecond" (resetFilter)="resetFilterCustomSecond()" (dataStateChange)="dataStateChangeCustomSecond($event)" [(highlightedRow)]="customHighlightedRowsSecond" (ondblClickrow)="onDoubleClickGridRow($event)" tooltipRequired="'true'"></gridview>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES07'">
+                    <div class="col-xs-12">
+                        <div class="form-group">
+                            <strong class="vp-title">Applicable % over Threshold:</strong>
+                            <p class="vp-value">{{entity.dependentDetailEntity.detailEntity.pctApplToOverage| number : '0.4'}}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES10' || entity.detailSelEntity.formulaCode == 'RES11' ">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <strong class="vp-title">Ceiling %:</strong>
+                            <p *ngIf="entity.detailSelEntity.formulaCode == 'RES10'" class="vp-value">{{entity.dependentDetailEntity.detailEntity.oneHourCeilingPCT | number : decimalFormatingForPipe }}</p>
+                            <p *ngIf="entity.detailSelEntity.formulaCode == 'RES11'" class="vp-value">{{entity.dependentDetailEntity.detailEntity.longformCeilingPCT | number : decimalFormatingForPipe }}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <strong class="vp-title">Floor %:</strong>
+                            <p *ngIf="entity.detailSelEntity.formulaCode == 'RES10'" class="vp-value">{{entity.dependentDetailEntity.detailEntity.oneHourFloorPCT | number : decimalFormatingForPipe }}</p>
+                            <p *ngIf="entity.detailSelEntity.formulaCode == 'RES11'" class="vp-value">{{entity.dependentDetailEntity.detailEntity.longformFloorPCT | number : decimalFormatingForPipe }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES10' || entity.detailSelEntity.formulaCode == 'RES11'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <strong *ngIf="entity.detailSelEntity.formulaCode == 'RES10'" class="vp-title">Divided By:</strong>
+                            <strong *ngIf="entity.detailSelEntity.formulaCode == 'RES11'" class="vp-title">Denominator:</strong>
+                            <p *ngIf="entity.detailSelEntity.formulaCode == 'RES10'" class="vp-value">{{entity.dependentDetailEntity.detailEntity.oneHourDenominatorAmt| number : decimalFormatingForPipe }}</p>
+                            <p *ngIf="entity.detailSelEntity.formulaCode == 'RES11'" class="vp-value">{{entity.dependentDetailEntity.detailEntity.longformDenominatorAmt| number : decimalFormatingForPipe }}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <strong class="vp-title">Contract Revenue Item:</strong>
+                            <p class="vp-value">{{entity.dependentDetailEntity.detailEntity.revenueItemData }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES12'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <strong class="vp-title"><=30 Denominator:</strong>
+                            <p class="vp-value">{{entity.dependentDetailEntity.detailEntity.le30Denominator | number : decimalFormatingForPipe }}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <strong class="vp-title">>30 Denominator:</strong>
+                            <p class="vp-value">{{entity.dependentDetailEntity.detailEntity.gt30Denominator | number : decimalFormatingForPipe }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES12'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <strong class="vp-title">Run Plateau:</strong>
+                            <p class="vp-value">{{entity.dependentDetailEntity.detailEntity.runPlateau | number : '0.0' }}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <strong class="vp-title">Year Since air/Date:</strong>
+                            <p class="vp-value">{{entity.dependentDetailEntity.detailEntity.yearsAfterAirDate | number : '0.0' }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES13'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <strong class="vp-title">Off Camera Anncr %:</strong>
+                            <p class="vp-value">{{entity.dependentDetailEntity.detailEntity.offCameraAnnouncerPCT | number : '0.4' }}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <strong class="vp-title">Job Category:</strong>
+                            <p class="vp-value">{{entity.dependentDetailEntity.detailEntity.offCameraTalentRoleData }}</p>
+                        </div>
+                    </div>
+                </div>
+                <ng-container *ngIf="entity.detailSelEntity.formulaCode == 'RES13' && entity.dependentDetailEntity.detailEntity.r2MGroupCode == 'HV'">
+                    <h5 class="h5"> <span>Home Video</span></h5>
+                </ng-container>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES13' && entity.dependentDetailEntity.detailEntity.r2MGroupCode == 'HV'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <strong class="vp-title">Deductible Units:</strong>
+                            <p class="vp-value">{{entity.dependentDetailEntity.detailEntity.deductibleUnitNumber }}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <strong class="vp-title">Units Filter Item:</strong>
+                            <p class="vp-value">{{entity.dependentDetailEntity.detailEntity.revenueItemData }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES13' && entity.dependentDetailEntity.detailEntity.r2MGroupCode == 'HV'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <strong class="vp-title">Deductible Item:</strong>
+                            <p class="vp-value">{{entity.dependentDetailEntity.detailEntity.deductiblEBFItemData }}</p>
+                        </div>
+                    </div>
+                </div>
+                <ng-container class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES13' && entity.dependentDetailEntity.detailEntity.r2MGroupCode == 'PT'">
+                    <h5 class="h5"> <span>Pay TV</span></h5>
+                </ng-container>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES13' && entity.dependentDetailEntity.detailEntity.r2MGroupCode == 'PT'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <strong class="vp-title">Revenue Base:</strong>
+                            <p class="vp-value">{{entity.dependentDetailEntity.detailEntity.revenueItemData }}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <strong class="vp-title">Run Plateau:</strong>
+                            <p class="vp-value">{{entity.dependentDetailEntity.detailEntity.runPlateau | number : '0.0' }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES13' && entity.dependentDetailEntity.detailEntity.r2MGroupCode == 'PT'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <strong class="vp-title">Deductible Runs:</strong>
+                            <p class="vp-value">{{entity.dependentDetailEntity.detailEntity.deductibleRunNumber | number : '0.0' }}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <strong class="vp-title">Years since Air Date:</strong>
+                            <p class="vp-value">{{entity.dependentDetailEntity.detailEntity.yearsAfterAirDate | number : '0.0' }}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES16'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <strong class="vp-title">Ceiling %:</strong>
+                            <p class="vp-value">{{entity.dependentDetailEntity.detailEntity.oneHourCeilingPCT | number : decimalFormatingForPipe }}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <strong class="vp-title">Floor %:</strong>
+                            <p class="vp-value">{{entity.dependentDetailEntity.detailEntity.oneHourFloorPCT | number : decimalFormatingForPipe }}</p>
+                        </div>
+                    </div>
+                </div>
+                <ng-container *ngIf="entity.detailSelEntity.formulaCode == 'RES17'">
+                    <h5 class="h5"> <span> Discount </span></h5>
+                </ng-container>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES17'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <strong class="vp-title">Subscriber Count:</strong>
+                            <p class="vp-value">{{entity.dependentDetailEntity.detailEntity.subscriberCount | number : decimalFormatingForPipe }}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <strong class="vp-title">Discount > Subs Count:</strong>
+                            <p class="vp-value">{{entity.dependentDetailEntity.detailEntity.discountOverSubcnt | number : decimalFormatingForPipe }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES17'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <strong class="vp-title">Discount < Subs Count:</strong>
+                            <p class="vp-value">{{entity.dependentDetailEntity.detailEntity.discountUnderSubcnt | number : decimalFormatingForPipe }}</p>
+                        </div>
+                    </div>
+                </div>
+                <ng-container *ngIf="entity.detailSelEntity.formulaCode == 'RES17'">
+                    <h5 class="h5"> <span> Revenue </span></h5>
+                </ng-container>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES17'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <strong class="vp-title">Revenue Percent:</strong>
+                            <p class="vp-value">{{entity.dependentDetailEntity.detailEntity.revenuePCT | number : decimalFormatingForPipe }}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <strong class="vp-title">High Budg Threshold:</strong>
+                            <p class="vp-value">{{entity.dependentDetailEntity.detailEntity.highBudgetAmt | number : decimalFormatingForPipe }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES17'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <strong class="vp-title">Prod Len Threshold:</strong>
+                            <p class="vp-value">{{entity.dependentDetailEntity.detailEntity.selectedProductLength }}</p>
+                        </div>
+                    </div>
+                </div>
+                <ng-container *ngIf="entity.detailSelEntity.formulaCode == 'RES18'">
+                    <h5 class="h5"> <span> Discount </span></h5>
+                </ng-container>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES18'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <strong class="vp-title">Subscriber Count:</strong>
+                            <p class="vp-value">{{entity.dependentDetailEntity.detailEntity.subscriberCount | number : decimalFormatingForPipe }}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <strong class="vp-title">Prod Len Threshold:</strong>
+                            <p class="vp-value">{{entity.dependentDetailEntity.detailEntity.productLengthThreshold }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES18'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <strong class="vp-title">High Budg Threshold:</strong>
+                            <p class="vp-value">{{entity.dependentDetailEntity.detailEntity.highBudgetAmt | number : decimalFormatingForPipe }}</p>
+                        </div>
+                    </div>
+                </div>
+                <ng-container class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES18'">
+                    <h5 class="h5"> <span> Revenue </span></h5>
+                </ng-container>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES18'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <strong class="vp-title">Revenue Percent:</strong>
+                            <p class="vp-value">{{entity.dependentDetailEntity.detailEntity.revenuePCT | number : decimalFormatingForPipe }}</p>
+                        </div>
+                    </div>
+                </div>
+                <ng-container class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES19'">
+                    <h5 class="h5"> <span> Revenue based on Unit </span></h5>
+                </ng-container>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES19'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <strong class="vp-title">Unit Item:</strong>
+                            <p class="vp-value">{{entity.dependentDetailEntity.detailEntity.revenueItemData }}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <strong class="vp-title">Unit Threshold:</strong>
+                            <p class="vp-value">{{entity.dependentDetailEntity.detailEntity.unitPlateau | number : decimalFormatingForPipe }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES19'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <strong class="vp-title">Revenue %:</strong>
+                            <p class="vp-value">{{entity.dependentDetailEntity.detailEntity.obligationPCT | number : decimalFormatingForPipe }}</p>
+                        </div>
+                    </div>
+                </div>
+                <ng-container class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES19'">
+                    <h5 class="h5"> <span> Revenue based on Plateau </span></h5>
+                </ng-container>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES19'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <strong class="vp-title">Revenue %:</strong>
+                            <p class="vp-value">{{entity.dependentDetailEntity.detailEntity.revenuePCT | number : decimalFormatingForPipe }}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <strong class="vp-title">High Budg Thresh.:</strong>
+                            <p class="vp-value">{{entity.dependentDetailEntity.detailEntity.highBudgetAmt | number : decimalFormatingForPipe }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES22'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <strong class="vp-title">Dramatic %:</strong>
+                            <p class="vp-value">{{entity.dependentDetailEntity.detailEntity.dramaticPCT | number : decimalFormatingForPipe }}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <strong class="vp-title">Non-Dramatic %:</strong>
+                            <p class="vp-value">{{entity.dependentDetailEntity.detailEntity.nondramaticPCT | number : decimalFormatingForPipe }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES22'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <strong class="vp-title">Run Threshold:</strong>
+                            <p class="vp-value">{{entity.dependentDetailEntity.detailEntity.thresholdRunNumber | number : decimalFormatingForPipe }}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <strong class="vp-title">% of Revenue Over Threshold:</strong>
+                            <p class="vp-value">{{entity.dependentDetailEntity.detailEntity.hitchcockPCTOfApplMin | number : decimalFormatingForPipe }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES23'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <strong class="vp-title">Run Threshold:</strong>
+                            <p class="vp-value">{{entity.dependentDetailEntity.detailEntity.thresholdRunNumber | number : decimalFormatingForPipe }}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <strong class="vp-title">Episode Threshold:</strong>
+                            <p class="vp-value">{{entity.dependentDetailEntity.detailEntity.thresholdEpisodeNumber | number : decimalFormatingForPipe }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES23'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <strong class="vp-title">% of Revenue Over Threshold:</strong>
+                            <p class="vp-value">{{entity.dependentDetailEntity.detailEntity.hitchcockPCTOfApplMin | number : decimalFormatingForPipe }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES24'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <strong class="vp-title">Percent Applied to Overage:</strong>
+                            <p class="vp-value">{{entity.dependentDetailEntity.detailEntity.pctApplToOverage | number : decimalFormatingForPipe }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <ng-container class="row" *ngIf="entity.customGridThirdHeader">
+            <h5 class="h5"> <span> {{entity.customGridThirdHeader}} </span></h5>
+        </ng-container>
+        <div class="row" *ngIf="customGridDataThird && entity.detailSelEntity.formulaCode != 'RES30'">
+            <div class="col-xs-12 form-group">
+                <gridview class="no-toolbar" [data]="customGridDataThird" [config]="customGridConfigThird" [columns]="customGridModelThird" [state]="customGridStateThird" (resetFilter)="resetFilterCustomThird()" (dataStateChange)="dataStateChangeCustomThird($event)" [(highlightedRow)]="customHighlightedRowsThird" (ondblClickrow)="onDoubleClickGridRow($event)" tooltipRequired="'true'"></gridview>
+            </div>
+        </div>
+    </div>
+    <div class="ad-ed-panel" *ngIf="(mode== 'Add' || mode== 'Edit') && entity.detailSelEntity">
+        <h5 class="h5"> <span> Calculation Driver Maintenance  </span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist name="releaseMarket" id="releaseMarket" [Disabled]="mode== 'Edit'" [(AutodataSource)]="autoDataSource.releaseMarketList" [(selectedValue)]="entity.dependentDetailEntity.detailEntity.marketMatrixData" (onValueChange)="onChangeAutoComplete($event,'releaseMarket')" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label">Release Market <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-8 col-lg-7">
+                <div class="form-group control-inline-row">
+                    <label class="control radio-inline">
+                        Length Formula:
+                    </label>
+                    <label class="control control-radio radio-inline form-group">
+                        <input type="radio" name="lengthFormula" [(ngModel)]="entity.dependentDetailEntity.detailEntity.calcTypeCode" [value]="'S'" [disabled]="mode== 'Edit'">
+                        <span>Standard</span>
+                        <div class="control-indicator"></div>
+                    </label>
+                    <label class="control control-radio radio-inline form-group">
+                        <input type="radio" name="lengthFormula" [(ngModel)]="entity.dependentDetailEntity.detailEntity.calcTypeCode" [value]="'O'" [disabled]="mode== 'Edit'">
+                        <span>One Hour</span>
+                        <div class="control-indicator"></div>
+                    </label>
+                    <label class="control control-radio radio-inline form-group">
+                        <input type="radio" name="lengthFormula" [(ngModel)]="entity.dependentDetailEntity.detailEntity.calcTypeCode" [value]="'L'" [disabled]="mode== 'Edit'">
+                        <span>Long Form</span>
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="clearfix visible-md-block"></div>
+            <div class="col-xs-12 col-sm-6 col-md-2">
+                <div class="form-group">
+                    <label class="control control-checkbox">
+                        <input type="checkbox" name="dramatic" [checked]="entity.dependentDetailEntity.detailEntity.dramaticIndicator" [(ngModel)]="entity.dependentDetailEntity.detailEntity.dramaticIndicator" [disabled]="mode== 'Edit'">
+                        <span>Dramatic</span>
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Common Calculation Detail Maintenance </span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist name="calculation" id="calculation" [(AutodataSource)]="autoDataSource.calculation" [(selectedValue)]="entity.dependentDetailEntity.detailEntity.formulaCodeData" (onValueChange)="onChangeAutoComplete($event,'calculation')" [istoggle]="'true'" class="cust-widget" [Disabled]="mode== 'Edit' ||  (entity.dependentDetailEntity.detailEntity.formulaCodeData =='No Override (0 Options(s))')"></autocompletelist>
+                        <label class="control-label">Calculation <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-4 col-lg-2">
+                <div class="form-group">
+                    <label class="control control-checkbox">
+                        <input type="checkbox" name="Default" [checked]="entity.dependentDetailEntity.detailEntity.defaultIndicator" [(ngModel)]="entity.dependentDetailEntity.detailEntity.defaultIndicator">
+                        <span>Default</span>
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="clearfix visible-xs-block visible-sm-block"></div>
+            <div class="col-xs-12 col-sm-6 col-md-4">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist name="revenueFilterItem" id="revenueFilterItem" [(AutodataSource)]="autoDataSource.revenueItem" [(selectedValue)]="entity.dependentDetailEntity.detailEntity.productItemData" (onValueChange)="onChangeAutoComplete($event,'revenueFilterItem')" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label">Revenue Filter Item</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="form-group control-inline-row">
+                    <label class="control checkbox-inline">
+                        Pension:
+                    </label>
+                    <label class="control control-checkbox checkbox-inline form-group">
+                        Yes
+                        <input type="checkbox" name="pensionYes" [checked]="entity.dependentDetailEntity.detailEntity.pensionIndicator" [(ngModel)]="entity.dependentDetailEntity.detailEntity.pensionIndicator">
+                        <div class="control-indicator"></div>
+                    </label>
+                    <label class="control control-checkbox checkbox-inline form-group">
+                        Inclusive
+                        <input type="checkbox" name="Default" [checked]="entity.dependentDetailEntity.detailEntity.inclusiveIndicator" [(ngModel)]="entity.dependentDetailEntity.detailEntity.inclusiveIndicator">
+                        <div class="control-indicator"></div>
+                    </label>
+                    <label class="control control-checkbox checkbox-inline form-group">
+                        Aggregate Markets
+                        <input type="checkbox" name="Default" [checked]="entity.dependentDetailEntity.detailEntity.aggMktIndicator" [(ngModel)]="entity.dependentDetailEntity.detailEntity.aggMktIndicator">
+                        <div class="control-indicator"></div>
+                    </label>
+                    <label class="control control-checkbox checkbox-inline form-group">
+                        Approved
+                        <input type="checkbox" name="Default" [checked]="entity.dependentDetailEntity.detailEntity.approvedIndicator" [(ngModel)]="entity.dependentDetailEntity.detailEntity.approvedIndicator">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <textarea rows="3" id="Comments" [(ngModel)]="entity.dependentDetailEntity.detailEntity.marketComment" name="Comments" maxlength="500" inputfocus></textarea>
+                        <label class="control-label">Comments</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <h5 class="h5" *ngIf="entity.fullHeader"> <span> Calculation Dependent Detail</span></h5>
+            </div>
+            <div class="col-xs-12" [class.col-sm-6]="entity.AdditionalUIControls">
+                <ng-container *ngIf="!entity.fullHeader">
+                    <h5 class="h5" *ngIf="customGridData && entity.detailSelEntity.formulaCode != 'RES30' && entity.detailSelEntity.formulaCode != 'RES31'"> <span> Calculation Dependent Detail</span></h5>
+                </ng-container>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES26'">
+                    <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3">
+                        <div class="form-group">
+                            <div class="mask-text">
+                                <autocompletelist name="terrTemplate" id="terrTemplate" [(AutodataSource)]="autoDataSource.terrTemplate" [(selectedValue)]="entity.dependentDetailEntity.detailEntity.terrTemplateData" (onValueChange)="onChangeAutoComplete($event,'terrTemplate')" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                <label class="control-label">Territory Template <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" *ngIf="customGridData && entity.detailSelEntity.formulaCode != 'RES30' && entity.detailSelEntity.formulaCode != 'RES31'">
+                    <div class="col-xs-12 form-group">
+                        <gridview class="no-toolbar" [data]="customGridData" [config]="customGridConfig" [columns]="customGridModel" [state]="customGridState" (resetFilter)="resetFilterCustom()" (dataStateChange)="dataStateChangeCustom($event)" [(highlightedRow)]="customHighlightedRows" tooltipRequired="'true'"></gridview>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-12 col-md-6">
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES07'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <div class="mask-text cust-widget cust-text-focus">
+                                <kendo-numerictextbox name="appPercentOverThres" #kendonumeric [format]="'n4'" [value]="entity.dependentDetailEntity.detailEntity.pctApplToOverage" [step]="1" [(ngModel)]="entity.dependentDetailEntity.detailEntity.pctApplToOverage"> </kendo-numerictextbox>
+                                <label class="control-label">Applicable % over Threshold <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES28'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <div class="mask-text">
+                                <autocompletelist name="contractRevenueItem" id="contractRevenueItem" [(AutodataSource)]="autoDataSource.revenueItem" [(selectedValue)]="entity.dependentDetailEntity.detailEntity.revenueItemData" (onValueChange)="onChangeAutoComplete($event,'contractRevenueItem')" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                <label class="control-label">Download Unit Item:<span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <h5 class="h5" *ngIf="entity.customGridSecondHeader"> <span> {{entity.customGridSecondHeader}} </span></h5>
+                <div class="row" *ngIf="customGridDataSecond && entity.detailSelEntity.formulaCode != 'RES30' && entity.detailSelEntity.formulaCode != 'RES31'">
+                    <div class="col-xs-12 form-group">
+                        <gridview class="no-toolbar" [data]="customGridDataSecond" [config]="customGridConfigSecond" [columns]="customGridModelSecond" [state]="customGridStateSecond" (resetFilter)="resetFilterCustomSecond()" (dataStateChange)="dataStateChangeCustomSecond($event)" [(highlightedRow)]="customHighlightedRowsSecond" tooltipRequired="'true'"></gridview>
+                    </div>
+                </div>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES10' || entity.detailSelEntity.formulaCode == 'RES11' || entity.detailSelEntity.formulaCode == 'RES16' ">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <div class="mask-text cust-widget cust-text-focus">
+                                <kendo-numerictextbox *ngIf="entity.detailSelEntity.formulaCode == 'RES10' || entity.detailSelEntity.formulaCode == 'RES16'" name="oneHourCeilingPCT" #kendonumeric [format]="'n2'" [value]="entity.dependentDetailEntity.detailEntity.oneHourCeilingPCT" [step]="1" [(ngModel)]="entity.dependentDetailEntity.detailEntity.oneHourCeilingPCT"> </kendo-numerictextbox>
+                                <kendo-numerictextbox *ngIf="entity.detailSelEntity.formulaCode == 'RES11'" name="longformCeilingPCT" #kendonumeric [format]="'n2'" [value]="entity.dependentDetailEntity.detailEntity.longformCeilingPCT" [step]="1" [(ngModel)]="entity.dependentDetailEntity.detailEntity.longformCeilingPCT"> </kendo-numerictextbox>
+                                <label class="control-label">Ceiling % <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <div class="mask-text cust-widget cust-text-focus">
+                                <kendo-numerictextbox *ngIf="entity.detailSelEntity.formulaCode == 'RES10' || entity.detailSelEntity.formulaCode == 'RES16'" name="oneHourFloorPCT" #kendonumeric [format]="'n2'" [value]="entity.dependentDetailEntity.detailEntity.oneHourFloorPCT" [step]="1" [(ngModel)]="entity.dependentDetailEntity.detailEntity.oneHourFloorPCT"> </kendo-numerictextbox>
+                                <kendo-numerictextbox *ngIf="entity.detailSelEntity.formulaCode == 'RES11'" name="longformFloorPCT" #kendonumeric [format]="'n2'" [value]="entity.dependentDetailEntity.detailEntity.longformFloorPCT" [step]="1" [(ngModel)]="entity.dependentDetailEntity.detailEntity.longformFloorPCT"> </kendo-numerictextbox>
+                                <label class="control-label">Floor % <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES10' || entity.detailSelEntity.formulaCode == 'RES11'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <div *ngIf="entity.detailSelEntity.formulaCode == 'RES10'" class="mask-text cust-widget cust-text-focus">
+                                <kendo-numerictextbox name="oneHourDenominatorAmt" #kendonumeric [format]="'n2'" [value]="entity.dependentDetailEntity.detailEntity.oneHourDenominatorAmt" [step]="1" [(ngModel)]="entity.dependentDetailEntity.detailEntity.oneHourDenominatorAmt"> </kendo-numerictextbox>
+                                <label class="control-label">Divided By <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                            <div *ngIf="entity.detailSelEntity.formulaCode == 'RES11'" class="mask-text cust-widget cust-text-focus">
+                                <kendo-numerictextbox name="longformDenominatorAmt" #kendonumeric [format]="'n2'" [value]="entity.dependentDetailEntity.detailEntity.longformDenominatorAmt" [step]="1" [(ngModel)]="entity.dependentDetailEntity.detailEntity.longformDenominatorAmt"> </kendo-numerictextbox>
+                                <label class="control-label">Denominator <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <div class="mask-text">
+                                <autocompletelist name="contractRevenueItem" id="contractRevenueItem" [(AutodataSource)]="autoDataSource.revenueItem" [(selectedValue)]="entity.dependentDetailEntity.detailEntity.revenueItemData" (onValueChange)="onChangeAutoComplete($event,'contractRevenueItem')" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                <label class="control-label">Contract Revenue Item <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES12'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <div class="mask-text cust-widget cust-text-focus">
+                                <kendo-numerictextbox name="le30Denominator" #kendonumeric [format]="'n2'" [value]="entity.dependentDetailEntity.detailEntity.le30Denominator" [step]="1" [(ngModel)]="entity.dependentDetailEntity.detailEntity.le30Denominator"> </kendo-numerictextbox>
+                                <label class="control-label"><=30 Denominator <span class="k-required"> *</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <div class="mask-text cust-widget cust-text-focus">
+                                <kendo-numerictextbox name="gt30Denominator" #kendonumeric [format]="'n2'" [value]="entity.dependentDetailEntity.detailEntity.gt30Denominator" [step]="1" [(ngModel)]="entity.dependentDetailEntity.detailEntity.gt30Denominator"> </kendo-numerictextbox>
+                                <label class="control-label">>30 Denominator <span class="k-required"> *</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES12'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <div class="mask-text cust-widget cust-text-focus">
+                                <kendo-numerictextbox name="runPlateau" #kendonumeric [format]="'#'" [decimals]="0" [value]="entity.dependentDetailEntity.detailEntity.runPlateau" [step]="1" [(ngModel)]="entity.dependentDetailEntity.detailEntity.runPlateau"> </kendo-numerictextbox>
+                                <label class="control-label">Run Plateau <span class="k-required"> *</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <div class="mask-text cust-widget cust-text-focus">
+                                <kendo-numerictextbox name="yearsAfterAirDate" #kendonumeric [format]="'#'" [decimals]="0" [value]="entity.dependentDetailEntity.detailEntity.yearsAfterAirDate" [step]="1" [(ngModel)]="entity.dependentDetailEntity.detailEntity.yearsAfterAirDate"> </kendo-numerictextbox>
+                                <label class="control-label">Year Since Air/Date <span class="k-required"> *</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES13'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <div class="mask-text cust-widget cust-text-focus">
+                                <kendo-numerictextbox name="offCameraAnnouncerPCT" #kendonumeric [format]="'n4'" [value]="entity.dependentDetailEntity.detailEntity.offCameraAnnouncerPCT" [step]="1" [(ngModel)]="entity.dependentDetailEntity.detailEntity.offCameraAnnouncerPCT"> </kendo-numerictextbox>
+                                <label class="control-label">Off Camera Anncr % <span class="k-required" *ngIf="entity.dependentDetailEntity.detailEntity.r2MGroupCode != 'PT'"> *</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <div class="mask-text">
+                                <autocompletelist name="offCameraTalentRole" id="offCameraTalentRole" [(AutodataSource)]="autoDataSource.jobCategory" [(selectedValue)]="entity.dependentDetailEntity.detailEntity.offCameraTalentRoleData" (onValueChange)="onChangeAutoComplete($event,'offCameraTalentRole')" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                <label class="control-label">Job Category <span class="k-required" *ngIf="entity.dependentDetailEntity.detailEntity.r2MGroupCode != 'PT'"> *</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES13' && entity.dependentDetailEntity.detailEntity.r2MGroupCode == 'HV'">
+                    <h5 class="h5"> <span>Home Video</span></h5>
+                </div>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES13' && entity.dependentDetailEntity.detailEntity.r2MGroupCode == 'HV'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <div class="mask-text cust-widget cust-text-focus">
+                                <kendo-numerictextbox name="deductibleUnitNumber" #kendonumeric [format]="'n'" [decimals]="0" [value]="entity.dependentDetailEntity.detailEntity.deductibleUnitNumber" [step]="1" [(ngModel)]="entity.dependentDetailEntity.detailEntity.deductibleUnitNumber"> </kendo-numerictextbox>
+                                <label class="control-label">Deductible Units <span class="k-required"> *</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <div class="mask-text">
+                                <autocompletelist name="revenueItem" id="revenueItem" [(AutodataSource)]="autoDataSource.revenueItem" [(selectedValue)]="entity.dependentDetailEntity.detailEntity.revenueItemData" (onValueChange)="onChangeAutoComplete($event,'contractRevenueItem')" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                <label class="control-label">Units Filter Item <span class="k-required"> *</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES13' && entity.dependentDetailEntity.detailEntity.r2MGroupCode == 'HV'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <div class="mask-text">
+                                <autocompletelist name="deductiblEBFItem" id="deductiblEBFItem" [(AutodataSource)]="autoDataSource.revenueItem" [(selectedValue)]="entity.dependentDetailEntity.detailEntity.deductiblEBFItemData" (onValueChange)="onChangeAutoComplete($event,'deductiblEBFItem')" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                <label class="control-label">Deductible Item <span class="k-required"> *</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <ng-container *ngIf="entity.detailSelEntity.formulaCode == 'RES13' && entity.dependentDetailEntity.detailEntity.r2MGroupCode == 'PT'">
+                    <h5 class="h5"> <span>Pay TV</span></h5>
+                </ng-container>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES13' && entity.dependentDetailEntity.detailEntity.r2MGroupCode == 'PT'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <div class="mask-text">
+                                <autocompletelist name="revenueItem" id="revenueItem" [(AutodataSource)]="autoDataSource.revenueItem" [(selectedValue)]="entity.dependentDetailEntity.detailEntity.revenueItemData" (onValueChange)="onChangeAutoComplete($event,'contractRevenueItem')" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                <label class="control-label">Revenue Base <span class="k-required"> *</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <div class="mask-text cust-widget cust-text-focus">
+                                <kendo-numerictextbox name="runPlateau" #kendonumeric [format]="'#'" [decimals]="0" [value]="entity.dependentDetailEntity.detailEntity.runPlateau" [step]="1" [(ngModel)]="entity.dependentDetailEntity.detailEntity.runPlateau"> </kendo-numerictextbox>
+                                <label class="control-label">Run Plateau <span class="k-required"> *</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES13' && entity.dependentDetailEntity.detailEntity.r2MGroupCode == 'PT'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <div class="mask-text cust-widget cust-text-focus">
+                                <kendo-numerictextbox name="deductibleRunNumber" #kendonumeric [format]="'#'" [decimals]="0" [value]="entity.dependentDetailEntity.detailEntity.deductibleRunNumber" [step]="1" [(ngModel)]="entity.dependentDetailEntity.detailEntity.deductibleRunNumber"> </kendo-numerictextbox>
+                                <label class="control-label">Deductible Runs <span class="k-required"> *</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <div class="mask-text cust-widget cust-text-focus">
+                                <kendo-numerictextbox name="yearsAfterAirDate" #kendonumeric [format]="'#'" [decimals]="0" [value]="entity.dependentDetailEntity.detailEntity.yearsAfterAirDate" [step]="1" [(ngModel)]="entity.dependentDetailEntity.detailEntity.yearsAfterAirDate"> </kendo-numerictextbox>
+                                <label class="control-label">Years Since Air Date <span class="k-required"> *</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <ng-container *ngIf="entity.detailSelEntity.formulaCode == 'RES17'">
+                    <h5 class="h5"><span> Discount </span></h5>
+                </ng-container>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES17'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <div class="mask-text cust-widget cust-text-focus">
+                                <kendo-numerictextbox name="subscriberCount" #kendonumeric [value]="entity.dependentDetailEntity.detailEntity.subscriberCount" [step]="1" [(ngModel)]="entity.dependentDetailEntity.detailEntity.subscriberCount"> </kendo-numerictextbox>
+                                <label class="control-label">Subscriber Count <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <div class="mask-text cust-widget cust-text-focus">
+                                <kendo-numerictextbox name="discountOverSubcnt" #kendonumeric [value]="entity.dependentDetailEntity.detailEntity.discountOverSubcnt" [format]="'n6'" [step]="1" [(ngModel)]="entity.dependentDetailEntity.detailEntity.discountOverSubcnt"> </kendo-numerictextbox>
+                                <label class="control-label">Discount > Subs Count <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES17'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <div class="mask-text cust-widget cust-text-focus">
+                                <kendo-numerictextbox name="discountundersubcnt" #kendonumeric [value]="entity.dependentDetailEntity.detailEntity.discountUnderSubcnt" [format]="'n6'" [step]="1" [(ngModel)]="entity.dependentDetailEntity.detailEntity.discountUnderSubcnt"> </kendo-numerictextbox>
+                                <label class="control-label">Discount < Subs Count <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <ng-container class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES17'">
+                    <h5 class="h5"> <span> Revenue </span></h5>
+                </ng-container>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES17'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <div class="mask-text cust-widget cust-text-focus">
+                                <kendo-numerictextbox name="revenuePCT" #kendonumeric [value]="entity.dependentDetailEntity.detailEntity.revenuePCT" [format]="'n6'" [step]="1" [(ngModel)]="entity.dependentDetailEntity.detailEntity.revenuePCT"> </kendo-numerictextbox>
+                                <label class="control-label">Revenue Percent <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <div class="mask-text cust-widget cust-text-focus">
+                                <kendo-numerictextbox name="highBudgetAmt" #kendonumeric [format]="'n6'" [value]="entity.dependentDetailEntity.detailEntity.highBudgetAmt" [step]="1" [(ngModel)]="entity.dependentDetailEntity.detailEntity.highBudgetAmt"> </kendo-numerictextbox>
+                                <label class="control-label">High Budg Threshold <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES17'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <div class="mask-text">
+                                <autocompletelist name="productLengthThreshold" id="productLengthThreshold" [(AutodataSource)]="autoDataSource.productLength" [(selectedValue)]="entity.dependentDetailEntity.detailEntity.selectedProductLength" (onValueChange)="onChangeAutoComplete($event,'productLength')" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                <label class="control-label">Prod Len Threshold <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <ng-container *ngIf="entity.detailSelEntity.formulaCode == 'RES18'">
+                    <h5 class="h5"> <span> Discount </span></h5>
+                </ng-container>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES18'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <div class="mask-text cust-widget cust-text-focus">
+                                <kendo-numerictextbox name="subscriberCount" #kendonumeric [value]="entity.dependentDetailEntity.detailEntity.subscriberCount" [step]="1" [(ngModel)]="entity.dependentDetailEntity.detailEntity.subscriberCount"> </kendo-numerictextbox>
+                                <label class="control-label">Subscriber Count <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <div class="mask-text">
+                                <autocompletelist name="productLengthThreshold" id="productLengthThreshold" [(AutodataSource)]="autoDataSource.productLength" [(selectedValue)]="entity.dependentDetailEntity.detailEntity.productLengthThreshold" (onValueChange)="onChangeAutoComplete($event,'productLength')" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                <label class="control-label">Prod Len Threshold <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES18'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <div class="mask-text cust-widget cust-text-focus">
+                                <kendo-numerictextbox name="highBudgetAmt" #kendonumeric [format]="'n6'" [value]="entity.dependentDetailEntity.detailEntity.highBudgetAmt" [step]="1" [(ngModel)]="entity.dependentDetailEntity.detailEntity.highBudgetAmt"> </kendo-numerictextbox>
+                                <label class="control-label">High Budg Threshold <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <ng-container *ngIf="entity.detailSelEntity.formulaCode == 'RES18'">
+                    <h5 class="h5"> <span> Revenue </span></h5>
+                </ng-container>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES18'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <div class="mask-text cust-widget cust-text-focus">
+                                <kendo-numerictextbox name="revenuePCT" #kendonumeric [value]="entity.dependentDetailEntity.detailEntity.revenuePCT" [format]="'n6'" [step]="1" [(ngModel)]="entity.dependentDetailEntity.detailEntity.revenuePCT"> </kendo-numerictextbox>
+                                <label class="control-label">Revenue Percent <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <ng-container *ngIf="entity.detailSelEntity.formulaCode == 'RES19'">
+                    <h5 class="h5"> <span> Revenue based on Unit </span></h5>
+                </ng-container>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES19'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <div class="mask-text">
+                                <autocompletelist name="contractRevenueItem" id="contractRevenueItem" [(AutodataSource)]="autoDataSource.revenueItem" [(selectedValue)]="entity.dependentDetailEntity.detailEntity.revenueItemData" (onValueChange)="onChangeAutoComplete($event,'contractRevenueItem')" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                <label class="control-label">Unit Item <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <div class="mask-text cust-widget cust-text-focus">
+                                <kendo-numerictextbox name="unitPlateau" #kendonumeric [format]="'n2'" [value]="entity.dependentDetailEntity.detailEntity.unitPlateau" [step]="1" [(ngModel)]="entity.dependentDetailEntity.detailEntity.unitPlateau"> </kendo-numerictextbox>
+                                <label class="control-label">Unit Threshold <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES19'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <div class="mask-text cust-widget cust-text-focus">
+                                <kendo-numerictextbox name="obligationPCT" #kendonumeric [format]="'n2'" [value]="entity.dependentDetailEntity.detailEntity.obligationPCT" [step]="1" [(ngModel)]="entity.dependentDetailEntity.detailEntity.obligationPCT"> </kendo-numerictextbox>
+                                <label class="control-label">Revenue % <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <ng-container *ngIf="entity.detailSelEntity.formulaCode == 'RES19'">
+                    <h5 class="h5"> <span> Revenue based on Plateau </span></h5>
+                </ng-container>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES19'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <div class="mask-text cust-widget cust-text-focus">
+                                <kendo-numerictextbox name="revenuePCT" #kendonumeric [format]="'n2'" [value]="entity.dependentDetailEntity.detailEntity.revenuePCT" [step]="1" [(ngModel)]="entity.dependentDetailEntity.detailEntity.revenuePCT"> </kendo-numerictextbox>
+                                <label class="control-label">Revenue % <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <div class="mask-text cust-widget cust-text-focus">
+                                <kendo-numerictextbox name="highBudgetAmt" #kendonumeric [format]="'n2'" [value]="entity.dependentDetailEntity.detailEntity.highBudgetAmt" [step]="1" [(ngModel)]="entity.dependentDetailEntity.detailEntity.highBudgetAmt"> </kendo-numerictextbox>
+                                <label class="control-label">High Budg Threshold </label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES22'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <div class="mask-text cust-widget cust-text-focus">
+                                <kendo-numerictextbox name="dramaticPCT" #kendonumeric [format]="'n2'" [value]="entity.dependentDetailEntity.detailEntity.dramaticPCT" [step]="1" [(ngModel)]="entity.dependentDetailEntity.detailEntity.dramaticPCT"> </kendo-numerictextbox>
+                                <label class="control-label">Dramatic % <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <div class="mask-text cust-widget cust-text-focus">
+                                <kendo-numerictextbox name="nondramaticPCT" #kendonumeric [format]="'n2'" [value]="entity.dependentDetailEntity.detailEntity.nondramaticPCT" [step]="1" [(ngModel)]="entity.dependentDetailEntity.detailEntity.nondramaticPCT"> </kendo-numerictextbox>
+                                <label class="control-label">Non-Dramatic % <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES22'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <div class="mask-text cust-widget cust-text-focus">
+                                <kendo-numerictextbox name="thresholdRunNumber" #kendonumeric [format]="'#'" [decimals]="0" [value]="entity.dependentDetailEntity.detailEntity.thresholdRunNumber" [step]="1" [(ngModel)]="entity.dependentDetailEntity.detailEntity.thresholdRunNumber"> </kendo-numerictextbox>
+                                <label class="control-label">Run Threshold <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <div class="mask-text cust-widget cust-text-focus">
+                                <kendo-numerictextbox name="hitchcockPCTOfApplMin" #kendonumeric [format]="'n2'" [value]="entity.dependentDetailEntity.detailEntity.hitchcockPCTOfApplMin" [step]="1" [(ngModel)]="entity.dependentDetailEntity.detailEntity.hitchcockPCTOfApplMin"> </kendo-numerictextbox>
+                                <label class="control-label">% of Revenue Over Threshold <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES23'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <div class="mask-text cust-widget cust-text-focus">
+                                <kendo-numerictextbox name="thresholdRunNumber" #kendonumeric [format]="'#'" [decimals]="0" [value]="entity.dependentDetailEntity.detailEntity.thresholdRunNumber" [step]="1" [(ngModel)]="entity.dependentDetailEntity.detailEntity.thresholdRunNumber"> </kendo-numerictextbox>
+                                <label class="control-label">Run Threshold <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <div class="mask-text cust-widget cust-text-focus">
+                                <kendo-numerictextbox name="thresholdEpisodeNumber" #kendonumeric [format]="'#'" [decimals]="0" [value]="entity.dependentDetailEntity.detailEntity.thresholdEpisodeNumber" [step]="1" [(ngModel)]="entity.dependentDetailEntity.detailEntity.thresholdEpisodeNumber"> </kendo-numerictextbox>
+                                <label class="control-label">Episode Threshold <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES23'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <div class="mask-text cust-widget cust-text-focus">
+                                <kendo-numerictextbox name="hitchcockPCTOfApplMin" #kendonumeric [format]="'n2'" [value]="entity.dependentDetailEntity.detailEntity.hitchcockPCTOfApplMin" [step]="1" [(ngModel)]="entity.dependentDetailEntity.detailEntity.hitchcockPCTOfApplMin"> </kendo-numerictextbox>
+                                <label class="control-label">% of Revenue Over Threshold <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" *ngIf="entity.detailSelEntity.formulaCode == 'RES24'">
+                    <div class="col-xs-12 col-sm-6">
+                        <div class="form-group">
+                            <div class="mask-text cust-widget cust-text-focus">
+                                <kendo-numerictextbox name="pctApplToOverage" #kendonumeric [format]="'n2'" [value]="entity.dependentDetailEntity.detailEntity.pctApplToOverage" [step]="1" [(ngModel)]="entity.dependentDetailEntity.detailEntity.pctApplToOverage"> </kendo-numerictextbox>
+                                <label class="control-label">Percent Applied to Overage <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <ng-container *ngIf="entity.customGridThirdHeader">
+            <h5 class="h5"> <span> {{entity.customGridThirdHeader}} </span></h5>
+        </ng-container>
+        <div class="row" *ngIf="customGridDataThird">
+            <div class="col-xs-12 form-group">
+                <gridview class="no-toolbar" [data]="customGridDataThird" [config]="customGridConfigThird" [columns]="customGridModelThird" [state]="customGridStateThird" (resetFilter)="resetFilterCustomThird()" (dataStateChange)="dataStateChangeCustomThird($event)" [(highlightedRow)]="customHighlightedRowsThird" tooltipRequired="'true'"></gridview>
+            </div>
+        </div>
+        <ng-container *ngIf="entity.detailSelEntity.formulaCode == 'RES30' || entity.detailSelEntity.formulaCode == 'RES31'">
+            <guildobligationtable #updateTableInline [contractMarketId]="contractMarketId" [guildStkRoleId]="guildStkRoleId" [terrTemplateId]="entity.dependentDetailEntity.detailEntity.terrTemplateId" [formulaCode]="entity.detailSelEntity.formulaCode" [updateMode]="updateGridMode" (onSaveSuccess)="onSaveSuccessUpdateTable($event)" (onClickClose)="closeUpdateTable();"></guildobligationtable>
+        </ng-container>
+    </div>
+</div>
+<div class="kendo-panel-footer text-right" *ngIf="(mode== 'Add' || mode== 'Edit') && entity.detailSelEntity">
+    <div class="inline-control">
+        <div class="inline-group"> <savecancelbuttonpanel [disableSaveButton]="disableSaveButton || !entity.dependentDetailEntity.detailEntity.marketMatrixId || !entity.dependentDetailEntity.detailEntity.formulaCode" (onSaveClick)="onClickSave('Save')" (onCancelClick)="closeChild()"></savecancelbuttonpanel></div>
+        <div class="inline-group" *ngIf="mode== 'Edit' && entity.detailSelEntity.formulaCode != 'RES30' && entity.detailSelEntity.formulaCode != 'RES31'"> <button (click)="onClickSave('Previous')" [primary]="true" kendoButton [disabled]="disablePrevButton || !entity.dependentDetailEntity.detailEntity.formulaCode">Previous</button></div>
+        <div class="inline-group" *ngIf="entity.detailSelEntity.formulaCode != 'RES30' && entity.detailSelEntity.formulaCode != 'RES31'"> <button (click)="onClickSave('Next')" [primary]="true" kendoButton [disabled]="disableSaveButton || !entity.dependentDetailEntity.detailEntity.marketMatrixId || !entity.dependentDetailEntity.detailEntity.formulaCode">Next</button></div>
+        <div class="inline-group" *ngIf="entity.detailSelEntity.formulaCode != 'RES30' && entity.detailSelEntity.formulaCode != 'RES31'"><button (click)="onClickUpdateGrid('UpdateTable')" [primary]="true" [disabled]="!entity.showUpdateTable || !entity.dependentDetailEntity.detailEntity.formulaCode" kendoButton>Update Table</button></div>
+        <div class="inline-group" *ngIf="entity.showUpdateOtherMode"><button (click)="onClickUpdateGrid(entity.showUpdateOtherMode)" [disabled]="!contractMarketId" kendoButton>{{entity.showUpdateOtherTitle}}</button></div>
+    </div>
+</div>
+<kendo-dialog title="NPRS2602 - OBLIGATION MATRIX DETAIL" *ngIf="updateGridMode" (close)="closeUpdateTable()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable" #myHandle>
+    </div>
+    <guildobligationtable #updateTable [contractHeader]="contractHeader" [contractMarketId]="contractMarketId" [guildStkRoleId]="guildStkRoleId" [terrTemplateId]="entity.dependentDetailEntity.detailEntity.terrTemplateId" [formulaCode]="entity.detailSelEntity.formulaCode" [updateMode]="updateGridMode" (onSaveSuccess)="onSaveSuccessUpdateTable($event)" (onClickClose)="closeUpdateTable();"></guildobligationtable>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

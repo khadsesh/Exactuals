@@ -1,0 +1,188 @@
+﻿<div #naturalSource>
+    <contract-hier-menu [selectedMenuValue]="selectedMenuValue" [isDisabled]="togglePanel?.showPanelUpdate">
+        <ng-container cp-extra-control-1>
+            <div class="inline-group">
+                <div class="form-group">
+                    <strong class="vp-title">Guild : </strong>
+                    <p class="vp-value">{{searchModel?.guildName}}</p>
+                </div>
+            </div>
+            <div class="inline-group">
+                <div class="form-group">
+                    <strong class="vp-title">Contract Name  : </strong>
+                    <p class="vp-value">{{searchModel?.versionName}}</p>
+                </div>
+            </div>
+            <div class="inline-group">
+                <div class="form-group">
+                    <strong class="vp-title"> Effective Dates  : </strong>
+                    <p class="vp-value">{{searchModel?.versionEffDate + ' - ' + searchModel?.versionExpDate}}</p>
+                </div>
+            </div>
+            <div class="inline-group">
+                <div class="form-group">
+                    <strong class="vp-title">Air/Release date  : </strong>
+                    <p class="vp-value">{{searchModel?.airReleaseEffDate}}</p>
+                </div>
+            </div>
+            <div class="inline-group">
+                <div class="form-group">
+                    <strong class="vp-title">Allocation Option  : </strong>
+                    <p class="vp-value">{{searchModel?.allocationType}}</p>
+                </div>
+            </div>
+        </ng-container>
+    </contract-hier-menu>
+    <div class="clearfix"></div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <b> List Allocation Options</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdateRecord()" (onClickDelete)="onClickDeleteRecord()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="inline-control form-group">
+                            <div class="inline-group"><button (click)="onClickBack()" kendoButton [disabled]="togglePanel.showPanelUpdate">Back</button></div>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows" tooltipRequired="'true'"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Update Allocation Options</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">{{mode}}</span>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <h5 class="h5"> <span> Guild Agreement Maintenance </span></h5>
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Made-For-Market :</strong>
+                                    <p class="vp-value">{{entity?.selectedMadeForMarketData}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Product Type :</strong>
+                                    <p class="vp-value">{{entity?.selectedProductTypeData}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Product Length :</strong>
+                                    <p class="vp-value">{{entity?.selectedProductLengthData}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Beginning Date :</strong>
+                                    <p class="vp-value">{{entity?.beginReleaseDate}}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Ending Date :</strong>
+                                    <p class="vp-value">{{entity?.endReleaseDate}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Option :</strong>
+                                    <p class="vp-value">{{entity?.selectedAllocationOptionCodeData}}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist name="madeForMarketList" [(AutodataSource)]="madeForMarketList" (onValueChange)="onChangeAutoComplete($event,'madeForMarketList')" [(selectedValue)]="entity.selectedMadeForMarketData" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                                        <label class="control-label"> Made-For-Market <span class="k-required"> * </span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist name="productTypeList" [(AutodataSource)]="productTypeList" (onValueChange)="onChangeAutoComplete($event,'productTypeList')" [(selectedValue)]="entity.selectedProductTypeData" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                                        <label class="control-label"> Product Type <span class="k-required"> * </span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist name="productLengthList" [(AutodataSource)]="productLengthList" (onValueChange)="onChangeAutoComplete($event,'productLengthList')" [(selectedValue)]="entity.selectedProductLengthData" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                                        <label class="control-label"> Product Length <span class="k-required"> * </span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <datepicker id="beginningDate" [(datepickerValue)]="entity.beginReleaseDateSelected" (onChange)="onChangeDatepicker($event,'beginningDate')" (onClear)="onClearDatepicker($event,'beginningDate')" [(ngModel)]="entity.beginReleaseDate" ngDefaultControl name="beginningDate" class="cust-widget"></datepicker>
+                                        <label class="control-label">Beginning Date </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <datepicker name="endingDate" id="endingDate" [(datepickerValue)]="entity.endReleaseDateSelected" (onChange)="onChangeDatepicker($event,'endingDate')" (onClear)="onClearDatepicker($event,'endingDate')" [(ngModel)]="entity.endReleaseDate" ngDefaultControl class="cust-widget"></datepicker>
+                                        <label class="control-label">Ending Date</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist name="allocationOpionList" [(AutodataSource)]="allocationOpionList" (onValueChange)="onChangeAutoComplete($event,'allocationOpionList')" [(selectedValue)]="entity.selectedAllocationOptionCodeData" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                                        <label class="control-label"> Option <span class="k-required"> * </span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" [hidden]="togglePanel.showPanelUpdate">
+                    <auditdetail [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                    <auditdetail *ngIf="mode=='Edit'" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                    <savecancelbuttonpanel [disableSaveButton]="!entity.selectedMadeForMarketData || !entity.selectedProductTypeData || !entity.selectedProductLengthData || !entity.selectedAllocationOptionCodeData || disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

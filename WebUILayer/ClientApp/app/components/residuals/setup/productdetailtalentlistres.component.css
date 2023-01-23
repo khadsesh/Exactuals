@@ -1,0 +1,71 @@
+td.td-visible {
+overflow: visible;
+}
+
+.grid-editable-popover {
+position: relative;
+}
+
+.grid-editable-popover .popover {
+left: 40px;
+max-width: none;
+}
+
+.grid-editable-popover > span.k-icon {
+cursor: pointer;
+}
+
+.grid-editable-popover > span.k-icon:hover + .popover {
+display: block;
+}
+
+.popover-content ul {
+padding-left: 7px;
+margin-bottom: 0px;
+}
+
+.popover-content ul li {
+font-size: 11px;
+white-space: nowrap;
+}
+
+
+.toolbarDisable {
+position: relative;
+-webkit-filter: grayscale(100%);
+filter: grayscale(100%);
+opacity: 0.8;
+}
+
+.toolbarDisable:after {
+content: "";
+position: absolute;
+left: -5px;
+right: -5px;
+bottom: -5px;
+top: -5px;
+background: rgba(255, 255, 255, 0.6392156862745098);
+}
+
+.grid-total-record {
+position: relative;
+vertical-align: middle;
+line-height: 100%;
+}
+
+.toolbarDisable .grid-total-record {
+z-index: 11;
+}
+
+.k-grid tr.edit-active-row {
+height: 45px;
+}
+
+.k-grid tr.edit-active-row td {
+border-bottom: 2px solid #b2b2b2;
+border-top: 2px solid #b2b2b2;
+}
+
+.k-grid tr.k-alt.edit-active-row {
+background-color: #fff;
+} 

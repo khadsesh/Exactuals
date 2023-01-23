@@ -1,0 +1,549 @@
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\WebUILayer.exe.config
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\WebUILayer.deps.json
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\WebUILayer.exe
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\WebUILayer.pdb
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\libuv.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\EntityFramework.SqlServer.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\EntityFramework.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\JWT.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Antiforgery.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Authentication.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Authorization.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Cors.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Cryptography.Internal.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.DataProtection.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.DataProtection.Abstractions.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Diagnostics.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Diagnostics.Abstractions.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Hosting.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Hosting.Abstractions.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Hosting.Server.Abstractions.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Html.Abstractions.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Http.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Http.Abstractions.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Http.Extensions.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Http.Features.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.HttpOverrides.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.JsonPatch.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Localization.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Mvc.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Mvc.Abstractions.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Mvc.ApiExplorer.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Mvc.Core.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Mvc.Cors.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Mvc.DataAnnotations.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Mvc.Formatters.Json.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Mvc.Localization.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Mvc.Razor.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Mvc.Razor.Host.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Mvc.TagHelpers.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Mvc.ViewFeatures.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.NodeServices.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Razor.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Razor.Runtime.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.ResponseCaching.Abstractions.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.ResponseCompression.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Routing.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Routing.Abstractions.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Server.IISIntegration.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Server.Kestrel.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Session.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.SpaServices.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.StaticFiles.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.WebUtilities.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.CodeAnalysis.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.CodeAnalysis.CSharp.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.CodeAnalysis.CSharp.Workspaces.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.CodeAnalysis.Workspaces.Desktop.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.CodeAnalysis.Workspaces.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\System.Composition.AttributedModel.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\System.Composition.Convention.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\System.Composition.Hosting.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\System.Composition.Runtime.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\System.Composition.TypedParts.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.DotNet.PlatformAbstractions.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.EntityFrameworkCore.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.EntityFrameworkCore.Design.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.EntityFrameworkCore.Relational.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.EntityFrameworkCore.Relational.Design.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.EntityFrameworkCore.SqlServer.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.EntityFrameworkCore.SqlServer.Design.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Caching.Abstractions.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Caching.Memory.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.Extensions.CommandLineUtils.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Configuration.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Configuration.Abstractions.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Configuration.Binder.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Configuration.EnvironmentVariables.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Configuration.FileExtensions.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Configuration.Json.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.Extensions.DependencyInjection.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.Extensions.DependencyModel.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.Extensions.FileProviders.Abstractions.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.Extensions.FileProviders.Composite.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.Extensions.FileProviders.Physical.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.Extensions.FileSystemGlobbing.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Globalization.CultureInfoCache.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Localization.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Localization.Abstractions.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Logging.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Logging.Abstractions.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Logging.Console.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Logging.Debug.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.Extensions.ObjectPool.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Options.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Options.ConfigurationExtensions.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.Extensions.PlatformAbstractions.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Primitives.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.Extensions.WebEncoders.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.IdentityModel.Logging.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.IdentityModel.Protocols.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.IdentityModel.Tokens.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.Net.Http.Headers.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.VisualStudio.Web.BrowserLink.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.VisualStudio.Web.CodeGeneration.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.VisualStudio.Web.CodeGeneration.Core.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\dotnet-aspnet-codegenerator-design.exe
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.VisualStudio.Web.CodeGeneration.EntityFrameworkCore.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.VisualStudio.Web.CodeGeneration.Templating.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.VisualStudio.Web.CodeGeneration.Utils.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.VisualStudio.Web.CodeGenerators.Mvc.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Microsoft.Win32.Primitives.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Newtonsoft.Json.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Novell.Directory.Ldap.NETStandard.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\NuGet.Frameworks.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Remotion.Linq.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Smartersoft.ExtendedPrincipals.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\System.AppContext.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\System.Buffers.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\System.Collections.Immutable.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\System.Collections.NonGeneric.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\System.ComponentModel.Primitives.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\System.ComponentModel.TypeConverter.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\System.Console.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\System.Diagnostics.DiagnosticSource.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\System.Diagnostics.FileVersionInfo.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\System.Diagnostics.StackTrace.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\System.Globalization.Calendars.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\System.IdentityModel.Tokens.Jwt.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\System.Interactive.Async.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\System.IO.Compression.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\System.IO.Compression.ZipFile.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\System.IO.FileSystem.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\System.IO.FileSystem.Primitives.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\System.Net.Http.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\System.Net.NameResolution.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\System.Net.Security.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\System.Net.Sockets.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\System.Numerics.Vectors.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\System.Reflection.Metadata.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\System.Reflection.TypeExtensions.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\System.Runtime.CompilerServices.Unsafe.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\System.Runtime.InteropServices.RuntimeInformation.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\System.Security.Cryptography.Algorithms.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\System.Security.Cryptography.Encoding.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\System.Security.Cryptography.Primitives.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\System.Security.Cryptography.X509Certificates.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\System.Text.Encoding.CodePages.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\System.Text.Encodings.Web.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\System.Threading.Tasks.Extensions.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\System.Threading.Thread.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\System.Xml.ReaderWriter.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\System.Xml.XmlDocument.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\System.Xml.XPath.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\System.Xml.XPath.XDocument.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\BusinessLayer.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\BusinessModelEntities.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\DataAccessLayer.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\ExceptionHandler.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Infrastructure.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Aspose.Cells.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Aspose.Pdf.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\log4net.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\BusinessLayer.pdb
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\BusinessLayer.dll.config
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\BusinessModelEntities.pdb
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\DataAccessLayer.pdb
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\DataAccessLayer.dll.config
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\ExceptionHandler.pdb
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\ExceptionHandler.dll.config
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Infrastructure.pdb
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\Aspose.Cells.xml
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\bin\Debug\net461\log4net.xml
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\obj\Debug\net461\WebUILayer.csprojAssemblyReference.cache
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\obj\Debug\net461\WebUILayer.exe.config
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\obj\Debug\net461\WebUILayer.csproj.CoreCompileInputs.cache
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\obj\Debug\net461\WebUILayer.AssemblyInfoInputs.cache
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\obj\Debug\net461\WebUILayer.AssemblyInfo.cs
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\obj\Debug\net461\WebUILayer.csproj.CopyComplete
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\obj\Debug\net461\WebUILayer.exe
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\WebUILayer\obj\Debug\net461\WebUILayer.pdb
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\WebUILayer.deps.json
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\WebUILayer.runtimeconfig.json
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\WebUILayer.runtimeconfig.dev.json
+H:\PARIS_UPGRADE\WebUILayer\obj\Debug\net461\WebUILayer.csprojResolveAssemblyReference.cache
+H:\PARIS_UPGRADE\WebUILayer\obj\Debug\net461\WebUILayer.csproj.WebUILayer.exe.config
+H:\PARIS_UPGRADE\WebUILayer\obj\Debug\net461\WebUILayer.csproj.CoreCompileInputs.cache
+H:\PARIS_UPGRADE\WebUILayer\obj\Debug\net461\WebUILayer.AssemblyInfo.cs
+H:\PARIS_UPGRADE\WebUILayer\obj\Debug\net461\WebUILayer.exe
+H:\PARIS_UPGRADE\WebUILayer\obj\Debug\net461\WebUILayer.pdb
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\WebUILayer.exe.config
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\WebUILayer.exe
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\WebUILayer.pdb
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\libuv.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\EntityFramework.SqlServer.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\EntityFramework.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\JWT.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Antiforgery.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Authentication.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Authorization.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Cors.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Cryptography.Internal.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.DataProtection.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.DataProtection.Abstractions.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Diagnostics.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Diagnostics.Abstractions.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Hosting.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Hosting.Abstractions.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Hosting.Server.Abstractions.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Html.Abstractions.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Http.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Http.Abstractions.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Http.Extensions.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Http.Features.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.HttpOverrides.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.JsonPatch.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Localization.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Mvc.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Mvc.Abstractions.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Mvc.ApiExplorer.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Mvc.Core.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Mvc.Cors.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Mvc.DataAnnotations.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Mvc.Formatters.Json.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Mvc.Localization.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Mvc.Razor.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Mvc.Razor.Host.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Mvc.TagHelpers.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Mvc.ViewFeatures.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.NodeServices.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Razor.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Razor.Runtime.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.ResponseCaching.Abstractions.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.ResponseCompression.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Routing.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Routing.Abstractions.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Server.IISIntegration.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Server.Kestrel.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Session.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.SpaServices.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.StaticFiles.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.WebUtilities.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.CodeAnalysis.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.CodeAnalysis.CSharp.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.CodeAnalysis.CSharp.Workspaces.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.CodeAnalysis.Workspaces.Desktop.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.CodeAnalysis.Workspaces.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\System.Composition.AttributedModel.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\System.Composition.Convention.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\System.Composition.Hosting.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\System.Composition.Runtime.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\System.Composition.TypedParts.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.DotNet.PlatformAbstractions.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.EntityFrameworkCore.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.EntityFrameworkCore.Design.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.EntityFrameworkCore.Relational.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.EntityFrameworkCore.Relational.Design.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.EntityFrameworkCore.SqlServer.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.EntityFrameworkCore.SqlServer.Design.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Caching.Abstractions.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Caching.Memory.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.Extensions.CommandLineUtils.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Configuration.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Configuration.Abstractions.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Configuration.Binder.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Configuration.EnvironmentVariables.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Configuration.FileExtensions.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Configuration.Json.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.Extensions.DependencyInjection.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.Extensions.DependencyModel.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.Extensions.FileProviders.Abstractions.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.Extensions.FileProviders.Composite.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.Extensions.FileProviders.Physical.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.Extensions.FileSystemGlobbing.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Globalization.CultureInfoCache.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Localization.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Localization.Abstractions.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Logging.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Logging.Abstractions.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Logging.Console.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Logging.Debug.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.Extensions.ObjectPool.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Options.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Options.ConfigurationExtensions.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.Extensions.PlatformAbstractions.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Primitives.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.Extensions.WebEncoders.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.IdentityModel.Logging.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.IdentityModel.Protocols.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.IdentityModel.Tokens.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.Net.Http.Headers.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.VisualStudio.Web.BrowserLink.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.VisualStudio.Web.CodeGeneration.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.VisualStudio.Web.CodeGeneration.Core.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\dotnet-aspnet-codegenerator-design.exe
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.VisualStudio.Web.CodeGeneration.EntityFrameworkCore.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.VisualStudio.Web.CodeGeneration.Templating.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.VisualStudio.Web.CodeGeneration.Utils.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.VisualStudio.Web.CodeGenerators.Mvc.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Microsoft.Win32.Primitives.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Newtonsoft.Json.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Novell.Directory.Ldap.NETStandard.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\NuGet.Frameworks.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Remotion.Linq.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Smartersoft.ExtendedPrincipals.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\System.AppContext.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\System.Buffers.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\System.Collections.Immutable.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\System.Collections.NonGeneric.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\System.ComponentModel.Primitives.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\System.ComponentModel.TypeConverter.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\System.Console.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\System.Diagnostics.DiagnosticSource.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\System.Diagnostics.FileVersionInfo.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\System.Diagnostics.StackTrace.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\System.Globalization.Calendars.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\System.IdentityModel.Tokens.Jwt.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\System.Interactive.Async.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\System.IO.Compression.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\System.IO.Compression.ZipFile.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\System.IO.FileSystem.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\System.IO.FileSystem.Primitives.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\System.Net.Http.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\System.Net.NameResolution.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\System.Net.Security.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\System.Net.Sockets.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\System.Numerics.Vectors.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\System.Reflection.Metadata.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\System.Reflection.TypeExtensions.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\System.Runtime.CompilerServices.Unsafe.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\System.Runtime.InteropServices.RuntimeInformation.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\System.Security.Cryptography.Algorithms.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\System.Security.Cryptography.Encoding.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\System.Security.Cryptography.Primitives.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\System.Security.Cryptography.X509Certificates.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\System.Text.Encoding.CodePages.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\System.Text.Encodings.Web.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\System.Threading.Tasks.Extensions.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\System.Threading.Thread.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\System.Xml.ReaderWriter.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\System.Xml.XmlDocument.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\System.Xml.XPath.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\System.Xml.XPath.XDocument.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\BusinessLayer.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\BusinessModelEntities.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\DataAccessLayer.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\ExceptionHandler.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Infrastructure.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Aspose.Cells.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Aspose.Pdf.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\log4net.dll
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\BusinessLayer.pdb
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\BusinessLayer.dll.config
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\BusinessModelEntities.pdb
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\DataAccessLayer.pdb
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\DataAccessLayer.dll.config
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\ExceptionHandler.pdb
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\ExceptionHandler.dll.config
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Infrastructure.pdb
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\Aspose.Cells.xml
+H:\PARIS_UPGRADE\WebUILayer\bin\Debug\net461\log4net.xml
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\WebUILayer.exe.config
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\WebUILayer.deps.json
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\WebUILayer.runtimeconfig.json
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\WebUILayer.runtimeconfig.dev.json
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\WebUILayer.exe
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\WebUILayer.pdb
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\libuv.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\EntityFramework.SqlServer.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\EntityFramework.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\JWT.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Antiforgery.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Authentication.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Authorization.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Cors.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Cryptography.Internal.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.DataProtection.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.DataProtection.Abstractions.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Diagnostics.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Diagnostics.Abstractions.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Hosting.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Hosting.Abstractions.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Hosting.Server.Abstractions.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Html.Abstractions.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Http.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Http.Abstractions.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Http.Extensions.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Http.Features.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.HttpOverrides.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.JsonPatch.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Localization.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Mvc.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Mvc.Abstractions.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Mvc.ApiExplorer.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Mvc.Core.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Mvc.Cors.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Mvc.DataAnnotations.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Mvc.Formatters.Json.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Mvc.Localization.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Mvc.Razor.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Mvc.Razor.Host.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Mvc.TagHelpers.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Mvc.ViewFeatures.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.NodeServices.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Razor.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Razor.Runtime.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.ResponseCaching.Abstractions.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.ResponseCompression.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Routing.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Routing.Abstractions.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Server.IISIntegration.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Server.Kestrel.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.Session.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.SpaServices.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.StaticFiles.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.AspNetCore.WebUtilities.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.CodeAnalysis.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.CodeAnalysis.CSharp.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.CodeAnalysis.CSharp.Workspaces.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.CodeAnalysis.Workspaces.Desktop.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.CodeAnalysis.Workspaces.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\System.Composition.AttributedModel.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\System.Composition.Convention.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\System.Composition.Hosting.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\System.Composition.Runtime.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\System.Composition.TypedParts.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.DotNet.PlatformAbstractions.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.EntityFrameworkCore.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.EntityFrameworkCore.Design.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.EntityFrameworkCore.Relational.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.EntityFrameworkCore.Relational.Design.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.EntityFrameworkCore.SqlServer.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.EntityFrameworkCore.SqlServer.Design.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Caching.Abstractions.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Caching.Memory.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.Extensions.CommandLineUtils.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Configuration.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Configuration.Abstractions.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Configuration.Binder.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Configuration.EnvironmentVariables.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Configuration.FileExtensions.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Configuration.Json.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.Extensions.DependencyInjection.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.Extensions.DependencyModel.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.Extensions.FileProviders.Abstractions.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.Extensions.FileProviders.Composite.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.Extensions.FileProviders.Physical.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.Extensions.FileSystemGlobbing.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Globalization.CultureInfoCache.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Localization.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Localization.Abstractions.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Logging.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Logging.Abstractions.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Logging.Console.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Logging.Debug.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.Extensions.ObjectPool.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Options.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Options.ConfigurationExtensions.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.Extensions.PlatformAbstractions.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.Extensions.Primitives.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.Extensions.WebEncoders.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.IdentityModel.Logging.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.IdentityModel.Protocols.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.IdentityModel.Tokens.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.Net.Http.Headers.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.VisualStudio.Web.BrowserLink.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.VisualStudio.Web.CodeGeneration.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.VisualStudio.Web.CodeGeneration.Core.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\dotnet-aspnet-codegenerator-design.exe
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.VisualStudio.Web.CodeGeneration.EntityFrameworkCore.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.VisualStudio.Web.CodeGeneration.Templating.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.VisualStudio.Web.CodeGeneration.Utils.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.VisualStudio.Web.CodeGenerators.Mvc.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Microsoft.Win32.Primitives.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Newtonsoft.Json.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Novell.Directory.Ldap.NETStandard.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\NuGet.Frameworks.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Remotion.Linq.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Smartersoft.ExtendedPrincipals.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\System.AppContext.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\System.Buffers.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\System.Collections.Immutable.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\System.Collections.NonGeneric.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\System.ComponentModel.Primitives.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\System.ComponentModel.TypeConverter.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\System.Console.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\System.Diagnostics.DiagnosticSource.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\System.Diagnostics.FileVersionInfo.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\System.Diagnostics.StackTrace.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\System.Globalization.Calendars.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\System.IdentityModel.Tokens.Jwt.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\System.Interactive.Async.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\System.IO.Compression.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\System.IO.Compression.ZipFile.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\System.IO.FileSystem.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\System.IO.FileSystem.Primitives.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\System.Net.Http.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\System.Net.NameResolution.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\System.Net.Security.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\System.Net.Sockets.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\System.Numerics.Vectors.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\System.Reflection.Metadata.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\System.Reflection.TypeExtensions.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\System.Runtime.CompilerServices.Unsafe.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\System.Runtime.InteropServices.RuntimeInformation.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\System.Security.Cryptography.Algorithms.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\System.Security.Cryptography.Encoding.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\System.Security.Cryptography.Primitives.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\System.Security.Cryptography.X509Certificates.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\System.Text.Encoding.CodePages.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\System.Text.Encodings.Web.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\System.Threading.Tasks.Extensions.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\System.Threading.Thread.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\System.Xml.ReaderWriter.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\System.Xml.XmlDocument.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\System.Xml.XPath.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\System.Xml.XPath.XDocument.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\BusinessLayer.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\BusinessModelEntities.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\DataAccessLayer.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\ExceptionHandler.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Infrastructure.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Aspose.Cells.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Aspose.Pdf.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\log4net.dll
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\BusinessLayer.pdb
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\BusinessLayer.dll.config
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\BusinessModelEntities.pdb
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\DataAccessLayer.pdb
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\DataAccessLayer.dll.config
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\ExceptionHandler.pdb
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\ExceptionHandler.dll.config
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Infrastructure.pdb
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\Aspose.Cells.xml
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\bin\Debug\net461\log4net.xml
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\obj\Debug\net461\WebUILayer.csprojResolveAssemblyReference.cache
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\obj\Debug\net461\WebUILayer.csproj.WebUILayer.exe.config
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\obj\Debug\net461\WebUILayer.csproj.CoreCompileInputs.cache
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\obj\Debug\net461\WebUILayer.AssemblyInfo.cs
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\obj\Debug\net461\WebUILayer.exe
+H:\PARIS_MAIN\branches\OPSC\Sources\PARIS_UPGRADE_MERGE_WITH_RESIDUALS\WebUILayer\obj\Debug\net461\WebUILayer.pdb

@@ -1,0 +1,158 @@
+﻿<Project ToolsVersion="15.0" Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup Label="Globals">
+    <SccProjectName>Svn</SccProjectName>
+    <SccProvider>SubversionScc</SccProvider>
+    <SccAuxPath>Svn</SccAuxPath>
+    <SccLocalPath>Svn</SccLocalPath>
+    <ProjectGuid>6ccb3892-c86b-49dc-a463-a504511804dd</ProjectGuid>
+  </PropertyGroup>
+  <PropertyGroup>
+    <TargetFramework>net461</TargetFramework>
+    <TypeScriptCompileBlocked>true</TypeScriptCompileBlocked>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="EntityFramework" Version="6.2.0" />
+    <PackageReference Include="JWT" Version="3.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore" Version="1.1.2" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication" Version="1.1.2" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="1.1.2" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc" Version="1.1.3" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.ViewFeatures" Version="1.1.3" />
+    <PackageReference Include="Microsoft.AspNetCore.ResponseCompression" Version="1.0.4" />
+    <PackageReference Include="Microsoft.AspNetCore.Session" Version="1.1.2" />
+    <PackageReference Include="Microsoft.AspNetCore.SpaServices" Version="1.1.1" />
+    <PackageReference Include="Microsoft.AspNetCore.StaticFiles" Version="1.1.2" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="1.1.2" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="1.1.2" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer.Design" Version="1.1.2" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="1.1.2" />    
+    <PackageReference Include="Microsoft.VisualStudio.Web.BrowserLink" Version="1.1.2" />
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="1.1.1" />
+    <PackageReference Include="Novell.Directory.Ldap.NETStandard" Version="2.3.7" />
+    <PackageReference Include="Smartersoft.ExtendedPrincipals" Version="1.0.0.3" />    
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Files not to show in IDE -->    
+    <None Remove="ClientApp\app\components\common\extensions.ts" />
+    <None Remove="ClientApp\app\components\common\subgrid.component.ts" />
+    <None Remove="ClientApp\app\components\datastaging\sourcetablescalendar\sourcetablescalendar.component.ts" />
+    <None Remove="ClientApp\app\components\flyoffsearch\territorysearch.component.ts" />
+    <None Remove="ClientApp\app\components\participation\auditdsdrilldown\auditdsdrilldown.component.ts" />
+    <None Remove="ClientApp\app\components\participation\auditdsdrilldown\auditdsdrilldown.module.ts" />
+    <None Remove="ClientApp\app\components\participation\auditmapping\auditmapping.component.ts" />
+    <None Remove="ClientApp\app\components\participation\auditmapping\auditmapping.module.ts" />
+    <None Remove="ClientApp\app\components\participation\common\adjustmentreport.component.html" />
+    <None Remove="ClientApp\app\components\participation\opsc\addcheck.component..ts" />
+    <None Remove="ClientApp\app\components\participation\opsc\forwardstatement.component.ts" />
+    <None Remove="ClientApp\app\components\participation\setupcontractadjustmentreport\adjustmentreportcoverletter.component.ts" />
+    <None Remove="ClientApp\app\components\participation\setupcontractadjustmentreport\adjustmentreportcoverletterlistclauses.component.ts" />
+    <None Remove="ClientApp\app\components\participation\setupcontractstatementwizard\setupcontractgrossstmtterms.component.ts" />
+    <None Remove="ClientApp\app\components\participation\setupcontract\revisiondetail.component.ts" />
+    <None Remove="ClientApp\app\components\participation\setuptemplates\setuptempfeeitem.component.ts" />
+    <None Remove="ClientApp\app\components\participation\stmtincominggroup\stmtincominggroup.component.ts" />
+    <None Remove="ClientApp\app\components\participation\setupstmtitemhierarchy\itemhierfees.component.ts" />
+    <None Remove="ClientApp\app\components\participation\setupstmt\stmtformatitemref.component.ts" />
+    <None Remove="ClientApp\app\components\residuals\common\productsearchres\productsearchres.component.ts" />
+    <None Remove="ClientApp\app\components\residuals\common\residualscommon.module.ts" />
+    <None Remove="ClientApp\dist\main-server.js" />
+    <None Remove="ClientApp\dist\main.js" />
+    <None Remove="ClientApp\dist\vendor.js" />
+    <None Remove="npm-debug.log" />
+    <None Remove="test.bat" />
+    <None Remove="yarn.lock" />
+    <Compile Remove="ClientApp\app\components\participation\activefrequency\**" />
+    <Compile Remove="ClientApp\app\components\participation\parpaymentlettertemplates\**" />
+    <Compile Remove="ClientApp\app\components\participation\setuptempterrtemplate\**" />
+    <Compile Remove="ClientApp\app\components\participation\stmtconversion\**" />
+    <Compile Remove="typings\**" />
+    <!-- Files not to publish (note that the 'dist' subfolders are re-added below) -->
+    <Content Remove="ClientApp\**" />
+    <Content Remove="typings\**" />
+    <EmbeddedResource Remove="ClientApp\app\components\participation\activefrequency\**" />
+    <EmbeddedResource Remove="ClientApp\app\components\participation\parpaymentlettertemplates\**" />
+    <EmbeddedResource Remove="ClientApp\app\components\participation\setuptempterrtemplate\**" />
+    <EmbeddedResource Remove="ClientApp\app\components\participation\stmtconversion\**" />
+    <EmbeddedResource Remove="typings\**" />
+    <None Remove="ClientApp\app\components\participation\activefrequency\**" />
+    <None Remove="ClientApp\app\components\participation\parpaymentlettertemplates\**" />
+    <None Remove="ClientApp\app\components\participation\setuptempterrtemplate\**" />
+    <None Remove="ClientApp\app\components\participation\stmtconversion\**" />
+    <None Remove="typings\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="Controllers\Admin\AdInsightGridController.cs" />
+    <Compile Remove="Controllers\Admin\AdminListController.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BusinessLayer\BusinessLayer.csproj" />
+    <ProjectReference Include="..\BusinessModelEntities\BusinessModelEntities.csproj" />
+    <ProjectReference Include="..\DataAccessLayer\DataAccessLayer.csproj" />
+    <ProjectReference Include="..\ExceptionHandler\ExceptionHandler.csproj" />
+    <ProjectReference Include="..\Infrastructure\Infrastructure.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="ClientApp\app\components\participation\setuptempfeetemplate\" />
+    <Folder Include="Connected Services\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="ClientApp\app\components\participation\opsc\addcheck.component.ts" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Services" />
+  </ItemGroup>
+  <ItemGroup>
+    <TypeScriptCompile Include="ClientApp\app\components\common\basetree.component.ts" />
+    <TypeScriptCompile Include="ClientApp\app\components\common\extensions.ts" />
+    <TypeScriptCompile Include="ClientApp\app\components\common\subgrid.component.ts" />
+    <TypeScriptCompile Include="ClientApp\app\components\datastaging\schedulingcalcmasterproduct\schedulingcalcmasterproduct.component.ts" />
+    <TypeScriptCompile Include="ClientApp\app\components\datastaging\schedulingcalcmastersource\schedulingcalcmastersource.component.ts" />
+    <TypeScriptCompile Include="ClientApp\app\components\datastaging\sourcetablescalendar\sourcetablescalendar.component.ts" />
+    <TypeScriptCompile Include="ClientApp\app\components\datastaging\sourcetablescalendar\sourcetablescalendarday.component.ts" />
+    <TypeScriptCompile Include="ClientApp\app\components\datastaging\sourcetablescallletter\sourcetablescallletter.component.ts" />
+    <TypeScriptCompile Include="ClientApp\app\components\flyoffsearch\territorysearch.component.ts" />
+    <TypeScriptCompile Include="ClientApp\app\components\participation\auditdsdrilldown\auditdsdrilldown.component.ts" />
+    <TypeScriptCompile Include="ClientApp\app\components\participation\auditdsdrilldown\auditdsdrilldown.module.ts" />
+    <TypeScriptCompile Include="ClientApp\app\components\participation\auditmapping\auditmapping.module.ts" />
+    <TypeScriptCompile Include="ClientApp\app\components\participation\setupcontractadjustmentreport\adjustmentreportcoverletter.component.ts" />
+    <TypeScriptCompile Include="ClientApp\app\components\participation\setupcontractadjustmentreport\adjustmentreportcoverletterlistclauses.component.ts" />
+    <TypeScriptCompile Include="ClientApp\app\components\participation\auditmapping\auditmapping.component.ts" />
+    <TypeScriptCompile Include="ClientApp\app\components\participation\setupcontractadjustmentreport\setupcontractadjustmentreport.component.ts" />
+    <TypeScriptCompile Include="ClientApp\app\components\participation\common\adjustmentreport\adjustmentreport.component.ts" />
+    <TypeScriptCompile Include="ClientApp\app\components\participation\setupcontractstmtprocorder\setupcontractstmtprocorder.component.ts" />
+    <TypeScriptCompile Include="ClientApp\app\components\participation\setupcontract\ccs.component.ts" />
+    <TypeScriptCompile Include="ClientApp\app\components\participation\setupcontract\contractproduct.component.ts" />
+    <TypeScriptCompile Include="ClientApp\app\components\participation\setupcontract\setupcontractcomments.component.ts" />
+    <TypeScriptCompile Include="ClientApp\app\components\participation\setupstmtitemhierarchy\itemhierfees.component.ts" />
+    <TypeScriptCompile Include="ClientApp\app\components\participation\setupstmt\stmtformatitemref.component.ts" />
+    <TypeScriptCompile Include="ClientApp\app\components\participation\setuptemplates\setuptempfeeitem.component.ts" />
+    <TypeScriptCompile Include="ClientApp\app\components\participation\setuptemplates\setuptempfeetemplate.component.ts" />
+    <TypeScriptCompile Include="ClientApp\app\components\participation\stmtincominggroup\stmtincominggroup.component.ts" />
+    <TypeScriptCompile Include="ClientApp\app\components\residuals\common\productsearchres\productsearchres.component.ts" />
+    <TypeScriptCompile Include="ClientApp\app\components\residuals\common\residualscommon.module.ts" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services" />
+  </ItemGroup>
+  <Target Name="RunWebpack" AfterTargets="ComputeFilesToPublish">
+    <!-- As part of publishing, ensure the JS resources are freshly built in production mode -->
+    <Exec Command="npm install" />
+    <Exec Command="node --max_old_space_size=4096 node_modules/webpack/bin/webpack.js --config webpack.config.vendor.js --env.prod" />
+    <Exec Command="node --max_old_space_size=4096 node_modules/webpack/bin/webpack.js --env.prod" />
+    <!-- Include the newly-built files in the publish output -->
+    <ItemGroup>
+      <DistFiles Include="wwwroot\dist\**; ClientApp\dist\**" />
+      <ResolvedFileToPublish Include="@(DistFiles->'%(FullPath)')" Exclude="@(ResolvedFileToPublish)">
+        <RelativePath>%(DistFiles.Identity)</RelativePath>
+        <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      </ResolvedFileToPublish>
+    </ItemGroup>
+  </Target>
+</Project>

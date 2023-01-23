@@ -1,0 +1,254 @@
+﻿<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [hidden]="globalSettings.mySelections.StakeHolderId==undefined" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Stakeholder Role Result</b>
+
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" (onClickDelete)="onClickDelete()"
+                                 (onClickSearch)="onClickSearch()" (onClickReset)="onClickReset()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <div class="row">
+                        <div class="col-sm-12 view-panel">
+                            <section class="top-result-ctrl" #topResultCtrl>
+                                <stackholdername></stackholdername>
+                                <div class="inline-control form-group">
+                                    <div class="inline-group">
+                                        <button (click)="onAssignRemoveClick()" kendoButton [primary]="true" class="k-button">Assign / Remove</button>
+                                    </div>
+                                </div>
+                            </section>
+                            <div class="fix-panel">
+                                <gridview [data]="gridData" [excelExportData]="GridResult" [config]="config" [columns]="columns" [state]="state"
+                                          (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" (onSelectrow)="onSelectrow($event)" (ondblClickrow)="onDoubleClick($event)" [(highlightedRow)]="highlightedRows"></gridview>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Stakeholder Role Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class="pull-right mode-label"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" *ngIf="!togglePanel.showPanelUpdate && togglePanel.showPanelDetail">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Details for Role :</strong>
+                                <p class="vp-value">{{entity.roleDescription}}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Logo Name :</strong>
+                                <p class="vp-value">{{entity.logoName}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Contact Name :</strong>
+                                <p class="vp-value">{{entity.contactName}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Default Tax Authority :</strong>
+                                <p class="vp-value">{{localvariables.selectedTaxAreaValue}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Default Payment Method :</strong>
+                                <p class="vp-value">{{localvariables.selectedPaymentMethodValue}}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Default Payment Delivery:</strong>
+                                <p class="vp-value">{{localvariables.selectedPaymentDeliveryValue}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Wire ABA Nbr:</strong>
+                                <p class="vp-value">{{entity.wireAbaNbr}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <label class="control control-checkbox">
+                                    Foreign Entity
+                                    <input disabled="disabled" type="checkbox" name="foreignEntityInd" [checked]="entity.foreignEntityIndicator" [(ngModel)]="entity.foreignEntityIndicator">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <label class="control control-checkbox">
+                                    Stakeholder is Minor
+                                    <input disabled="disabled" type="checkbox" name="minorInd" [checked]="entity.minorIndicator" [(ngModel)]="entity.minorIndicator">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Date of Maturity:</strong>
+                                <p class="vp-value">{{minorDateOfMaturity| date}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Guild Code:</strong>
+                                <p class="vp-value">{{entity.guildCode}}</p>
+                            </div>
+                        </div>
+                        <auditdetail [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                    </div>
+
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate && togglePanel.showPanelDetail">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3 ">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="logoName" inputfocus type="text" #logoName="ngModel" [(ngModel)]="entity.logoName" />
+                                        <label class="control-label" for="logoName"> Logo File Name  </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3 ">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="contactName" type="text" inputfocus #contactName="ngModel" [(ngModel)]="entity.contactName" />
+                                        <label class="control-label" for="contactName"> Contact Name  </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3 ">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="taxRoleTypeData" (onValueChange)="onTaxRoleValuechange($event)" [(selectedValue)]="localvariables.selectedTaxAreaValue"
+                                                          [istoggle]="'true'" class="cust-widget">
+                                        </autocompletelist>
+                                        <label class="control-label"> Default Tax Authority  </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3 ">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="paymentMethodCodeTypeData" (onValueChange)="onPaymentMethodCodeValuechange($event)" [(selectedValue)]="localvariables.selectedPaymentMethodValue"
+                                                          [istoggle]="'true'" class="cust-widget">
+                                        </autocompletelist>
+                                        <label class="control-label">Default Payment Method</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3 ">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="paymentDeliveryTypeData" (onValueChange)="onPaymentDeliveryValuechange($event)" [(selectedValue)]="localvariables.selectedPaymentDeliveryValue"
+                                                          [istoggle]="'true'" class="cust-widget">
+                                        </autocompletelist>
+                                        <label class="control-label">Default Payment Delivery</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3 ">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="wireAbaNbr" type="text" inputfocus #wireAbaNbr="ngModel" [(ngModel)]="entity.wireAbaNbr" />
+                                        <label class="control-label" for="wireAbaNbr"> Wire ABA Nbr  </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3 ">
+                                <div class="form-group">
+                                    <label class="control control-checkbox">
+                                        Foreign Entity
+                                        <input type="checkbox" name="foreignEntityInd" [checked]="entity.foreignEntityIndicator" [(ngModel)]="entity.foreignEntityIndicator">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3 ">
+                                <div class="form-group">
+                                    <label class="control control-checkbox">
+                                        Stakeholder is Minor
+                                        <input type="checkbox" name="minorInd" [checked]="entity.minorIndicator" [(ngModel)]="entity.minorIndicator">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3 ">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <datepicker id="PminorAgeDt" [(datepickerValue)]="minorDateOfMaturity" (onChange)="onMaturityDateChange($event)" (onClear)="onClearMaturityDate($event)" [(ngModel)]="entity.minorDateOfMaturity" ngDefaultControl name="minorDateOfMaturity" class=" cust-widget"></datepicker>
+                                        <label class="control-label" for="PminorAgeDt"> Date of Maturity  </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3 ">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="guildCd" inputfocus #guildCd="ngModel" type="number" [(ngModel)]="entity.guildCode" />
+                                        <label class="control-label" for="guildCd"> Guild Code  </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <auditdetail *ngIf="entity.Flag == ActionFlags.Update;" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+
+                        <div class="cust-kendo-dialog-buttons">
+                            <div class="text-right">
+                                <savecancelbuttonpanel [disableSaveButton]="disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </split-area>
+    </split>
+</div>
+
+<kendo-dialog title="Assign Remove Role" *ngIf="showAssignRemove" (close)="onCloseAssignRemove()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <div class="cust-kendo-content">
+        <div class="row">
+            <div class="col-md-6 view-panel">
+                <h5 class="h5"> <span> Unassigned Items</span></h5>
+            </div>
+            <div class="col-md-6 view-panel">
+                <h5 class="h5"> <span> Assigned Items </span></h5>
+            </div>
+        </div>
+
+        <duallistview [dataSource]="dualDataSource"
+                      name="DualListView"
+                      [filter]="'true'"
+                      [(selectedDataSource)]="dualSelectedDataSource">
+        </duallistview>
+
+    </div>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button  k-primary" (click)="onOkAssignRemove()">Save</button>
+            <button class="k-button" (click)="onCloseAssignRemove()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+
+<loader *ngIf="isLoading"></loader>

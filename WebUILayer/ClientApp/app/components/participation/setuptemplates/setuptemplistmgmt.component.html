@@ -1,0 +1,193 @@
+﻿<div class="row">
+    <div class="natural-source" #naturalSource>
+        <div class="center-block ns-all-controls lg-ns-ctrl two-lvl-ctrl">
+            <div class="view-panel">
+                <div class="row" *ngIf="searchModel.calledFrom =='territory_hierarchy'">
+                    <div class="col-xs-6 col-md-3 col-lg-2">
+                        <div class="form-group">
+                            <strong class="vp-title">Territory Template: </strong>
+                            <p class="vp-value">{{searchModel.territoryTemplateDescription}}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-3 col-lg-2">
+                        <div class="form-group">
+                            <strong class="vp-title">Changes Applied: </strong>
+                            <p class="vp-value"> {{entity.changesAppliedIndicator}}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" *ngIf="searchModel.calledFrom =='statement_hierarchy'">
+                    <div class="col-xs-6 col-md-3 col-lg-2">
+                        <div class="form-group">
+                            <strong class="vp-title">Contract Group Name: </strong>
+                            <p class="vp-value">{{searchModel.contractGroupName}}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-3 col-lg-2">
+                        <div class="form-group">
+                            <strong class="vp-title">Statement Template Nbr: </strong>
+                            <p class="vp-value">{{searchModel.statementTemplateDesc}}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-3 col-lg-2">
+                        <div class="form-group">
+                            <strong class="vp-title">Changes Applied: </strong>
+                            <p class="vp-value"> {{entity.changesAppliedIndicator}}</p>
+                        </div>
+                    </div>
+                </div>
+                <h6 class="ns-legend-wrapper">
+                    <span class="ns-lw-text"> Template Change Detail </span>
+                    <span class="ns-lw-line"> <i> </i> </span>
+                </h6>
+                <div class="row">
+                    <div class="col-xs-6 col-md-3 col-lg-2">
+                        <div class="form-group">
+                            <strong class="vp-title">Description: </strong>
+                            <p class="vp-value">{{entity.changeDescription}}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-3 col-lg-2">
+                        <div class="form-group">
+                            <strong class="vp-title">Type: </strong>
+                            <p class="vp-value"> {{entity.changeType}}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-3 col-lg-2">
+                        <div class="form-group">
+                            <strong class="vp-title"># of Exceptions:</strong>
+                            <p class="vp-value">{{entity.noOfExceptions}}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-3 col-lg-2">
+                        <div class="form-group">
+                            <strong class="vp-title">{{entity.headerTotalCaption}}: </strong>
+                            <p class="vp-value"> {{entity.totalRecCount}}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-3 col-lg-2">
+                        <div class="form-group">
+                            <strong class="vp-title">Created:</strong>
+                            <p class="vp-value">{{entity.createdDate}}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-3 col-lg-2">
+                        <div class="form-group">
+                            <strong class="vp-title">Refreshed: </strong>
+                            <p class="vp-value"> {{entity.refreshedDate}}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-6 col-md-3 col-lg-2">
+                        <div class="form-group">
+                            <strong class="vp-title">Revised: </strong>
+                            <p class="vp-value"> {{entity.revisedDate}}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-3 col-lg-2" *ngIf="entity.line1 && entity.line1 !=''">
+                        <div class="form-group">
+                            <strong class="vp-title">{{entity.line1}}: </strong>
+                            <p class="vp-value">{{entity.line1Desc}}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-3 col-lg-2" *ngIf="entity.line2 && entity.line2 !=''">
+                        <div class="form-group">
+                            <strong class="vp-title">{{entity.line2 }}: </strong>
+                            <p class="vp-value"> {{entity.line2Desc}}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-3 col-lg-2" *ngIf="entity.line3 && entity.line3 !=''">
+                        <div class="form-group">
+                            <strong class="vp-title">{{entity.line3 }}:</strong>
+                            <p class="vp-value"> {{entity.line3Desc}}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-3 col-lg-2" *ngIf="entity.line4 && entity.line4 !=''">
+                        <div class="form-group">
+                            <strong class="vp-title">{{entity.line4 }}:</strong>
+                            <p class="vp-value"> {{entity.line4Desc}}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <b>Template Change Manager</b>
+                    <buttonpanel [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <div class="inline-control form-group">
+                                    <div class="inline-group">
+                                        <button (click)="onClickButtonAction('Back')" kendoButton>Back</button>
+                                    </div>
+                                    <div class="inline-group">
+                                        <button (click)="onClickButtonAction('Clear')" [disabled]="entity.changesAppliedIndicator =='Yes'" kendoButton [primary]="true">Clear</button>
+                                    </div>
+                                    <div class="inline-group">
+                                        <button (click)="onClickButtonAction('Save Changes')" [disabled]="entity.changesAppliedIndicator =='Yes'" kendoButton [primary]="true">Save Changes</button>
+                                    </div>
+                                    <div class="inline-group">
+                                        <button (click)="onClickButtonAction('Refresh List')" [disabled]="entity.changesAppliedIndicator =='Yes'" kendoButton [primary]="true">Refresh List</button>
+                                    </div>
+                                    <div class="inline-group">
+                                        <button (click)="onClickButtonAction('Apply Changes')" kendoButton [primary]="true">Apply Changes</button>
+                                    </div>
+                                    <div class="inline-group">
+                                        <button (click)="onClickButtonAction('Exception Report')" kendoButton [primary]="true">Exception Report</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-md-4">
+                                <label class="control control-checkbox">
+                                    Show Exceptions Only
+                                    <input type="checkbox" name="showExceptionsOnly " [checked]="entity.showExceptionsOnly" [(ngModel)]="entity.showExceptionsOnly" (change)="onClickButtonAction('ShowExceptionsOnly')">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                            <div class="col-xs-12 col-md-8">
+                                <ul class="tbl-legends-wrapper pull-right">
+                                    <li>
+                                        <span class="tbl-legends bg-non-selectable-exceptions">
+                                        </span>
+                                        Non-Selectable Exceptions
+                                    </li>
+                                    <li>
+                                        <span class="tbl-legends bg-selectable-exceptions">
+                                        </span>
+                                        Selectable Exceptions
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="clearfix"></div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <div class="fix-panel">
+                                <gridviewcomplex *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" [selectAll]="'true'" [(mySelection)]="mySelection" (onMultiSelect)="onMultiSelect($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [disableSelectAll]="entity.changesAppliedIndicator=='Yes'"></gridviewcomplex>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<kendo-dialog title="Exception Report" *ngIf="dialogMode !=''" (close)="closeDialog()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <setup-temp-listmgmt-exceptionreport (onclickCancel)="closeDialog()" [TemplateChgMgrId]="searchModel.templateChgMgrId" [statementId]="searchModel.statementId" [calledFrom]="searchModel.calledFrom" [territoryTemplateDescription]="searchModel.territoryTemplateDescription"></setup-temp-listmgmt-exceptionreport>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

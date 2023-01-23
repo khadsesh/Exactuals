@@ -1,0 +1,55 @@
+﻿<div #naturalSource>
+    <talentlookup-menu [selectedMenuValue]="selectedMenuValue" [isOpenedSearch]="isOpenedSearch" (ondblClick)="onStakeholderFlyoffSelect($event)">
+        <ng-container cp-extra-control>
+            <div class="inline-control ex-marg">
+                <div class="inline-group">
+                    <div class="form-group">
+                        <strong class="vp-title">Stakeholder Name:</strong>
+                        <p class="vp-value">{{entity?.stakeholderName}}</p>
+                    </div>
+                </div>
+                <div class="inline-group">
+                    <div class="form-group">
+                        <strong class="vp-title">Tax Type:</strong>
+                        <p class="vp-value">{{entity?.taxType}}</p>
+                    </div>
+                </div>
+                <div class="inline-group">
+                    <div class="form-group">
+                        <strong class="vp-title">Tax ID:</strong>
+                        <p class="vp-value">{{maskInd=='true' ? maskTaxId(entity?.taxId) : entity?.taxId }}</p>
+                    </div>
+                </div>
+                <div class="inline-group">
+                    <div class="form-group">
+                        <strong class="vp-title">Date of Death: </strong>
+                        <p class="vp-value">{{entity?.dateOfDeath}}</p>
+                    </div>
+                </div>
+            </div>
+        </ng-container>
+    </talentlookup-menu>
+    <div class="clearfix"></div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight" *ngIf="gridData">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <b>Stakeholder Payment Holds</b>
+                    <buttonpanel [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <div class="fix-panel">
+                                <gridview *ngIf="gridData" [data]="gridData" [excelExportData]="GridResult" [config]="config" [columns]="GridModel" [state]="state" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" tooltipRequired="'true'"></gridview>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

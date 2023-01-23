@@ -1,0 +1,37 @@
+﻿<div class="cust-kendo-content" [class.minHeight]="!showReleaseDate">
+    <section class="top-result-ctrl" #topResultCtrl>
+        <div *ngIf="showReleaseDate">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker name="releaseDate" id="releaseDate" [(datepickerValue)]="selectedReleaseDate" (onClear)="onClearReleaseDate()" (onChange)="onChangeReleaseDate($event)" [(ngModel)]="releaseDate" ngDefaultControl class=" cust-widget"></datepicker>
+                            <label class="control-label">Release Date </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="clearfix"> </div>
+    <div *ngIf="!showReleaseDate">
+        <div class="row">
+            <div class="col-xs-12">
+                <gridview *ngIf="gridData" [data]="gridData" [excelExportData]="GridResult" [config]="config" [columns]="GridModel" [state]="state" (resetFilter)="resetFilter()" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows" [amtFieldsIds]="amtFieldsIds" tooltipRequired="'true'"></gridview>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="cust-kendo-dialog-buttons text-right">
+    <ng-container *ngIf="showReleaseDate">
+        <div class="inline-control">
+            <div class="inline-group"><button (click)="onClickSubmit()" kendoButton class="k-button" [primary]="true">Submit</button></div>
+            <div class="inline-group"><button (click)="onCancelClick()" kendoButton class="k-button">Cancel</button></div>
+        </div>
+    </ng-container>
+    <ng-container *ngIf="!showReleaseDate">
+        <button (click)="onCloseClick()" kendoButton class="k-button" [primary]="true">Close</button>
+    </ng-container>
+</div>
+<loader *ngIf="isLoading"></loader>

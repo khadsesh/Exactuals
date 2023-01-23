@@ -1,0 +1,294 @@
+﻿<div class="kendo-panel-body view-panel" [style.height.px]="kpScrollHeight">
+    <div class="fix-panel" *ngIf="mode== 'View'  || mode== 'Delete'">
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title"> Item Code:</strong>
+                    <p class="vp-value">{{entity.itemHierarchyContractEntity.statementItemCode}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Item Category :</strong>
+                    <p class="vp-value">{{entity.itemHierarchyContractEntity.itemCategoryDesc}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Description:</strong>
+                    <p class="vp-value">{{entity.itemHierarchyContractEntity.statementItemDesc}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Effective Date:</strong>
+                    <p class="vp-value">{{entity.itemHierarchyContractEntity.effectiveDateFormatted}}</p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Expiration Date:</strong>
+                    <p class="vp-value">{{entity.itemHierarchyContractEntity.expirationDateFormatted}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Unit of Measurement:</strong>
+                    <p class="vp-value">{{entity.itemHierarchyContractEntity.dbLocationDesc}}</p>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Item Options </span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <label class="control pad0">
+                        Exclude from Calculate:
+                    </label>
+                    <label class="control control-checkbox">
+                        Yes
+                        <input type="checkbox" disabled name="excludeFromCalcInd" [checked]="entity.itemHierarchyContractEntity.excludeFromCalcInd" [(ngModel)]="entity.itemHierarchyContractEntity.excludeFromCalcInd">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                <div class="form-group">
+                    <label class="control pad0">
+                        Results :
+                    </label>
+                    <label class="control control-radio radio-inline">
+                        Total
+                        <input type="radio" name="totalOnlyInd" [(ngModel)]="entity.itemHierarchyContractEntity.totalOnlyInd" [disabled]="true" [value]="1" />
+                        <div class="control-indicator"></div>
+                    </label>
+                    <label class="control control-radio radio-inline">
+                        Detail
+                        <input type="radio" name="totalOnlyInd" [(ngModel)]="entity.itemHierarchyContractEntity.totalOnlyInd" [disabled]="true" [value]="0" />
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <label class="control pad0">
+                        Wizard Item :
+                    </label>
+                    <label class="control control-checkbox">
+                        Yes
+                        <input type="checkbox" disabled name="WizardInd" [checked]="entity.itemHierarchyContractEntity.wizardInd" [(ngModel)]="entity.itemHierarchyContractEntity.wizardInd">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Schedule:</strong>
+                    <p class="vp-value">{{entity.itemHierarchyContractEntity.scheduleDesc}}</p>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Constants </span></h5>
+        <div class=" row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Date:</strong>
+                    <p class="vp-value">{{entity.itemHierarchyContractEntity.constantDateFormatted}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title"> Amount:</strong>
+                    <p class="vp-value">{{entity.itemHierarchyContractEntity.constantAmount}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title"> String:</strong>
+                    <p class="vp-value">{{entity.itemHierarchyContractEntity.constantString}}</p>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Expression </span></h5>
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="form-group">
+                    <strong class="vp-title"> Expression:</strong>
+                    <p class="vp-value">{{entity.itemHierarchyContractEntity.expr}}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="ad-ed-panel" *ngIf="mode== 'Add' || mode== 'Edit'">
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input name="itemCode" type="text" #itemCode="ngModel" [(ngModel)]="entity.itemHierarchyContractEntity.statementItemCode" inputfocus maxlength="20" [disabled]="mode=='Edit'" required />
+                        <label class="control-label">Item Code:<span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.itemCategoryList" [(selectedValue)]="entity.itemHierarchyContractEntity.itemCategoryDesc" (onValueChange)="onitemCategoryTypeChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget" [Disabled]="mode=='Edit'" required></autocompletelist>
+                        <label class="control-label">Item Category:<span class="k-required">*</span> </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input name="description" type="text" #description="ngModel" [(ngModel)]="entity.itemHierarchyContractEntity.statementItemDesc" inputfocus maxlength="40" required />
+                        <label class="control-label">Description <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.unitofMeasurementList" [(selectedValue)]="entity.itemHierarchyContractEntity.dbLocationDesc" (onValueChange)="onunitofMeasurementChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label">Unit Of Measurement </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-md-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker id="EffectiveDate" [(datepickerValue)]="entity.itemHierarchyContractEntity.effectiveDate" (onChange)="onChangeEffectiveDate($event)" (onClear)="onClearEffectiveDate($event)" [(ngModel)]="entity.itemHierarchyContractEntity.effectiveDateFormatted" ngDefaultControl name="EffectiveDate" class="cust-widget" [isDisabled]="mode=='Edit'" required></datepicker>
+                        <label class="control-label">Effective Date <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xs-12 col-md-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker id="ExpirationDate" [(datepickerValue)]="entity.itemHierarchyContractEntity.expirationDate" (onChange)="onChangeExpirationDate($event)" (onClear)="onClearExpirationDate($event)" [(ngModel)]="entity.itemHierarchyContractEntity.expirationDateFormatted" ngDefaultControl name="ExpirationDate" class="cust-widget"></datepicker>
+                        <label class="control-label">Expiration Date </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Item Options </span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <label class="control pad0">
+                        Exclude from Calculate : 
+                    </label>
+                    <label class="control control-checkbox">
+                        Yes
+                        <input type="checkbox" name="excludeFromCalcInd" [checked]="entity.itemHierarchyContractEntity.excludeFromCalcInd" [(ngModel)]="entity.itemHierarchyContractEntity.excludeFromCalcInd">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <label class="control pad0">
+                        Results :
+                    </label>
+                    <label class="control control-radio radio-inline">
+                         Total
+                        <input type="radio" name="totalOnlyInd" [(ngModel)]="entity.itemHierarchyContractEntity.totalOnlyInd" [value]="1">
+                        <div class="control-indicator"></div>
+                    </label>
+                    <label class="control control-radio radio-inline">
+                        Details
+                        <input type="radio" name="totalOnlyInd" [(ngModel)]="entity.itemHierarchyContractEntity.totalOnlyInd" [value]="0">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <label class="control pad0">
+                        Wizard Item : 
+                    </label>
+                    <label class="control control-checkbox">
+                     Yes
+                        <input type="checkbox" name="wizardInd" [checked]="entity.itemHierarchyContractEntity.wizardInd" [(ngModel)]="entity.itemHierarchyContractEntity.wizardInd" [disabled]="entity.contractId>10">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.scheduleAList" [(selectedValue)]="entity.itemHierarchyContractEntity.scheduleDesc" (onValueChange)="onscheduleAChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label">Schedule A </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Constant </span></h5>
+        <div class="row">
+            <div class="col-xs-6 col-md-3 ">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker id="constantDate" [isDisabled]="entity.itemHierarchyContractEntity.itemCategoryDesc !='DCONSTANT'" [(datepickerValue)]="entity.itemHierarchyContractEntity.constantDate" (onChange)="onDateChange($event)" (onClear)="onDateClear($event)" [(ngModel)]="entity.itemHierarchyContractEntity.constantDateFormatted" ngDefaultControl name="constantDate" class="cust-widget"></datepicker>
+                        <label class="control-label">Date</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text focused cust-widget">
+                        <kendo-numerictextbox [format]="'n6'" [disabled]="entity.itemHierarchyContractEntity.itemCategoryDesc !='NCONSTANT'" [value]="entity.itemHierarchyContractEntity.constantAmount" [min]="0.01" [max]="999999999999.99" [autoCorrect]="true" [(ngModel)]="entity.itemHierarchyContractEntity.constantAmount"></kendo-numerictextbox>
+                        <label class="control-label">Amount</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input name="constantString" maxlength="20" [disabled]="entity.itemHierarchyContractEntity.itemCategoryDesc !='SCONSTANT'" [value]="entity.itemHierarchyContractEntity.constantString" type="text" #constantString="ngModel" [(ngModel)]="entity.itemHierarchyContractEntity.constantString" inputfocus />
+                        <label class="control-label">String</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Expression </span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-md-9">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input name="expr" type="text" #expr="ngModel" [disabled]="!entity.itemHierarchyContractEntity.itemCategoryDesc !='SCONSTANT'" [(ngModel)]="entity.itemHierarchyContractEntity.expr" inputfocus />
+                        <label class="control-label">Expression</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="kendo-panel-footer" *ngIf="mode== 'View'  || mode== 'Delete'">
+    <div class="text-right" *ngIf="mode == 'Delete'">
+        <deletecancelbuttonpanel (onOkClick)="onClickDelete()" (onCancelClick)="closeChild()"></deletecancelbuttonpanel>
+    </div>
+</div>
+<div class="kendo-panel-footer" *ngIf="mode== 'Add' || mode== 'Edit'">
+    <savecancelbuttonpanel [disableSaveButton]="checkFormValid()" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+</div>
+<kendo-dialog title="Item Deletion - Dependency List" *ngIf="showDependency" (close)="onClickClose()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <setupstmtItemHier-deletiondependency [itemCode]="itemCode" [stmtItemCode]="entity.itemHierarchyContractEntity.statementItemCode" [header]="header" [statementId]="entity.statementId" (onclickClose)="onClickClose($event)"></setupstmtItemHier-deletiondependency>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

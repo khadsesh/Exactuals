@@ -1,0 +1,478 @@
+﻿<div class="cust-kendo-content minHeight view-panel">
+    <section class="top-result-ctrl" #topResultCtrl> </section>
+    <h5 class="h5"> <span> Item Options </span></h5>
+    <div class="row">
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <label class="control pad0">
+                    Exclude from Calculate:
+                </label>
+                <label class="control control-checkbox checkbox-inline">
+                    Yes
+                    <input type="checkbox" name="ExcludeFromCalc" [checked]="entity.excludeInd" [(ngModel)]="entity.excludeInd">
+                    <div class="control-indicator"></div>
+                </label>
+            </div>
+        </div>
+
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <label class="control pad0">
+                    Revert To Template:
+                </label>
+                <label class="control control-checkbox checkbox-inline">
+                    Yes
+                    <input type="checkbox" name="RevertToTemplate " [checked]="entity.revertToTemplate" [(ngModel)]="entity.revertToTemplate">
+                    <div class="control-indicator"></div>
+                </label>
+            </div>
+        </div>
+    </div>
+    <h5 class="h5"> <span> Select Interest Calculation </span></h5>
+    <div class="row">
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group control-inline-row">
+                <label class="control radio-inline pad0">
+                    Formula:
+                </label>
+                <label class="control control-radio radio-inline">
+                    Mid
+                    <input type="radio" name="MidEnd" (click)="onRdMidClick()" [value]="1" [(ngModel)]="entity.interestFormulaMidInd" />
+                    <div class="control-indicator"></div>
+                </label>
+                <label class="control control-radio radio-inline">
+                    End
+                    <input type="radio" name="MidEnd" (click)="onRdEndClick()" [value]="0" [(ngModel)]="entity.interestFormulaMidInd" />
+                    <div class="control-indicator"></div>
+                </label>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group control-inline-row">
+                <label class="control radio-inline pad0">
+                    Days:
+                </label>
+                <label class="control control-radio radio-inline">
+                    360
+                    <input type="radio" name="DaysInd" (click)="onRdMidClick()" [value]="1" [(ngModel)]="entity.daysInYearInd" />
+                    <div class="control-indicator"></div>
+                </label>
+                <label class="control control-radio radio-inline">
+                    365
+                    <input type="radio" name="DaysInd" (click)="onRdEndClick()" [value]="0" [(ngModel)]="entity.daysInYearInd" />
+                    <div class="control-indicator"></div>
+                </label>
+            </div>
+        </div>
+    </div>
+    <h5 class="h5"> <span> Identify Report Parameters</span></h5>
+    <div class="row">
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="mask-text">
+                    <autocompletelist [(AutodataSource)]="autoDataSource.reportFormatTypeData" (onValueChange)="onReportFormatChange($event)" [selectedValue]="localvariables.selectedReportFormat" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                    <label class="control-label"> Report Format <span class="k-required">*</span></label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <h5 class="h5"> <span> Select Index </span></h5>
+    <div class="row">
+        <div class="col-xs-12 col-sm-3 col-md-3">
+            <div class="form-group">
+                <div class="mask-text">
+                    <autocompletelist [(AutodataSource)]="autoDataSource.indexTypeData" (onValueChange)="onIndexChange($event)" [selectedValue]="localvariables.selectedIndexData" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                    <label class="control-label"> Index <span class="k-required">*</span></label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-3 col-md-3">
+            <div class="form-group">
+                <div class="mask-text">
+                    <autocompletelist [(AutodataSource)]="autoDataSource.frequencyTypeData" (onValueChange)="onFrequencyChange($event)" [Disabled]="localvariables.disableFrequency" [selectedValue]="localvariables.selectedFrequencyData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                    <label class="control-label"> Frequency <span class="k-required" *ngIf="localvariables.selectedIndexData != 'FLAT RATE'">*</span></label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-3 col-md-3">
+            <div class="form-group">
+                <div class="mask-text">
+                    <autocompletelist [(AutodataSource)]="autoDataSource.sourceTypeData" (onValueChange)="onSourceChange($event)" [Disabled]="localvariables.disableSource" [selectedValue]="localvariables.selectedSourceData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                    <label class="control-label"> Source <span class="k-required" *ngIf="localvariables.selectedIndexData != 'FLAT RATE'">*</span></label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-3 col-md-3">
+            <div class="form-group">
+                <div class="mask-text cust-widget cust-text-focus">
+                    <kendo-numerictextbox name="FlatRate" [format]="'n4'" [min]="0" [max]="99.9999" [autoCorrect]="true" [value]="entity.flatRate" [(ngModel)]="entity.flatRate" inputfocus [disabled]="localvariables.disableFlatRate">
+                    </kendo-numerictextbox>
+                    <label class="control-label" for="FlatRate"> Flat Rate </label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <h5 class="h5"> <span> Margin / Variable Maximum Rate </span></h5>
+    <div class="row">
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="row">
+                <div class="col-xs-6">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist name="marginOperator1" [(AutodataSource)]="autoDataSource.operatorTypeData" (onValueChange)="onOperator1Change($event)" [selectedValue]="entity.marginOperator1" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label"> Operator1 </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6">
+                    <div class="form-group">
+                        <div class="mask-text cust-widget cust-text-focus">
+                            <kendo-numerictextbox name="marginRate1" [format]="'n4'" [value]="entity.marginRate1" [autoCorrect]="false" [(ngModel)]="entity.marginRate1" inputfocus>
+                            </kendo-numerictextbox>
+                            <label class="control-label" for="Rate1">  Rate1 </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="row">
+                <div class="col-xs-6">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="autoDataSource.operatorTypeData" (onValueChange)="onOperator2Change($event)" [selectedValue]="entity.marginOperator2" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label"> Operator2 </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6">
+                    <div class="form-group">
+                        <div class="mask-text cust-widget cust-text-focus">
+                            <kendo-numerictextbox name="marginRate2" [format]="'n4'" [value]="entity.marginRate2" [autoCorrect]="false" [(ngModel)]="entity.marginRate2" inputfocus>
+                            </kendo-numerictextbox>
+                            <label class="control-label" for="Rate2">  Rate2 </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="row">
+                <div class="col-xs-6">
+                    <div class="form-group">
+                        <div class="mask-text cust-widget cust-text-focus">
+                            <kendo-numerictextbox name="MinRate" [format]="'n4'" [min]="0" [max]="99.9999" [value]="entity.minimumRate" [autoCorrect]="false" [(ngModel)]="entity.minimumRate" inputfocus>
+                            </kendo-numerictextbox>
+                            <label class="control-label" for="Rate2">  MinRate </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6">
+                    <div class="form-group">
+                        <div class="mask-text cust-widget cust-text-focus">
+                            <kendo-numerictextbox name="MaxRate" [format]="'n4'" [min]="0" [max]="99.9999" [value]="entity.maximumRate" [autoCorrect]="false" [(ngModel)]="entity.maximumRate" inputfocus>
+                            </kendo-numerictextbox>
+                            <label class="control-label" for="Rate2">  MaxRate </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="row">
+                <div class="col-xs-6">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist name="maxOperator1" [(AutodataSource)]="autoDataSource.operatorTypeData" (onValueChange)="onMaxOperator1Change($event)" [selectedValue]="entity.maxOperator1" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label"> Max Operator1 </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6">
+                    <div class="form-group">
+                        <div class="mask-text cust-widget cust-text-focus">
+                            <kendo-numerictextbox name="maxRate1" [format]="'n4'" [min]="0" [max]="99.9999" [value]="entity.maxRate1" [autoCorrect]="false" [(ngModel)]="entity.maxRate1" inputfocus>
+                            </kendo-numerictextbox>
+                            <label class="control-label" for="maxRate1">  Max Rate1 </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="row">
+                <div class="col-xs-6">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist name="maxOperator2" [(AutodataSource)]="autoDataSource.operatorTypeData" (onValueChange)="onMaxOperator2Change($event)" [selectedValue]="entity.maxOperator2" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label"> Max Operator2 </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6">
+                    <div class="form-group">
+                        <div class="mask-text cust-widget cust-text-focus">
+                            <kendo-numerictextbox name="MaxRate2" [format]="'n4'" [min]="0" [max]="99.9999" [value]="entity.maxRate2" [autoCorrect]="false" [(ngModel)]="entity.maxRate2" inputfocus>
+                            </kendo-numerictextbox>
+                            <label class="control-label" for="Rate2"> Max Rate2 </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <h5 class="h5"> <span>Interest Terms </span></h5>
+    <div class="row">
+        <div class="visible-lg-inline visible-md-inline">
+            <div class="col-md-3 col-md-offset-3">
+                <div class="iip-wrapper">
+                    <span data-tooltip-top="Incl. in Principal">
+                        <i class="k-icon k-i-information text-info"> </i>
+                    </span>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="iip-wrapper">
+                    <span data-tooltip-top="Incl. in Principal">
+                        <i class="k-icon k-i-information text-info"> </i>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12 col-md-3">
+            <div class="form-group">
+                <label class="control"> Direct Cost:</label>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="ck-ctrl pull-left">
+                    <label class="control control-checkbox">
+                        <input type="checkbox" name="DirectCost1" [checked]="entity.includeDirectCostInd" [(ngModel)]="entity.includeDirectCostInd">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+                <div class="main-ctrl">
+                    <div class="mask-text ">
+                        <input type="text" name="DirectCost" [(ngModel)]="entity.directCost" class="input-text" inputfocus readonly />
+                        <label class="control-label"> Direct Cost</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="ck-ctrl pull-left">
+                    <label class="control control-checkbox">
+                        <input type="checkbox" name="DirectCost2" [checked]="entity.includeDirectCostFeeInd" [(ngModel)]="entity.includeDirectCostFeeInd">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+                <div class="main-ctrl">
+                    <div class="mask-text ">
+                        <input type="text" name="DirectAdmFee" [(ngModel)]="entity.directCostAdmFee" class="input-text" inputfocus readonly />
+                        <label class="control-label"> Direct Administrative Fee</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="mask-text ">
+                    <input type="text" name="DirectAdmRate" [(ngModel)]="entity.directCostAdmRate" class="input-text" inputfocus readonly />
+                    <label class="control-label"> Direct Administrative Rates</label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12 col-md-3">
+            <div class="form-group">
+                <label class="control">
+                    1st Run License:
+                </label>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="ck-ctrl pull-left">
+                    <label class="control control-checkbox">
+                        <input type="checkbox" name="GrossCost" [checked]="entity.includeGrossPartInd" [(ngModel)]="entity.includeGrossPartInd">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+                <div class="main-ctrl">
+                    <div class="mask-text ">
+                        <input type="text" name="GrossPart" [(ngModel)]="entity.grossPart" class="input-text" inputfocus readonly />
+                        <label class="control-label"> Gross Cost</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="ck-ctrl pull-left">
+                    <label class="control control-checkbox">
+                        <input type="checkbox" name="GrossFee" [checked]="entity.includeGrossPartFeeInd" [(ngModel)]="entity.includeGrossPartFeeInd">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+                <div class="main-ctrl">
+                    <div class="mask-text ">
+                        <input type="text" name="GrossAdmFee" [(ngModel)]="entity.grossPartAdmFee" class="input-text" inputfocus readonly />
+                        <label class="control-label"> Gross Administrative Fee</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="mask-text ">
+                    <input type="text" name="GrossAdmRate" [(ngModel)]="entity.grossPartAdmRate" class="input-text" inputfocus readonly />
+                    <label class="control-label"> Gross Administrative Rates</label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12 col-md-3">
+            <div class="form-group">
+                <label class="control">
+                    Other:
+                </label>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="ck-ctrl pull-left">
+                    <label class="control control-checkbox">
+                        <input type="checkbox" name="TermsCost" [checked]="entity.includeTermDealInd" [(ngModel)]="entity.includeTermDealInd" />
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+                <div class="main-ctrl">
+                    <div class="mask-text ">
+                        <input type="text" name="TermsPart" [(ngModel)]="entity.termDealCosts" class="input-text" inputfocus readonly />
+                        <label class="control-label"> Terms Cost</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="ck-ctrl pull-left">
+                    <label class="control control-checkbox">
+                        <input type="checkbox" name="TermsFee" [checked]="entity.includeTermDealFeeInd" [(ngModel)]="entity.includeTermDealFeeInd">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+                <div class="main-ctrl">
+                    <div class="mask-text ">
+                        <input type="text" name="TermsAdmFee" [(ngModel)]="entity.termDealAdmFee" class="input-text" inputfocus readonly />
+                        <label class="control-label"> Terms Administrative Fee</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="mask-text ">
+                    <input type="text" name="TermsRate" [(ngModel)]="entity.termDealAdmRate" class="input-text" inputfocus readonly />
+                    <label class="control-label"> Terms Administrative Rates</label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12 col-md-3">
+            <div class="form-group">
+                <label class="control"> Over Budget:</label>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="main-ctrl">
+                    <div class="mask-text ">
+                        <input type="text" name="OverBudget" [(ngModel)]="entity.overBudgetCostNoInt" class="input-text" inputfocus readonly />
+                        <label class="control-label"> Over Budget </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <label class="control control-checkbox">
+                    <b>Recoup Interest </b>
+                    <input type="checkbox" name="RecoupInterest" [checked]="entity.recoupInd" [(ngModel)]="entity.recoupInd">
+                    <div class="control-indicator"></div>
+                </label>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="mask-text cust-text-focus">
+                    <datepicker id="checkDate" [(datepickerValue)]="localvariables.recoupedDate" (onChange)="onChangeRecoupDate($event)" (onClear)="onCheckDateClear($event)" [(ngModel)]="entity.checkDate" ngDefaultControl name="checkDate" class=" cust-widget"></datepicker>
+                    <label class="control-label"> Recouped Date </label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="short-divider row">
+        <hr />
+    </div>
+    <h5 class="h5"> <span>Net Distribution</span></h5>
+    <div class="row">
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="mask-text ">
+                    <input type="text" name="ProdShr" [(ngModel)]="entity.producerShare" class="input-text" inputfocus readonly />
+                    <label class="control-label"> Producer Share</label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="mask-text ">
+                    <input type="text" name="ProdShrAdj" [(ngModel)]="entity.producerShareAdj" class="input-text" inputfocus readonly />
+                    <label class="control-label">  Producer Share Adjustments</label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="cust-kendo-dialog-buttons text-right">
+    <savecancelbuttonpanel [disableSaveButton]="!checkFormValid()" (onSaveClick)="onClickSave()" (onCancelClick)="onClickedCancel()"></savecancelbuttonpanel>
+</div>
+<loader *ngIf="isLoading"></loader>

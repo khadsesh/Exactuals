@@ -1,0 +1,38 @@
+﻿<contract-search [isSearchRequired]="'false'" (getNaturalSourceHeight)="getNaturalSourceHeight($event)"></contract-search>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <div class="row">
+                        <div class="col-xs-4"><b>Generate Statements</b></div>
+                        <div class="col-xs-4">
+                            <multistate-progressbar [listItems]="listItems"> </multistate-progressbar>
+                        </div>
+                    </div>
+                    <buttonpanel [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="inline-control form-group">
+                            <div class="inline-group"><button (click)="onClickCancel()" kendoButton class="k-button">Cancel</button></div>
+                            <div class="inline-group"><button (click)="onClickBack()" kendoButton [primary]="true" class="k-button">Back </button></div>
+                            <div class="inline-group"><button (click)="onClickFinalize()" kendoButton [primary]="true" class="k-button">Finalize</button></div>
+                        </div>
+                    </section>
+                    <div class="clearfix"></div>
+                    <h5 class="h5" *ngIf="showDeleteList"> <span> Statement Deletion List </span></h5>
+                    <div class="row" *ngIf="showDeleteList">
+                        <div class="col-xs-12">
+                            <gridviewcomplex *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" [selectAll]="'false'" [(mySelection)]="mySelection" (onMultiSelect)="onMultiselectProduct($event)" (onselectAllChange)="onSelectAllChange($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)"></gridviewcomplex>
+                        </div>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer text-right" *ngIf="showDeleteList">
+                    <savecancelbuttonpanel [disableSaveButton]="disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="onCancelGrid()"></savecancelbuttonpanel>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

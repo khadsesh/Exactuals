@@ -1,0 +1,54 @@
+﻿<div class="cust-kendo-content minHeight">
+    <section class="top-result-ctrl" #topResultCtrl>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-2 col-lg-2">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input type="text" [(ngModel)]="searchFirstName" />
+                        <label class="control-label"> First Name</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-2 col-lg-2">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input type="text" [(ngModel)]="searchLastName" />
+                        <label class="control-label"> Last Name</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-4 col-lg-4">
+                <div class="form-group">
+                    <div class="mask-text ">
+                        <autocompletelist [(AutodataSource)]="deptData" (onValueChange)="handleSelectionDept($event)" [selectedValue]="selectedDepartmentData.itemData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label"> Department</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                <div class="form-group">
+                    <div class="mask-text ">
+                        <autocompletelist [(AutodataSource)]="jobData" (onValueChange)="handleSelectionJob($event)" [selectedValue]="selectedJobData.itemData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label"> JobTitle</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-1 col-lg-1">
+                <div class="form-group">
+                    <button class="k-button k-primary" (click)="onClickSearch()">Search</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="clearfix"> </div>
+    <div class="row">
+        <div class="col-sm-12">
+            <gridview [data]="gridData" [config]="gridConfig" [columns]="columns" [state]="state" (dataStateChange)="dataStateChange($event)" (onSelectrow)="onSelectrow($event)" (ondblClickrow)="ondblClickrow($event)"></gridview>
+        </div>
+    </div>
+</div>
+<loader *ngIf="isLoading"></loader>

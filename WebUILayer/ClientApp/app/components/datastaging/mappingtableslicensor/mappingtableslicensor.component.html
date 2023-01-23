@@ -1,0 +1,192 @@
+﻿<div class="row">
+    <div class="natural-source" #naturalSource>
+        <div class="text-center center-block ns-all-controls two-lvl-ctrl">
+            <div class="row">
+                <div class="col-xs-4 col-sm-2 col-md-offset-2">
+                    <div class="form-group">
+                        <label class="control control-radio">
+                            SAP
+                            <input type="radio" name="indicator" [(ngModel)]="localVariables.indicator" value="SAP" />
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-sm-4 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker id="inputDate" [(datepickerValue)]="localVariables.formattedInputDate" (onChange)="onInputDateChange($event)" (onClear)="onInputDateClear()" [(ngModel)]="entity.inputDate" ngDefaultControl name="inputDate" class=" cust-widget"></datepicker>
+                            <label class="control-label"> Effective Date <span class="k-required"> * </span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-offset-4 col-xs-12 col-sm-6 col-sm-offset-0 col-md-4">
+                    <searchresetbuttonpanel [AllowSearch]="!localVariables.formattedInputDate ||!localVariables.indicator" (onSearchClick)="onClickSearch()" (onResetClick)="onClickReset()" class="sr-notfor-ns"></searchresetbuttonpanel>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight" *ngIf="gridData">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                    <div class="kendo-panel-heading" data-panel="data-panel">
+                        <b>Profit Center Mapping Result</b>
+                        <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdateRecord()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                    </div>
+                <div class="kendo-panel-body view-panel" >
+                    <div class="row">
+                        <div class="col-xs-6">
+                            <h5 class="h5"> <span> Feeder System - Profit Center </span></h5>
+                            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRowsFeeder"></gridview>
+                        </div>
+                        <div class="col-xs-6">
+                            <h5 class="h5"> <span> PARIS System - Licensor </span></h5>
+                            <gridview *ngIf="customGridData" [data]="customGridData" [config]="customGridConfig" [columns]="CustomGridModel" [state]="customGridState" (onSelectrow)="onSelectGridRowCustom($event)" (ondblClickrow)="onSelectGridRowCustom($event)" (resetFilter)="resetFilterCustom()" (dataStateChange)="dataStateChangeCustom($event)" [(highlightedRow)]="highlightedRows"></gridview>
+                        </div>
+                    </div>
+                    <div class="clearfix"> </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Profit Center Mapping Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">{{mode}}</span>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <h5 class="h5"> <span> Feeder System - Profit Center </span></h5>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">SAP Profit Center:</strong>
+                                <p class="vp-value">{{entity.profitCenterCode}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">SAP Profit Center Name:   </strong>
+                                <p class="vp-value">{{entity.profitCenterDescription}}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <h5 class="h5"> <span> Paris System - Licensor</span></h5>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Licensor Name:</strong>
+                                <p class="vp-value">{{entity.licenseName}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Licensor ID:</strong>
+                                <p class="vp-value">{{entity.licensorId}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Licensor Source Code:</strong>
+                                <p class="vp-value">{{entity?.licenseSourceCode}}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <h5 class="h5"> <span> Mapping Information</span></h5>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title"> Begin Date:</strong>
+                                <p class="vp-value">{{entity.effectiveDate}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">End Date:</strong>
+                                <p class="vp-value">{{entity.expirationDate}}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-12 form-group">
+                                <h5 class="h5"> <span> Feeder System - Profit Center</span></h5>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="ProfitCenterCode" type="text" #ProfitCenterCode="ngModel" [(ngModel)]="entity.profitCenterCode" [disabled]="true" inputfocus required />
+                                        <label class="control-label" for="ProfitCenterCode"> SAP Profit Center <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="ProfitCenterDescription" type="text" #ProfitCenterDescription="ngModel" [(ngModel)]="entity.profitCenterDescription" [disabled]="true" inputfocus required />
+                                        <label class="control-label" for="ProfitCenterDescription"> SAP Profit Center Name  <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 form-group">
+                                <h5 class="h5"> <span> Paris System - Licensor</span></h5>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="LicenseName" type="text" #LicenseName="ngModel" [(ngModel)]="entity.licenseName" [disabled]="true" inputfocus required />
+                                        <label class="control-label" for="LicenseName"> Licensor Name <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="LicensorId" type="text" #LicensorId="ngModel" [(ngModel)]="entity.licensorId" [disabled]="true" inputfocus required />
+                                        <label class="control-label" for="LicensorId"> Licensor ID  <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 form-group">
+                                <h5 class="h5"> <span> Mapping Information</span></h5>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <datepicker id="BeginDate" [(datepickerValue)]="localVariables.selectedBeginDate" (onChange)="onChangeBeginDate($event)" (onClear)="onClearBeginDate($event)"
+                                                    [(ngModel)]="entity.effectiveDate" ngDefaultControl name="BeginDate" class=" cust-widget" [isDisabled]="entity.Flag == ActionFlags.Update"></datepicker>
+                                        <label class="control-label"> Begin Date <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <datepicker id="EndDate" [(datepickerValue)]="localVariables.selectedEndDate" (onChange)="onChangeEndDate($event)" (onClear)="onClearEndDate($event)"
+                                                    [(ngModel)]="entity.expirationDate" ngDefaultControl name="EndDate" class=" cust-widget"></datepicker>
+                                        <label class="control-label"> End Date  </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                    <auditdetail *ngIf="entity.Flag == ActionFlags.Update" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate | date" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate | date"></auditdetail>
+                    <savecancelbuttonpanel [disableSaveButton]="!localVariables.selectedBeginDate || disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="onReturn()"></savecancelbuttonpanel>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

@@ -1,0 +1,147 @@
+﻿<div class="row">
+    <div class="natural-source" #naturalSource>
+        <div class="center-block ns-all-controls">
+            <div class="view-panel">
+                <div class="row">
+                    <div class="col-xs-6 col-md-3">
+                        <div class="form-group">
+                            <strong class="vp-title">Contract Group:</strong>
+                            <p class="vp-value">{{searchModel?.title}}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-3">
+                        <div class="form-group">
+                            <strong class="vp-title">Date:</strong>
+                            <p class="vp-value">{{searchModel?.dayDt}}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-3">
+                        <div class="form-group">
+                            <label class="control control-checkbox">
+                                Last 50 Entries:
+                                <input type="checkbox" name="lastFiftycheckbox" [checked]="entity.lastFiftyIndicator" [(ngModel)]="entity.lastFiftyIndicator">
+                                <div class="control-indicator"></div>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-3">
+                        <div class="form-group">
+                            <div class="mask-text">
+                                <autocompletelist [(AutodataSource)]="autoDataSource.statementList" (onValueChange)="onStatementChange($event)" [(selectedValue)]="entity.selectedStatement" [istoggle]="'true'" class="cust-widget" [AutoReset]="'true'"></autocompletelist>
+                                <label class="control-label">Statement</label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-6 col-md-3 col-md-offset-3">
+                        <div class="form-group">
+                            <label class="control control-checkbox">
+                                Show Validation Details
+                                <input type="checkbox" name="showvalidationcheckbox" [checked]="entity.showValidationIndicator" [(ngModel)]="entity.showValidationIndicator">
+                                <div class="control-indicator"></div>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-3">
+                        <div class="inline-group">
+                            <searchresetbuttonpanel (onSearchClick)="onClickRetrieve()" (onResetClick)="onClickClear()"></searchresetbuttonpanel>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <b>View Log</b>
+                    <buttonpanel [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="inline-control form-group">
+                            <div class="inline-group"><button (click)="onClickBack()" kendoButton class="k-button">Back</button></div>
+                            <div class="inline-group"><button (click)="onClickViewStatus()" kendoButton [primary]="true" class="k-button">View Status</button></div>
+                            <div class="inline-group"><button (click)="onClickRefresh()" kendoButton [primary]="true" class="k-button">Refresh</button></div>
+                            <div class="inline-group"><button (click)="onClickReport()" kendoButton [primary]="true" class="k-button" [disabled]="(GridResult == null) || (GridResult.length == 0)">Report</button></div>
+                        </div>
+                    </section>
+                    <div class="clearfix"></div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+
+<kendo-pdf-export #pdf paperSize="legal" landscape="true" [scale]="0.8"
+                  [margin]="{ top: '4cm', left: '0.1cm', right: '0.1cm', bottom: '0.5cm' }" [repeatHeaders]="true">
+    <div class="export-pdf-wrapper">
+        <ng-template kendoPDFTemplate let-pageNum="pageNum" let-totalPages="totalPages">
+            <div class="pageNum">
+                <div class="text-center pdf-heading">
+                    <p> <strong>P.A.R.I.S. </strong></p>
+                    <p> <strong>Log Report </strong></p>
+                    <p> <strong>Period Ending: {{ searchModel?.dayDt}}  </strong></p>
+                </div>
+                <div class="row">
+                    <div class="col-xs-12">
+                        <div class="pull-left">
+                            <table class="table table-condensed pp-left-content">
+                                <tr>
+                                    <td style="padding:0px; border:none;font-size:9px"> <strong> Contract Group : </strong></td>
+                                    <td style="padding:0px; border:none;font-size:9px"> {{ searchModel?.title}} </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:0px; border:none;font-size:9px"> <strong> Run Date/Time : </strong></td>
+                                    <td style="padding:0px; border:none;font-size:9px"> {{ searchModel?.dayDt}} </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:0px; border:none;font-size:9px"> <strong> Page : </strong></td>
+                                    <td style="padding:0px; border:none;font-size:9px"> {{ pageNum }} of {{ totalPages }} </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12">
+                    <table class="table table-condensed table-no-border">
+                        <tbody>
+                            <tr class="rpt-header">
+                            <tr>
+                                <td style="font-size: 9px; color: black; font-family: Arial; border-bottom: black 1px solid; text-align: left;" valign=bottom>Contract</td>
+                                <td style="font-size: 9px; color: black; font-family: Arial; border-bottom: black 1px solid; text-align: left;" valign=bottom>Statement</td>
+                                <td style="font-size: 9px; color: black; font-family: Arial; border-bottom: black 1px solid; text-align:left;" valign=bottom>Iteration</td>
+                                <td style="font-size: 9px; color: black; font-family: Arial; border-bottom: black 1px solid; text-align:left;" valign=bottom>Task Description</td>
+                                <td style="font-size: 9px; color: black; font-family: Arial; border-bottom: black 1px solid; text-align:left;" valign=bottom>Item</td>
+                                <td style="font-size: 9px; color: black; font-family: Arial; border-bottom: black 1px solid; text-align:left;" valign=bottom>Process Time</td>
+                                <td style="font-size: 9px; color: black; font-family: Arial; border-bottom: black 1px solid; text-align:left;" valign=bottom>Created Time</td>
+                            </tr>
+                            <tr *ngFor="let record of GridResult">
+                                <td style="font-size: 9px; color: black; font-family: Arial; text-align:left;">{{record["partName"]}}</td>
+                                <td style="font-size: 9px; color: black; font-family: Arial; text-align:left;">{{record["statementDesc"]}}</td>
+                                <td style="font-size: 9px; color: black; font-family: Arial; text-align:left;">{{record["iterationNumber"]}}</td>
+                                <td style="font-size: 9px; color: black; font-family: Arial; text-align:left;">{{record["taskDesc"]}}</td>
+                                <td style="font-size: 9px; color: black; font-family: Arial; text-align:left;">{{record["itemCode"]}}</td>
+                                <td style="font-size: 9px; color: black; font-family: Arial; text-align:left;">{{record["processTimeFmt"]}}</td>
+                                <td style="font-size: 9px; color: black; font-family: Arial; text-align:left;">{{record["createdTime"]}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </ng-template>
+    </div>
+</kendo-pdf-export>
+<loader *ngIf="isLoading"></loader>

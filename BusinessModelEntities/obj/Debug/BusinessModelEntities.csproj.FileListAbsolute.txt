@@ -1,0 +1,15 @@
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\BusinessModelEntities\bin\Debug\BusinessModelEntities.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\BusinessModelEntities\bin\Debug\BusinessModelEntities.pdb
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\BusinessModelEntities\bin\Debug\ExceptionHandler.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\BusinessModelEntities\bin\Debug\log4net.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\BusinessModelEntities\bin\Debug\Newtonsoft.Json.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\BusinessModelEntities\bin\Debug\Infrastructure.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\BusinessModelEntities\bin\Debug\ExceptionHandler.pdb
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\BusinessModelEntities\bin\Debug\ExceptionHandler.dll.config
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\BusinessModelEntities\bin\Debug\log4net.xml
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\BusinessModelEntities\bin\Debug\Infrastructure.pdb
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\BusinessModelEntities\obj\Debug\BusinessModelEntities.csprojAssemblyReference.cache
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\BusinessModelEntities\obj\Debug\BusinessModelEntities.csproj.CoreCompileInputs.cache
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\BusinessModelEntities\obj\Debug\BusinessModelEntities.csproj.CopyComplete
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\BusinessModelEntities\obj\Debug\BusinessModelEntities.dll
+C:\ParisTags\2020.05. CHG00246830.PARIS-ASP-Upgrade-Residuals\source-MergeToSVNTrunk\BusinessModelEntities\obj\Debug\BusinessModelEntities.pdb

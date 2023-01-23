@@ -1,0 +1,155 @@
+﻿<div class="row">
+    <div class="natural-source" #naturalSource>
+        <div class="text-center center-block ns-all-controls">
+            <div class="row">
+                <div class="col-xs-12 col-sm-3 col-sm-offset-0 col-md-offset-1 col-lg-offset-2">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="sourceCodeAutoDataList" (onValueChange)="onSourceCodeAutoDataChange($event)" [(selectedValue)]="localVariables.selectedSourceData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label">Select Source</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-4 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <input name="OutputGLCode" type="text" #OutputGLCode="ngModel" readonly="readonly" inputfocus [(ngModel)]="localVariables.glItemCode" />
+                            <label class="control-label" for="OutputGLCode"> Output GL Code </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-xs-offset-4 col-sm-5 col-sm-offset-0 col-lg-3">
+                    <div class="form-group">
+                        <button class="k-button k-primary ns-btn" (click)="openGLCodeTreeSearch()">
+                            Search
+                        </button>
+                        <button class="k-button k-primary ns-btn p-submit" [disabled]="!localVariables.glItemCode" (click)="onClickSaveGLItemCode()">
+                            Save
+                        </button>
+                        <div class="clearfix"> </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Scheduling Calc Master GL Code</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" (onClickDelete)="onClickDelete()"
+                                 [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <div class="clearfix"> </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" [state]="state" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Calc Master GL Code Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">{{mode}}</span>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <strong class="vp-title">Item Code:</strong>
+                                <p class="vp-value">{{entity.itemCode}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 ">
+                                <strong class="vp-title">Item Description:</strong>
+                                <p class="vp-value">{{entity.itemDescription}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 ">
+                                <label class="control control-checkbox">
+                                    Reverse Sign
+                                    <input type="checkbox" disabled="disabled" name="reverseSign" [checked]="entity.reverseSign" [(ngModel)]="entity.reverseSign">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="ItemCode" readonly="readonly" #ItemCode="ngModel" type="text" inputfocus [(ngModel)]="entity.itemCode" />
+                                        <label class="control-label" for="ItemCode"> Item Code</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="ItemDescription" readonly="readonly" #ItemDescription="ngModel" type="text" inputfocus [(ngModel)]="entity.itemDescription" />
+                                        <label class="control-label" for="ItemCode"> Item Description</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-3">
+                                <label class="control control-checkbox">
+                                    Reverse Sign
+                                    <input type="checkbox" name="reverseSign" [checked]="entity.reverseSign" [(ngModel)]="entity.reverseSign">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                    <savecancelbuttonpanel [disableSaveButton]="false" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                </div>
+
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>
+
+<kendo-dialog title="Search Detail" *ngIf="isOpenedSearch" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <glitemcodesearch [GLIndicator]="'G'" [Source]="entity.source" [GLSearchModuleType]="localVariables.glSearchDetail" (ondblClickGLItemRow)="ondblClickGLItem($event)" (onselGLItemRow)="onSelectClickGLItem($event)"></glitemcodesearch>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="glCodeSearchSelect()">OK</button>
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+
+<kendo-dialog title="GL Code Heirarchy" *ngIf="isTreeOpenedSearch" (close)="closeTreeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <div class="cust-kendo-content">
+        <treeview *ngIf="nodes" [nodes]="nodes" [focused]="true" [options]="options" [nodeIdToExpand]="entity.glItemCode" [(treeState)]="treeState"></treeview>
+    </div>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="glCodeTreeNodeSelect()">OK</button>
+            <button class="k-button" (click)="closeTreeSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>

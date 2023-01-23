@@ -1,0 +1,492 @@
+﻿<div class="row">
+    <div class="natural-source default-fg" #naturalSource>
+        <div class="center-block ns-all-controls full-width btn-txt-grp cover-partial no-swap view-panel">
+            <div class="lt-control">
+                <div class="row">
+                    <div class="col-xs-6 col-md-2">
+                        <div class="form-group">
+                            <strong class="vp-title">Product Title:</strong>
+                            <p class="vp-value">{{searchModel?.productTitle}}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-2">
+                        <div class="form-group">
+                            <strong class="vp-title">Made For:</strong>
+                            <p class="vp-value">{{searchModel?.mfmDesc}}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-2">
+                        <div class="form-group">
+                            <strong class="vp-title">Principal Photo Date:</strong>
+                            <p class="vp-value">{{searchModel?.photoBeginDateFormatted}}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-2" *ngIf="searchModel?.productType!='TVMOW' && searchModel?.productType!='TVMIN' && searchModel?.lowestLevelIndicator =='Y'">
+                        <div class="form-group">
+                            <strong class="vp-title">Season:</strong>
+                            <p class="vp-value">{{searchModel?.seasonDesc}}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-2" *ngIf="searchModel?.productType!='TVMOW' && searchModel?.productType!='TVMIN' && searchModel?.lowestLevelIndicator =='Y'">
+                        <div class="form-group">
+                            <strong class="vp-title">Series:</strong>
+                            <p class="vp-value">{{searchModel?.seriesDesc}}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-2">
+                        <div class="form-group">
+                            <strong class="vp-title">Product Type:</strong>
+                            <p class="vp-value">{{searchModel?.productType}}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-6 col-md-2">
+                        <div class="form-group">
+                            <strong class="vp-title">Auto Status:</strong>
+                            <p class="vp-value">{{searchModel?.autoStat}}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-2">
+                        <div class="form-group">
+                            <strong class="vp-title">Show Type:</strong>
+                            <p class="vp-value">{{searchModel?.showType}}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-2">
+                        <div class="form-group">
+                            <strong class="vp-title">Obligation:</strong>
+                            <p class="vp-value">{{searchModel?.selectedObligationType}}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-2">
+                        <div class="form-group">
+                            <strong class="vp-title">Co-Production:</strong>
+                            <p class="vp-value">{{searchModel?.selectedCoProductionType}}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-2">
+                        <div class="form-group">
+                            <strong class="vp-title">Priority:</strong>
+                            <p class="vp-value">{{searchModel?.selectedPriorityType}}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-2">
+                        <div class="form-group">
+                            <strong class="vp-title">Co-Prod with:</strong>
+                            <p class="vp-value">{{searchModel?.coProductionWith}}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-12 col-sm-6 col-md-6">
+                        <div class="form-group control-inline-row">
+                            <label class="control control-checkbox checkbox-inline form-group">
+                                <input type="checkbox" name="conversionInd" [checked]="searchModel.conversionIndicator" [disabled]="true">
+                                <span>Conversion</span>
+                                <div class="control-indicator"></div>
+                            </label>
+                            <label class="control control-checkbox checkbox-inline form-group">
+                                <input type="checkbox" name="promoInd" [checked]="searchModel.promoLaunchIndicator" [disabled]="true">
+                                <span>Promo Launch</span>
+                                <div class="control-indicator"></div>
+                            </label>
+                            <label class="control control-checkbox checkbox-inline form-group">
+                                <input type="checkbox" name="lowActivityInd" [checked]="searchModel.lowActivityIndicator" [disabled]="true">
+                                <span>Low Activity</span>
+                                <div class="control-indicator"></div>
+                            </label>
+                            <label class="control control-checkbox checkbox-inline form-group">
+                                <input type="checkbox" name="suppMktInd" [checked]="searchModel.preMktIndicator" [disabled]="true">
+                                <span>Pre 1971 - Supp Market</span>
+                                <div class="control-indicator"></div>
+                            </label>
+                            <label class="control control-checkbox checkbox-inline form-group">
+                                <input type="checkbox" name="releasePaid" [checked]="searchModel.sagIndicator" [disabled]="true">
+                                <span>SAG Intial Release Paid</span>
+                                <div class="control-indicator"></div>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-sm-3 col-md-2" *ngIf="searchModel?.productType!='TVMOW' && searchModel?.productType!='TVMIN' && searchModel?.lowestLevelIndicator !='Y'">
+                        <div class="form-group">
+                            <strong class="vp-title">Active Episodes:</strong>
+                            <p class="vp-value">{{entity?.activeEpisodes}}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-2 col-xs-offset-5 col-sm-offset-0">
+                        <strong class="vp-title"> Product Comments :</strong>
+                        <p class="vp-value">{{searchModel?.comments}}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="rt-control ns-rt-shadow text-center">
+                <div class="btn-txt-grp">
+                    <div class="rt-control">
+                        <div class="form-group">
+                            <button kendoButton [icon]="'find-and-replace'" [primary]="true" (click)="openFlyoffSearch('product')" class="ns-btn align-mc"> </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <div class="row">
+                        <div class="col-xs-4" *ngIf="searchModel?.lowestLevelIndicator=='Y'"><b>Obligation Areas</b></div>
+                        <div class="col-xs-4" *ngIf="searchModel?.lowestLevelIndicator!='Y'"><b>Episode Auto Status</b></div>
+                    </div>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdateRecord()" (onClickDelete)="onClickDeleteRecord()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="inline-control form-group">
+                            <div class="inline-group" *ngIf="searchModel?.calledFrom == 'sea_ser'"><button [primary]="true" (click)="onClickBack()" kendoButton class="k-button">Back</button></div>
+                            <div class="inline-group" *ngIf="gridData && searchModel?.lowestLevelIndicator=='Y'"><button [primary]="true" (click)="onClickDetails()" kendoButton class="k-button">Details</button></div>
+                            <ng-container *ngIf="gridData && searchModel?.lowestLevelIndicator=='Y' && searchModel?.productType =='TVSER'">
+                                <div class="inline-group"><button [primary]="true" (click)="onClickPrevious()" kendoButton class="k-button" [disabled]="togglePanel.showPanelUpdate">Previous</button></div>
+                                <div class="inline-group"><button [primary]="true" (click)="onClickNext()" kendoButton class="k-button" [disabled]="togglePanel.showPanelUpdate">Next</button></div>
+                                <div class="inline-group"><button [primary]="true" (click)="onClickSeries()" kendoButton class="k-button" [disabled]="togglePanel.showPanelUpdate">Series</button></div>
+                                <div class="inline-group"><button [primary]="true" (click)="onClickSeason()" kendoButton class="k-button" [disabled]="togglePanel.showPanelUpdate">Season</button></div>
+                            </ng-container>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview [data]="gridData" [config]="config" [columns]="searchModel.lowestLevelIndicator == 'Y' ? GridModelObligation : GridModelEpisodes" [state]="state" (resetFilter)="resetFilter()" (onSelectrow)="onSelectGridRow($event)" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows" [amtFieldsIds]="amtFieldsIds" tooltipRequired="'true'"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel  kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Update Product Status</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <h5 class="h5"> <span>Product Detail</span></h5>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Obligation :</strong>
+                                    <p class="vp-value">{{entity?.selectedObligationType}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Priority :</strong>
+                                    <p class="vp-value">{{entity?.selectedPriorityType}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Co-Production :</strong>
+                                    <p class="vp-value">{{entity?.selectedCoProductionType}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">With :</strong>
+                                    <p class="vp-value">{{entity?.stakeHolderName}}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <label class="control control-checkbox">
+                                        <input type="checkbox" name="conversionIndicator" [(ngModel)]="entity.conversionIndicator" [checked]="entity.conversionIndicator" [disabled]="true">
+                                        <span>Conversion</span>
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <label class="control control-checkbox">
+                                        <input type="checkbox" name="SuppMktIndicator" [(ngModel)]="entity.preMktIndicator" [checked]="entity.preMktIndicator" [disabled]="true">
+                                        <span>Pre 1971- Supp Market</span>
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <label class="control control-checkbox">
+                                        <input type="checkbox" name="PromoIndicator" [(ngModel)]="entity.promoLaunchIndicator" [checked]="entity.promoLaunchIndicator" [disabled]="true">
+                                        <span>Promo Launch</span>
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <label class="control control-checkbox">
+                                        <input type="checkbox" name="ReleaseIndicator" [(ngModel)]="entity.sagIndicator" [checked]="entity.sagIndicator" [disabled]="true">
+                                        <span>SAG Intial Release Paid</span>
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <label class="control control-checkbox">
+                                        <input type="checkbox" name="LowActivityIndicator" [(ngModel)]="entity.lowActivityIndicator" [checked]="entity.lowActivityIndicator" [disabled]="true">
+                                        <span>Low Activity</span>
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Comments :</strong>
+                                    <p class="vp-value">{{entity?.comments}}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" [hidden]="!togglePanel.showPanelUpdate">
+                        <form>
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <strong class="vp-title" *ngIf="searchModel?.seriesDesc!= null">Series Title :</strong>
+                                        <strong class="vp-title" *ngIf="searchModel?.seriesDesc== null">Title :</strong>
+                                        <p class="vp-value">{{entity?.seriesDesc}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel?.seriesDesc!= null">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Season :</strong>
+                                        <p class="vp-value">{{entity?.seasonDesc}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="searchModel?.seriesDesc!= null">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Episode :</strong>
+                                        <p class="vp-value">{{entity?.episodeNumber}} {{entity?.episodeDesc}}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <h5 class="h5"> <span>Product Detail</span></h5>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <autocompletelist [(AutodataSource)]="obligationList" (onValueChange)="onChangeAutoComplete($event,'obligation')" [(selectedValue)]="entity.selectedObligationType" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                            <label class="control-label"> Obligation</label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <autocompletelist [(AutodataSource)]="priorityList" (onValueChange)="onChangeAutoComplete($event,'priority')" [(selectedValue)]="entity.selectedPriorityType" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                            <label class="control-label"> Priority </label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <autocompletelist [(AutodataSource)]="coProductionList" (onValueChange)="onChangeAutoComplete($event,'coProduction')" [(selectedValue)]="entity.selectedCoProductionType" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                            <label class="control-label"> Co-Production </label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text data-clear-button">
+                                            <input type="text" name="With" inputfocus [(ngModel)]="entity.stakeHolderName" readonly required />
+                                            <label class="control-label" for="With"> With</label>
+                                            <span class="cust-side-btn" (click)="openFlyoffSearch('stakeholder')" title="Flyoff Search">
+                                                <span class="k-icon k-i-find-and-replace"></span>
+                                            </span>
+                                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'stakeholder')">
+                                            </span>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group control-inline-row">
+                                        <label class="control control-checkbox checkbox-inline">
+                                            Conversion
+                                            <input type="checkbox" name="conversion" [checked]="entity.conversionIndicator" [(ngModel)]="entity.conversionIndicator">
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                        <label class="control control-checkbox checkbox-inline">
+                                            Pre 1971- Supp Market
+                                            <input type="checkbox" name="suppMkt" [checked]="entity.preMktIndicator" [(ngModel)]="entity.preMktIndicator">
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                        <label class="control control-checkbox checkbox-inline">
+                                            Promo Launch
+                                            <input type="checkbox" name="promoLaunch" [checked]="entity.promoLaunchIndicator" [(ngModel)]="entity.promoLaunchIndicator">
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                        <label class="control control-checkbox checkbox-inline">
+                                            SAG Intial Release Paid
+                                            <input type="checkbox" name="SAGIntial" [checked]="entity.sagIndicator" [(ngModel)]="entity.sagIndicator">
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                        <label class="control control-checkbox checkbox-inline">
+                                            Low Activity
+                                            <input type="checkbox" name=" lowActivity" [checked]="entity.lowActivityIndicator" [(ngModel)]="entity.lowActivityIndicator">
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <textarea rows="3" id="Comments" [(ngModel)]="entity.comments" name="Comments" maxlength="1000" inputfocus></textarea>
+                                            <label class="control-label">Comments </label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" [hidden]="togglePanel.showPanelUpdate">
+                    <div class="prs-audti-details row">
+                        <div class="col-md-12">
+                            <span class="prs-ad-sp">
+                                Revised by <strong>{{entity.revisedBy}} </strong> on <strong>{{entity.revisedDate}}</strong>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                    <div class="prs-audti-details row">
+                        <div class="col-md-12">
+                            <span class="prs-ad-sp">
+                                Revised by <strong>{{entity.revisedBy}} </strong> on <strong>{{entity.revisedDate}}</strong>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="inline-control text-right" *ngIf="mode== 'Add' || mode== 'Edit'">
+                        <div class="inline-group">
+                            <button (click)="onClickComplete()" kendoButton [primary]="true" class="k-button" [disabled]="searchModel?.productType !='SEASON' || !(guildUserDetail.jobTitle =='SR ANALYST' ||guildUserDetail.jobTitle =='DIRECTOR' || guildUserDetail.jobTitle =='MANAGER' || guildUserDetail.jobTitle =='CONTROLLER' || guildUserDetail.jobTitle=='EXEC DIRECTOR'||guildUserDetail.jobTitle=='VICE PRESIDENT')">Complete</button>
+                        </div>
+                        <div class="inline-group">
+                            <savecancelbuttonpanel [disableSaveButton]="disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<kendo-dialog title="NPRS2329 - Product Status Guild Detail" *ngIf="flyOffMode == 'Product Guild Detail'" (close)="closeChild()" [ngClass]="'cust-kendo-dialog edit-dialog lg-dialog'" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <div class="cust-kendo-content minHeight view-panel">
+        <section class="top-result-ctrl" #topResultDlgCtrl>
+            <div class="row">
+                <div class="col-xs-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Product Title:</strong>
+                        <p class="vp-value">{{searchModel?.productTitle}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-2">
+                    <div class="form-group">
+                        <strong class="vp-title">Guild:</strong>
+                        <p class="vp-value">{{selectedRow?.dataItem.guildName}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-2">
+                    <div class="form-group">
+                        <strong class="vp-title">AutoStatus:</strong>
+                        <p class="vp-value">{{selectedRow?.dataItem.autoStatus}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-5">
+                    <div class="form-group">
+                        <strong class="vp-title">Contract:</strong>
+                        <p class="vp-value">{{entity?.setupStatusGuildDetailEntity?.versionName}},{{entity?.setupStatusGuildDetailEntity?.expirationDate}} - {{entity?.setupStatusGuildDetailEntity?.effectiveDate}}  </p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-md-4">
+                    <div class="form-group control-inline-row">
+                        <label class="control control-checkbox checkbox-inline">
+                            <input type="checkbox" name="claim" [checked]="entity.setupStatusGuildDetailEntity.claim" [(ngModel)]="entity.setupStatusGuildDetailEntity.claim" [disabled]="guildUserDetail.checkAccess=='Y'">
+                            <span>Claim</span>
+                            <div class="control-indicator"></div>
+                        </label>
+                        <label class="control control-checkbox checkbox-inline">
+                            <input type="checkbox" name="resPrePaid" [checked]="entity.setupStatusGuildDetailEntity.prePaid" [(ngModel)]="entity.setupStatusGuildDetailEntity.prePaid" [disabled]="guildUserDetail.checkAccess=='Y'">
+                            <span>Pre-Paid</span>
+                            <div class="control-indicator"></div>
+                        </label>
+                        <label class="control control-checkbox checkbox-inline">
+                            <input type="checkbox" name="resPrePaid" [checked]="entity.setupStatusGuildDetailEntity.wgaRoyalty" [(ngModel)]="entity.setupStatusGuildDetailEntity.wgaRoyalty" [disabled]="guildUserDetail.checkAccess=='Y'">
+                            <span>WGA Royalty 1962-1964</span>
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <h5 class="h5"> <span>Release To Market Calculations</span></h5>
+        </section>
+        <div class="clearfix"></div>
+        <div class="row">
+            <div class="col-xs-12">
+                <gridview *ngIf="customGridData" [data]="customGridData" [config]="customGridConfig" [columns]="GridModelGuild" [state]="state" tooltipRequired="'true'"></gridview>
+            </div>
+        </div>
+    </div>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="row">
+            <div class="col-xs-12 col-md-6" *ngIf="searchModel?.productType == 'TVSER'">
+                <label class="control control-checkbox checkbox-inline">
+                    Save to All Guilds
+                    <input type="checkbox" name="saveguildcheckbox" [checked]="entity.setupStatusGuildDetailEntity.allGuildIndicator" [(ngModel)]="entity.setupStatusGuildDetailEntity.allGuildIndicator">
+                    <div class="control-indicator"></div>
+                </label>
+                <label class="control control-checkbox checkbox-inline">
+                    Save to All Episodes in Season
+                    <input type="checkbox" name="saveallepisodes" [checked]="entity.setupStatusGuildDetailEntity.allEpisodeIndicator" [(ngModel)]="entity.setupStatusGuildDetailEntity.allEpisodeIndicator">
+                    <div class="control-indicator"></div>
+                </label>
+            </div>
+            <div class="col-xs-12 col-md-6" [class.col-md-offset-6]="!(searchModel?.productType == 'TVSER')">
+                <savecancelbuttonpanel [disableSaveButton]="disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+            </div>
+        </div>
+    </div>
+</kendo-dialog>
+<kendo-dialog title={{dialogTitle}} *ngIf="flyOffMode =='stakeholder'" (close)="closeSearch()" [ngClass]="'cust-kendo-dialog edit-dialog full-dialog'" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <stakeholdersearch *ngIf="flyOffMode =='stakeholder'" [ScreenId]="'2'" (ondblClickStakeholderRow)="ondblClickflyoff($event)" (onselStakeholderRow)="onClickflyoff($event)" [RoleCode]="''"></stakeholdersearch>
+    <div class="cust-kendo-dialog-buttons text-right">
+        <button class="k-button k-primary" (click)="onFlyOffOk()">OK</button>
+        <button class="k-button" (click)="closeSearch()">Cancel</button>
+    </div>
+</kendo-dialog>
+<loader *ngIf="isLoading" (loaderActivator)="loaderActivator()"></loader>

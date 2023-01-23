@@ -1,0 +1,33 @@
+﻿<div class="cust-kendo-content view-panel">
+    <div class="row">
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <strong class="vp-title">Contract Group :</strong>
+                <p class="vp-value">{{ multipleGroupIndicator == "Y" ? "Multiple Groups selected" : mySelection[0].groupDesc }}</p>
+            </div>
+        </div>
+    </div>
+    <h5 class="h5"><span>Assign Contract Preparer</span> </h5>
+    <div class="row">
+        <div class="col-xs-12 col-md-3">
+            <div class="form-group">
+                <div class="mask-text">
+                    <autocompletelist [(AutodataSource)]="contractPreparerList" [(selectedValue)]="entity.contractPreparerData" (onValueChange)="onContractPreparerTypChange($event)" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                    <label class="control-label"> Contract Preparer  <span class="k-required">*</span> </label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="cust-kendo-dialog-buttons">
+    <div class="inline-control text-right">
+        <div class="inline-group">
+            <button class="k-button k-primary" type="button" [disabled]="!this.entity.contractPreparer || this.disableSaveButton" (click)="onClickSave()">Ok</button>
+        </div>
+        <div class="inline-group">
+            <button class="k-button" type="button" (click)="closeChild()">Cancel</button>
+        </div>
+    </div>
+</div>
+<loader *ngIf="isLoading"></loader>

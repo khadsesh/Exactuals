@@ -1,0 +1,163 @@
+﻿<div class="row">
+    <div class="natural-source" #naturalSource>
+        <div class="center-block ns-all-controls two-lvl-ctrl">
+            <div class="row">
+                <div class="col-xs-6 col-md-6">
+                    <div class="form-group">
+                        <label class="control control-radio radio-inline pull-left">
+                            <b> Display Option :&nbsp; </b> Show Pending Only
+                            <input type="radio" name="currentPeriod" [(ngModel)]="searchModel.displayOption" (click)="onClickDisplayOption('show_pending')" [value]="'show_pending'" />
+                            <div class="control-indicator"></div>
+                        </label>
+                        <label class="control control-radio radio-inline pull-left">
+                            Show All
+                            <input type="radio" name="Today" [(ngModel)]="searchModel.displayOption" (click)="onClickDisplayOption('show_all')" [value]="'show_all'" />
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="menuList" (onValueChange)="onChangeMenu($event)" [(selectedValue)]="searchModel.selectedMenu" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label"> Menu </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <b> Made For Market - Pay TV Maintenance</b>
+                    <buttonpanel (onClickUpdate)="onClickUpdateRecord()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows" tooltipRequired="'true'"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b> Pay TV Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">{{mode}}</span>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel ctrl-align-nrml">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="form-group">
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <strong class="vp-title">Product : {{entity.productTitle}}</strong>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <strong class="vp-title">Initial Exhibition date : {{entity.telecastDate | date:'MM/dd/yyyy'}}</strong>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <strong class="vp-title">Exhibition year : {{entity.exhibitionDate | date:'MM/dd/yyyy'}}</strong>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12">
+                            <h5 class="h5"> <span>Pay TV Update</span></h5>
+                        </div>
+                        <div class="row">
+                            <div class="form-group">
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <strong class="vp-title">WGA Due Date : {{entity.wgaDueDate | date:'MM/dd/yyyy'}}</strong>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3 form-group">
+                                    <label class="control control-checkbox">                                        
+                                        <input type="checkbox" name="WGACompleted" [disabled]="true" [checked]="entity.wgaCompleteIndicator" [(ngModel)]="entity.wgaCompleteIndicator">
+                                        <span>Completed</span>
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-group">
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <strong class="vp-title">DGA Due Date : {{entity.dgaDueDate | date:'MM/dd/yyyy'}}</strong>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3 form-group">
+                                    <label class="control control-checkbox">                                        
+                                        <input type="checkbox" name="DGACompleted" [disabled]="true" [checked]="entity.dgaCompleteIndicator" [(ngModel)]="entity.dgaCompleteIndicator">
+                                        <span>Completed</span>
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="form-group">
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <strong class="vp-title">Product : {{entity.productTitle}}</strong>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <strong class="vp-title">Initial Exhibition date : {{entity.telecastDate | date:'MM/dd/yyyy'}}</strong>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <strong class="vp-title">Exhibition year : {{entity.exhibitionDate | date:'MM/dd/yyyy'}}</strong>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12">
+                            <h5 class="h5"> <span>Pay TV Update</span></h5>
+                        </div>
+                        <div class="row">
+                            <div class="form-group">
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <strong class="vp-title">WGA Due Date : {{entity.wgaDueDate | date:'MM/dd/yyyy'}}</strong>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3 form-group">
+                                    <label class="control control-checkbox">                                        
+                                        <input type="checkbox" name="WGACompleted" [checked]="entity.wgaCompleteIndicator" [(ngModel)]="entity.wgaCompleteIndicator">
+                                        <span>Completed</span>
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-group">
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <strong class="vp-title">DGA Due Date : {{entity.dgaDueDate | date:'MM/dd/yyyy'}}</strong>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3 form-group">
+                                    <label class="control control-checkbox">                                        
+                                        <input type="checkbox" name="DGACompleted" [checked]="entity.dgaCompleteIndicator" [(ngModel)]="entity.dgaCompleteIndicator">
+                                        <span>Completed</span>
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                    <div class="inline-group">
+                        <savecancelbuttonpanel [disableSaveButton]="disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

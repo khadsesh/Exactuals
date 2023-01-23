@@ -1,0 +1,271 @@
+﻿<div #naturalSource>
+    <tables-menu [selectedMenuValue]="selectedMenuValue" [isDisabled]="togglePanel?.showPanelUpdate"></tables-menu>
+    <div class="clearfix"></div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b> Formula List</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdateRecord()" (onClickDelete)="onClickDeleteRecord()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="form-group">
+                            <button (click)="onClickMarketMatrix()" kendoButton [primary]="true" [disabled]="(GridResult == null) || (GridResult.length == 0) || togglePanel.showPanelUpdate">Market Matrix</button>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows" tooltipRequired="'true'"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Formula Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">{{mode}}</span>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Formula Code :</strong>
+                                    <p class="vp-value">{{entity?.formulaCode}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Formula Description :</strong>
+                                    <p class="vp-value">{{entity?.formulaDescription}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group control-inline-row">
+                                    <label class="control radio-inline">
+                                        Formula Type :
+                                    </label>
+                                    <label class="control control-radio radio-inline">                                        
+                                        <input type="radio" [(ngModel)]="entity.formulaTypeCode" [value]="'R'" disabled>
+                                        <span>Residuals</span>
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                    <label class="control control-radio radio-inline">                                        
+                                        <input type="radio" [(ngModel)]="entity.formulaTypeCode" [value]="'P'" disabled>
+                                        <span>Pension</span>
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group control-inline-row">
+                                    <label class="control checkbox-inline">
+                                        Base :
+                                    </label>
+                                    <label class="control control-checkbox checkbox-inline">                                        
+                                        <input type="checkbox" [checked]="entity.revenueBasedIndicator" disabled>
+                                        <span>Revenue</span>
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                    <label class="control control-checkbox checkbox-inline">                                        
+                                        <input type="checkbox" [checked]="entity.usageBasedIndicator" disabled>
+                                        <span>Usage</span>
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group control-inline-row">
+                                    <label class="control radio-inline">
+                                        Calc Type  :
+                                    </label>
+                                    <label class="control control-radio radio-inline">                                        
+                                        <input type="radio" [(ngModel)]="entity.calcType" [value]="'S'" disabled>
+                                        <span>Standard</span>
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                    <label class="control control-radio radio-inline">                                        
+                                        <input type="radio" [(ngModel)]="entity.calcType" [value]="'O'" disabled>
+                                        <span>One Hour</span>
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                    <label class="control control-radio radio-inline">                                        
+                                        <input type="radio" [(ngModel)]="entity.calcType" [value]="'L'" disabled>
+                                        <span>Long Form</span>
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group control-inline-row">
+                                    <label class="control checkbox-inline">
+                                        Aggregate Markets  :
+                                    </label>
+                                    <label class="control control-checkbox checkbox-inline">                                        
+                                        <input type="checkbox" [checked]="entity.aggregateMarketIndicator" disabled>
+                                        <span>Yes</span>
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="short-divider">
+                                <hr />
+                            </div>
+                        </div>
+                        <div class="row form-group">
+                            <div class="col-xs-12 col-sm-2">
+                                <strong class="vp-title">Use restricted to  :</strong>
+                            </div>
+                            <fieldset [disabled]="'true'">
+                                <div class="col-xs-12 col-sm-4" *ngIf="customGridDataGuild">
+                                    <div class="form-group view-panel">
+                                        <h5 class="h5"> <span>  Guild  </span></h5>
+                                    </div>
+                                    <gridviewcomplex [name]="'Guild'" [data]="customGridDataGuild" [config]="customGridConfigGuild" [columns]="CustomGridModelGuild" [state]="customGridStateGuild" [selectAll]="'true'" [(mySelection)]="customMySelectionGuild" (onMultiSelect)="onMultiSelectGuild($event)" (resetFilter)="resetFilterCustomGuild()" (dataStateChange)="dataStateChangeCustomGuild($event)" [disableSelectAll]="'false'" tooltipRequired="'true'"></gridviewcomplex>
+                                </div>
+                                <div class="col-xs-12 col-sm-6" *ngIf="customGridDataMarket">
+                                    <div class="form-group view-panel">
+                                        <h5 class="h5"> <span> Market Matrix</span></h5>
+                                    </div>
+                                    <gridviewcomplex [name]="'Market'" [data]="customGridDataMarket" [config]="customGridConfigMarket" [columns]="CustomGridModelMarket" [state]="customGridStateMarket" [selectAll]="'true'" [(mySelection)]="customMySelectionMarket" (onMultiSelect)="onMultiSelectMarket($event)" (resetFilter)="resetFilterCustomMarket()" (dataStateChange)="dataStateChangeCustomMarket($event)" [disableSelectAll]="'false'" tooltipRequired="'true'"></gridviewcomplex>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="FormulaCode" type="text" #FormulaCode="ngModel" [(ngModel)]="entity.formulaCode" inputfocus required maxlength="6" />
+                                        <label class="control-label" for="Description"> Formula Code <span class="k-required">*</span> </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="FormulaDescription" type="text" #FormulaDescription="ngModel" [(ngModel)]="entity.formulaDescription" inputfocus required maxlength="80" />
+                                        <label class="control-label" for="Description"> Formula Description <span class="k-required">*</span> </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group control-inline-row">
+                                    <label class="control radio-inline">
+                                        Formula Type :
+                                    </label>
+                                    <label class="control control-radio radio-inline">
+                                        Residuals
+                                        <input type="radio" name="Residuals" [(ngModel)]="entity.formulaTypeCode" [value]="'R'">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                    <label class="control control-radio radio-inline">
+                                        Pension
+                                        <input type="radio" name="Pension" [(ngModel)]="entity.formulaTypeCode" [value]="'P'">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group control-inline-row">
+                                    <label class="control checkbox-inline">
+                                        Base :
+                                    </label>
+                                    <label class="control control-checkbox checkbox-inline">      
+                                        Revenue
+                                        <input type="checkbox" name="Revenue" [checked]="entity.revenueBasedIndicator" [(ngModel)]="entity.revenueBasedIndicator">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                    <label class="control control-checkbox checkbox-inline">
+                                        Usage
+                                        <input type="checkbox" name="Usage" [checked]="entity.usageBasedIndicator" [(ngModel)]="entity.usageBasedIndicator">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group control-inline-row">
+                                    <label class="control radio-inline">
+                                        Calc Type  :
+                                    </label>
+                                    <label class="control control-radio radio-inline">
+                                        Standard
+                                        <input type="radio" name="Standard" [(ngModel)]="entity.calcType" [value]="'S'">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                    <label class="control control-radio radio-inline">
+                                        One Hour
+                                        <input type="radio" name="OneHour" [(ngModel)]="entity.calcType" [value]="'O'">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                    <label class="control control-radio radio-inline">
+                                        Long Form
+                                        <input type="radio" name="LongForm" [(ngModel)]="entity.calcType" [value]="'L'">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group control-inline-row">
+                                    <label class="control checkbox-inline">
+                                        Aggregate Markets  :
+                                    </label>
+                                    <label class="control control-checkbox checkbox-inline">
+                                        Yes
+                                        <input type="checkbox" name="AggregateMarketIndicator" [checked]="entity.aggregateMarketIndicator" [(ngModel)]="entity.aggregateMarketIndicator">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row form-group">
+                            <div class="col-xs-12 col-sm-2">
+                                <strong class="vp-title">Use restricted to  :</strong>
+                            </div>
+                            <div class="col-xs-12 col-sm-4" *ngIf="customGridDataGuild">
+                                <div class="form-group">
+                                    <h5 class="h5"> <span>  Guild  </span></h5>
+                                </div>
+                                <gridviewcomplex [name]="'GuildUpdate'" [data]="customGridDataGuild" [config]="customGridConfigGuild" [columns]="CustomGridModelGuild" [state]="customGridStateGuild" [selectAll]="'true'" [(mySelection)]="customMySelectionGuild" (onMultiSelect)="onMultiSelectGuild($event)" (resetFilter)="resetFilterCustomGuild()" (dataStateChange)="dataStateChangeCustomGuild($event)" tooltipRequired="'true'"></gridviewcomplex>
+                            </div>
+                            <div class="col-xs-12 col-sm-6" *ngIf="customGridDataMarket">
+                                <div class="form-group">
+                                    <h5 class="h5"> <span> Market Matrix</span></h5>
+                                </div>
+                                <gridviewcomplex [name]="'MarketUpdate'" [data]="customGridDataMarket" [config]="customGridConfigMarket" [columns]="CustomGridModelMarket" [state]="customGridStateMarket" [selectAll]="'true'" [(mySelection)]="customMySelectionMarket" (onMultiSelect)="onMultiSelectMarket($event)" (resetFilter)="resetFilterCustomMarket()" (dataStateChange)="dataStateChangeCustomMarket($event)" tooltipRequired="'true'"></gridviewcomplex>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" [hidden]="togglePanel.showPanelUpdate">
+                    <auditdetail [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                    <auditdetail *ngIf="mode=='Edit'" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                    <savecancelbuttonpanel [disableSaveButton]="!entity.formulaCode || !entity.formulaDescription || disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

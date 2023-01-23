@@ -1,0 +1,256 @@
+﻿<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+
+
+        <split-area [size]="100-panSize">
+
+
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+
+                    <b>OPSC Statement Detail</b>
+
+                </div>
+
+                <div class="kendo-panel-body view-panel" >
+
+                    <!-- Add pannel-->
+
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+
+                        <div class="row">
+                            <div class="col-xs-5 col-sm-4 col-md-3 col-md-offset-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Product :</strong>
+                                    <p class="vp-value">{{PRODUCTNAME}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-5 col-sm-4 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Participant :</strong>
+                                    <p class="vp-value">{{PAYEE}}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Links -->
+                        <div class="row">
+                            <div class="tab col-xs-12  col-sm-8 col-md-6 col-md-offset-3">
+                                <button class="tablinks active" (click)="switchTab($event,'AddSpecification')">Specification</button>
+                                <button class="tablinks" (click)="switchTab($event,'AddChecks')">Checks</button>
+                                <button class="tablinks" (click)="switchTab($event,'AddNotes')">Notes</button>
+                                <button class="tablinks" (click)="switchTab($event,'AddTransactions')">Transactions</button>
+                            </div>
+                        </div>
+
+                        <div id="AddSpecification" class="tabcontent mt-10" style="display:block" [style.height.px]="splitAreaHeight">
+
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-4 col-md-3 col-md-offset-3">
+                                    <div class="form-group">
+                                        <div class="mask-text cust-text-focus">
+                                            <datepicker id="STATEMENTDATE" [(datepickerValue)]="localVariables.PERIODEND" (onClear)="onClearEffectiveDate($event)" (onChange)="onPeriodEndDateChange($event)" [(ngModel)]="localVariables.PERIODEND_S" ngDefaultControl name="STATEMENTDATE" class="cust-widget" [isDisabled]="mode=='Edit'" required></datepicker>
+                                            <!--<input name="STATEMENTDATE" type="text" #SourceCode="ngModel" [(ngModel)]="entity.periodend" maxlength="8" [disabled]="mode==='Edit'" required />-->
+                                            <label class="control-label" for="STATEMENTDATE"> Statement Date  </label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-4 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text cust-text-focus">
+                                            <datepicker id="MAILEDDATE" [(datepickerValue)]="localVariables.MAILEDDATE" (onClear)="onClearEffectiveDate($event)" (onChange)="onMailDateChange($event)" [(ngModel)]="localVariables.MAILEDDATE_S" ngDefaultControl name="MAILEDDATE" class="cust-widget" [isDisabled]="mode=='Edit'" required></datepicker>
+                                            <!--<input name="MAILEDDATE" type="text" #SourceCode="ngModel" [(ngModel)]="entity.maileddate" maxlength="8" [disabled]="mode==='Edit'" required />-->
+                                            <label class="control-label" for="MAILEDDATE"> Mailed Date:  <i class="max-length-controller text-info">  </i></label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-4 col-md-3 col-md-offset-3">
+                                    <div class="form-group">
+                                        <div class="mask-text cust-text-focus">
+                                            <datepicker id="DUEDATE" [(datepickerValue)]="localVariables.DUEDATE" (onClear)="onClearEffectiveDate($event)" (onChange)="onDueDateChange($event)" [(ngModel)]="localVariables.DUEDATE_S" ngDefaultControl name="DUEDATE" class="cust-widget" [isDisabled]="mode=='Edit'" required></datepicker>
+                                            <label class="control-label" for="DUEDATE"> Due Date:  <i class="max-length-controller text-info">  </i></label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-4 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text cust-text-focus">
+                                            <autocompletelist [(AutodataSource)]="this.localVariables.opscPaymentTypes" [istoggle]="'true'" [(ngModel)]="localVariables.paymentType_s" class="cust-widget" (onValueChange)="onPaymentTypeChange($event)" ></autocompletelist>
+                                            <label class="control-label" for="PAYMENTTYPE">Payment Type: <i class="max-length-controller text-info">  </i></label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-4 col-md-3 col-md-offset-3">
+                                    <div class="form-group">
+                                        <div class="mask-text cust-widget">
+                                            <kendo-numerictextbox name="GROSSAMOUNT" [value]="entity.grossamount" [format]="'n2'" [autoCorrect]="true" [min]="-99999999999.99" [max]="999999999999.99" [step]="0.01" [(ngModel)]="entity.grossamount" #Description="ngModel"> </kendo-numerictextbox>
+                                            <label class="control-label" for="GROSSAMOUNT"> Gross Amount:  <i class="max-length-controller text-info">  </i></label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-4 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text cust-text-focus">
+                                            <input name="CYCLE" type="text" #SourceCode="ngModel" [(ngModel)]="entity.cycle" maxlength="8" [disabled]="mode==='Edit'" required />
+                                            <label class="control-label" for="CYCLE"> Cycle:  <i class="max-length-controller text-info">  </i></label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-4 col-md-3 col-md-offset-3">
+                                    <div class="form-group">
+                                        <div class="mask-text cust-widget">
+
+                                            <input name="OFFSCHEDULEREASON" type="text" #SourceCode="ngModel" [(ngModel)]="entity.offschedulereason" [disabled]="mode==='Edit'" required />
+                                            <!--<input name="STATEMENTDATE" type="text" #SourceCode="ngModel" [(ngModel)]="entity.periodend" maxlength="8" [disabled]="mode==='Edit'" required />-->
+                                            <label class="control-label" for="OFFSCHEDULEREASON"> Off Schedule Reason </label>
+                                            <i class="bar"></i>
+
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-xs-12 col-sm-4 col-md-3">
+                                    <div class="form-group">
+                                        <div class="mask-text cust-text-focus">
+                                            <!--[(selectedValue)]="localVariables.NEGATIVETYPE_s"-->
+                                            <autocompletelist name="NEGATIVETYPE" [(AutodataSource)]="negativeType" [istoggle]="'true'" [(ngModel)]="entity.NEGATIVETYPE" class="cust-widget" (onValueChange)="onNegativeTypeChange($event)"></autocompletelist>
+                                            <label class="control-label" for="NEGATIVETYPE">Negative Type: <i class="max-length-controller text-info">  </i></label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-4 col-md-3 col-md-offset-3">
+                                    <div class="form-group" style="display: none;">
+                                        <div class="mask-text cust-text-focus">
+                                            <!--
+                            <kendo-numerictextbox name="CURR" [value]="" [format]="'n2'" [autoCorrect]="true" [min]="0.00" [max]="999999999999.99" [step]="0.01" [(ngModel)]="" #Description="ngModel"> </kendo-numerictextbox>
+                            <label class="control-label" for="CURR"> Current Charge:  <i class="max-length-controller text-info">  </i></label>
+                            <i class="bar"></i>
+                            -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-4 col-md-3 col-md-offset-3">
+                                    <div class="form-group" style="display: none;">
+                                        <div class="mask-text cust-text-focus">
+                                            <kendo-numerictextbox name="FORECAST" [value]="entity.forecast" [format]="'n2'" [autoCorrect]="true" [min]="0.00" [max]="999999999999.99" [step]="0.01" [(ngModel)]="entity.forecast" #Description="ngModel"> </kendo-numerictextbox>
+                                            <label class="control-label" for="FORECAST"> Forecast:  <i class="max-length-controller text-info">  </i></label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="AddChecks" class="tabcontent  mt-10"  [style.height.px]="splitAreaHeight">
+
+
+                            <div class="row">
+                                <div class="col-xs-12 col-md-6 col-sm-8 col-md-offset-3">
+                                    <gridview [data]="opscCheckData"
+                                              [config]="opscCheckConfig"
+                                              [columns]="GridModelChecks"
+                                              [state]="state" (onSelectrow)="onSelectGridRow($event)"
+                                              (ondblClickrow)="onDoubleClickGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows"></gridview>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+                        <div id="AddNotes" class="tabcontent  mt-10"  [style.height.px]="splitAreaHeight">
+                            <div class="row">
+                                <div class="col-xs-12 col-md-6 col-sm-8 col-md-offset-3">
+                                    <div class="form-group dynamic-textarea">
+                                        <textarea kendoTextArea rows="5" cols="50" id="NOTES" [innerHTML]="entity.notes" [(ngModel)]="entity.notes" name="NOTES" inputfocus></textarea>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="AddTransactions" class="tabcontent  mt-10"  [style.height.px]="splitAreaHeight">
+                            <div class="row">
+                                <div class="col-xs-12 col-md-6 col-sm-8 col-md-offset-3">
+                                    <gridview [data]="opscTransactionData" [config]="opscTransactionConfig" [columns]="GridModelTransactions" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows"></gridview>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+
+                            <savecancelbuttonpanel [disableSaveButton]="false" (onSaveClick)="saveOffCycleStatement()" (onCancelClick)="closeDlg()"> </savecancelbuttonpanel>
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+            
+            </div>
+        </split-area>
+    </split>
+</div>
+
+
+<kendo-dialog title="Add Manual Payment Check" *ngIf="isOpenedAddCheckDlg" 
+              (close)="closeCheckDialog()" class="cust-kendo-dialog md-dialog" [width]="400" [height]="250"
+              [ngDraggable]="draggable" [handle]="myHandle"  >
+
+    <div class="dlg-draggable " #myHandle>
+
+    </div>
+
+
+    
+
+    
+    <opsc-addcheck 
+                   
+              (onclickCancel)="closeDlg()" 
+              (onSaveSuccess)="onclickSaveCheckSuccess($event)" 
+              [windoFlag]="windoFlag" 
+              [rowNumber]="entity.row_nbr"
+              [mode]=mode 
+              [statementkey]="this.fetchDetailEntity.STATEMENTKEY"
+              [payee_id] ="this.fetchDetailEntity.PAYEE_ID"
+              [paris_contract_id] ="this.fetchDetailEntity.PARIS_CONTRACT_ID"
+              [statement_day_id] = "this.fetchDetailEntity.STATEMENT_DAY_ID"
+              [opscstatmentdetailentity] = "this.entity"
+    
+              (onDeleteSuccess)="onclickSaveSuccess($event)"
+
+                >
+
+    </opsc-addcheck>
+
+
+
+</kendo-dialog>
+
+
+
+<loader *ngIf="isLoading"></loader>
+

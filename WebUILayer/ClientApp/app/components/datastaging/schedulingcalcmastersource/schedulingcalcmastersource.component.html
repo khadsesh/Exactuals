@@ -1,0 +1,59 @@
+﻿<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Scheduling Calc Master Source</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickDelete)="onClickDelete()"
+                                 (onClickSearch)="onClickSearch()" (onClickReset)="onClickReset()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="row">
+                            <div class="col-xs-6  col-md-3 ">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="sourceCodeAutoDataList" (onValueChange)="onSourceCodeAutoDataChange($event)" [selectedValue]="entity.source" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label">Select Source</label>
+                                        <i class="bar"></i>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6  col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="sourcePriorPeriodList" (onValueChange)="onSourcePriorPeriodListChange($event)" [selectedValue]="entity.priorPeriod" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label">Select Prior Period</label>
+                                        <i class="bar"></i>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-md-6">
+                                <div class="form-group">
+                                    <button class="k-button k-primary" (click)="onSaveClick()" [disabled]="disableSaveButton">
+                                        Save
+                                    </button>
+                                    <span class="text-danger inline-alert" *ngIf="NoSource==0||!NoSource"> <i class="glyphicon glyphicon-warning-sign"> </i> No Source(s) defined </span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div class="row">
+                        <div class="col-sm-12 ">
+                            <div class="alert alert-info" *ngIf="gridData">
+                                <strong>Note!</strong> Please select the Source you want to Include
+                            </div>
+                            <gridviewcomplex *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" [selectAll]="'true'" [(mySelection)]="mySelection" (onMultiSelect)="onMultiselectSource($event)" (onselectAllChange)="onSelectAllChange($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)"></gridviewcomplex>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+
+
+<loader *ngIf="isLoading"></loader>

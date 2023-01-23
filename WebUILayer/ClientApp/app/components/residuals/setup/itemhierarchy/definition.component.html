@@ -1,0 +1,139 @@
+﻿<div class="kendo-panel-body view-panel" [style.height.px]="kpScrollHeight">
+    <div class="fix-panel" *ngIf="mode== 'View'|| mode== 'Delete'">
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Item:</strong>
+                    <p class="vp-value">{{entity.setupProductDetailItemHierDefinitionEntity.defItemCode}}</p>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Definition Item Maintenance </span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-md-6 col-lg-4">
+                <div class="form-group control-inline-row">
+                    <label class="control radio-inline">
+                        Item Type:
+                    </label>
+                    <label class="control control-radio radio-inline">                        
+                        <input type="radio" name="revenueIndicator" [(ngModel)]="entity.setupProductDetailItemHierDefinitionEntity.itemTypeIndicator" [disabled]="true" [value]="1" />
+                        <span>Revenue</span>
+                        <div class="control-indicator"></div>
+                    </label>
+                    <label class="control control-radio radio-inline">                        
+                        <input type="radio" name="revenueIndicator" [(ngModel)]="entity.setupProductDetailItemHierDefinitionEntity.itemTypeIndicator" [disabled]="true" [value]="0" />
+                        <span>Expense</span>
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-4">
+                <div class="form-group">
+                    <strong class="vp-title">Distribution Pct:</strong>
+                    <p class="vp-value">{{entity.setupProductDetailItemHierDefinitionEntity.distPercentageFormatted}}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="ad-ed-panel" *ngIf="mode== 'Add'|| mode== 'Edit'">
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="mode== 'Add'">
+                <div class="form-group">
+                    <strong class="vp-title">Item:</strong>
+                    <p class="vp-value">{{entity.setupProductDetailItemHierDefinitionEntity.nodeParentDescription}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="mode != 'Add'">
+                <div class="form-group">
+                    <strong class="vp-title">Item:</strong>
+                    <p class="vp-value">{{entity.setupProductDetailItemHierDefinitionEntity.defItemCode}}</p>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Definition Item Maintenance </span></h5>    
+        <div class="row">
+            <div class="col-xs-12 col-md-6 col-lg-4">
+                <div class="form-group control-inline-row">
+                    <label class="control radio-inline">
+                        Item Type:
+                    </label>
+                    <label class="control control-radio radio-inline">
+                        Revenue
+                        <input type="radio" name="revenueIndicator" [(ngModel)]="entity.setupProductDetailItemHierDefinitionEntity.itemTypeIndicator" [value]="1">
+                        <div class="control-indicator"></div>
+                    </label>
+                    <label class="control control-radio radio-inline">
+                        Expense
+                        <input type="radio" name="revenueIndicator" [(ngModel)]="entity.setupProductDetailItemHierDefinitionEntity.itemTypeIndicator" [value]="0">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-4">
+                <div class="form-group">
+                    <div class="mask-text cust-widget cust-text-focus">
+                        <span class="k-icon k-i-percent icon-placeholder">
+                        </span>
+                        <kendo-numerictextbox [value]="entity.setupProductDetailItemHierDefinitionEntity.distPercentage" [format]="'n6'" [(ngModel)]="entity.setupProductDetailItemHierDefinitionEntity.distPercentage"></kendo-numerictextbox>
+                        <label class="control-label">Distribution Pct <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <ng-container *ngIf="mode== 'Add'">
+            <h5 class="h5"> <span> Definition Items List </span></h5>
+            <div class="row">
+                <div class="col-xs-12">
+                    <div class="fix-panel">
+                        <gridviewcomplex *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" [selectAll]="'true'" [(mySelection)]="mySelection" (onMultiSelect)="onMultiselect($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" tooltipRequired="'true'"></gridviewcomplex>
+                    </div>
+                </div>
+            </div>
+            <h5 class="h5"> <span>  Item List </span></h5>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text data-clear-button">
+                            <input type="text" name="glItemCode" inputfocus [(ngModel)]="entity.setupProductDetailItemHierDefinitionEntity.itemCode" readonly />
+                            <label class="control-label">Item  Code</label>
+                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event)"></span>
+                            <span class="cust-side-btn " (click)="openFlyoffSearch()" title="Flyoff Search">
+                                <span class="k-icon k-i-find-and-replace"></span>
+                            </span>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12">
+                    <strong *ngIf="!treeEntity?.treeNodes" class="vp-title">Please select an Item Code</strong>
+                    <treeviewkendo *ngIf="treeEntity?.treeNodes" [treeNodes]="treeEntity.treeNodes" [config]="treeconfig" [isDashed]="'true'" [(expandedNodeKeys)]="treeEntity.expandedKeys"
+                                   [(selectedNodeKeys)]="treeEntity.selectedKeys" (oncheckedKeysChange)="onCheckedKeysChange($event)" [expandAllTreeNode]="treeEntity.expandAllNodes" (onExpandAllNodeClick)="onTreeNodeExpand($event)"
+                                   [checkableSetting]="checkableSetting" [requireSelectAll]="'true'" (onSelectAllNodeClick)="onClickSelectAll($event)" [(checkedNodeKeys)]="entity.checkedNodes"></treeviewkendo>
+                </div>
+            </div>
+        </ng-container>
+    </div>
+</div>
+<div class="kendo-panel-footer text-right" *ngIf="mode== 'View'|| mode== 'Delete'">
+    <deletecancelbuttonpanel *ngIf="mode== 'Delete'" (onOkClick)="onClickDelete()" (onCancelClick)="closeChild()"></deletecancelbuttonpanel>
+</div>
+<div class="kendo-panel-footer text-right" *ngIf="mode== 'Add' || mode== 'Edit'">
+    <savecancelbuttonpanel [disableSaveButton]="!entity.setupProductDetailItemHierDefinitionEntity.distPercentage || disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+</div>
+<kendo-dialog title="Select Item" *ngIf="isOpenSearch" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <glitemcodesearch [GLIndicator]="'G'" *ngIf="isOpenSearch" (ondblClickGLItemRow)="ondblClickflyoff($event)" (onselGLItemRow)="onClickflyoff($event)" [calledFrom]="'Residuals'"></glitemcodesearch>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="onFlyOffOk()">OK</button>
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>
+
+

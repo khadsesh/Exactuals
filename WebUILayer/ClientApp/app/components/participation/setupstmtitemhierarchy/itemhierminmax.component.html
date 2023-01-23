@@ -1,0 +1,119 @@
+﻿<div class="kendo-panel-body view-panel" [style.height.px]="kpScrollHeight">
+    <div class="fix-panel" *ngIf="mode== 'View'  || mode== 'Delete'">
+        <div class="Payee Detail">
+            <h5 class="h5"> <span> General </span></h5>
+            <div class=" row">
+                <div class="col-xs-6 col-md-3">
+                    <label class="control control-radio">
+                        Minimum
+                        <input type="radio" name="minIndicator" [(ngModel)]="entity.itemHierarchyMinMaxEntity.minIndicator" [disabled]="true" [value]="0" />
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+                <div class="col-xs-6 col-md-3">
+                    <label class="control control-radio">
+                        Maximum
+                        <input type="radio" name="minIndicator" [(ngModel)]="entity.itemHierarchyMinMaxEntity.minIndicator" [disabled]="true" [value]="1" />
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <strong class="vp-title">Description:</strong>
+                    <p class="vp-value">{{entity.itemHierarchyMinMaxEntity.minMaxDescription}}</p>
+                </div>
+            </div>
+            <h5 class="h5"> <span> Allocation </span></h5>
+            <div class=" row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <strong class="vp-title">Allocation Type:</strong>
+                    <p class="vp-value">{{entity.itemHierarchyMinMaxEntity.allocationDescription}}</p>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <strong class="vp-title">Flat Amount:</strong>
+                    <p class="vp-value">{{entity.itemHierarchyMinMaxEntity.minMaxFlatAmount}}</p>
+                </div>
+            </div>
+            <h5 class="h5"> <span> Expression </span></h5>
+            <div class=" row">
+                <div class="col-xs-12 col-md-9">
+                    <strong class="vp-title">Expression:</strong>
+                    <p class="vp-value">{{entity.itemHierarchyMinMaxEntity.expression}}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="ad-ed-panel" *ngIf="mode== 'Add' || mode== 'Edit'">
+        <h5 class="h5"> <span> General </span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <label class="control control-radio radio-inline">
+                        Minimum
+                        <input type="radio" name="minIndicator" [(ngModel)]="entity.itemHierarchyMinMaxEntity.minIndicator" [value]="0">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <label class="control control-radio radio-inline">
+                        Maximum
+                        <input type="radio" name="minIndicator" [(ngModel)]="entity.itemHierarchyMinMaxEntity.minIndicator" [value]="1">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input name="itemCode" type="text" #itemCode="ngModel" [(ngModel)]="entity.itemHierarchyMinMaxEntity.minMaxDescription" maxlength="40" inputfocus required />
+                        <label class="control-label">Description <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Allocation </span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.allocationtypeList" [(selectedValue)]="entity.itemHierarchyMinMaxEntity.allocationDescription" (onValueChange)="onAllocationTypeChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget" required></autocompletelist>
+                        <label class="control-label">Allocation Type <span class="k-required">*</span> </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-widget cust-text-focus">
+                        <kendo-numerictextbox [value]="entity.itemHierarchyMinMaxEntity.minMaxFlatAmount" [autoCorrect]="false" [(ngModel)]="entity.itemHierarchyMinMaxEntity.minmaxFlatAmount"></kendo-numerictextbox>
+                        <label class="control-label">Flat Amount</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Expression </span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-md-9">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input name="expr" type="text" #expr="ngModel" [disabled]="!entity.itemHierarchyMinMaxEntity.itemCategoryDesc !='SCONSTANT'" [(ngModel)]="entity.itemHierarchyMinMaxEntity.expression" inputfocus />
+                        <label class="control-label">Expression</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="kendo-panel-footer" *ngIf="mode== 'View'  || mode== 'Delete'">
+    <div class="text-right" *ngIf="mode == 'Delete'">
+        <deletecancelbuttonpanel (onOkClick)="onClickDelete()" (onCancelClick)="closeChild()"></deletecancelbuttonpanel>
+    </div>
+</div>
+<div class="kendo-panel-footer" *ngIf="mode== 'Add' || mode== 'Edit'">
+    <savecancelbuttonpanel [disableSaveButton]=" !entity.itemHierarchyMinMaxEntity.minMaxDescription || !entity.itemHierarchyMinMaxEntity.allocationDescription ||disableSaveButton " (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+</div>
+<loader *ngIf="isLoading"></loader>

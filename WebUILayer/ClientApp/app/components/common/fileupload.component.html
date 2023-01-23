@@ -1,0 +1,7 @@
+﻿<kendo-upload [autoUpload]="isAutoUpload"
+              [multiple]="requireMultiple"
+              [batch]="isBatchUpload"
+              [restrictions]="uploadRestrictions"
+              (select)="selectEventHandler($event)"
+              (remove)="removeEventHandler($event)" class="cust-fileupload">
+</kendo-upload>

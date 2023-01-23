@@ -1,0 +1,508 @@
+﻿<div class="kendo-panel-body view-panel">
+    <div class="row form-group">
+        <div class="col-xs-12">
+            <div class="form-group control-inline-row">
+                <label class="control control-radio radio-inline">
+                    Upload Usage
+                    <input type="radio" name="usageAddOption" [value]="2" [(ngModel)]="entity.usageIndicator" (click)="onClickRadio('uploadUsage')">
+                    <div class="control-indicator"></div>
+                </label>
+                <label class="control control-radio radio-inline">
+                    Single Update
+                    <input type="radio" name="usageAddOption" [value]="0" [(ngModel)]="entity.usageIndicator" (click)="onClickRadio('singleUpdate')">
+                    <div class="control-indicator"></div>
+                </label>
+                <label class="control control-radio radio-inline">
+                    Mass Update
+                    <input type="radio" name="usageAddOption" [value]="1" [(ngModel)]="entity.usageIndicator" (click)="onClickRadio('massUpdate')">
+                    <div class="control-indicator"></div>
+                </label>
+            </div>
+        </div>
+    </div>
+    <div class="row" *ngIf="entity.usageIndicator == 0">
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="mask-text">
+                    <input type="text" name="episodeNumber" inputfocus maxlength="10" [(ngModel)]="entity.queueUsageSingleUpdateEntity.episodeNumber" (blur)="onBlurEpisodeNumber('singleUpdate')" />
+                    <label class="control-label">Episode Number</label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="mask-text data-clear-button">
+                    <input type="text" name="product" inputfocus [(ngModel)]="entity.queueUsageSingleUpdateEntity.productTitle" readonly />
+                    <label class="control-label" for="product"> Product </label>
+                    <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearchCustom($event,null,'product')">
+                    </span>
+                    <span class="cust-side-btn" (click)="openFlyoffSearch(null,'product')" title="Flyoff Search">
+                        <span class="k-icon k-i-find-and-replace"></span>
+                    </span>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row" *ngIf="entity.showSingleUpdateDetailPanel && entity.usageIndicator == 0">
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="mask-text">
+                    <autocompletelist [(AutodataSource)]="autoDataSource.r2MList" [(selectedValue)]="entity.queueUsageSingleUpdateEntity.selectedR2M" (onValueChange)="onChangeAutoComplete($event,null,'r2M')" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                    <label class="control-label"> R2M <span class="k-required"> * </span></label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <label class="control control-checkbox">
+                    Historical Run
+                    <input type="checkbox" name="historicalRun" [checked]="entity.queueUsageSingleUpdateEntity.historicalIndicator" [(ngModel)]="entity.queueUsageSingleUpdateEntity.historicalIndicator" />
+                    <div class="control-indicator"></div>
+                </label>
+            </div>
+        </div>
+        <div class="visible-sm-block clearfix"></div>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group cust-widget">
+                <kendo-numerictextbox #runNumber name="runNumber" [format]="'#'" [decimals]="0" [value]="entity.queueUsageSingleUpdateEntity.runNumber" [(ngModel)]="entity.queueUsageSingleUpdateEntity.runNumber">
+                </kendo-numerictextbox>
+                <label class="control-label">Run Nbr</label>
+                <i class="bar"></i>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="entity.queueUsageSingleUpdateEntity.historicalIndicator !=true">
+            <div class="form-group">
+                <div class="mask-text">
+                    <input type="text" name="triggeringRun" inputfocus [(ngModel)]="entity.queueUsageSingleUpdateEntity.triggeringRun" maxlength="5" [disabled]="true" />
+                    <label class="control-label">Triggering Run</label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row" *ngIf="entity.showSingleUpdateDetailPanel && entity.usageIndicator == 0">
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="mask-text cust-text-focus">
+                    <datepicker name="telecastDate" id="telecastDate" [(datepickerValue)]="entity.queueUsageSingleUpdateEntity.telecastDate" (onClear)="onClearDate('telecastDate')" (onChange)="onChangeDate($event,null,'telecastDate')" [(ngModel)]="entity.queueUsageSingleUpdateEntity.telecastDateFormatted" ngDefaultControl class=" cust-widget"></datepicker>
+                    <label class="control-label">Telecast Date <span class="k-required"> * </span> </label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="row">
+                <div class="col-xs-6">
+                    <div class="form-group">
+                        <label class="control control-checkbox">
+                            Non-Interfaced Run
+                            <input type="checkbox" name="nonInterfacedRun" [checked]="entity.queueUsageSingleUpdateEntity.nonUtrackIndicator" [(ngModel)]="entity.queueUsageSingleUpdateEntity.nonUtrackIndicator" />
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-xs-6">
+                    <div class="form-group">
+                        <label class="control control-checkbox">
+                            More than or equal to 1/3 Household
+                            <input type="checkbox" name="household" [checked]="entity.queueUsageSingleUpdateEntity.oneThirdHouseholdIndicator" [(ngModel)]="entity.queueUsageSingleUpdateEntity.oneThirdHouseholdIndicator" />
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-md-6">
+            <div class="form-group">
+                <div class="mask-text">
+                    <textarea rows="3" id="comment" [(ngModel)]="entity.queueUsageSingleUpdateEntity.comment" name="comment" maxlength="1000" inputfocus></textarea>
+                    <label class="control-label">Comment </label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row" *ngIf="entity.showSingleUpdateDetailPanel && entity.usageIndicator == 0">
+        <div class="col-xs-12">
+            <h5 class="h5"> <span>Interfaced Run</span></h5>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-2">
+            <div class="form-group">
+                <div class="mask-text">
+                    <input type="text" name="trackId" inputfocus [(ngModel)]="entity.queueUsageSingleUpdateEntity.uTrackId" [disabled]="true" class="k-widget"/>
+                    <label class="control-label">ID</label>
+                    <i class="bar"></i>
+                    <span class="disabled-ctrl"></span>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-2">
+            <div class="form-group">
+                <div class="mask-text data-clear-button">
+                    <input type="text" name="territoryCode" inputfocus [(ngModel)]="entity.queueUsageSingleUpdateEntity.territoryCode" readonly [disabled]="entity.queueUsageSingleUpdateEntity.nonUtrackIndicator != true" />
+                    <label class="control-label" for="territoryCode"> Territory </label>
+                    <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearchCustom($event,null,'marketSelection')" *ngIf="entity.queueUsageSingleUpdateEntity.nonUtrackIndicator == true">
+                    </span>
+                    <span class="cust-side-btn" (click)="openFlyoffSearch(null,'marketSelection')" title="Flyoff Search" [class.disable-flyoff]="entity.queueUsageSingleUpdateEntity.nonUtrackIndicator != true">
+                        <span class="k-icon k-i-find-and-replace"></span>
+                    </span>
+                    <i class="bar"></i>
+                    <span class="disabled-ctrl" *ngIf="entity.queueUsageSingleUpdateEntity.nonUtrackIndicator != true"></span>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-2">
+            <div class="form-group">
+                <div class="mask-text">
+                    <input type="text" name="r2M" inputfocus [(ngModel)]="entity.queueUsageSingleUpdateEntity.r2M" [disabled]="true" class="k-widget"/>
+                    <label class="control-label">R2M</label>
+                    <i class="bar"></i>
+                    <span class="disabled-ctrl"></span>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-2">
+            <div class="form-group">
+                <div class="mask-text">
+                    <input type="text" name="run" inputfocus [(ngModel)]="entity.queueUsageSingleUpdateEntity.run" [disabled]="true" class="k-widget"/>
+                    <label class="control-label">Run</label>
+                    <i class="bar"></i>
+                    <span class="disabled-ctrl"></span>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-2">
+            <div class="form-group">
+                <div class="mask-text">
+                    <input type="text" name="callSign" inputfocus [(ngModel)]="entity.queueUsageSingleUpdateEntity.callLetter" [disabled]="true" class="k-widget"/>
+                    <label class="control-label">Call Sign</label>
+                    <i class="bar"></i>
+                    <span class="disabled-ctrl"></span>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-2">
+            <div class="form-group">
+                <div class="mask-text">
+                    <input type="text" name="callSignDig" inputfocus [(ngModel)]="entity.queueUsageSingleUpdateEntity.callLetterDigitalId" [disabled]="true" class="k-widget"/>
+                    <label class="control-label">Call Sign (Dig)</label>
+                    <i class="bar"></i>
+                    <span class="disabled-ctrl"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row" *ngIf="entity.showSingleUpdateDetailPanel && entity.usageIndicator == 0">
+        <div class="col-xs-12 col-sm-6 col-md-2">
+            <div class="form-group">
+                <div class="mask-text">
+                    <input type="text" name="airDate" inputfocus [(ngModel)]="entity.queueUsageSingleUpdateEntity.airDate" [disabled]="true"  class="k-widget"/>
+                    <label class="control-label">Air Date</label>
+                    <i class="bar"></i>
+                    <span class="disabled-ctrl"></span>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-2">
+            <div class="form-group">
+                <div class="mask-text">
+                    <input type="text" name="parisMarket" inputfocus [(ngModel)]="entity.queueUsageSingleUpdateEntity.parisMarket" [disabled]="true" class="k-widget"/>
+                    <label class="control-label">Paris Market</label>
+                    <i class="bar"></i>
+                    <span class="disabled-ctrl"></span>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-2">
+            <div class="form-group">
+                <div class="mask-text">
+                    <input type="text" name="parisAffiliation" inputfocus [(ngModel)]="entity.queueUsageSingleUpdateEntity.parisAffiliation" [disabled]="true" class="k-widget"/>
+                    <label class="control-label">Paris Affiliation</label>
+                    <i class="bar"></i>
+                    <span class="disabled-ctrl"></span>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-2">
+            <div class="form-group">
+                <div class="mask-text">
+                    <input type="text" name="startTime" inputfocus [(ngModel)]="entity.queueUsageSingleUpdateEntity.startTime" [disabled]="true" class="k-widget"/>
+                    <label class="control-label">Start Time</label>
+                    <i class="bar"></i>
+                    <span class="disabled-ctrl"></span>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-2">
+            <div class="form-group">
+                <div class="mask-text">
+                    <input type="text" name="endTime" inputfocus [(ngModel)]="entity.queueUsageSingleUpdateEntity.endTime" [disabled]="true" class="k-widget"/>
+                    <label class="control-label">End Time</label>
+                    <i class="bar"></i>
+                    <span class="disabled-ctrl"></span>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-2">
+            <div class="form-group">
+                <div class="mask-text">
+                    <input type="text" name="timeZone" inputfocus [(ngModel)]="entity.queueUsageSingleUpdateEntity.timezone" [disabled]="true" class="k-widget"/>
+                    <label class="control-label">Time Zone</label>
+                    <i class="bar"></i>
+                    <span class="disabled-ctrl"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row" *ngIf="entity.showSingleUpdateDetailPanel && entity.usageIndicator == 0">
+        <div class="col-xs-12 col-sm-6 col-md-2">
+            <div class="form-group">
+                <div class="mask-text">
+                    <input type="text" name="created" inputfocus [(ngModel)]="entity.queueUsageSingleUpdateEntity.created" [disabled]="true" class="k-widget"/>
+                    <label class="control-label">Created</label>
+                    <i class="bar"></i>
+                    <span class="disabled-ctrl"></span>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-2">
+            <div class="form-group">
+                <div class="mask-text">
+                    <input type="text" name="revised" inputfocus [(ngModel)]="entity.queueUsageSingleUpdateEntity.revised" [disabled]="true" class="k-widget"/>
+                    <label class="control-label">Revised</label>
+                    <i class="bar"></i>
+                    <span class="disabled-ctrl"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row" *ngIf="entity.showSingleUpdateDetailPanel && entity.usageIndicator == 0">
+        <div class="col-xs-12">
+            <h5 class="h5"> <span>Cancellation</span></h5>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="mask-text">
+                    <autocompletelist [(AutodataSource)]="autoDataSource.cancellationReasonList" [(selectedValue)]="entity.queueUsageSingleUpdateEntity.selectedCancellationReason" (onValueChange)="onChangeAutoComplete($event,null,'cancellation')" [istoggle]="'true'" class="cust-widget" [Disabled]="mode =='Add'"></autocompletelist>
+                    <label class="control-label">Reason</label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="mask-text">
+                    <input type="text" name="CancelledOn" inputfocus [(ngModel)]="entity.queueUsageSingleUpdateEntity.cancelledDate" [disabled]="true" class="k-widget"/>
+                    <label class="control-label">Cancelled On</label>
+                    <i class="bar"></i>
+                    <span class="disabled-ctrl"></span>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="mask-text">
+                    <input type="text" name="CancelledBy" inputfocus [(ngModel)]="entity.queueUsageSingleUpdateEntity.cancelledBy" [disabled]="true" class="k-widget"/>
+                    <label class="control-label">Cancelled By</label>
+                    <i class="bar"></i>
+                    <span class="disabled-ctrl"></span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="row" *ngIf="entity.usageIndicator == 1">
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="mask-text">
+                    <input type="text" name="episodeNumberMass" inputfocus maxlength="10" [(ngModel)]="entity.episodeNumber" (blur)="onBlurEpisodeNumber('massUpdate')" />
+                    <label class="control-label">Episode Number</label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="mask-text data-clear-button">
+                    <input type="text" name="product" inputfocus [(ngModel)]="entity.productTitle" readonly />
+                    <label class="control-label" for="product"> Product </label>
+                    <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearchCustom($event,null,'productMass')">
+                    </span>
+                    <span class="cust-side-btn" (click)="openFlyoffSearch(null,'productMass')" title="Flyoff Search">
+                        <span class="k-icon k-i-find-and-replace"></span>
+                    </span>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="mask-text">
+                    <autocompletelist [(AutodataSource)]="autoDataSource.runGroupList" [(selectedValue)]="entity.selectedRunGroup" (onValueChange)="onChangeAutoComplete($event,null,'runGroup')" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                    <label class="control-label">Run Group <span class="k-required"> * </span></label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-xs-offset-5 col-sm-6 col-sm-offset-0 col-md-3">
+            <button (click)="onClickNextEpisode()" [primary]="true" kendoButton>Next Episode</button>
+        </div>
+    </div>
+    <div class="row" *ngIf="entity.showMassUpdateDetailPanel">
+        <div class="col-xs-12 col-sm-6 col-md-6">
+            <div class="form-group">
+                <strong class="vp-title">Product :</strong>
+                <p class="vp-value">{{entity?.combinedProduct}}</p>
+            </div>
+        </div>
+    </div>
+    <div class="row" *ngIf="entity.showMassUpdateDetailPanel">
+        <div class="col-xs-12">
+            <h5 class="h5"> <span>Usage Maintenance</span></h5>
+        </div>
+    </div>
+    <div class="row" *ngIf="entity.showMassUpdateDetailPanel">
+        <div class="tbl-content table-responsive" [style.height.px]="500" #tblContent>
+            <table class="table table-bordered table-condensed table-striped">
+                <thead>
+                    <tr>
+                        <th width="150" align="center"><b>R2M</b></th>
+                        <th width="100" align="center"><b>Run </b></th>
+                        <th width="100" align="center"><b>Air Date</b></th>
+                        <th width="200" align="center"><b>City/Call Letter</b></th>
+                        <th width="50" align="center"><b>Historical Run</b></th>
+                        <th width="100" align="center"><b>Non-Interfaced Run </b></th>
+                        <th width="200" align="center"><b> More than or equal to 1/3 Household </b></th>
+                        <th width="200" align="center"><b>Cancellation Reason</b></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let dataItem of GridResult;let rowIndex=index;">
+                        <td width="150">
+                            <div class="form-group resetMarg">
+                                <div class="mask-text">
+                                    <dropdownlist attr.name="runGroup{{dataItem.myIndex}}" [(ListdataSource)]="autoDataSource.filteredRunGroupList" (onValueChange)="onChangeAutoComplete($event,dataItem,'r2MMass')" [(selectedValue)]="dataItem.selectedr2MMass" [istoggle]="'true'" class="cust-widget" [Disabled]="dataItem.disableRowIndicator==true" (onFocus)="onFocusAutoCompleteR2MMass(dataItem)"></dropdownlist>                                    
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </td>
+                        <td width="100">
+                            <div class="form-group resetMarg">
+                                <div class="mask-text cust-widget cust-text-focus">
+                                    <kendo-numerictextbox attr.name="runNumberMass{{dataItem.myIndex}}" [format]="'#'" [decimals]="0" [value]="dataItem.runNumber" [step]="1" [(ngModel)]="dataItem.runNumber" [disabled]="(dataItem.disableRowIndicator==true ||dataItem.disableRunNumber ==true)"> </kendo-numerictextbox>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </td>
+                        <td width="100">
+                            <div class="form-group resetMarg">
+                                <div class="mask-text cust-text-focus">
+                                    <datepicker attr.name="airDate{{dataItem.myIndex}}" id="airDate" [(datepickerValue)]="dataItem.telecastDate" (onClear)="onClearDate('airDate')" (onChange)="onChangeDate($event,dataItem,'airDate')" [(ngModel)]="dataItem.telecastDateFormatted" ngDefaultControl class=" cust-widget" [isDisabled]="dataItem.disableRowIndicator==true"></datepicker>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </td>
+                        <td width="200">
+                            <div class="form-group resetMarg">
+                                <div class="mask-text data-clear-button">
+                                    <input type="text" attr.name="callLetter{{dataItem.myIndex}}" inputfocus [(ngModel)]="dataItem.callLetter" readonly />
+                                    <label class="control-label" for="callLetter{{dataItem.myIndex}}"></label>
+                                    <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearchCustom($event,dataItem,'marketSelectionMass')">
+                                    </span>
+                                    <span class="cust-side-btn" (click)="openFlyoffSearch(dataItem.myIndex,'marketSelectionMass')" title="Flyoff Search" [class.disable-flyoff]="dataItem.disableRowIndicator==true">
+                                        <span class="k-icon k-i-find-and-replace"></span>
+                                    </span>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </td>
+                        <td width="50">
+                            <div class="form-group resetMarg">
+                                <label class="control control-checkbox">
+                                    <input type="checkbox" name="historicalRunMass" [checked]="dataItem.historicalIndicator" [(ngModel)]="dataItem.historicalIndicator" [disabled]="dataItem.disableHistoricalIndicator == 'Y' ||dataItem.disableRowIndicator==true " />
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </td>
+                        <td width="100">
+                            <div class="form-group resetMarg">
+                                <label class="control control-checkbox">
+                                    <input type="checkbox" name="nonInterfaceRunMass" [checked]="dataItem.nonUtrackIndicator" [(ngModel)]="dataItem.nonUtrackIndicator" [disabled]="dataItem.disableRowIndicator==true " />
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </td>
+                        <td width="200">
+                            <div class="form-group resetMarg">
+                                <label class="control control-checkbox">
+                                    <input type="checkbox" name="householdMass" [checked]="dataItem.oneThirdHouseholdIndicator" [(ngModel)]="dataItem.oneThirdHouseholdIndicator" [disabled]="dataItem.disableRowIndicator==true " />
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </td>
+                        <td width="200">
+                            <div class="form-group resetMarg">
+                                <div class="mask-text">
+                                    <autocompletelist [(AutodataSource)]="autoDataSource.cancellationReasonList" [(selectedValue)]="dataItem.selectedCancellationReason" (onValueChange)="onChangeAutoComplete($event,dataItem,'cancellationMass')" [istoggle]="'true'" class="cust-widget" [Disabled]="dataItem.disableCancellationIndicator=='Y' || dataItem.runNumber == null"></autocompletelist>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="row" *ngIf="entity.usageIndicator == 2">
+        <div class="col-xs-12 col-md-6">
+            <div class="form-group">
+                <strong class="vp-title float-none"> Data File(.csv) : <span class="k-required"> *</span></strong>
+                <div class="mask-text">
+                    <fileupload (onSelectFile)="onFileSelect($event)" (onRemoveFile)="onFileRemove($event)"></fileupload>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="kendo-panel-footer">
+        <div class="pull-left label label-default" *ngIf="entity.showMassUpdateDetailPanel">
+            <i style="font-size:13px"> Page <strong> {{ entity?.currentPage }}</strong> of <strong>{{ entity?.pageCount }} </strong></i>
+        </div>
+        <div class="inline-control text-right">
+            <div class="inline-group"><button [class.hide]="entity.usageIndicator != 1" [disabled]="!entity.showMassUpdateDetailPanel || disablePrevButton" (click)="onClickPreviousNext('Previous')" [primary]="true" kendoButton>Previous</button></div>
+            <div class="inline-group"> <button [class.hide]="entity.usageIndicator != 1" [disabled]="!entity.showMassUpdateDetailPanel || disableNextButton" (click)="onClickPreviousNext('Next')" [primary]="true" kendoButton>Next</button></div>
+            <div class="inline-group"> <button [class.hide]="entity.usageIndicator != 1" [disabled]="'true'" [primary]="true" kendoButton>Reorder</button></div>
+            <div class="inline-group"><savecancelbuttonpanel [disableSaveButton]="((entity.usageIndicator == 0 && !entity.queueUsageSingleUpdateEntity.telecastDate)|| (entity.usageIndicator == 1 && (!entity.selectedRunGroup ||GridResult == null)) ||(entity.usageIndicator == 2 &&!entity.fileName ))" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()" [saveButtonDisplayValue]="'Submit'"></savecancelbuttonpanel></div>
+        </div>
+    </div>
+</div>
+<kendo-dialog title="Market Selection" *ngIf="flyOffMode =='marketSelection'|| flyOffMode =='marketSelectionMass'" (close)="closeSearch()" [ngClass]="'cust-kendo-dialog edit-dialog full-dialog'" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <marketselectionsearch (ondblClickRow)="ondblClickflyoff($event)" (onSingleClickRow)="onClickflyoff($event)"></marketselectionsearch>
+    <div class="cust-kendo-dialog-buttons text-right">
+        <button class="k-button k-primary" (click)="onFlyOffOk()">OK</button>
+        <button class="k-button" (click)="closeSearch()">Cancel</button>
+    </div>
+</kendo-dialog>
+<kendo-dialog title="Upload Usage" *ngIf="gridData" (close)="closeChild()" [ngClass]="'cust-kendo-dialog edit-dialog lg-dialog'" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <div class="cust-kendo-content minHeight view-panel">
+        <section class="top-result-ctrl" #topResultCtrl></section>
+        <div class="clearfix"></div>
+        <div class="row">
+            <div class="col-xs-12">
+                <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" tooltipRequired="'true'"></gridview>
+            </div>
+        </div>
+    </div>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="inline-control form-group text-right">
+            <div class="inline-group "><button (click)="closeChild()" kendoButton [primary]="true">Close</button></div>
+        </div>
+    </div>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

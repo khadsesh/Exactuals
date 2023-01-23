@@ -1,0 +1,89 @@
+﻿<div class="row">
+    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+        <div class="kendo-panel kendo-panel-default ">
+            <div class="kendo-panel-heading" data-panel="data-panel">
+                <b> Tree View Territory Grouping</b>
+                <span data-tooltip-left="Territory Codes Filter" class="pull-right ">
+                    <span class="icon-enble-filter trigger-dropdwn" (click)="tDropdwnActiveFunc($event)"> </span>
+                    <div class="trigger-dropdwn-body view-panel">
+                        <h5 class="h5"> <span>Territory Codes Filter </span> </h5>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6 ">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="territoryTypeData" (onValueChange)="onTerritoryTypeChange($event)" [(selectedValue)]="localvariables.selectedTerritoryTypeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label">Territory Type</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input type="text" name="TerritoryCode" inputfocus [(ngModel)]="localvariables.territoryCode" />
+                                        <label class="control-label">Territory Code</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input type="text" name="TerritoryName" inputfocus [(ngModel)]="localvariables.territoryName" />
+                                        <label class="control-label">Territory Name</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+                                <div class="form-group">
+                                    <div class="mask-text center-block ">
+                                        <autocompletelist [(AutodataSource)]="territoryLanguageTypeData" (onValueChange)="onTerritoryLanguageTypeChange($event)" [(selectedValue)]="localvariables.selectedTerritoryLanguageTypeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label">Territory Language</label>
+                                        <i class="bar"></i>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <searchresetbuttonpanel [AllowSearch]="!nodes" (onSearchClick)="onClickSearch()" (onResetClick)="onClickReset()" class="pull-right"></searchresetbuttonpanel>
+                            </div>
+                        </div>
+                    </div>
+                </span>
+            </div>
+            <div class="kendo-panel-body">
+                <div class="row">
+                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                        <div class="form-group">
+                            <div class="btn-txt-grp ">
+                                <div class="full-width lt-control">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="territoryGroupTypeData" (onValueChange)="onTerritoryGroupChange($event)" [(selectedValue)]="localvariables.selectedTerritoryGroupData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label">Territory Group</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                                <div class="rt-control">
+                                    <span data-tooltip-top="Export To Excel"> <button class="prs-excel btn btn-link" (click)="excelexport.save()"> </button></span>
+                                </div>
+                                <kendo-excelexport [data]="exportToExcelData" fileName="Territory Codes.xlsx" #excelexport>
+                                    <kendo-excelexport-column field="territoryParentId" title="Territory Parent " [width]="110"> </kendo-excelexport-column>
+                                    <kendo-excelexport-column field="territoryId" title="Territory Code" [width]="125"> </kendo-excelexport-column>
+                                    <kendo-excelexport-column field="territoryName" title="Territory Name" [width]="250"> </kendo-excelexport-column>
+                                    <kendo-excelexport-column field="shortName" title="Short Name" [width]="125"> </kendo-excelexport-column>
+                                    <kendo-excelexport-column field="territoryTypeCode" title="Territory Type Code" [width]="131"> </kendo-excelexport-column>
+                                    <kendo-excelexport-column field="languageCode" title="Language Code" [width]="100"> </kendo-excelexport-column>
+                                </kendo-excelexport>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div [style.height.px]="treeViewHeight" class="tree-vert-scroll">
+                    <treeview *ngIf="nodes; else loading;" [nodes]="nodes" [focused]="true" [options]="treeOptions" [(treeState)]="treeState"></treeview>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<loader *ngIf="isLoading"></loader>

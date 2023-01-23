@@ -1,0 +1,73 @@
+<contract-search [menuData]="contractSetupMenuData" (getGroupProductReport)="getContractProductReport($event)" (ondblClick)="onContractGroupSelect($event)" [selectedMenuValue]="selectedMenuValue" [isOpenedSearch]="isOpenedSearch" (getNaturalSourceHeight)="getNaturalSourceHeight($event)" [(selectedContractGroup)]=selectedContractGroup></contract-search>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="horizontal" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <b> Tree View Contract Grouping </b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" (onClickDelete)="onClickDelete()"
+                                 [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <div [style.height.px]="treeViewHeight" class="tree-vert-scroll">
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <div class="fix-panel">
+                                    <treeviewkendo *ngIf="treeEntity?.treeNodes" [treeNodes]="treeEntity.treeNodes" [config]="treeconfig" [(expandedNodeKeys)]="treeEntity.expandedKeys"
+                                                   [(selectedNodeKeys)]="treeEntity.selectedKeys" (onSelectNode)="onTreeNodeSelect($event)"
+                                                   [expandAllTreeNode]="treeEntity.expandAllNodes" (onExpandAllNodeClick)="onTreeNodeExpand($event)"
+                                                   [checkableSetting]="checkableSetting" [menuItems]="menuItems" (onMenuItemclicked)="onMenuItemClicked($event)"></treeviewkendo>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+            <div class="kendo-panel kendo-panel-default">
+                <div class="kendo-panel-heading">
+                    <b>{{headerSetupContract}}</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="close();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+                <group [mode]=mode *ngIf="selectedNode.nodeType == 'CG';" (onclickCancel)="close()" (onSaveSuccess)="onclickSaveSuccess($event)" [kpScrollHeight]="kpScrollHeightSet"></group>
+                <contract [mode]=mode *ngIf="selectedNode.nodeType == 'CO';" (onclickCancel)="close()" (onSaveSuccess)="onclickSaveSuccess($event)" [kpScrollHeight]="kpScrollHeightSet"></contract>
+                <stmt [mode]=mode [calledFrom]="'C'" *ngIf="selectedNode.nodeType == 'ST';" (onclickCancel)="close()" (onSaveSuccess)="onclickSaveSuccess($event)" (onDeleteSuccess)="onclickSaveSuccess($event)" [kpScrollHeight]="kpScrollHeightSet"></stmt>
+                <payee [mode]=mode *ngIf="selectedNode.nodeType == 'PY';" (onclickCancel)="close()" (onSaveSuccess)="onclickSaveSuccess($event)" (onDeleteSuccess)="onclickSaveSuccess($event)" [kpScrollHeight]="kpScrollHeightSet"></payee>
+                <revision [mode]=mode *ngIf="selectedNode.nodeType == 'RV';" (onclickCancel)="close()" (onSaveSuccess)="onclickSaveSuccess($event)" (onDeleteSuccess)="onclickSaveSuccess($event)" [kpScrollHeight]="kpScrollHeightSet"></revision>
+                <group-product [mode]=mode *ngIf="selectedNode.nodeType == 'PG' || selectedNode.nodeType == 'PR'" (onclickCancel)="close()" (onSaveSuccess)="onclickSaveSuccess($event)" (onDeleteSuccess)="onclickSaveSuccess($event)" [kpScrollHeight]="kpScrollHeightSet"></group-product>
+                <ccs [mode]=mode *ngIf="selectedNode.nodeType == 'CC';" (onclickCancel)="close()" (onSaveSuccess)="onclickSaveSuccess($event)" (onDeleteSuccess)="onclickSaveSuccess($event)" [kpScrollHeight]="kpScrollHeightSet"></ccs>
+                <bcc [mode]=mode *ngIf="selectedNode.nodeType == 'BC';" (onclickCancel)="close()" (onSaveSuccess)="onclickSaveSuccess($event)" (onDeleteSuccess)="onclickSaveSuccess($event)" [kpScrollHeight]="kpScrollHeightSet"></bcc>
+                <fso [mode]=mode *ngIf="selectedNode.nodeType == 'FS';" (onclickCancel)="close()" (onSaveSuccess)="onclickSaveSuccess($event)" (onDeleteSuccess)="onclickSaveSuccess($event)" [kpScrollHeight]="kpScrollHeightSet"></fso>
+                <participant [mode]=mode *ngIf="selectedNode.nodeType == 'PA'" (onclickCancel)="close()" (onSaveSuccess)="onclickSaveSuccess($event)" (onDeleteSuccess)="onclickSaveSuccess($event)" [kpScrollHeight]="kpScrollHeightSet"></participant>
+                <contract-product [calledFrom]="'C'" [mode]=mode *ngIf="selectedNode.nodeType == 'PC' || selectedNode.nodeType == 'PD'" (onclickCancel)="close()" (onSaveSuccess)="onclickSaveSuccess($event)" (onDeleteSuccess)="onclickSaveSuccess($event)" [kpScrollHeight]="kpScrollHeightSet"></contract-product>
+            </div>
+        </split-area>
+    </split>
+</div>
+
+<kendo-dialog title={{dialogTitle}} *ngIf="isOpenedStmtCopyDlg" (close)="closeDlg()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <setupcontractstmtcopy (onclickCancel)="closeDlg()" (onSaveSuccess)="onclickSaveSuccess($event)" [screenSource]="'Contract'"></setupcontractstmtcopy>
+</kendo-dialog>
+<kendo-dialog title={{dialogTitle}} *ngIf="isOpenedCopyContractDlg" (close)="closeDlg()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <setupcontractcopycontract (onclickCancel)="closeDlg($event)" (onSaveSuccess)="onclickSaveSuccess($event)"></setupcontractcopycontract>
+</kendo-dialog>
+<kendo-dialog title={{dialogTitle}} *ngIf="isOpenedSnapshotDlg" (close)="closeDlg()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <setupcontractsnapshot></setupcontractsnapshot>
+</kendo-dialog>
+<kendo-dialog title={{dialogTitle}} *ngIf="isOpenedOverrideRouteDlg" (close)="closeDlg()" class="cust-kendo-dialog edit-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <setupcontract-overrideroute (onclickCancel)="closeDlg()" (onSaveSuccess)="onclickSaveSuccess($event)"></setupcontract-overrideroute>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>
+

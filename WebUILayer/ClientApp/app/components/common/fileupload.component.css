@@ -1,0 +1,25 @@
+﻿.cust-fileupload {
+    display: flex;
+}
+
+.cust-fileupload kendo-upload-action-buttons.k-action-buttons
+{
+    display:none;
+}
+
+.cust-fileupload ul.k-upload-files
+{
+    border:none;
+}
+
+.k-upload-status  .k-upload-action{
+    padding:0px !important;
+}
+
+.k-upload ul.k-upload-files {
+    padding: 0px;
+}
+
+.k-upload ul.k-upload-files .k-file{
+    border-bottom: 0px;
+}

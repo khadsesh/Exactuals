@@ -1,0 +1,114 @@
+﻿<div #naturalSource>
+    <reports-menu [selectedMenuValue]="selectedMenuValue">
+        <ng-container cp-extra-control>
+            <h6 class="ns-legend-wrapper">
+                <span class="ns-lw-text">Selection Criteria </span>
+                <span class="ns-lw-line"> <i> </i> </span>
+            </h6>
+            <div class="row dsp-flex">
+                <div class="col-xs-6 col-md-3 col-lg-2">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <input type="text" name="alphaCode" [(ngModel)]="searchModel.alphaCode" (change)="onChangeAlphaCode($event)" inputfocus />
+                            <label class="control-label">Series</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-6 col-lg-4">
+                    <div class="form-group">
+                        <div class="mask-text data-clear-button">
+                            <input type="text" name="product" inputfocus [(ngModel)]="searchModel.productTitle" readonly />
+                            <label class="control-label" for="product"> Product </label>
+                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event)">
+                            </span>
+                            <span class="cust-side-btn" (click)="openFlyoffSearch()" title="Flyoff Search">
+                                <span class="k-icon k-i-find-and-replace"></span>
+                            </span>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-3 col-lg-2">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="r2MList" [(selectedValue)]="searchModel.r2MDesc" (onValueChange)="onChangeAutoComplete($event,'r2MList')" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label"> R2M </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-3 col-lg-2">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker name="dateFrom" id="dateFrom" [(datepickerValue)]="searchModel.dateFrom" (onClear)="onClearDate('dateFrom')" (onChange)="onChangeDate($event,'dateFrom')" [(ngModel)]="searchModel.dateFromFormatted" ngDefaultControl class=" cust-widget"></datepicker>
+                            <label class="control-label">Check Date From </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-3 col-lg-2">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker name="dateTo" id="dateTo" [(datepickerValue)]="searchModel.dateTo" (onClear)="onClearDate('dateTo')" (onChange)="onChangeDate($event,'dateTo')" [(ngModel)]="searchModel.dateToFormatted" ngDefaultControl class=" cust-widget"></datepicker>
+                            <label class="control-label">Check Date To </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-3 col-lg-2">
+                    <div class="form-group cust-widget">
+                        <div class="mask-text">
+                            <kendo-numerictextbox #taxRate name="taxRate" [format]="'n4'" [value]="searchModel.taxRateFormatted" [(ngModel)]="searchModel.taxRateFormatted" inputfocus></kendo-numerictextbox>
+                            <label class="control-label" for="taxRate"> Tax Rate </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-3 col-lg-2">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="emailRecipientList" [(selectedValue)]="searchModel.emailRecipientDesc" (onValueChange)="onChangeAutoComplete($event,'emailRecipientList')" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label">Email Recipient  </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-md-4 col-lg-3 col-md-offset-4 col-lg-offset-0">
+                    <div class="form-group">
+                        <searchresetbuttonpanel class="sr-notfor-ns" (onSearchClick)="onClickSearch()" (onResetClick)="onClickReset()"></searchresetbuttonpanel>
+                        <div class="clearfix"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="clearfix"></div>
+        </ng-container>
+    </reports-menu>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <buttonpanel [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="inline-control form-group">
+                            <div class="inline-group"> <button (click)="onClickExtract()" [primary]="true" kendoButton [disabled]="!gridData?.total>0">Extract</button></div>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <div class="fix-panel">
+                                <gridviewcomplex *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" [selectAll]="'true'" [(mySelection)]="mySelection" (onMultiSelect)="onMultiselect($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" tooltipRequired="'true'"></gridviewcomplex>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

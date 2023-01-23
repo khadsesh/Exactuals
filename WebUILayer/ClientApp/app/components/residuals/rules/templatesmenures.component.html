@@ -1,0 +1,23 @@
+﻿<div class="row">
+    <div class="natural-source" #naturalSource>
+        <div class="center-block ns-all-controls full-width btn-txt-grp cover-partial no-swap view-panel">
+            <div class="lt-control">
+                <ng-content select="[cp-extra-control]"></ng-content>
+            </div>
+            <div class="rt-control ns-rt-shadow text-center">
+                <div class="btn-txt-grp cover-width">
+                    <div class="lt-control ns-menu" *ngIf="selectedMenuValue"> 
+                        <div class="form-group" [class.disable-uppanel]="isDisabled">
+                            <div class="mask-text cust-text-focus">
+                                <dropdownlist [(ListdataSource)]="menuData" [(selectedValue)]="selectedMenuValue" [istoggle]="'true'"
+                                              (onValueChange)="onChangeMenuType($event)" class="cust-widget" [Disabled]="isDisabled"></dropdownlist>
+                                <label class="control-label">Menu <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

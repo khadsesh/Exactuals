@@ -1,0 +1,197 @@
+﻿<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <b> Manual Allocation History</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdateRecord()" (onClickDelete)="onClickDeleteRecord()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows" tooltipRequired="'true'"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Allocation Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">{{mode}}</span>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <h5 class="h5"> <span>Criteria</span></h5>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Series/Season : {{entity.productTitle}}</strong>
+                                </div>
+                            </div>
+                        </div>
+                        <h5 class="h5"> <span>Allocation Detail</span></h5>
+                        <div class="row cameo-tbl-header">
+                            <div class="col-xs-1 col-sm-1 col-md-1">
+                                <strong class="vp-title"></strong>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <strong class="vp-title">From Selection</strong>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <strong class="vp-title">To Episode </strong>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <strong class="vp-title">Allocation Percentage</strong>
+                            </div>
+                        </div>
+                        <div *ngIf="entity.detailLength">
+                            <div class="row" *ngFor="let item of [].constructor(entity.detailLength ? entity.detailLength : null); let rowIndex=index;">
+                                <div class="col-xs-1 col-sm-1 col-md-1">
+                                    <div class="form-group">
+                                        <p class="control row-count" attr.data-count="{{rowIndex+1}}">{{rowIndex+1}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <p class="vp-value">{{entity.processHVAllocationDetail[rowIndex].tvProductTitle ? entity.processHVAllocationDetail[rowIndex].tvProductTitle:'None'}}
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <p class="vp-value">{{entity.processHVAllocationDetail[rowIndex].episodeTitle}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <p class="vp-value">{{entity.processHVAllocationDetail[rowIndex].allocationPercent |number:'0.2'}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <h5 class="h5"> <span>Criteria</span></h5>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text data-clear-button">
+                                        <input type="text" name="series/season" inputfocus [(ngModel)]="entity.productTitle" readonly />
+                                        <label class="control-label" for="series/season"> Series/Season <span class="k-required">*</span></label>
+                                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearchCustom($event,0,'series/season')">
+                                        </span>
+                                        <span class="cust-side-btn" (click)="openFlyoffSearch(null,'series/season')" title="Flyoff Search">
+                                            <span class="k-icon k-i-find-and-replace"></span>
+                                        </span>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <h5 class="h5"> <span>Allocation Detail</span></h5>
+                        <div class="row hidden-xs cameo-tbl-header">
+                            <div class="col-xs-12 col-sm-3">
+                                <div class="row">
+                                    <div class="col-xs-11 col-sm-offset-1">
+                                        <strong class="vp-title">From Selection:</strong>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-3">
+                                <strong class="vp-title">To Episode: </strong>
+                            </div>
+                            <div class="col-xs-12 col-sm-3">
+                                <strong class="vp-title">Allocation Percentage:</strong>
+                            </div>
+                        </div>
+                        <div class="short-divider hidden-xs">
+                            <hr />
+                        </div>
+                        <div *ngFor="let i of [].constructor(allocationDtlMaxRowCount); let rowIndex = index" class="divtable-marg0 auto-label">
+                            <div class="row">
+                                <div class="col-xs-12 visible-xs">
+                                    <div class="form-group">
+                                        <strong class="vp-title"> From Selection:</strong>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-3">
+                                    <div class="row">
+                                        <div class="col-xs-1">
+                                            <div class="form-group">
+                                                <p class="control row-count" attr.data-count="{{rowIndex+1}}">{{rowIndex+1}}</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-11">
+                                            <div class="form-group divtable-eqmarg">
+                                                <div class="mask-text">
+                                                    <autocompletelist attr.name="fromSelection{{rowIndex}}" [(AutodataSource)]="tvProductList" (onValueChange)="onChangeFromSelection(rowIndex,$event)" [(selectedValue)]="entity.processHVAllocationDetail[rowIndex].tvProductTitle" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                                    <label class="control-label"> From Selection </label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 visible-xs">
+                                    <div class="form-group">
+                                        <strong class="vp-title">To Episode: </strong>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-3">
+                                    <div class="form-group divtable-eqmarg">
+                                        <div class="mask-text data-clear-button">
+                                            <input type="text" attr.name="episode{{rowIndex}}" inputfocus [(ngModel)]="entity.processHVAllocationDetail[rowIndex].episodeTitle" readonly />
+                                            <label class="control-label" for="episode{{rowIndex}}">To Episode </label>
+                                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearchCustom($event,rowIndex,'episode')">
+                                            </span>
+                                            <span class="cust-side-btn" (click)="openFlyoffSearch(rowIndex,'episode')" title="Flyoff Search">
+                                                <span class="k-icon k-i-find-and-replace"></span>
+                                            </span>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 visible-xs">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Allocation Percentage: </strong>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-3">
+                                    <div class="form-group divtable-eqmarg">
+                                        <div class="mask-text cust-widget cust-text-focus">
+                                            <kendo-numerictextbox attr.name="allocationPercent{{rowIndex}}" [format]="'n6'" [value]="entity.processHVAllocationDetail[rowIndex].allocationPercent" [step]="1" [(ngModel)]="entity.processHVAllocationDetail[rowIndex].allocationPercent" #Description="ngModel"> </kendo-numerictextbox>
+                                            <label class="control-label"> Allocation Percentage </label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="short-divider visible-xs">
+                                <hr />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                    <div class="form-group text-right">
+                        <div class="inline-control">
+                            <div class="inline-group">
+                                <button (click)="onClickCalculate()" class="k-button k-primary p-submit">Calculate</button>
+                            </div>
+                            <div class="inline-group">
+                                <savecancelbuttonpanel [disableSaveButton]="!entity.productTitle || disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

@@ -1,0 +1,242 @@
+﻿
+<label class="control control-checkbox" *ngIf="column === 'defaultAdd'">
+    <input type="checkbox" [checked]="dataItem.defaultAdd" disabled />
+    <div class="control-indicator"></div>
+</label>
+
+<label class="control control-checkbox" *ngIf="column === 'defaultStIndex'">
+    <input type="checkbox" [checked]="dataItem.defaultStIndex" disabled />
+    <div class="control-indicator"></div>
+</label>
+
+<label class="control control-checkbox" *ngIf="column === 'defaultIndicator'">
+    <input type="checkbox" [checked]="dataItem.defaultIndicator" disabled />
+    <div class="control-indicator"></div>
+</label>
+
+<label class="control control-checkbox" *ngIf="column === 'viewIndicator'">
+    <input type="checkbox" [checked]="dataItem.viewIndicator" disabled />
+    <div class="control-indicator"></div>
+</label>
+
+<label class="control control-checkbox" *ngIf="column === 'insertIndicator'">
+    <input type="checkbox" [checked]="dataItem.insertIndicator" disabled />
+    <div class="control-indicator"></div>
+</label>
+
+<label class="control control-checkbox" *ngIf="column === 'updateIndicator'">
+    <input type="checkbox" [checked]="dataItem.updateIndicator" disabled />
+    <div class="control-indicator"></div>
+</label>
+
+<label class="control control-checkbox" *ngIf="column === 'deleteIndicator'">
+    <input type="checkbox" [checked]="dataItem.deleteIndicator" disabled />
+    <div class="control-indicator"></div>
+</label>
+
+<label class="control control-checkbox" *ngIf="column === 'copyIndicator'">
+    <input type="checkbox" [checked]="dataItem.copyIndicator" disabled />
+    <div class="control-indicator"></div>
+</label>
+
+<label class="control control-checkbox" *ngIf="column === 'valueIndex'">
+    <input type="checkbox" [checked]="dataItem.valueIndex" disabled />
+    <div class="control-indicator"></div>
+</label>
+
+<label class="control control-checkbox" *ngIf="column === 'reverseSign'">
+    <input type="checkbox" [checked]="dataItem.reverseSign" disabled />
+    <div class="control-indicator"></div>
+</label>
+
+<label class="control control-checkbox" *ngIf="column === 'reverseSignAdd'">
+    <input type="checkbox" [checked]="dataItem.reverseSignAdd" (click)="onCheckBoxesClicked(dataItem)" />
+    <div class="control-indicator"></div>
+</label>
+
+<label class="control control-checkbox" *ngIf="column === 'requiredForPeriodClose'">
+    <input type="checkbox" [checked]="dataItem.requiredForPeriodClose" disabled />
+    <div class="control-indicator"></div>
+</label>
+
+<label class="control control-checkbox" *ngIf="column === 'boldIndicator'">
+    <input type="checkbox" [checked]="dataItem.boldIndicator" disabled />
+    <div class="control-indicator"></div>
+</label>
+
+<label class="control control-checkbox" *ngIf="column === 'itemExcludeIndicator'">
+    <input type="checkbox" [checked]="dataItem.itemExcludeIndicator" disabled />
+    <div class="control-indicator"></div>
+</label>
+
+<label class="control control-checkbox" *ngIf="column === 'defIndicator'">
+    <input type="checkbox" [checked]="dataItem.defIndicator" disabled />
+    <div class="control-indicator"></div>
+</label>
+
+<label class="control control-checkbox" *ngIf="column === 'holdIndicator'">
+    <input type="checkbox" [checked]="dataItem.holdIndicator" disabled />
+    <div class="control-indicator"></div>
+</label>
+
+<label class="control control-checkbox" *ngIf="column === 'excludeIndicator'">
+    <input type="checkbox" [checked]="dataItem.excludeIndicator" disabled />
+    <div class="control-indicator"></div>
+</label>
+
+<label class="control control-checkbox" *ngIf="column === 'deemedIndicator'">
+    <input type="checkbox" [checked]="dataItem.deemedIndicator" disabled />
+    <div class="control-indicator"></div>
+</label>
+
+<span *ngIf="column === 'commentDescription'" [innerHTML]=dataItem.commentDescription>
+</span>
+
+<div *ngIf="column==='descr'" class="prevalue">{{dataItem.descr}}</div>
+
+<div *ngIf="column==='rowLabel'" class="prevalue">{{dataItem.rowLabel}}</div>
+
+<div *ngIf="column==='description'" class="prevalue">{{dataItem.description}}</div>
+
+<span *ngIf="column === 'footnoteDesc'" [innerHTML]=dataItem.footnoteDesc>
+</span>
+
+<label class="control control-checkbox" *ngIf="column === 'stmt'">
+    <input type="checkbox" [checked]="dataItem.stmt" disabled />
+    <div class="control-indicator"></div>
+</label>
+
+<label class="control control-checkbox" *ngIf="column === 'schaITD'">
+    <input type="checkbox" [checked]="dataItem.schaITD" disabled />
+    <div class="control-indicator"></div>
+</label>
+
+<label class="control control-checkbox" *ngIf="column === 'schaColl'">
+    <input type="checkbox" [checked]="dataItem.schaColl" disabled />
+    <div class="control-indicator"></div>
+</label>
+
+<label class="control control-checkbox" *ngIf="column === 'schaP'">
+    <input type="checkbox" [checked]="dataItem.schaP" disabled />
+    <div class="control-indicator"></div>
+</label>
+
+<label class="control control-checkbox" *ngIf="column === 'homevideo'">
+    <input type="checkbox" [checked]="dataItem.homevideo" disabled />
+    <div class="control-indicator"></div>
+</label>
+
+<label class="control control-checkbox" *ngIf="column === 'Gross'">
+    <input type="checkbox" [checked]="dataItem.Gross" disabled />
+    <div class="control-indicator"></div>
+</label>
+
+<label class="control control-checkbox" *ngIf="column === 'Residual'">
+    <input type="checkbox" [checked]="dataItem.Residual" disabled />
+    <div class="control-indicator"></div>
+</label>
+
+<label class="control control-checkbox" *ngIf="column === 'prodcost'">
+    <input type="checkbox" [checked]="dataItem.prodcost" disabled />
+    <div class="control-indicator"></div>
+</label>
+
+<label class="control control-checkbox" *ngIf="column === 'selected'">
+    <input type="checkbox" [checked]="dataItem.selected" disabled />
+    <div class="control-indicator"></div>
+</label>
+
+<label class="control control-checkbox" *ngIf="column === 'toTransmit'">
+    <input type="checkbox" [checked]="dataItem.toTransmit" disabled />
+    <div class="control-indicator"></div>
+</label>
+
+<label class="control control-checkbox" *ngIf="column === 'direct'">
+    <input type="checkbox" [checked]="dataItem.direct" disabled />
+    <div class="control-indicator"></div>
+</label>
+
+<label class="control control-checkbox" *ngIf="column === 'checked'">
+    <input type="checkbox" [checked]="dataItem.checked" disabled />
+    <div class="control-indicator"></div>
+</label>
+
+<label class="control control-checkbox" *ngIf="column === 'creditInd'">
+    <input type="checkbox" [checked]="dataItem.creditInd" disabled />
+    <div class="control-indicator"></div>
+</label>
+
+<label class="control control-checkbox" *ngIf="column === 'checkIndicator'">
+    <input type="checkbox" [checked]="dataItem.checkIndicator" disabled />
+    <div class="control-indicator"></div>
+</label>
+<label class="control control-checkbox" *ngIf="column === 'maskedInd'">
+    <input type="checkbox" [checked]="dataItem.maskedInd" disabled />
+    <div class="control-indicator"></div>
+</label>
+
+<a href="javascript:void(0)" (click)="onLinksClicked(dataItem)" *ngIf="column === 'participant'" class="link-i-grid">{{dataItem.participant}}</a>
+<a href="javascript:void(0)" (click)="onLinksClicked(dataItem)" *ngIf="column === 'finalPackageFileName'" class="link-i-grid">{{dataItem.finalPackageFileName}}</a>
+<a href="javascript:void(0)" (click)="onLinksClicked(dataItem)" *ngIf="column === 'history'" class="link-i-grid">{{dataItem.history}}</a>
+<a href="javascript:void(0)" (click)="onLinksClicked(dataItem)" *ngIf="column === 'view'" class="link-i-grid">{{dataItem.view}}</a>
+
+<a href="javascript:void(0)" (click)="onLinksClicked(dataItem)" *ngIf="column === 'participantName'" class="link-i-grid">{{dataItem.participantName}}</a>
+<a href="javascript:void(0)" (click)="onLinksClicked(dataItem)" *ngIf="column === 'detail'" class="link-i-grid">{{dataItem.detail}}</a>
+
+<a href="javascript:void(0)" (click)="onLinksClicked(dataItem)" *ngIf="column === 'fileName'" class="link-i-grid">{{dataItem.fileName}}</a>
+<a href="javascript:void(0)" (click)="onLinksClicked(dataItem)" *ngIf="column === 'charmSharepointURL'" class="link-i-grid">{{dataItem.charmSharepointURL}}</a>
+
+<label class="control control-checkbox" *ngIf="column === 'payIndicator'">
+    <input type="checkbox" [checked]="dataItem.payIndicator" disabled />
+    <div class="control-indicator"></div>
+</label>
+
+<label class="control control-checkbox" *ngIf="column === 'marketIncludeIndicator'">
+    <input type="checkbox" [checked]="dataItem.marketIncludeIndicator" disabled />
+    <div class="control-indicator"></div>
+</label>
+
+<label class="control control-checkbox" *ngIf="column === 'resultingDefault'" (click)="$event.stopPropagation()">
+    <input type="checkbox" [checked]="dataItem.resultingDefault" [disabled]="dataItem.screenAccess == 'Y'" [(ngModel)]="dataItem.resultingDefault" />
+    <div class="control-indicator"></div>
+</label>
+
+<label class="control control-checkbox" *ngIf="column === 'doNotPayIndicator'" (click)="$event.stopPropagation()">
+    <input type="checkbox" [checked]="dataItem.doNotPayIndicator" [disabled]="dataItem.screenAccess == 'Y'" [(ngModel)]="dataItem.doNotPayIndicator" />
+    <div class="control-indicator"></div>
+</label>
+
+<label class="control control-checkbox" *ngIf="column === 'ruleIncludedInd'">
+    <input type="checkbox" [checked]="dataItem.ruleIncludedInd" disabled />
+    <div class="control-indicator"></div>
+</label>
+
+<span *ngIf="column === 'ruleDescription'" [innerHTML]=dataItem.ruleDescription>
+</span>
+
+<label class="control control-checkbox" *ngIf="column === 'participantIncludedIndicator'">
+    <input type="checkbox" [checked]="dataItem.participantIncludedIndicator" disabled />
+    <div class="control-indicator"></div>
+</label>
+
+<label class="control control-checkbox" *ngIf="column === 'runRevenueMatrix'">
+    <input type="checkbox" [checked]="dataItem.runRevenueMatrix" disabled />
+    <div class="control-indicator"></div>
+</label>
+
+<label class="control control-checkbox" *ngIf="column === 'flaggedForASR'">
+    <input type="checkbox" [checked]="dataItem.flaggedForASR" disabled />
+    <div class="control-indicator"></div>
+</label>
+
+<a href="javascript:void(0)" (click)="onLinksClicked(dataItem)" *ngIf="column === 'emailFileName'" class="link-i-grid">
+    <ng-container *ngIf="dataItem.emailFileName">
+        <span class="glyphicon glyphicon-download-alt" style="font-size:small"></span>
+    </ng-container>
+</a>
+
+<a href="javascript:void(0)" (click)="onLinksClicked(dataItem)" *ngIf="column === 'asrpassfail'" class="link-i-grid">
+    {{dataItem.asrpassfail}}
+</a>
+
+<a href="javascript:void(0)" (click)="onLinksClicked(dataItem)" *ngIf="column === 'presentationStmt'" class="link-i-grid">{{dataItem.presentationStmt}}</a>

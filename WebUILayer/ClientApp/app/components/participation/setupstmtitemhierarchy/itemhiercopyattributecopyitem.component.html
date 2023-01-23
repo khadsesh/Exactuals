@@ -1,0 +1,126 @@
+﻿<div class="cust-kendo-content view-panel minHeight">
+    <section class="top-result-ctrl" #topResultCtrlFlyof>
+        <ng-container *ngIf="!customGridData">
+            <div class="row">
+                <div class="col-xs-6 col-sm-6">
+                    <div class="form-group">
+                        <strong class="vp-title">Selected Statements</strong>
+                        <p class="vp-value badge badge-highlight">{{itemCode}}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12">
+                    <gridviewcomplex [name]="'ContractData'" *ngIf="contractDataGridData" [data]="contractDataGridData" [config]="contractDataConfig" [columns]="ContractDataGridModel" [state]="contractDataGridState" [selectAll]="false" [(mySelection)]="contractDataMySelection" (onMultiSelect)="onMultiselectContractData($event)" class="no-toolbar"></gridviewcomplex>
+                </div>
+            </div>
+            <div #itemProp>
+                <ng-container *ngIf="calledFrom == 'item_hier'">
+                    <h5 class="h5"> <span>Copy Item Properties</span></h5>
+                    <div class="row">
+                        <div class="col-xs-6 col-sm-3 ">
+                            <div class="form-group">
+                                <label class="control control-checkbox">
+                                    Include-Exclude
+                                    <input type="checkbox" name="includeexclude" [checked]="entity.copyItem.copyInclexclIndicator" [(ngModel)]="entity.copyItem.copyInclexclIndicator">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-xs-6 col-sm-3 ">
+                            <div class="form-group">
+                                <label class="control control-checkbox">
+                                    Min-Max
+                                    <input type="checkbox" name="paymentHoldIndicator" [checked]="entity.copyItem.copyMinMaxIndicator" [(ngModel)]="entity.copyItem.copyMinMaxIndicator">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-xs-6 col-sm-3">
+                            <div class="form-group">
+                                <label class="control control-checkbox">
+                                    Expressions
+                                    <input type="checkbox" name="paymentHoldIndicator" [checked]="entity.copyItem.copyExpressionIndicator" [(ngModel)]="entity.copyItem.copyExpressionIndicator">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clearfix"></div>
+                </ng-container>
+            </div>
+            <div class="cust-kendo-dialog-buttons">
+                <div class="inline-control text-center">
+                    <div class="inline-group">
+                        <button class="k-button k-primary" type="button" (click)="onContractOkClicked()">Ok</button>
+                    </div>
+                    <div class="inline-group">
+                        <button class="k-button" type="button" (click)="onContractClearClicked()">Clear</button>
+                    </div>
+                </div>
+            </div>
+        </ng-container>
+        <ng-container *ngIf="customGridData">
+            <div class="row">
+                <div class="col-xs-12">
+                    <div class="form-group">
+                        <strong class="vp-title">{{ itemCopyIndictor =='Yes' ? "Item Copy Validation Result" : "Action Results List" }}:</strong>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+            </div>
+        </ng-container>
+    </section>
+    <div class="clearfix" *ngIf="!customGridData"></div>
+    <div class="row" *ngIf="!customGridData">
+        <div class="col-xs-12 form-group">
+            <gridviewcomplex [name]="'GridData'" *ngIf="gridData" [data]="gridData" [config]="config" [columns]="gridModel" [excelExportData]="GridResult" (resetFilter)="resetFilter()" [state]="state"
+                             [selectAll]="'true'" [(mySelection)]="selectedGridRows" (onMultiSelect)="onMultiSelectGrid($event)"
+                             (dataStateChange)="dataStateChange($event)" tooltipRequired="'true'"></gridviewcomplex>
+        </div>
+    </div>
+    <ng-container *ngIf="customGridData">
+        <div class="row">
+            <div class="col-xs-12">
+                <gridview *ngIf="customGridData" [data]="customGridData" [config]="customGridConfig" [columns]="customGridModel" [state]="customGridState" (resetFilter)="resetFilterCustom()" (dataStateChange)="dataStateChangeCustom($event)" [(highlightedRow)]="highlightedRowsCustom"></gridview>
+            </div>
+        </div>
+    </ng-container>
+</div>
+<ng-container *ngIf="!customGridData">
+    <div class="cust-kendo-dialog-buttons" *ngIf="gridData">
+        <div class="inline-control text-right">
+            <div class="inline-group">
+                <button class="k-button k-primary" type="button" [disabled]="!gridData" (click)="onClickSave()">Ok</button>
+            </div>
+            <div class="inline-group">
+                <button class="k-button" type="button" (click)="closeChild()">Cancel</button>
+            </div>
+        </div>
+    </div>
+</ng-container>
+<div class="cust-kendo-dialog-buttons" *ngIf="customGridData">
+    <div class="inline-control view-panel text-right">
+        <ng-container *ngIf="itemCopyIndictor== 'Yes'">
+            <div class="inline-group col-xs-6 col-md-3 float-none row">
+                <div class="form-group resetMarg">
+                    <strong class="vp-title"><b class="text-info"> Do you want to Continue?</b> </strong>
+                </div>
+            </div>
+            <div class="inline-group vertical-divider">
+                <i class="k-icon k-i-more-vertical"></i>
+                <i class="k-icon k-i-more-vertical"></i>
+            </div>
+            <div class="inline-group">
+                <button class="k-button k-primary " type="button" (click)="onClickCopyItem()">Yes</button>
+            </div>
+            <div class="inline-group">
+                <button class="k-button p-cancel" type="button" (click)="closeChild()">No</button>
+            </div>
+        </ng-container>
+        <div class="inline-group" *ngIf="itemCopyIndictor != 'Yes'">
+            <button class="k-button p-cancel" type="button" (click)="closeChild()">Close</button>
+        </div>
+    </div>
+</div>
+<loader *ngIf="isLoading"></loader>

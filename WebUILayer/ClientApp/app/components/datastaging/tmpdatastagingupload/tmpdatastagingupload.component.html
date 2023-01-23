@@ -1,0 +1,110 @@
+﻿<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Temp Data Staging Upload</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="row">
+                            <div class="col-xs-12 form-group">
+                                <button class="k-button k-primary" (click)="onRefreshClick()"> Refresh </button>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="row">
+                        <div class="col-xs-12 ">
+                            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Manual File Upload Details</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">{{mode}}</span>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="inline-control">
+                            <div class="inline-group form-group">
+                                <label class="control control-radio pad0">
+                                    Source Type:
+                                </label>
+                            </div>
+                            <div class="inline-group form-group">
+                                <div class="mask-text">
+                                    <label class="control control-radio">
+                                        Rev/Exp
+                                        <input type="radio" name="sourceIndicator" [(ngModel)]="entity.sourceIndicator" (click)="onRdRevenueExpenseDataClick()" [value]="'R'" />
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="inline-group form-group">
+                                <div class="mask-text">
+                                    <label class="control control-radio">
+                                        Home Video
+                                        <input type="radio" name="sourceIndicator" [(ngModel)]="entity.sourceIndicator" (click)="onRdHomeVideoDataClick()" [value]="'H'" disabled="disabled" />
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="sourceCodeDataList" (onValueChange)="onSourceCodeDataChange($event)" [(selectedValue)]="entity.sourceCode" [istoggle]="'true'" class="cust-widget" [AutoReset]="'true'"></autocompletelist>
+                                        <label class="control-label"> Source Code <span class="k-required"> *</span> </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <div class="form-group">
+                                    <strong class="vp-title float-none "> Control File: <span class="k-required"> *</span></strong>
+                                    <div class="mask-text">
+                                        <fileupload [fileExtRestrictions]="fileextrestriction" (onSelectFile)="onControlFileSelect($event)" (onRemoveFile)="onControlFileRemove($event)"></fileupload>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <div class="form-group">
+                                    <strong class="vp-title float-none">Data File: <span class="k-required"> *</span></strong>
+                                    <div class="mask-text">
+                                        <fileupload [fileExtRestrictions]="fileextrestriction" (onSelectFile)="onDataFileSelect($event)" (onRemoveFile)="onDataFileRemove($event)"></fileupload>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cust-kendo-dialog-buttons text-right">
+                            <div class="inline-control">
+                                <div class="inline-group">
+                                    <button class="k-button k-primary" type="button" (click)="onClickClear()">Clear</button>
+                                </div>
+                                <div class="inline-group">
+                                    <savecancelbuttonpanel [disableSaveButton]="checkFormValid()" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

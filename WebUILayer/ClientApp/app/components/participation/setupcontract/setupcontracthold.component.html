@@ -1,0 +1,670 @@
+<div [hidden]="!showAdvancesearch">
+    <div class="row">
+        <div class="natural-source " #naturalSource>
+            <div class="text-center center-block ns-all-controls">
+                <div class="row">
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                        <div class="form-group">
+                            <div class="mask-text data-clear-button">
+                                <input type="text" name="stakeholder" inputfocus [ngModel]="searchModelEntity.stakeHolderName" (ngModelChange)="onStakeHolderChange($event)" readonly />
+                                <label class="control-label" for="stakeholder"> Stakeholder </label>
+                                <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'stakeholder')">
+                                </span>
+                                <span class="cust-side-btn" (click)="openStakeHolderFlyoffSearch()" title="Flyoff Search">
+                                    <span class="k-icon k-i-find-and-replace"></span>
+                                </span>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                        <div class="form-group">
+                            <div class="mask-text data-clear-button">
+                                <input type="text" name="contractgroup" inputfocus [ngModel]="searchModelEntity.contractGroupName" (ngModelChange)="onContractGroupChange($event)" />
+                                <label class="control-label" for="contractgroup"> Contract Group</label>
+                                <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'contractgroup')">
+                                </span>
+                                <span class="cust-side-btn" (click)="openContractGroupFlyoffSearch()" title="Flyoff Search">
+                                    <span class="k-icon k-i-find-and-replace"></span>
+                                </span>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-12 col-md-6">
+                        <div class="row">
+                            <div class=" col-xs-12 col-sm-6">
+                                <div class="form-group">
+                                    <searchresetbuttonpanel (onSearchClick)="onClickSearch()" (onResetClick)="onClickReset()"></searchresetbuttonpanel>
+                                </div>
+                            </div>
+                            <div class=" col-xs-12 col-sm-6">
+                                <div class="form-group">
+                                    <span class="ad-search"> Advance Search </span>
+                                    <kendo-switch [(ngModel)]="togglePanel.showAdvancedSearch" (click)="toggleAdvanceSearch()"></kendo-switch>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showAdvancedSearch" #advanceSearchElm>
+        <div class="kendo-panel-heading" data-panel="data-panel">
+            <b> Advance Search</b>
+        </div>
+        <div class="kendo-panel-body">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text ">
+                            <autocompletelist [(AutodataSource)]="groupTypeData" (onValueChange)="onGroupTypeChange($event)" [selectedValue]="localvariables.selectedGroupNameData" [istoggle]="'true'" class="cust-widget "></autocompletelist>
+                            <label class="control-label"> Group Type</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker id="searchPeriodenddate" name="searchPeriodEndDate" [(datepickerValue)]="searchPeriodenddate" (onChange)="onSearchPeriodEndChange($event)" (onClear)="onClearSrchPeriodEndDate($event)" [(ngModel)]="searchModelEntity.periodEnd" ngDefaultControl class="cust-datepicker cust-widget"></datepicker>
+                            <label class="control-label" for="searchPeriodEndDate"> Period End</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text data-clear-button">
+                            <input type="text" name="contract" inputfocus [ngModel]="searchModelEntity.contractName" (ngModelChange)="onContractChange($event)" />
+                            <label class="control-label" for="contract"> Contract </label>
+                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'contractSearch')">
+                            </span>
+                            <span class="cust-side-btn" (click)="openContractFlyoffSearch()" title="Flyoff Search">
+                                <span class="k-icon k-i-find-and-replace"></span>
+                            </span>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text ">
+                            <autocompletelist [(AutodataSource)]="reasonTypeData" (onValueChange)="onSearchReasonChange($event)" [selectedValue]="localvariables.selectedSearchReasonNameData" [istoggle]="'true'" class="cust-widget "></autocompletelist>
+                            <label class="control-label">Reason</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12">
+                    <div class="control checkbox-inline form-group pad0">
+                        <label class="control control-checkbox">
+                            Contract Hold
+                            <input type="checkbox" name="contracthold" [(ngModel)]="searchModelEntity.contractHold">
+                            <span class="control-indicator"></span>
+                        </label>
+                    </div>
+                    <div class="control checkbox-inline form-group">
+                        <label class="control control-checkbox">
+                            Payee Hold
+                            <input type="checkbox" name="payeehold" [(ngModel)]="searchModelEntity.payeeHold">
+                            <span class="control-indicator"></span>
+                        </label>
+                    </div>
+                    <div class="control checkbox-inline form-group">
+                        <label class="control control-checkbox">
+                            Stakeholder Hold
+                            <input type="checkbox" name="stakeholderhold" [(ngModel)]="searchModelEntity.stakeHolderHold">
+                            <span class="control-indicator"></span>
+                        </label>
+                    </div>
+                    <div class="control checkbox-inline form-group">
+                        <label class="control control-checkbox">
+                            Active Only
+                            <input type="checkbox" name="active" [(ngModel)]="searchModelEntity.activeIndicator">
+                            <span class="control-indicator"></span>
+                        </label>
+                    </div>
+                    <div class="control checkbox-inline form-group">
+                        <label class="control control-checkbox">
+                            Summary Only
+                            <input type="checkbox" name="summary" [(ngModel)]="searchModelEntity.summaryIndicator">
+                            <span class="control-indicator"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="split-widget" [style.height.px]="splitHeight">
+        <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+            <split-area [size]="panSize" #spliAreaHeight>
+                <div class="kendo-panel kendo-panel-default collapsable-grid" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+
+                    <div class="kendo-panel-heading" data-panel="data-panel">
+                        <b>On Hold History</b>
+                        <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()"
+                                     (onClickSearch)="onClickSearch()" (onClickReset)="onClickReset()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                    </div>
+
+                    <div class="kendo-panel-body">
+                        <div class="row">
+                            <div class="col-sm-12 view-panel">
+                                <div class="fix-panel">
+                                    <section class="top-result-ctrl" #topResultCtrl>
+                                        <div class="inline-control form-group">
+                                            <div class="inline-group" *ngIf="currenturl == '/participation/setup-contract-hold' || currenturl == '/participation/route-onhold'">
+                                                <button (click)="onClickBack()" kendoButton>Back</button>
+                                            </div>
+                                            <div class="inline-group" [class.visibilityHidden]="!gridData">
+                                                <div class="inline-group">
+                                                    <button (click)="onUpdateHoldClick()" kendoButton [primary]="true" class="k-button">Update Hold</button>
+                                                </div>
+                                                <div class="inline-group">
+                                                    <button (click)="onReleaseHoldClick()" kendoButton [primary]="true" class="k-button">Release Hold</button>
+                                                </div>
+                                                <div class="inline-group">
+                                                    <button (click)="onReinstateHoldClick()" kendoButton [primary]="true" class="k-button">Reinstate Hold</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </section>
+                                    <div *ngIf="showGrid">
+                                        <div *ngIf="gridData; ">
+                                            <gridviewcomplex [data]="gridData" [config]="config" [columns]="columns" [excelExportData]="GridResult"
+                                                             (resetFilter)="resetFilter()" [state]="state"
+                                                             [selectAll]="'true'" [(mySelection)]="selectedGridRows" (onMultiSelect)="onMultiselectAssign($event)"
+                                                             (dataStateChange)="dataStateChange($event)" (onSelectrow)="onSelectrow($event)"
+                                                             (ondblClickrow)="ondblClickrow($event)" tooltipRequired="'true'"></gridviewcomplex>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </split-area>
+            <split-area [size]="100-panSize">
+                <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                    <div class="kendo-panel-heading" data-panel="data-panel">
+                        <b>Stakeholder / Contract / Payee On Hold Detail</b>
+                        <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                            <i class="glyphicon glyphicon-share-alt"> </i>
+                        </span>
+                        <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                    </div>
+                    <div class="kendo-panel-body  view-panel">
+                        <div class="fix-panel" *ngIf="!togglePanel.showPanelUpdate && togglePanel.showPanelDetail">
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Stakeholder:</strong>
+                                        <p class="vp-value">{{entity.stakeHolderName}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Active From:</strong>
+                                        <p class="vp-value">{{entity.periodFrom}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Active To:</strong>
+                                        <p class="vp-value">{{entity.periodTo}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Address:</strong>
+                                        <p class="vp-value">{{entity.addressOnHold}}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Contract Group:</strong>
+                                        <p class="vp-value">{{entity.contractGroupName}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Contract:</strong>
+                                        <p class="vp-value">{{entity.contractNumber}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Payee:</strong>
+                                        <p class="vp-value">{{entity.payeeName}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Amount As/Of Conversion:</strong>
+                                        <p class="vp-value">{{entity.amountOnHold | number : decimalFormatingForPipe}}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Period Ending:</strong>
+                                        <p class="vp-value">{{entity.periodEnd}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Reason:</strong>
+                                        <p class="vp-value">{{entity.reasonName}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-12 col-md-6">
+                                    <div class="form-group">
+                                        <strong class="vp-title">Comment:</strong>
+                                        <p class="vp-value">{{entity.comments}}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                            <form>
+                                <fieldset [disabled]="(entity.Flag == ActionFlags.Delete ? 'disabled':null)">
+                                    <h5 class="h5"><span>Type of Hold</span></h5>
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-6 col-md-3">
+                                            <div class="form-group">
+                                                <label class="control control-radio">
+                                                    Stakeholder Hold
+                                                    <input type="radio" name="holdradio" [(ngModel)]="entity.holdType" value="S" (click)="OnHoldChange($event)" [attr.disabled]="mode==='Add'? null : true" />
+                                                    <span class="control-indicator"></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3">
+                                            <div class="form-group">
+                                                <label class="control control-radio">
+                                                    Contract Hold
+                                                    <input type="radio" name="holdradio" [(ngModel)]="entity.holdType" value="C" (click)="OnHoldChange($event)" [attr.disabled]="mode==='Add'? null : true" />
+                                                    <span class="control-indicator"></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3">
+                                            <div class="form-group">
+                                                <label class="control control-radio">
+                                                    Payee Hold
+                                                    <input type="radio" name="holdradio" [(ngModel)]="entity.holdType" value="P" (click)="OnHoldChange($event)" [attr.disabled]="mode==='Add'? null : true" />
+                                                    <span class="control-indicator"></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <h5 class="h5"> <span> Stakeholder Hold </span></h5>
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-6 col-md-3">
+                                            <div class="form-group">
+                                                <div class="mask-text data-clear-button">
+                                                    <input type="text" id="stkName" name="stkName" #stkName="ngModel" [ngModel]="entity.stakeHolderName" [disabled]="isStakeHoldDisabled"
+                                                           [required]="!isStakeHoldDisabled" (ngModelChange)="onStakeHolderChange($event)" inputfocus readonly />
+                                                    <label class="control-label">Stakeholder <span *ngIf="!isStakeHoldDisabled && mode==='Add'" class="k-required">*</span></label>
+                                                    <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'stkName')">
+                                                    </span>
+                                                    <span class="cust-side-btn" (click)="!isStakeHoldDisabled && mode==='Add' && openStakeHolderFlyoffSearch()" title="Flyoff Search" *ngIf="!isStakeHoldDisabled && mode==='Add'">
+                                                        <span class="k-icon k-i-find-and-replace"></span>
+                                                    </span>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+                                            <div class="row">
+                                                <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+                                                    <strong class="vp-title">Active From:</strong>
+                                                    <p class="vp-value">{{entity.periodFrom}}</p>
+                                                </div>
+                                                <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+                                                    <strong class="vp-title">Active To:</strong>
+                                                    <p class="vp-value">{{entity.periodTo}}</p>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3">
+                                            <div class="form-group">
+                                                <div class="mask-text focused">
+                                                    <combobox *ngIf="mode === 'Add'" [(dataSource)]="addressTypeData" [textFieldName]="'itemData'" [valueFieldName]="'itemValue'" [(selectedItem)]="localvariables.selectedAddressData" (onValueChange)="onAddressChange($event)" [disabled]="isStakeHoldDisabled" class="cust-widget"></combobox>
+                                                    <input *ngIf="mode === 'Edit'" type="text" id="address" name="address" [ngModel]="localvariables.selectedTextAddressData" inputfocus readonly />
+                                                    <label class="control-label">Address</label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <h5 class="h5"> <span> Contract or Contract Payee Hold </span></h5>
+                                    <div class="inline-control">
+                                        <div class="form-group">
+                                            <strong class="vp-title">Contract Group:</strong>
+                                            <p class="vp-value">{{entity.contractGroupName}}</p>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-6 col-md-3">
+                                            <div class="form-group">
+                                                <div class="mask-text data-clear-button">
+                                                    <input type="text" id="contract" [ngModel]="entity.contractName" name="contract" [disabled]="isContractDisabled"
+                                                           [required]="!isContractDisabled" #contract="ngModel" (ngModelChange)="onContractChange($event)" inputfocus readonly />
+                                                    <label class="control-label">Contract <span *ngIf="!isContractDisabled" class="k-required">*</span> </label>
+                                                    <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'contract')">
+                                                    </span>
+                                                    <span class="cust-side-btn" (click)="!isContractDisabled && openContractFlyoffSearch()" title="Flyoff Search" *ngIf="!isContractDisabled">
+                                                        <span class="k-icon k-i-find-and-replace"></span>
+                                                    </span>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3">
+                                            <div class="form-group">
+                                                <div class="mask-text">
+                                                    <autocompletelist [(AutodataSource)]="payeeData" (onValueChange)="onPayeeChange($event)" [selectedValue]="localvariables.selectedPayeeNameData"
+                                                                      [istoggle]="'true'" class="cust-widget"
+                                                                      [Disabled]="isPayeeDisabled"></autocompletelist>
+                                                    <label class="control-label">Payee <span *ngIf="!isPayeeDisabled" class="k-required">*</span> </label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3">
+                                            <div class="form-group">
+                                                <div class="mask-text focused cust-widget">
+                                                    <kendo-numerictextbox name="amount" [value]="entity.amountOnHold" [autoCorrect]="false" [min]="0.00" [max]="999999999999.99" [(ngModel)]="entity.amountOnHold" #amount="ngModel" [disabled]="isPayeeDisabled">
+                                                    </kendo-numerictextbox>
+                                                    <label class="control-label">Amount As/Of Conversion </label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <h5 class="h5"> <span> All Holds </span></h5>
+                                    <div class="row">
+                                        <div class="col-xs-12 col-md-3">
+                                            <div class="form-group">
+                                                <div class="mask-text cust-text-focus">
+                                                    <datepicker id="periodending" name="periodend" [(datepickerValue)]="periodenddate" (onChange)="onPeriodEndChange($event)" (onClear)="onClearPeriodEnd($event)" [(ngModel)]="entity.periodEnd" [isDisabled]="mode==='Edit'" ngDefaultControl class="cust-datepicker cust-widget" required></datepicker>
+                                                    <label class="control-label">Period Ending <span class="k-required">*</span></label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-md-3">
+                                            <div class="form-group">
+                                                <div class="mask-text">
+                                                    <autocompletelist [(AutodataSource)]="addReasonTypeData" (onValueChange)="onReasonChange($event)" [selectedValue]="localvariables.selectedReasonNameData" [istoggle]="'true'" class="cust-widget " required></autocompletelist>
+                                                    <label class="control-label">Reason <span class="k-required">*</span></label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-xs-6">
+                                            <div class="form-group">
+                                                <div class="mask-text">
+                                                    <textarea rows="1" id="comment" [(ngModel)]="entity.comments" name="comment" maxlength="255" inputfocus></textarea>
+                                                    <label class="control-label">Comment  <span *ngIf="localvariables.selectedReasonNameData!= null && localvariables.selectedReasonNameData.toLowerCase()=='other'" class="k-required">*</span></label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </fieldset>
+
+                            </form>
+                        </div>
+                    </div>
+                    <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                        <auditdetail *ngIf="entity.Flag == ActionFlags.Update;" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                        <div class="text-right">
+                            <savecancelbuttonpanel [disableSaveButton]="checkFormValid()" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                        </div>
+                    </div>
+                </div>
+            </split-area>
+        </split>
+    </div>
+    <kendo-dialog title="Search Detail" *ngIf="isOpenedSearch" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+        <div class="dlg-draggable " #myHandle>
+        </div>
+        <contractgroupsearch *ngIf="isContractGroupOpenSearch" [ContractGroup]="searchModelEntity.contractGroupName" (ondblClickContractGroupRow)="ondblClickContractGroup($event)" (onselContractGroupRow)="selectContractGroup($event)"></contractgroupsearch>
+        <contractsearch *ngIf="isContractOpenSearch" (ondblClickContractRow)="ondblClickContract($event)" (onselContractRow)="selectContract($event)"></contractsearch>
+        <stakeholdersearch *ngIf="isStakeHolderOpenSearch" (ondblClickStakeholderRow)="ondblClickStakeHolder($event)" (onselStakeholderRow)="selectStakeHolder($event)"></stakeholdersearch>
+        <div class="cust-kendo-dialog-buttons">
+            <div class="text-right">
+                <button class="k-button k-primary" (click)="selectFlyOffSearchRow()">OK</button>
+                <button class="k-button" (click)="closeSearch()">Cancel</button>
+            </div>
+        </div>
+    </kendo-dialog>
+    <kendo-dialog title="Extend Hold" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog" [ngDraggable]="draggable" [handle]="myHandle" *ngIf="isExtendHoldSearch">
+        <div class="dlg-draggable " #myHandle>
+        </div>
+        <div class="cust-kendo-content">
+            <div *ngFor="let extendDetail of extendDetailList">
+                <div class="kendo-panel kendo-panel-default" *ngIf="extendDetail.holdType=='S'">
+                    <div class="kendo-panel-heading">
+                        <b> Stakeholder Hold </b>
+                    </div>
+                    <div class="kendo-panel-body view-panel">
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Stakeholder: </strong>
+                                    <p class="vp-value">{{extendDetail.stakeHolderName}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Reason: </strong>
+                                    <p class="vp-value">{{extendDetail.reasonName}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Period End: </strong>
+                                    <p class="vp-value">{{extendDetail.periodEnd}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Hold Address: </strong>
+                                    <p class="vp-value">{{extendDetail.addressOnHold}}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <textarea rows="2" id="stkHoldcomment" [(ngModel)]="extendDetail.comments" maxlength="255" name="stkHoldcomment" inputfocus [disabled]="extendDetail.extendDateIndicator === 'Y'"></textarea>
+                                        <label class="control-label">Comment <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kendo-panel kendo-panel-default" *ngIf="extendDetail.holdType=='C'">
+                    <div class="kendo-panel-heading">
+                        <b> Contract Hold </b>
+                    </div>
+                    <div class="kendo-panel-body view-panel">
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Contract Group: </strong>
+                                    <p class="vp-value">{{extendDetail.contractGroupName}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Contract: </strong>
+                                    <p class="vp-value">{{extendDetail.contractNumber}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Period End: </strong>
+                                    <p class="vp-value">{{extendDetail.periodEnd}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Reason: </strong>
+                                    <p class="vp-value">{{extendDetail.reasonName}}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <textarea rows="2" id="contractHoldcomment" [(ngModel)]="extendDetail.comments" name="contractHoldcomment" maxlength="255" inputfocus [disabled]="extendDetail.extendDateIndicator === 'Y'"></textarea>
+                                        <label class="control-label"> Comment <span class="k-required">*</span> </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kendo-panel kendo-panel-default" *ngIf="extendDetail.holdType=='P'">
+                    <div class="kendo-panel-heading">
+                        <b> Payee Hold </b>
+                    </div>
+                    <div class="kendo-panel-body view-panel">
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Contract Group: </strong>
+                                    <p class="vp-value">{{extendDetail.contractGroupName}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Contract: </strong>
+                                    <p class="vp-value">{{extendDetail.contractNumber}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Period End: </strong>
+                                    <p class="vp-value">{{extendDetail.periodEnd}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Payee: </strong>
+                                    <p class="vp-value">{{extendDetail.payeeName}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Reason: </strong>
+                                    <p class="vp-value">{{extendDetail.reasonName}}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <strong class="vp-title">Comment: <span class="k-required"> *</span></strong>
+                                        <textarea rows="2" id="payeeHoldcomment" [(ngModel)]="extendDetail.comments" name="payeeHoldcomment" maxlength="255" inputfocus [disabled]="extendDetail.extendDateIndicator === 'Y'"></textarea>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cust-kendo-dialog-buttons">
+            <div class="text-right">
+                <savecancelbuttonpanel (onSaveClick)="onHoldExtendSave()" [disableSaveButton]="checkExtendSave()" (onCancelClick)="closeSearch()"></savecancelbuttonpanel>
+            </div>
+        </div>
+    </kendo-dialog>
+    <kendo-dialog title="Release Hold" *ngIf="isReleaseHoldSearch" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+        <div class="dlg-draggable " #myHandle>
+        </div>
+        <div class="cust-kendo-content view-panel minHeight">
+            <section class="top-result-ctrl" #topResultCtrlDlg>
+                <div class="row">
+                    <div class="col-xs-6 col-md-3">
+                        <div class="form-group">
+                            <strong class="vp-title">Stakeholder: </strong>
+                            <p class="vp-value">{{releaseDetail.stakeHolderName}}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-3">
+                        <div class="form-group">
+                            <strong class="vp-title">Contract Group: </strong>
+                            <p class="vp-value">{{releaseDetail.contractGroupName}}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-3">
+                        <div class="form-group">
+                            <strong class="vp-title">Contract Number: </strong>
+                            <p class="vp-value">{{releaseDetail.contractNumber}}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-3">
+                        <div class="form-group">
+                            <strong class="vp-title">Payee: </strong>
+                            <p class="vp-value">{{releaseDetail.payeeName}}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-6 col-md-3">
+                        <div class="form-group">
+                            <strong class="vp-title">Period Ending: </strong>
+                            <p class="vp-value">{{releaseDetail.periodEnd}}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-md-3">
+                        <div class="form-group">
+                            <div class="form-group">
+                                <div class="mask-text cust-text-focus">
+                                    <combobox [(dataSource)]="releaseDateData" [textFieldName]="'itemData'" [valueFieldName]="'itemValue'" [(selectedItem)]="localvariables.selectedReleaseDateData" (onValueChange)="onReleaseDateChange($event)" class="cust-widget"></combobox>
+                                    <label class="control-label"> Release As / Of</label>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <div class="row">
+                <div class="col-xs-12">
+                    <gridview *ngIf="customGridData" [data]="customGridData" [config]="releaseconfig" [columns]="releaseColumns" [state]="state"></gridview>
+                </div>
+            </div>
+        </div>
+        <div class="cust-kendo-dialog-buttons">
+            <div class="text-right">
+                <savecancelbuttonpanel (onSaveClick)="onHoldReleaseSave()" [disableSaveButton]="false" (onCancelClick)="closeSearch()"></savecancelbuttonpanel>
+            </div>
+        </div>
+    </kendo-dialog>
+</div>
+<loader *ngIf="isLoading"></loader>

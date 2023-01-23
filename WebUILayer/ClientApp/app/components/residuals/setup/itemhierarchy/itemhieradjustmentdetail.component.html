@@ -1,0 +1,233 @@
+﻿<div class="kendo-panel-body view-panel" [style.height.px]="kpScrollHeight">
+    <div class="fix-panel" *ngIf="mode== 'View'">
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Item Code :</strong>
+                    <p class="vp-value">{{searchModel?.itemCode}}</p>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span>Adjustment</span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Market:</strong>
+                    <p class="vp-value">{{entity.setupProductDetailItemHierAdjustmentDetailEntity.selectedMarket}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Territory:</strong>
+                    <p class="vp-value">{{entity.setupProductDetailItemHierAdjustmentDetailEntity.territoryName}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Financial Sources:</strong>
+                    <p class="vp-value">{{entity.setupProductDetailItemHierAdjustmentDetailEntity.selectedFinancialSource}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Dist Channel  :</strong>
+                    <p class="vp-value">{{entity.setupProductDetailItemHierAdjustmentDetailEntity.selectedDistribution}}</p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Label :</strong>
+                    <p class="vp-value">{{entity.setupProductDetailItemHierAdjustmentDetailEntity.selectedLabel}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">License Source : </strong>
+                    <p class="vp-value">{{entity.setupProductDetailItemHierAdjustmentDetailEntity.DataOriginDesc}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Begin Date:</strong>
+                    <p class="vp-value">{{entity.setupProductDetailItemHierAdjustmentDetailEntity.effectiveDateFormatted}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">End Date:</strong>
+                    <p class="vp-value">{{entity.setupProductDetailItemHierAdjustmentDetailEntity.expirationDateFormatted}}</p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-md-3">
+                <strong class="vp-title">Amount:</strong>
+                <p class="vp-value">{{entity.setupProductDetailItemHierAdjustmentDetailEntity.adjustmentAmt}}</p>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <strong class="vp-title">Comments:</strong>
+                <p class="vp-value">{{entity.setupProductDetailItemHierAdjustmentDetailEntity.comments}}</p>
+            </div>
+        </div>
+    </div>
+    <div class="ad-ed-panel" *ngIf="mode == 'Add'">
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Item Code :</strong>
+                    <p class="vp-value">{{searchModel?.itemCode}}</p>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span>Adjustment</span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.marketCodeList" [(selectedValue)]="entity.setupProductDetailItemHierAdjustmentDetailEntity.selectedMarket" (onValueChange)="onChangeAutoComplete($event,'market')" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label"> Market <span class="k-required"> * </span>  </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text data-clear-button">
+                        <input type="text" name="Territory" [(ngModel)]="entity.setupProductDetailItemHierAdjustmentDetailEntity.territoryName" inputfocus readonly />
+                        <label class="control-label" for="Territory"> Territory <span class="k-required"> * </span> </label>
+                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event)">
+                        </span>
+                        <span class="cust-side-btn" (click)="openFlyoffSearch()" title="Flyoff Search">
+                            <span class="k-icon k-i-find-and-replace"></span>
+                        </span>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.financialSourcesList" [(selectedValue)]="entity.setupProductDetailItemHierAdjustmentDetailEntity.selectedFinancialSource" (onValueChange)="onChangeAutoComplete($event,'financialSource')" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label"> Financial Sources <span class="k-required"> * </span>  </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.distributionChannelList" [(selectedValue)]="entity.setupProductDetailItemHierAdjustmentDetailEntity.selectedDistribution" (onValueChange)="onChangeAutoComplete($event,'disributionChannel')" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label"> Dist Channel </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.labelList" [(selectedValue)]="entity.setupProductDetailItemHierAdjustmentDetailEntity.selectedLabel" (onValueChange)="onChangeAutoComplete($event,'label')" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label"> Label </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text data-clear-button">
+                        <input type="text" name="license" [(ngModel)]="entity.setupProductDetailItemHierAdjustmentDetailEntity.dataOriginDesc" inputfocus readonly />
+                        <label class="control-label" for="license"> License Source </label>
+                        <span class="k-icon k-clear-value k-i-close" title="clear">
+                        </span>
+                        <span class="cust-side-btn" title="Flyoff Search" [class.disable-flyoff]="true">
+                            <span class="k-icon k-i-find-and-replace"></span>
+                        </span>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker name="beginDate" id="beginDate" [(datepickerValue)]="entity.setupProductDetailItemHierAdjustmentDetailEntity.effectiveDate" (onClear)="onClearDate('effectiveDate')" (onChange)="onChangeDate($event,'effectiveDate')" [(ngModel)]="entity.setupProductDetailItemHierAdjustmentDetailEntity.effectiveDateFormatted" ngDefaultControl class=" cust-widget" required></datepicker>
+                        <label class="control-label"> Begin Date <span class="k-required"> * </span>  </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker name="expirationDate" id="expirationDate" [(datepickerValue)]="entity.setupProductDetailItemHierAdjustmentDetailEntity.expirationDate" (onClear)="onClearDate('expirationDate')" (onChange)="onChangeDate($event,'expirationDate')" [(ngModel)]="entity.setupProductDetailItemHierAdjustmentDetailEntity.expirationDateFormatted" ngDefaultControl class=" cust-widget"></datepicker>
+                        <label class="control-label"> End Date </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-3 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-widget cust-text-focus">
+                        <kendo-numerictextbox name="Amount" [format]="'n2'" [value]="entity.setupProductDetailItemHierAdjustmentDetailEntity.adjustmentAmount" [(ngModel)]="entity.setupProductDetailItemHierAdjustmentDetailEntity.adjustmentAmount" inputfocus></kendo-numerictextbox>
+                        <label class="control-label" for="Amount"> Amount <span class="k-required"> * </span>  </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <textarea rows="3" id="Comments" [(ngModel)]="entity.setupProductDetailItemHierAdjustmentDetailEntity.comments" name="Comments" maxlength="256" inputfocus></textarea>
+                        <label class="control-label"> Comments <span class="k-required"> * </span> </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span>Optional Work Area</span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-3 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-widget cust-text-focus">
+                        <kendo-numerictextbox name="amountOnFile" [format]="'n2'" [value]="entity.setupProductDetailItemHierAdjustmentDetailEntity.amountOnFile" [(ngModel)]="entity.setupProductDetailItemHierAdjustmentDetailEntity.amountOnFile" inputfocus></kendo-numerictextbox>
+                        <label class="control-label" for="amountOnFile">Amount on File </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-3 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-widget cust-text-focus">
+                        <kendo-numerictextbox name="newAmount" [format]="'n2'" [value]="entity.setupProductDetailItemHierAdjustmentDetailEntity.newAmount" [(ngModel)]="entity.setupProductDetailItemHierAdjustmentDetailEntity.newAmount" inputfocus></kendo-numerictextbox>
+                        <label class="control-label" for="newAmount">New Amount </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-3 col-md-3">
+                <button (click)="onClickCalculate()" kendoButton [primary]="true" class="k-button">Calc</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="kendo-panel-footer" *ngIf="mode == 'Add'">
+    <savecancelbuttonpanel [disableSaveButton]="!entity.setupProductDetailItemHierAdjustmentDetailEntity.comments ||!entity.setupProductDetailItemHierAdjustmentDetailEntity.effectiveDate || !entity.setupProductDetailItemHierAdjustmentDetailEntity.selectedMarket ||!entity.setupProductDetailItemHierAdjustmentDetailEntity.selectedFinancialSource || !this.entity.setupProductDetailItemHierAdjustmentDetailEntity.territoryName ||!entity.setupProductDetailItemHierAdjustmentDetailEntity.adjustmentAmount" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+</div>
+<kendo-dialog title="Territory Search" *ngIf="isOpenTerritorySearch" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable" #myHandle>
+    </div>
+    <div class="cust-kendo-content minHeight">
+        <territorycodesearch (onDestinationNodeClick)="onClickflyoff($event)" (onDestinationRootNodeSelected)="onClickflyoff($event)" [calledFromFlyOff]="'Residuals'"></territorycodesearch>
+    </div>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="onFlyOffOk()">OK</button>
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

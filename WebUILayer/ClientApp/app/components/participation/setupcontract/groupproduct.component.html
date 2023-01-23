@@ -1,0 +1,123 @@
+﻿<div class="kendo-panel-body view-panel" [style.height.px]="kpScrollHeight">
+    <div class="fix-panel" *ngIf="mode== 'View'  || mode== 'Delete'">
+        <div class="contract-group-product-detail">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <strong class="vp-title">Product:</strong>
+                    <p class="vp-value">{{entity.groupProductEntity.productTitle}}</p>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <strong class="vp-title">Allocation %:</strong>
+                    <p class="vp-value">{{entity.groupProductEntity.allocatedPercent}}</p>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <strong class="vp-title">Effective Date:</strong>
+                    <p class="vp-value">{{entity.groupProductEntity.effectiveDateFormatted}}</p>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <strong class="vp-title">Expiration Date:</strong>
+                    <p class="vp-value">{{entity.groupProductEntity.expirationDateFormatted}}</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <strong class="vp-title">Multi Product Column Heading:</strong>
+                    <p class="vp-value">{{entity.groupProductEntity.multipleProductHeading}}</p>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <strong class="vp-title">Report as Product:</strong>
+                    <p class="vp-value">{{entity.groupProductEntity.reportAsProductData}}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="ad-ed-panel" *ngIf="mode== 'Add' || mode== 'Edit'">
+        <div class="contract-group-product-detail">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text data-clear-button">
+                            <input type="text" name="product" [ngModel]="entity.groupProductEntity.productTitle" inputfocus required readonly />
+                            <label class="control-label" for="product"> Product <span class="k-required"> * </span></label>
+                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'Product')" [class.disable-flyoff]="mode != 'Add'">
+                            </span>
+                            <span class="cust-side-btn" (click)="openFlyoffSearch('Product')" title="Flyoff Search" [class.disable-flyoff]="mode != 'Add'">
+                                <span class="k-icon k-i-find-and-replace"></span>
+                            </span>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text focused cust-widget">
+                            <kendo-numerictextbox [value]="entity.groupProductEntity.allocatedPercent" [min]="0.00" [max]="100" [autoCorrect]="true" [(ngModel)]="entity.groupProductEntity.allocatedPercent"></kendo-numerictextbox>
+                            <label class="control-label">Allocation % <span class="k-required"> * </span> </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker id="periodEffectiveDate" [(datepickerValue)]="entity.groupProductEntity.effectiveDate" (onClear)="onEffectiveDateClear()" (onChange)="onEffectiveDateChange($event)" [(ngModel)]="entity.groupProductEntity.effectiveDateFormatted" ngDefaultControl class=" cust-widget" [isDisabled]="mode=='Edit'" required></datepicker>
+                            <label class="control-label">Effective Date <span class="k-required"> * </span> </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker name="expirationDate" id="periodEndDate" [(datepickerValue)]="entity.groupProductEntity.expirationDate" (onClear)="onExpirationDateClear()" (onChange)="onExpirationDateChange($event)" [(ngModel)]="entity.groupProductEntity.expirationDateFormatted" ngDefaultControl class=" cust-widget"></datepicker>
+                            <label class="control-label"> Expiration Date </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <input name="holdreason" type="text" #holdreason="ngModel" [(ngModel)]="entity.groupProductEntity.multipleProductHeading" inputfocus />
+                            <label class="control-label">Multi Product Column Heading</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="autoDataSource.reportAsProduct" [(selectedValue)]="entity.groupProductEntity.reportAsProductData" (onValueChange)="onReportAsProductChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label">Report as Product </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="mode=='Add'">
+                    <div class="form-group">
+                        <label class="control control-checkbox">
+                            Add to all contracts and statements
+                            <input type="checkbox" name="addToAllContractStmt" [checked]="entity.groupProductEntity.applyToAllIndicator" [(ngModel)]="entity.groupProductEntity.applyToAllIndicator">
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="kendo-panel-footer" *ngIf="mode== 'View'  || mode== 'Delete'">
+    <auditdetail [CreatedBy]="entity.groupProductEntity.createdby" [CreatedOn]="entity.groupProductEntity.createdDate | date" [ModifiedBy]="entity.groupProductEntity.revisedBy" [ModifiedOn]="entity.groupProductEntity.revisedDate | date"></auditdetail>
+    <div class="text-right" *ngIf="mode == 'Delete'">
+        <deletecancelbuttonpanel (onOkClick)="onClickDelete()" (onCancelClick)="closeChild()"></deletecancelbuttonpanel>
+    </div>
+</div>
+<div class="kendo-panel-footer" *ngIf="mode== 'Add' || mode== 'Edit'">
+    <auditdetail *ngIf="mode== 'Edit'" [CreatedBy]="entity.groupProductEntity.createdby" [CreatedOn]="entity.groupProductEntity.createdDate | date" [ModifiedBy]="entity.groupProductEntity.revisedBy" [ModifiedOn]="entity.groupProductEntity.revisedDate | date"></auditdetail>
+    <div class="text-right">
+        <savecancelbuttonpanel [disableSaveButton]="checkFormValid()" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+    </div>
+</div>
+<loader *ngIf="isLoading"></loader>

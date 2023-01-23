@@ -1,0 +1,43 @@
+﻿<div #naturalSource>
+    <talentlookup-menu [selectedMenuValue]="selectedMenuValue" [isOpenedSearch]="isOpenedSearch" (ondblClick)="onStakeholderFlyoffSelect($event)">
+        <ng-container cp-extra-control>
+            <div class="inline-control ex-marg">
+                <div class="inline-group">
+                    <div class="form-group">
+                        <strong class="vp-title">Master Name:</strong>
+                        <p class="vp-value">{{searchModel?.stakeholderName}} - {{maskInd=='true' ? maskTaxId(searchModel?.stakeholderSSN):searchModel?.stakeholderSSN }}</p>
+                    </div>
+                </div>
+            </div>
+        </ng-container>
+    </talentlookup-menu>
+    <div class="clearfix"></div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight" *ngIf="gridData">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <b>Related Product List</b>
+                    <buttonpanel [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="inline-control form-group">
+                            <div class="inline-group"><button (click)="onClickPayeeUpdate()" kendoButton [primary]="true">Payee Update</button></div>
+                        </div>
+                    </section>
+                    <div class="clearfix"></div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <div class="fix-panel">
+                                <gridviewcomplex *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" [selectAll]="'true'" [(mySelection)]="mySelection" (onMultiSelect)="onMultiselect($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" tooltipRequired="'true'"></gridviewcomplex>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

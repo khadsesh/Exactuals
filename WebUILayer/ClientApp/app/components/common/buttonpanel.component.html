@@ -1,0 +1,26 @@
+﻿<div class="floating-crud-btn">
+    <div class="fcb-btn-wrapper">
+        <button (click)="onClickedButton('Add')" class="btn-link p-add" [disabled]="!PanelAccess.AllowAdd">
+            <span class="fcb-btn-inner">
+                <i class="glyphicon glyphicon-plus">
+                </i>
+                <span class="btn-caption"> Add </span>
+            </span>
+        </button>
+        <button (click)="onClickedButton('Edit')" class="btn-link p-edit" [disabled]="!PanelAccess.AllowEdit">
+            <span class="fcb-btn-inner">
+                <i class="glyphicon glyphicon-edit">
+                </i>
+                <span class="btn-caption"> Edit </span>
+            </span>
+        </button>
+        <button (click)="onClickedButton('Delete')" class="btn-link p-delete" [disabled]="!PanelAccess.AllowDelete">
+            <span class="fcb-btn-inner">
+                <i class="glyphicon glyphicon-trash">
+                </i>
+                <span class="btn-caption"> Delete </span>
+            </span>
+        </button>
+    </div>
+</div>
+<loader *ngIf="isLoading"></loader>

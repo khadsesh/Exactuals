@@ -1,0 +1,69 @@
+<div class="login-bg">
+    <div class="ie-warning"> <small class="k-icon k-i-information" ></small> &nbsp; <strong>For improved user experience, please access PARIS from Google Chrome</strong></div>
+    <div class="login-shield">
+        <div class="logo-container">
+            <img [src]="logoImage" />
+            <p>
+                <b class="text-center"> Participations and Residuals Information System  </b>
+            </p>
+        </div>
+
+        <div class="center-block login-holder">
+            <div class="login-wrapper">
+
+                <form autocomplete="off">
+                    <div class="login-header text-center">
+                        <h4 class="text-center h4"></h4>
+                        <small> Enter your details below</small>
+                    </div>
+
+                    <div class="login-body">
+                        <div class="form-group">
+                            <div class="mask-text cust-text-focus">
+                                <dropdownlist [(ListdataSource)]="domainData" [(selectedValue)]="selectedDomainValue" (onValueChange)="onChangeMenuType($event)" [istoggle]="'true'"
+                                              class="cust-widgetr"></dropdownlist>
+                                <label class="control-label">Domain <span class="k-required">*</span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="mask-text">
+                                <input name="username" type="text" required="required" [(ngModel)]="entity.UserName" autocomplete="new-username" #Username="ngModel" autofocus />
+                                <label class="control-label" for="username"> Username </label>
+                                <i class="bar"></i>
+                                <i class="k-icon k-i-user">  </i>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="mask-text">
+                                <input name="password" type="password" required="required" [(ngModel)]="entity.Password" autocomplete="new-password" (blur)="eventEmitBlur($event)" #Password="ngModel" />
+                                <label class="control-label" for="password"> Password </label>
+                                <i class="bar"></i>
+                                <i class="k-icon k-i-lock">  </i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="login-footer" [ngClass]="{'signinanim':disableLoginButton}">
+                        <button kendoButton [primary]="true" (click)="login()" class="k-button" [disabled]="disableLoginButton || (!Username.valid) || (!Password.valid)">
+                            <ng-container *ngIf="disableLoginButton; then pleaseWait; else signIn"> </ng-container>
+                            <ng-template #signIn>Sign In</ng-template>
+                            <ng-template #pleaseWait>
+                                <section class="loaders"> <span class="loader loader-bars"><span> </span></span></section>
+                            </ng-template>
+                        </button>
+                    </div>
+                    <div class="marquee" *ngIf="notificationEntity">
+                        <span>{{notificationEntity.title}}</span>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="login-pg-footer">
+        <p> &copy; 2017 - {{ currentDate | date:'yyyy'  }} </p>
+        <img [src]="ogLogo" />
+    </div>
+</div>
+
+
+

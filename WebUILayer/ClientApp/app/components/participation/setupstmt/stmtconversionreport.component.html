@@ -1,0 +1,66 @@
+﻿<div class="cust-kendo-content view-panel">
+    <kendo-pdf-export #pdf paperSize="legal" landscape="true" [scale]="0.8" [margin]="{ top: '0.1cm', left: '0.1cm', right: '0.1cm', bottom: '0.5cm' }" [repeatHeaders]="true">
+        <div class="text-center pdf-heading">
+            <p> <strong>P.A.R.I.S </strong></p>
+            <p> <strong>Participations</strong></p>
+            <p> <strong>Statement Conversion Report</strong></p>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="pull-left">
+                    <table class="table table-condensed pp-left-content">
+                        <tr>
+                            <td style="padding:0px; border:none;font-size:9px"> <strong> Photoplay : </strong></td>
+                            <td style="padding:0px; border:none;font-size:9px"> {{ entity.headerData?.contractGroupDescription}} </td>
+                        </tr>
+                        <tr>
+                            <td style="padding:0px; border:none;font-size:9px"> <strong> Period Ending : </strong></td>
+                            <td style="padding:0px; border:none;font-size:9px"> {{ entity.headerData?.conversionPeriodEnding}} </td>
+                        </tr>
+                        <tr>
+                            <td style="padding:0px; border:none;font-size:9px"> <strong> Contract : </strong></td>
+                            <td style="padding:0px; border:none;font-size:9px"> {{ entity.headerData?.contractNumber + ' ' + entity.headerData?.contractGroupDescription}} </td>
+                        </tr>
+                        <tr>
+                            <td style="padding:0px; border:none;font-size:9px"> <strong> Statement : </strong></td>
+                            <td style="padding:0px; border:none;font-size:9px"> {{ entity.headerData?.obligationNumber + ' ' + entity.headerData?.stmtDescription}} </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <table class="table table-condensed table-no-border">
+            <thead>
+                <tr>
+                    <th style="font-size: 9px; color: black; border-bottom: black 1px solid; font-family: Arial; text-align: center;" valign=bottom> Description</th>
+                    <th style="font-size: 9px; color: black; border-bottom: black 1px solid; font-family: Arial; text-align: center;" valign=bottom>Source Description</th>
+                    <th style="font-size: 9px; color: black; border-bottom: black 1px solid; font-family: Arial; text-align: center;" valign=bottom>Source Amount</th>
+                    <th style="font-size: 9px; color: black; border-bottom: black 1px solid; font-family: Arial; text-align: center;" valign=bottom>ITD Amount</th>
+                    <th style="font-size: 9px; color: black; border-bottom: black 1px solid; font-family: Arial; text-align: center;" valign=bottom>Control Amount</th>
+                    <th style="font-size: 9px; color: black; border-bottom: black 1px solid; font-family: Arial; text-align: center;" valign=bottom>Difference</th>
+                </tr>
+            </thead>
+            <tbody *ngIf="GridResult">
+                <tr *ngFor="let record of GridResult">
+                    <td style="font-size: 9px; color: black; font-family: Arial; text-align:left;">{{record["rowLabel"]}}</td>
+                    <td style="font-size: 9px; color: black; font-family: Arial; text-align:left;">{{record["sourceCode"]}}</td>
+                    <td style="font-size: 9px; color: black; font-family: Arial; text-align:right;">{{record["sourceAmount"] | number}}</td>
+                    <td style="font-size: 9px; color: black; font-family: Arial; text-align:right;">{{record["itdAmount"] | number}}</td>
+                    <td style="font-size: 9px; color: black; font-family: Arial; text-align:right;">{{record["controlAmount"] | number}}</td>
+                    <td style="font-size: 9px; color: black; font-family: Arial; text-align:right;">{{record["difference"] | number}}</td>
+                </tr>
+            </tbody>
+        </table>
+    </kendo-pdf-export>
+</div>
+<div class="cust-kendo-dialog-buttons text-right">
+    <div class="inline-control">
+        <div class="inline-group">
+            <button (click)="onClickSave()" kendoButton [primary]="true" [disabled]="false">Save as PDF</button>
+        </div>
+        <div class="inline-group">
+            <button (click)="onClickClose()" kendoButton [disabled]="false">Cancel</button>
+        </div>
+    </div>
+</div>
+<loader *ngIf="isLoading"></loader>

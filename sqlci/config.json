@@ -1,0 +1,24 @@
+{
+  "scriptTable": "ScriptTable",
+  "version": "1.0.0",
+  "resetScriptsFolder": ".\\ResetScripts",
+  "scriptsFolder": ".\\Scripts",
+  "environments": [
+    {
+      "name": "local",
+      "resetConnectionString": "server=MSSQLD18; database=PARISDEV_03; integrated security=true;",
+      "connectionString": "server=MSSQLD18; database=PARISDEV_03; user=parsystem; password=St@t3m3nt;",
+      "resetDatabase": "true"
+    },
+    {
+      "name": "qa",
+      "connectionString": "server=(localdb)\\v11.0; database=MyDatabase_Qa; integrated security=true;",
+      "resetDatabase": "false"
+    },
+    {
+      "name": "production",
+      "connectionString": "server=(localdb)\\v11.0; database=MyDatabase_Production; integrated security=true;",
+      "resetDatabase": "false"
+    }
+  ]
+}

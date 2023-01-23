@@ -1,0 +1,376 @@
+﻿<section class="top-result-ctrl" #topResultCtrl>
+    <div class="row">
+        <div class="natural-source">
+            <div class="text-center center-block ns-all-controls full-width">
+                <div class="row">
+                    <div class="col-md-2 col-sm-6 col-xs-12">
+                        <div class="form-group">
+                            <div class="mask-text">
+                                <autocompletelist [(AutodataSource)]="autoDataSource.reportTypeData" [(selectedValue)]="searchModel.selectedReportTypeData" (onValueChange)="onReportTypeChange($event)" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                <label class="control-label">Reporting Group</label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2 col-sm-6 col-xs-12">
+                        <div class="form-group">
+                            <div class="mask-text center-block">
+                                <autocompletelist [(AutodataSource)]="autoDataSource.familyTitleListData" [manupulateValueOnChange]="false" [suggest]="false" [isfilterable]="'false'" [(selectedValue)]="searchModel.SeriesDescription" (onValueChange)="onChangeAutocomplete($event,'familyTitleListData')" (onFilter)="onFilterAutocomplete($event,'familyTitleListData')" [istoggle]="'true'" class="cust-widget" [maxTextLength]="60"></autocompletelist>
+                                <label class="control-label">Family Title</label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6 col-xs-12">
+                        <div class="form-group">
+                            <div class="mask-text center-block ">
+                                <autocompletelist [(AutodataSource)]="autoDataSource.productTitleData" [manupulateValueOnChange]="false" [suggest]="false" [isfilterable]="'true'" [(selectedValue)]="searchModel.SeasonDescription" (onValueChange)="onProductTitleChange($event)" (onFilter)="onProductTitleFilter($event)" [istoggle]="'true'" class="cust-widget" [maxTextLength]="60"></autocompletelist>
+                                <label class="control-label">Product Title</label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-1 col-sm-6 col-xs-12">
+                        <div class="form-group">
+                            <div class="mask-text center-block ">
+                                <autocompletelist [(AutodataSource)]="autoDataSource.mpmNumberListData" [manupulateValueOnChange]="false" [showsuggestion]="false" [isfilterable]="'true'" [(selectedValue)]="searchModel.MPMNumber" (onValueChange)="onChangeAutocomplete($event,'mpmNumberListData')" (onFilter)="onFilterAutocomplete($event,'mpmNumberListData')" [istoggle]="'true'" class="cust-widget" [maxTextLength]="60"></autocompletelist>
+                                <label class="control-label">MPM Number</label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6 col-xs-12 col-xs-offset-1 col-sm-offset-2 col-md-offset-0">
+                        <div class="row">
+                            <div class="col-sm-8 col-xs-6">
+                                <div class="form-group">
+                                    <searchresetbuttonpanel [AllowSearch]="!searchModel.ResultViewType" (onSearchClick)="onClickSearch()" (onResetClick)="onClickReset()"></searchresetbuttonpanel>
+                                </div>
+                            </div>
+                            <div class="col-sm-4 col-xs-6 text-left">
+                                <div class="form-group">
+                                    <div data-tooltip-left="Advance Search">
+                                        <kendo-switch [(ngModel)]="togglePanel.showAdvancedSearch" (click)="toggleAdvanceSearch()"></kendo-switch>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showAdvancedSearch" #advanceSearchElm>
+        <div class="kendo-panel-heading" data-panel="data-panel">
+            <b> Advance Search</b>
+        </div>
+        <div class="kendo-panel-body">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="autoDataSource.viewTypeData" (onValueChange)="onviewTypeChange($event)" [(selectedValue)]="searchModel.selectedViewTypeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label">View Type <span class="k-required"> * </span> </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="autoDataSource.searchTypeData" [(selectedValue)]="searchModel.selectedSearchTypeData" (onValueChange)="onSearchTypeChange($event)" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label">Search Type</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-2">
+                    <div class="form-group">
+                        <div class="mask-text center-block ">
+                            <autocompletelist [(AutodataSource)]="autoDataSource.issueTitleListData" [manupulateValueOnChange]="false" [showsuggestion]="false" [isfilterable]="'true'" [(selectedValue)]="searchModel.EpisodeTitle" (onValueChange)="onChangeAutocomplete($event,'issueTitleListData')" (onFilter)="onFilterAutocomplete($event,'issueTitleListData')" [istoggle]="'true'" class="cust-widget" [maxTextLength]="60"></autocompletelist>
+                            <label class="control-label">Issue Title</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-2 col-lg-1">
+                    <div class="form-group">
+                        <div class="mask-text center-block ">
+                            <autocompletelist [(AutodataSource)]="autoDataSource.ppcNumberListData" [manupulateValueOnChange]="false" [showsuggestion]="false" [isfilterable]="'true'" [(selectedValue)]="searchModel.PPCNumber" (onValueChange)="onChangeAutocomplete($event,'ppcNumberListData')" (onFilter)="onFilterAutocomplete($event,'ppcNumberListData')" [istoggle]="'true'" class="cust-widget" [maxTextLength]="60"></autocompletelist>
+                            <label class="control-label">PPC Number</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-2">
+                    <div class="form-group">
+                        <div class="mask-text ">
+                            <multiselect [(dataSource)]="autoDataSource.productTypeData" (OnValueChange)="onProductTypeChangeSearch($event)" class="cust-widget"></multiselect>
+                            <label class="control-label">Product Type</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-lg-3">
+                    <div class="form-group control-inline-row">
+                        <label class="control control-radio radio-inline">
+                            Show All
+                            <input type="radio" [(ngModel)]="searchModel.ShowIndex" [value]="'A'" name="ShowIndex">
+                            <div class="control-indicator"></div>
+                        </label>
+                        <label class="control control-radio radio-inline">
+                            Effective Titles Only
+                            <input type="radio" [(ngModel)]="searchModel.ShowIndex" [value]="'E'" name="ShowIndex">
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<div class="clearfix"> </div>
+<div class="split-widget" [style.height.px]="splitHeight" [hidden]="!(gridData || treeEntity?.treeNodes)">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default collapsable-grid">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b> Product Result </b>
+                </div>
+                <div>
+                    <div class="kendo-panel-body">
+                        <gridview *ngIf="gridData;" [data]="gridData" [excelExportData]="GridResult" [config]="config" [columns]="GridModel" [state]="state" (resetFilter)="resetFilter()" (onSelectrow)="onSelectrow($event)" (ondblClickrow)="ondblClickrow($event)" (dataStateChange)="dataStateChange($event)" tooltipRequired="'true'"></gridview>
+                        <div [style.height.px]="treeViewHeight" class="tree-vert-scroll" *ngIf="treeEntity?.treeNodes">
+                            <treeviewkendo [treeNodes]="treeEntity.treeNodes" [config]="treeconfig" (onSelectNode)="onTreeNodeSelect($event)" (ondblClickNode)="onTreeNodeSelect($event)"
+                                           [(expandedNodeKeys)]="treeEntity.expandedKeys" [(selectedNodeKeys)]="treeEntity.selectedKeys"
+                                           [expandAllTreeNode]="treeEntity.expandAllNodes" (onExpandAllNodeClick)="onClickExpandTree($event)"
+                                           [checkableSetting]="checkableSetting"></treeviewkendo>
+                        </div>
+                        <div class="clearfix"> </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel  kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b> Product Detail</b>
+
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+                <div class="kendo-panel-body">
+                    <div class="row">
+                        <div class="col-sm-12 view-panel">
+                            <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                                <h5 class="h5"> <span> Result Details </span></h5>
+                                <div class="row">
+                                    <div class="col-sm-12 view-panel">
+                                    <div class="row" *ngIf="!entity.showSeriesDetails">
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <strong class="vp-title">Title:</strong>
+                                            <p class="vp-value badge badge-highlight">{{entity.productTitle}}</p>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <strong class="vp-title">MPM Number:</strong>
+                                            <p class="vp-value badge badge-highlight">{{entity.mpmNumber}}</p>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <strong class="vp-title">Principal Photo Date:</strong>
+                                            <p class="vp-value">{{entity.principalPhotography}}</p>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <strong class="vp-title">Year:</strong>
+                                            <p class="vp-value">{{calledFrom!='ResCommonProductSearch'?entity.seasonYear:entity.startYear}}</p>
+                                        </div>
+                                    </div>
+                                    <div class="row" *ngIf="!entity.showSeriesDetails">
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <strong class="vp-title">Made for Market:</strong>
+                                            <p class="vp-value">{{entity.madeForDescription}}</p>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <strong class="vp-title">Length:</strong>
+                                            <p class="vp-value">{{calledFrom!='ResCommonProductSearch'?entity.productLengthType:entity.length}}</p>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <strong class="vp-title">Product Type:</strong>
+                                            <p class="vp-value">{{calledFrom!='ResCommonProductSearch'?entity.productTypeData:entity.productType}}</p>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <strong class="vp-title">Performance Type:</strong>
+                                            <p class="vp-value">{{entity.performanceType}}</p>
+                                        </div>
+                                    </div>
+                                    <div class="row" *ngIf="!entity.showSeriesDetails">
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <strong class="vp-title">Answer Print Date:</strong>
+                                            <p class="vp-value">{{entity.formatedAnswerPrintDate}}</p>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <strong class="vp-title">Theat Release - Dom:</strong>
+                                            <p class="vp-value">{{entity.domesticTheatricalReleaseDate | date:"MM/dd/yyyy"}}</p>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <strong class="vp-title">Theat Release - For:</strong>
+                                            <p class="vp-value">{{entity.foreignTheatricalReleaseDate | date:"MM/dd/yyyy"}}</p>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <strong class="vp-title">HV Release - Dom:</strong>
+                                            <p class="vp-value">{{entity.domesticHighVideoReleaseDate | date:"MM/dd/yyyy"}}</p>
+                                        </div>
+                                    </div>
+                                    <div class="row" *ngIf="!entity.showSeriesDetails">
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <strong class="vp-title">HV Release - For:</strong>
+                                            <p class="vp-value">{{entity.foreignHighVideoReleaseDate | date:"MM/dd/yyyy"}}</p>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <strong class="vp-title">Pickup Date:</strong>
+                                            <p class="vp-value">{{entity.pickUpDate | date:"MM/dd/yyyy"}}</p>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <strong class="vp-title">Effective Date:</strong>
+                                            <p class="vp-value">{{entity.formatedEffectiveDate}}</p>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <strong class="vp-title">Paramount Product ID:</strong>
+                                            <p class="vp-value">{{calledFrom!='ResCommonProductSearch'?entity.ppcNumber:entity.episodeNumber}}</p>
+                                        </div>
+                                    </div>
+                                    <div class="row" *ngIf="!entity.showSeriesDetails">
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <strong class="vp-title">Product ID:</strong>
+                                            <p class="vp-value">{{entity.productId}}</p>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <label class="control control-radio">
+                                                Joint Venture
+                                                <input type="radio" disabled="disabled" [(ngModel)]="searchModel.coProductionRadio" [value]="searchModel.jointVentureReadOnlyVariable" name="Production">
+                                                <div class="control-indicator"></div>
+                                            </label>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <label class="control control-radio">
+                                                Co Production
+                                                <input type="radio" disabled="disabled" [(ngModel)]="searchModel.coProductionRadio" [value]="searchModel.coProductionReadOnlyVariable" name="ResultDetailsProduction">
+                                                <div class="control-indicator"></div>
+                                            </label>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                        </div>
+                                    </div>
+                                    <div class="row" *ngIf="entity.showSeriesDetails">
+                                        <div class="col-xs-12 col-sm-6 col-md-3">
+                                            <strong class="vp-title">Series:</strong>
+                                            <p class="vp-value badge badge-highlight">{{entity.seriesTitle}}</p>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3">
+                                            <strong class="vp-title">Season: </strong>
+                                            <p class="vp-value badge badge-highlight">{{entity.seasonTitle}}</p>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3">
+                                            <strong class="vp-title">Episode: </strong>
+                                            <p class="vp-value badge badge-highlight">{{entity.episodeTitle}}</p>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3">
+                                            <strong class="vp-title">Season Number: </strong>
+                                            <p class="vp-value">{{entity.SeasonNumber}}</p>
+                                        </div>
+                                    </div>
+                                    <div class="row" *ngIf="entity.showSeriesDetails">
+                                        <div class="col-xs-12 col-sm-6 col-md-3">
+                                            <strong class="vp-title">MPM Number:</strong>
+                                            <p class="vp-value badge badge-highlight">{{entity.mpmNumber}}</p>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3">
+                                            <strong class="vp-title">Principal Photo:</strong>
+                                            <p class="vp-value">{{entity.principalPhotography}}</p>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3">
+                                            <strong class="vp-title">Season Year: </strong>
+                                            <p class="vp-value">{{entity.seasonYear}}</p>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3">
+                                            <strong class="vp-title">Made for Market: </strong>
+                                            <p class="vp-value">{{entity.madeForDescription}}</p>
+                                        </div>
+                                    </div>
+                                    <div class="row" *ngIf="entity.showSeriesDetails">
+                                        <div class="col-xs-12 col-sm-6 col-md-3">
+                                            <strong class="vp-title">Length:</strong>
+                                            <p class="vp-value">{{calledFrom!='ResCommonProductSearch'?entity.productLengthType:entity.length}}</p>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3">
+                                            <strong class="vp-title">Product Type:</strong>
+                                            <p class="vp-value">{{entity.productType}}</p>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3">
+                                            <strong class="vp-title">Performance Type: </strong>
+                                            <p class="vp-value">{{entity.performanceType}}</p>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3">
+                                            <strong class="vp-title">Telecast Date: </strong>
+                                            <p class="vp-value">{{entity.telecastDate | date:"MM/dd/yyyy"}}</p>
+                                        </div>
+                                    </div>
+                                    <div class="row" *ngIf="entity.showSeriesDetails">
+                                        <div class="col-xs-12 col-sm-6 col-md-3">
+                                            <strong class="vp-title">Episode Count: </strong>
+                                            <p class="vp-value">{{entity.episodeCount}}</p>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3">
+                                            <strong class="vp-title">Theat Release - For: </strong>
+                                            <p class="vp-value">{{entity.foreignTheatricalReleaseDate | date:"MM/dd/yyyy"}}</p>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3">
+                                            <strong class="vp-title">HV Release - Dom:</strong>
+                                            <p class="vp-value">{{entity.domesticHighVideoReleaseDate | date:"MM/dd/yyyy"}}</p>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3">
+                                            <strong class="vp-title">HV Release - For: </strong>
+                                            <p class="vp-value">{{entity.foreignHighVideoReleaseDate | date:"MM/dd/yyyy"}}</p>
+                                        </div>
+                                    </div>
+                                    <div class="row" *ngIf="entity.showSeriesDetails">
+                                        <div class="col-xs-12 col-sm-6 col-md-3">
+                                            <strong class="vp-title">Level: </strong>
+                                            <p class="vp-value">{{entity.level}}</p>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3">
+                                            <strong class="vp-title">Part. Episodes: </strong>
+                                            <p class="vp-value">{{entity.partEpisodeCount}}</p>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3">
+                                            <strong class="vp-title">Effective Date:</strong>
+                                            <p class="vp-value">{{entity.formatedEffectiveDate}}</p>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3">
+                                            <strong class="vp-title">Genre:</strong>
+                                            <p class="vp-value">{{entity.genre}}</p>
+                                        </div>
+                                    </div>
+                                    <div class="row" *ngIf="entity.showSeriesDetails">
+                                        <div class="col-xs-12 col-sm-6 col-md-3">
+                                            <strong class="vp-title">Product ID:</strong>
+                                            <p class="vp-value">{{entity.productId}}</p>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3">
+                                            <strong class="vp-title" *ngIf="calledFrom!='ResCommonProductSearch'">Paramount Product Id: </strong>
+                                            <strong class="vp-title" *ngIf="calledFrom=='ResCommonProductSearch'">Episode Number: </strong>
+                                            <p class="vp-value">{{entity.episodeNumber}}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

@@ -1,0 +1,71 @@
+﻿<div #naturalSource>
+    <reports-menu [selectedMenuValue]="selectedMenuValue">
+        <ng-container cp-extra-control>
+            <h6 class="ns-legend-wrapper">
+                <span class="ns-lw-text">Report Search Criteria </span>
+                <span class="ns-lw-line"> <i> </i> </span>
+            </h6>
+            <div class="row">
+                <div class="col-xs-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker name="periodEndDateFormatted" id="periodEndDateFormatted" [(datepickerValue)]="searchModel.periodEndDate" (onClear)="onClearPeriodEndingDate()" (onChange)="onChangePeriodEndingDate($event)" [(ngModel)]="searchModel.periodEndDateFormatted" ngDefaultControl class=" cust-widget"></datepicker>
+                            <label class="control-label">Period Ending <span class="k-required">*</span> </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-3 col-lg-2">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="recipientTypeList" [(selectedValue)]="searchModel.recipientTypeDesc" (onValueChange)="onChangeMenuType($event,'recipientType')" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label">Recipient <span class="k-required">*</span> </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-5 col-lg-3">
+                    <div class="form-group">
+                        <div class="mask-text data-clear-button">
+                            <input type="text" name="product" inputfocus [(ngModel)]="searchModel.productTitle" readonly />
+                            <label class="control-label" for="product"> Product </label>
+                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'product')">
+                            </span>
+                            <span class="cust-side-btn" (click)="openFlyoffSearch('product')" title="Flyoff Search">
+                                <span class="k-icon k-i-find-and-replace"></span>
+                            </span>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="productTypeList" [(selectedValue)]="searchModel.productTypeDesc" (onValueChange)="onChangeMenuType($event,'productType')" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label">Product Type <span class="k-required">*</span> </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-xs-offset-4 col-md-4 col-lg-3 col-lg-offset-0">
+                    <div class="form-group clearfix">
+                        <button class="k-button k-primary ns-btn" (click)="onClickExtract()" [disabled]="!searchModel.periodEndDate || !searchModel.productTypeCode || !searchModel.recipientTypeCode">Extract</button>
+                        <button class="k-button ns-btn btn-srch-reset" (click)="onClickClear()">Clear</button>
+                    </div>
+                </div>
+            </div>
+        </ng-container>
+    </reports-menu>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <buttonpanel [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

@@ -1,0 +1,256 @@
+﻿<div class="kendo-panel-body view-panel" [style.height.px]="kpScrollHeight">
+    <h5 class="h5"> <span> Talent Detail </span></h5>
+    <div class="row">
+        <ng-content select="[cp-menu]"></ng-content>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="mask-text">
+                    <autocompletelist [(AutodataSource)]="releaseMarketList" (onValueChange)="onChangeAutoComplete($event,'releaseMarketList',0)" [(selectedValue)]="entity.r2mGroupDescription" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                    <label class="control-label"> Release Market <span class="k-required"> * </span></label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="mask-text">
+                    <autocompletelist [(AutodataSource)]="ruleTypeList" (onValueChange)="onChangeAutoComplete($event,'ruleTypeList',0)" [(selectedValue)]="entity.ruleTypeDescription" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                    <label class="control-label"> Rule Type <span class="k-required"> * </span></label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <h5 class="h5"> <span> {{ headerName }} </span></h5>
+
+    <ng-container *ngIf="(entity.ruleTypeCode == 'L' || entity.ruleTypeCode == 'A') && entity.r2MGroupCode">
+        <div class="row hidden-xs cameo-tbl-header no-wrap">
+            <div class="col-xs-12 col-sm-1 cmo-fxd-width">
+                <span data-tooltip-right="Clear All" (click)="onClickClearAll()" *ngIf="!(mode== 'View'|| mode== 'Delete')">
+                    <a [routerLink]="">
+                        <i class="glyphicon glyphicon-refresh"></i>
+                    </a>
+                </span>
+            </div>
+            <div class="col-xs-12 col-sm-2">
+                <strong class="vp-title">{{entity.ruleTypeCode=='L' ? 'Level' : 'Area/Zone'}} </strong>
+            </div>
+            <div class="col-xs-12 col-sm-2">
+                <strong class="vp-title">Amount  </strong>
+            </div>
+            <div class="col-xs-12 col-sm-2">
+                <strong class="vp-title float-none">Additional%  </strong>
+            </div>
+            <div class="col-xs-12 col-sm-2">
+                <strong class="vp-title float-none">Additional Amount  </strong>
+            </div>
+        </div>
+        <ng-container *ngFor=" let item of entity.pymtOverride; let rowIndex = index">
+            <div class="row divtable-marg0 no-wrap">
+                <div class="col-xs-1 cmo-fxd-width">
+                    <div class="form-group">
+                        <p class="row-count">{{rowIndex+1}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 visible-xs">
+                    <div class="form-group">
+                        <strong class="vp-title">{{entity.ruleTypeCode=='L' ? 'Level' : 'Area/Zone'}}: </strong>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-2">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist attr.name="level{{rowIndex}}" [(AutodataSource)]="levelList" (onValueChange)="onChangeAutoComplete($event,'levelList',rowIndex)" [(selectedValue)]="item.selectedLevelNumber" [istoggle]="'true'" class="cust-widget" [Disabled]="mode== 'View'|| mode== 'Delete'"></autocompletelist>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 visible-xs">
+                    <div class="form-group">
+                        <strong class="vp-title"> Amount: </strong>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-2">
+                    <div class="form-group cust-widget">
+                        <div class="mask-text">
+                            <kendo-numerictextbox attr.name="overridePymtAmount{{rowIndex}}" #overridePymtAmount="ngModel" [format]="'n2'" [value]="item.overridePymtAmount" [(ngModel)]="item.overridePymtAmount" [step]="1" [disabled]="mode== 'View'|| mode== 'Delete'">
+                            </kendo-numerictextbox>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-2 visible-xs">
+                    <div class="form-group">
+                        <strong class="vp-title"> Additional%  : </strong>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-2">
+                    <div class="form-group cust-widget">
+                        <div class="mask-text">
+                            <kendo-numerictextbox attr.name="overridePymtPercentage{{rowIndex}}" #overridePymtPercentage="ngModel" [format]="'n4'" [value]="item.overridePymtPercentage" [(ngModel)]="item.overridePymtPercentage"[step]="1"  [disabled]="mode== 'View'|| mode== 'Delete'">
+                            </kendo-numerictextbox>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-2 visible-xs">
+                    <div class="form-group">
+                        <strong class="vp-title"> Additional Amount: </strong>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-2">
+                    <div class="form-group cust-widget">
+                        <div class="mask-text">
+                            <kendo-numerictextbox attr.name="additionalPymtAmount{{rowIndex}}" #additionalPymtAmount="ngModel" [format]="'n2'" [value]="item.additionalPymtAmount" [(ngModel)]="item.additionalPymtAmount" [step]="1"  [disabled]="mode== 'View'|| mode== 'Delete'">
+                            </kendo-numerictextbox>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="short-divider visible-xs">
+                        <hr />
+                    </div>
+                </div>
+            </div>
+        </ng-container>
+    </ng-container>
+
+    <ng-container *ngIf="(entity.ruleTypeCode == 'R' || entity.ruleTypeCode == 'Y') && entity.r2MGroupCode">
+        <div class="row hidden-xs cameo-tbl-header no-wrap">
+            <div class="col-xs-12 col-sm-1 cmo-fxd-width">
+                <span data-tooltip-right="Clear All" (click)="onClickClearAll()" *ngIf="!(mode== 'View'|| mode== 'Delete')">
+                    <a [routerLink]="">
+                        <i class="glyphicon glyphicon-refresh"></i>
+                    </a>
+                </span>
+            </div>
+            <div class="col-xs-12 col-sm-2">
+                <strong class="vp-title">{{entity.ruleTypeCode=='R' ? 'Run From' : 'Year From'}} </strong>
+            </div>
+            <div class="col-xs-12 col-sm-2">
+                <strong class="vp-title">{{entity.ruleTypeCode=='R' ? 'Run To' : 'Year To'}}  </strong>
+            </div>
+            <div class="col-xs-12 col-sm-2">
+                <strong class="vp-title">Amount  </strong>
+            </div>
+            <div class="col-xs-12 col-sm-2">
+                <strong class="vp-title float-none">Additional%   </strong>
+            </div>
+            <div class="col-xs-12 col-sm-2">
+                <strong class="vp-title float-none">Additional Amount   </strong>
+            </div>
+        </div>
+        <ng-container *ngFor=" let item of entity.pymtOverride; let rowIndex = index">
+            <div class="row divtable-marg0 no-wrap">
+                <div class="col-xs-1 cmo-fxd-width">
+                    <div class="form-group">
+                        <p class="row-count">{{rowIndex+1}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 visible-xs">
+                    <div class="form-group">
+                        <strong class="vp-title">{{entity.ruleTypeCode=='R' ? 'Run From' : 'Year From'}}: </strong>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-2">
+                    <div class="form-group cust-widget">
+                        <div class="mask-text">
+                            <kendo-numerictextbox attr.name="runFrom{{rowIndex}}" #runFrom="ngModel" [format]="'#'" [decimals]="0" [value]="item.runFrom" [(ngModel)]="item.runFrom"  [step]="1" (focus)="onFocusRunFrom(rowIndex)" (valueChange)="enableDisableNextButton()" [disabled]="mode== 'View'|| mode== 'Delete'">
+                            </kendo-numerictextbox>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 visible-xs">
+                    <div class="form-group">
+                        <strong class="vp-title"> {{entity.ruleTypeCode=='R' ? 'Run To' : 'Year To'}}: </strong>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-2">
+                    <div class="form-group cust-widget">
+                        <div class="mask-text">
+                            <kendo-numerictextbox attr.name="runTo{{rowIndex}}" #runTo="ngModel" [format]="'#'" [decimals]="0" [value]="item.runTo" [(ngModel)]="item.runTo" [step]="1"  [disabled]="mode== 'View'|| mode== 'Delete'">
+                            </kendo-numerictextbox>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 visible-xs">
+                    <div class="form-group">
+                        <strong class="vp-title"> Amount: </strong>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-2">
+                    <div class="form-group cust-widget">
+                        <div class="mask-text">
+                            <kendo-numerictextbox attr.name="overridePymtAmount{{rowIndex}}" #overridePymtAmount="ngModel" [format]="'n2'" [value]="item.overridePymtAmount" [(ngModel)]="item.overridePymtAmount" [step]="1" [disabled]="mode== 'View'|| mode== 'Delete'">
+                            </kendo-numerictextbox>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-2 visible-xs">
+                    <div class="form-group">
+                        <strong class="vp-title"> Additional%: </strong>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-2">
+                    <div class="form-group cust-widget">
+                        <div class="mask-text">
+                            <kendo-numerictextbox attr.name="overridePymtPercentage{{rowIndex}}" #overridePymtPercentage="ngModel" [format]="'n4'" [value]="item.overridePymtPercentage" [(ngModel)]="item.overridePymtPercentage" [step]="1" [disabled]="mode== 'View'|| mode== 'Delete'">
+                            </kendo-numerictextbox>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 visible-xs">
+                    <div class="form-group">
+                        <strong class="vp-title"> Additional Amount: </strong>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-2">
+                    <div class="form-group cust-widget">
+                        <div class="mask-text">
+                            <kendo-numerictextbox attr.name="additionalPymtAmount{{rowIndex}}" #additionalPymtAmount="ngModel" [format]="'n2'" [value]="item.additionalPymtAmount" [(ngModel)]="item.additionalPymtAmount" [step]="1" [disabled]="mode== 'View'|| mode== 'Delete'">
+                            </kendo-numerictextbox>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="short-divider visible-xs">
+                        <hr />
+                    </div>
+                </div>
+            </div>
+        </ng-container>
+    </ng-container>
+</div>
+<div class="kendo-panel-footer" *ngIf="(mode== 'Add' || mode== 'Edit')&& entity.r2MGroupCode && entity.ruleTypeCode">
+    <div class="pull-left label label-default">
+        <i style="font-size:13px"> Page <strong> {{ currentPage }}</strong> of <strong>{{ pageCount }} </strong></i>
+    </div>
+    <div class="inline-control text-right">
+        <div class="inline-group"> <button (click)="onClickPreviousNextTalent('PreviousTalent',$event)" [primary]="true" kendoButton [disabled]="false">Prev Talent</button></div>
+        <div class="inline-group"><savecancelbuttonpanel [disableSaveButton]="false" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel></div>
+        <div class="inline-group"><button (click)="onClickPreviousNextPymt('Previous')" [primary]="true" kendoButton [disabled]="disablePrevButton">Previous</button></div>
+        <div class="inline-group"> <button (click)="onClickPreviousNextPymt('Next')" [primary]="true" kendoButton [disabled]="disableNextButton">Next</button></div>
+        <div class="inline-group"><button (click)="onClickPymtUpdate()" [primary]="true" kendoButton>Update</button></div>
+        <div class="inline-group"> <button (click)="onClickPreviousNextTalent('NextTalent',$event)" [primary]="true" kendoButton [disabled]="false">Next Talent</button></div>
+    </div>
+</div>
+<div class="kendo-panel-footer" *ngIf="mode== 'View' && entity.r2MGroupCode && entity.ruleTypeCode">
+    <div class="pull-left label label-default">
+        <i style="font-size:13px"> Page <strong> {{ currentPage }}</strong> of <strong>{{ pageCount }} </strong></i>
+    </div>
+    <div class="inline-control text-right">
+        <div class="inline-group"> <button (click)="onClickPreviousNextTalent('PreviousTalent',$event)" [primary]="true" kendoButton [disabled]="false">Prev Talent</button></div>
+        <div class="inline-group"><savecancelbuttonpanel [disableSaveButton]="false" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel></div>
+        <div class="inline-group"><button (click)="onClickPreviousNextPymtDetail('Previous')" [primary]="true" kendoButton [disabled]="disablePrevButton">Previous</button></div>
+        <div class="inline-group"> <button (click)="onClickPreviousNextPymtDetail('Next')" [primary]="true" kendoButton [disabled]="disableNextButton">Next</button></div>
+        <div class="inline-group"><button (click)="onClickPymtUpdate()" [primary]="true" kendoButton>Update</button></div>
+        <div class="inline-group"> <button (click)="onClickPreviousNextTalent('NextTalent',$event)" [primary]="true" kendoButton [disabled]="false">Next Talent</button></div>
+    </div>
+</div>
+<loader *ngIf="isLoading" (loaderActivator)="loaderActivator($event)"></loader>

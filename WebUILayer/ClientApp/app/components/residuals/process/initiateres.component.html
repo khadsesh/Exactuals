@@ -1,0 +1,172 @@
+﻿<div class="row">
+    <div class="natural-source" #naturalSource>
+        <div class="center-block ns-all-controls two-lvl-ctrl full-width">
+            <div class="row">
+                <div class="col-xs-6 col-md-3 col-lg-2 col-lg-offset-1">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <dropdownlist [(ListdataSource)]="autoDataSource.reportingGroupList" [(selectedValue)]="searchModel.reportGroupDesc" (onValueChange)="onChangeAutoComplete($event,'reportingGroup')" [istoggle]="'true'" class="cust-widget"></dropdownlist>
+                            <label class="control-label">Reporting Group <span class="k-required">*</span> </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-3 col-lg-2">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker name="periodEnd" id="periodEnd" [(datepickerValue)]="searchModel.dayId" (onClear)="onClearDate('periodEnd')" (onChange)="onChangeDate($event,'periodEnd')" [(ngModel)]="searchModel.periodEndingFormatted" ngDefaultControl class=" cust-widget"></datepicker>
+                            <label class="control-label">Period End </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-3 col-lg-2">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker name="reportingDate" id="reportingDate" [(datepickerValue)]="searchModel.reportingDate" (onClear)="onClearDate('reportingDate')" (onChange)="onChangeDate($event,'reportingDate')" [(ngModel)]="searchModel.reportingDateFormatted" ngDefaultControl class=" cust-widget"></datepicker>
+                            <label class="control-label">Reporting Date</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6  col-md-3 col-lg-2">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker name="dateInitiatedFrom" id="dateInitiatedFrom" [(datepickerValue)]="searchModel.fromDate" (onClear)="onClearDate('dateInitiatedFrom')" (onChange)="onChangeDate($event,'dateInitiatedFrom')" [(ngModel)]="searchModel.fromDateFormatted" ngDefaultControl class=" cust-widget"></datepicker>
+                            <label class="control-label">Date Initiated From </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6  col-md-3 col-lg-2">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker name="dateInitiatedTo" id="dateInitiatedTo" [(datepickerValue)]="searchModel.toDate" (onClear)="onClearDate('dateInitiatedTo')" (onChange)="onChangeDate($event,'dateInitiatedTo')" [(ngModel)]="searchModel.toDateFormatted" ngDefaultControl class=" cust-widget"></datepicker>
+                            <label class="control-label">Date Initiated To </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 col-lg-offset-2">
+                    <div class="form-group">
+                        <div class="mask-text data-clear-button">
+                            <input type="text" name="product" inputfocus [(ngModel)]="searchModel.productTitle" readonly />
+                            <label class="control-label" for="product"> Product </label>
+                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'product')">
+                            </span>
+                            <span class="cust-side-btn" (click)="openFlyoffSearch('product')" title="Flyoff Search">
+                                <span class="k-icon k-i-find-and-replace"></span>
+                            </span>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-3 col-md-offset-0 col-lg-2 ">
+                    <div class="form-group">
+                        <searchresetbuttonpanel (onSearchClick)="onClickSearch()" (onResetClick)="onClickReset()"></searchresetbuttonpanel>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-sm-offset-4 col-md-3 col-md-offset-0 col-lg-2">
+                    <div class="form-group">
+                        <span class="ad-search"> Advance Search </span>
+                        <kendo-switch [(ngModel)]="togglePanel.showAdvancedSearch" (click)="toggleAdvanceSearch()"></kendo-switch>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showAdvancedSearch" #advanceSearchElm>
+    <div class="kendo-panel-heading" data-panel="data-panel">
+        <b> Advance Search</b>
+    </div>
+    <div class="kendo-panel-body">
+        <div class="row dsp-flex">            
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.requestTriggerList" [(selectedValue)]="searchModel.requestTriggerDesc" (onValueChange)="onChangeAutoComplete($event,'requestTrigger')" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label">Request Trigger </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-2 ">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.processModeList" [(selectedValue)]="searchModel.processDesc" (onValueChange)="onChangeAutoComplete($event,'processMode')" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label">Process Mode </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-2">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.initiatedByList" [(selectedValue)]="searchModel.createdbyDesc" (onValueChange)="onChangeAutoComplete($event,'initiatedBy')" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label">Initiated By </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-2">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.revenueUsageList" [(selectedValue)]="searchModel.revenueUsageDesc" (onValueChange)="onChangeAutoComplete($event,'revenue')" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label">Revenue/Usage </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-6 col-md-2">
+                <div class="form-group">
+                    <label class="control control-checkbox">
+                        All Dates
+                        <input type="checkbox" name="allDatesIndicator" [checked]="searchModel.allDatesIndicator" [value]=true [(ngModel)]="searchModel.allDatesIndicator" (change)="onChangeAllDates(searchModel.allDatesIndicator)">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-6 col-md-3">
+                <div class="form-group">
+                    <label class="control control-checkbox">
+                        Only show batches with error
+                        <input type="checkbox" name="showErrorBatchIndicator" [checked]="searchModel.showErrorBatchIndicator" [value]=true [(ngModel)]="searchModel.showErrorBatchIndicator">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <div class="row">
+                        <div class="col-xs-4"><b>Selected Batches</b></div>
+                    </div>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdateRecord()" (onClickDelete)="onClickDelete()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="inline-control form-group">
+                            <div class="inline-group">
+                                <button [disabled]="!gridData" (click)="onClickBatchDetail()" kendoButton [primary]="true" class="k-button">Batch Detail</button>
+                            </div>
+                            <div class="inline-group"><button *ngIf="gridData && entity.checkAccess=='N'" (click)="onClickPriority()" kendoButton [primary]="true" class="k-button">Priority</button></div>
+                        </div>
+                    </section>
+                    <div class="clearfix"></div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows" tooltipRequired="'true'"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

@@ -1,0 +1,205 @@
+﻿<div class="row" *ngIf="contractHeader">
+    <div class="natural-source" #naturalSource>
+        <div class="center-block ns-all-controls full-width btn-txt-grp cover-partial no-swap view-panel">
+            <div class="lt-control">
+                <div class="row">
+                    <div class="col-xs-12">
+                        <div class="inline-control ex-marg all-top">
+                            <div class="inline-group">
+                                <div class="form-group">
+                                    <strong class="vp-title">Guild:</strong>
+                                    <p class="vp-value">{{contractHeader?.guildName}}</p>
+                                </div>
+                            </div>
+                            <div class="inline-group">
+                                <div class="form-group">
+                                    <strong class="vp-title">Contract Name:</strong>
+                                    <p class="vp-value"> {{contractHeader?.versionName}} </p>
+                                </div>
+                            </div>
+                            <div class="inline-group">
+                                <div class="form-group">
+                                    <strong class="vp-title">Effective Dates: </strong>
+                                    <p class="vp-value"> {{ (contractHeader?.versionEffDate && contractHeader?.versionExpDate) ? contractHeader?.versionEffDate + " - "+ contractHeader?.versionExpDate: "" }} </p>
+                                </div>
+                            </div>
+                            <div class="inline-group">
+                                <div class="form-group">
+                                    <strong class="vp-title">Air/Release date: </strong>
+                                    <p class="vp-value"> {{ contractHeader?.airReleaseEffDate}} </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-12">
+                        <h6 class="ns-legend-wrapper">
+                            <span class="ns-lw-text"> Market Selection </span>
+                            <span class="ns-lw-line"> <i> </i> </span>
+                        </h6>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-2">
+                                <div class="form-group" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                                    <div class="mask-text">
+                                        <dropdownlist [(ListdataSource)]="autoDataSource.madeForList" (onValueChange)="onChangeAutoComplete($event,'madeFor','page')" [(selectedValue)]="searchModel.selectedMFMData" [istoggle]="'true'" class="cust-widget" [Disabled]="togglePanel.showPanelUpdate"></dropdownlist>
+                                        <label class="control-label"> Made For</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-2">
+                                <div class="form-group" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                                    <div class="mask-text">
+                                        <dropdownlist [(ListdataSource)]="autoDataSource.mediaList" (onValueChange)="onChangeAutoComplete($event,'media','page')" [(selectedValue)]="searchModel.selectedMediaTypeData" [istoggle]="'true'" class="cust-widget" [Disabled]="togglePanel.showPanelUpdate"></dropdownlist>
+                                        <label class="control-label"> Media</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-2">
+                                <div class="form-group" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                                    <div class="mask-text">
+                                        <dropdownlist [(ListdataSource)]="autoDataSource.showTypeList" (onValueChange)="onChangeAutoComplete($event,'showType','page')" [(selectedValue)]="searchModel.selectedShowTypeData" [istoggle]="'true'" class="cust-widget" [Disabled]="togglePanel.showPanelUpdate"></dropdownlist>
+                                        <label class="control-label"> Show Type</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="rt-control ns-rt-shadow text-center">
+                <button kendoButton [icon]="'find-and-replace'" [primary]="true" (click)="openFlyoffSearch('guild')" class="ns-btn align-mc float-none" [disabled]="togglePanel.showPanelUpdate"> </button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight" *ngIf="contractHeader">
+    <split direction="horizontal" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <b>Obligation Calculation Matrix</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" (onClickDelete)="onClickDelete()"
+                                 [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <section class="top-result-ctrl" #topResultCtrl *ngIf="screenAccess=='N'">
+                        <div class="inline-control form-group">
+                            <div class="inline-group"><button [disabled]="gridData?.data.length==0 || screenAccess !='N' || togglePanel.showPanelUpdate" (click)="onClickCopyObligation()" kendoButton [primary]="true" class="k-button">Copy</button></div>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div [style.height.px]="gridViewHeight" class="grid-vert-scroll">
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onSelectGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows" tooltipRequired="'true'"></gridview>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+            <div class="kendo-panel kendo-panel-default">
+                <div class="kendo-panel-heading  header-extra-heading">
+                    <span *ngIf="togglePanel.showPanelUpdate">
+                        <b>Obligation Matrix Detail</b>
+                    </span>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="togglePanel.showPanelUpdate ? closeChild() : onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label"> <small> Mode: </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+                <guildobligationdetail [mode]="mode" [contractHeader]="contractHeader" [guildStkRoleId]="searchModel.guildStkRoleId" [contractVersionId]="searchModel.contractVersionId" [mfmCode]="searchModel.mfmCode" [mediaTypeCode]="searchModel.mediaTypeCode" [marketMatrixId]="entity?.marketMatrixId" [contractMarketId]="entity?.contractMarketId" [showTypeCode]="searchModel.showTypeCode" [contractMarketIdList]="contractMarketIdList" (onSaveSuccess)="onclickSaveSuccess($event)" (onclickCancel)="closeChild()" (onDeleteSuccess)="onclickSaveSuccess($event)" (onNavigation)="highlightRow($event)" (onDoubleClick)="onClickUpdate()" [kpScrollHeight]="kpScrollHeightSet"></guildobligationdetail>
+            </div>
+        </split-area>
+    </split>
+</div>
+<kendo-dialog title="NPRS2500 - Contract Search" *ngIf="isOpenedSearch" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <div class="cust-kendo-content minHeight">
+        <contract-hier (onNodeSelect)="onGuildNodeSelect($event)"></contract-hier>
+    </div>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="onclickOk()">OK</button>
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+<kendo-dialog title="NPRS2630 - Obligation Matrix Copy" *ngIf="isOpenCopyObligation" (close)="onClickCancelCopy()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <div class="cust-kendo-content view-panel">
+        <h5 class="h5"> <span> Copy From </span></h5>
+        <div class="row">
+            <div class="col-xs-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.madeForList" (onValueChange)="onChangeAutoComplete($event,'madeForCopyFrom','')" [(selectedValue)]="copyEntity.mfmCodeDataFrom" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label"> Made For Market <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.mediaList" (onValueChange)="onChangeAutoComplete($event,'mediaCopyFrom','')" [(selectedValue)]="copyEntity.mediaTypeCodeDataFrom" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label"> Media <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.marketGroupList" (onValueChange)="onChangeAutoComplete($event,'r2mCopyFrom','')" [(selectedValue)]="copyEntity.r2mGroupCodeDataFrom" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label"> Release To Market </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Copy To </span></h5>
+        <div class="row">
+            <div class="col-xs-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.madeForList" (onValueChange)="onChangeAutoComplete($event,'madeForCopyTo','')" [(selectedValue)]="copyEntity.mfmCodeDataTO" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label"> Made For Market <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.mediaList" (onValueChange)="onChangeAutoComplete($event,'mediaCopyTo','')" [(selectedValue)]="copyEntity.mediaTypeCodeDataTo" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label"> Media <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.marketGroupList" (onValueChange)="onChangeAutoComplete($event,'r2mCopyTo','')" [(selectedValue)]="copyEntity.r2mGroupCodeDataTo" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label"> Release To Market </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="cust-kendo-dialog-buttons text-right">
+        <button (click)="onClickOkCopy('Ok')" [disabled]="checkFormValid()" [primary]="true" kendoButton>Ok</button>
+        <button (click)="onClickCancelCopy()" [primary]="true" kendoButton>Cancel</button>
+        <button (click)="onClickOkCopy('Next')" [disabled]="checkFormValid()" [primary]="true" kendoButton>Next</button>
+    </div>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

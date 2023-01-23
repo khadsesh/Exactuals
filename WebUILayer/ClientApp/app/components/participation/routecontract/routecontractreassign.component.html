@@ -1,0 +1,105 @@
+﻿<div class="cust-kendo-content minHeight view-panel">
+    <section class="top-result-ctrl" #topResultCtrl> </section>
+    <strong class="vp-title">Contract Group:</strong>
+    <p class="vp-value badge badge-highlight">{{contractGroupDesc}}</p>
+    <h5 class="h5"> <span>Assign Statement Preparer</span></h5>
+    <div class="row">
+        <div class="col-xs-12 col-md-3">
+            <div class="form-group">
+                <div class="mask-text">
+                    <autocompletelist [(AutodataSource)]="routeList" [(selectedValue)]="entity.selectedRouteDescription" (onValueChange)="onRouteListDataChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget" [Disabled]="entity.disableControls" required></autocompletelist>
+                    <label class="control-label"> Route :</label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <label class="control control-checkbox">
+                    Do Not Process
+                    <input type="checkbox" name="processIndicator" [checked]="entity.processIndicator" [(ngModel)]="entity.processIndicator" (change)="onProcessChange()" [disabled]="entity.disableProcess|| entity.disableControls">
+                    <div class="control-indicator"></div>
+                </label>
+            </div>
+        </div>
+        <div class="col-xs-6 col-md-3">
+            <div class="form-group">
+                <label class="control control-radio radio-inline">
+                    Current Period Only
+                    <input type="radio" name="currentperiodradio" [(ngModel)]="entity.currentPeriodIndicator" [value]="true" [disabled]="entity.disableBothPeriods|| entity.disableControls" />
+                    <div class="control-indicator"></div>
+                </label>
+            </div>
+        </div>
+        <div class="col-xs-6 col-md-3">
+            <div class="form-group">
+                <label class="control control-radio radio-inline">
+                    Current and Future Periods
+                    <input type="radio" name="currentperiodradio" [(ngModel)]="entity.currentPeriodIndicator" [value]="false" [disabled]="entity.disableCurrentPeriod ||entity.disableBothPeriods|| entity.disableControls" />
+                    <div class="control-indicator"></div>
+                </label>
+            </div>
+        </div>
+    </div>
+    <ng-container *ngIf="showAssignUser">
+        <h5 class="h5"> <span>Assign User</span></h5>
+        <div class="row hidden-xs">
+            <div class="col-xs-12 col-sm-3">
+                <strong class="vp-title"> Department</strong>
+            </div>
+            <div class="col-xs-12 col-sm-3">
+                <strong class="vp-title">Job Title</strong>
+            </div>
+            <div class="col-xs-12 col-sm-3">
+                <strong class="vp-title">Assigned User <span class="k-required"> * </span></strong>
+            </div>
+        </div>
+        <div class="short-divider hidden-xs">
+            <hr />
+        </div>
+        <div *ngFor=" let item of inputResult; let rowIndex = index let odd=odd;" [class.alt-table-row]="odd" class="divtable-marg0">
+            <div class="row">
+                <div class="col-xs-12 visible-xs">
+                    <div class="form-group">
+                        <strong class="vp-title"> Department:</strong>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-3">
+                    <div class="form-group divtable-eqmarg">
+                        {{item.departmentDescription}}
+                    </div>
+                </div>
+                <div class="col-xs-12 visible-xs">
+                    <div class="form-group">
+                        <strong class="vp-title"> Job Title:</strong>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-3">
+                    <div class="form-group divtable-eqmarg">
+                        {{item.jobTitle}}
+                    </div>
+                </div>
+                <div class="col-xs-12 visible-xs">
+                    <div class="form-group">
+                        <strong class="vp-title">Assigned User: <span class="k-required"> * </span></strong>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="userTypeList[rowIndex]" (onValueChange)="userTypeDataChange(rowIndex,$event)" [selectedValue]="selectedParticipantUser[rowIndex]" [istoggle]="'true'" class="cust-widget" [Disabled]="entity.disableControls" required></autocompletelist>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="short-divider visible-xs">
+                <hr />
+            </div>
+        </div>
+    </ng-container>
+</div>
+<div class="cust-kendo-dialog-buttons text-right" *ngIf="showAssignUser">
+    <savecancelbuttonpanel [disableSaveButton]="checkFormValid()" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+</div>
+<loader *ngIf="isLoading"></loader>

@@ -1,0 +1,116 @@
+﻿<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)" [disabled]="true">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <div class="row">
+                        <div class="col-xs-4"><b>Route Approval</b></div>
+                    </div>
+                </div>
+                <div class="kendo-panel-body ">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="inline-control form-group">
+                            <div class="inline-group"><button (click)="onClickApprove()" [disabled]="(GridResult == null || GridResult.length == 0 || mySelection.length == 0)" kendoButton [primary]="true">Approve</button></div>
+                            <div class="inline-group">
+                                <button (click)="onClickReject()" [disabled]="(GridResult == null || GridResult.length == 0 || mySelection.length == 0)" kendoButton [primary]="true">Reject</button>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="clearfix"></div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridviewcomplex *ngIf="gridData || gridData?.total>0" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (onSelectrow)="onSelectGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [selectAll]="'true'" [(mySelection)]="mySelection" (onMultiSelect)="onMultiselect($event)" (onLinkClick)="onLinkItemClicked($event)"></gridviewcomplex>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<kendo-dialog title="Reject Reason" *ngIf="openRejectPanel" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <div class="cust-kendo-content">
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="reasonList" [(selectedValue)]="entity.selectedReason" (onValueChange)="onReasonTypeDataChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget" required></autocompletelist>
+                        <label class="control-label">Reason <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <textarea rows="2" id="RejectComment" [(ngModel)]="entity.rejectComments" name="rejectComments" maxlength="255" inputfocus></textarea>
+                        <label class="control-label">Comments <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="cust-kendo-dialog-buttons text-right">
+        <button class="k-button k-primary" (click)="onClickRejectOk()" [disabled]="!entity.rejectComments ||!entity.selectedReason">OK</button>
+        <button class="k-button" (click)="closeSearch()">Cancel</button>
+    </div>
+</kendo-dialog>
+<kendo-dialog title="Ultimates Override Reason" *ngIf="openApprovePanel" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <div class="cust-kendo-content">
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="reasonList" [(selectedValue)]="entity.selectedReason" (onValueChange)="onReasonTypeDataChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget" required></autocompletelist>
+                        <label class="control-label">Reason <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <textarea rows="2" id="approveComment" [(ngModel)]="entity.approveComments" name="approveComment" maxlength="255" inputfocus></textarea>
+                        <label class="control-label">Comments <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="cust-kendo-dialog-buttons text-right">
+        <button class="k-button k-primary" (click)="onClickApproveOk()" [disabled]="!entity.approveComments ||!entity.selectedReason ">OK</button>
+        <button class="k-button" (click)="closeSearch()">Cancel</button>
+    </div>
+</kendo-dialog>
+<kendo-dialog title=" Comments Summary" *ngIf="openCommentsPanel" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <div class="cust-kendo-content minHeight">
+        <section class="top-result-ctrl" #topResultDlgCtrl></section>
+        <div class="clearfix"></div>
+        <div class="row">
+            <div class="col-xs-12">
+                <gridview *ngIf="customGridData" [data]="customGridData" [config]="customGridConfig" [columns]="CustomGridModel" [state]="state"></gridview>
+            </div>
+        </div>
+    </div>
+</kendo-dialog>
+<kendo-dialog title="Statement Packages for multiple Payees" *ngIf="openMultiplePayees" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <div class="cust-kendo-content minHeight">
+        <div class="row"> {{participantName}}</div>
+        <div class="row">
+            <div class="col-xs-12">
+                <gridviewcomplex *ngIf="payeeGridData" [data]="payeeGridData" [config]="payeeGridConfig" [columns]="payeeGridModel" [state]="state" (onLinkClick)="onFileClicked($event)"></gridviewcomplex>
+            </div>
+        </div>
+    </div>
+</kendo-dialog>
+
+<loader *ngIf="isLoading"></loader>

@@ -1,0 +1,25 @@
+﻿<itemhierarchy-res-common *ngIf="searchModel.productId" [productId]="searchModel.productId" [mpmNumber]="searchModel.mpmNumber" [productTitle]="searchModel.productTitle">
+    <ng-container for-product-search>
+        <product-search (ondblClick)="onProductFlyoffSelect($event)" [isOpenedSearch]="isOpenedSearch" [(selectedProduct)]=selectedProduct [isSearchRequired]="isSearchRequired" [isDisabled]="itemHierResCommonComponent?.togglePanel.showPanelUpdate">
+            <ng-container cp-extra-control-1>
+                <div class="inline-group">
+                    <div class="form-group">
+                        <strong class="vp-title">Made For:</strong>
+                        <p class="vp-value">{{searchModel?.madeForDescription}}</p>
+                    </div>
+                </div>
+                <div class="inline-group" *ngIf="searchModel.lowestLevelIndicator =='Y'">
+                    <div class="form-group">
+                        <strong class="vp-title">Principal Photo Date:</strong>
+                        <p class="vp-value">{{searchModel?.principalPhotography}}</p>
+                    </div>
+                </div>
+            </ng-container>           
+            <ng-container cp-menu>
+                <div class="lt-control ns-menu">
+                    <product-detail-menu [selectedMenuValue]="selectedMenuValue" [isDisabled]="itemHierResCommonComponent?.togglePanel.showPanelUpdate"></product-detail-menu>
+                </div>
+            </ng-container>
+        </product-search>
+    </ng-container>
+</itemhierarchy-res-common>

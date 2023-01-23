@@ -1,0 +1,108 @@
+﻿<div class="cust-kendo-content minHeight view-panel">
+    <section class="top-result-ctrl" #topResultCtrl> </section>
+    <div class="row">
+        <div class="col-xs-6 col-md-3">
+            <div class="form-group">
+                <strong class="vp-title">Contract Group:</strong>
+                <p class="vp-value badge badge-highlight">{{contractGroupDesc}}</p>
+            </div>
+        </div>
+        <div class="col-xs-6 col-md-3">
+            <div class="form-group">
+                <strong class="vp-title">Route :</strong>
+                <p class="vp-value badge badge-highlight">{{routeDescription}}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="alert alert-info allow-wrap" *ngIf="disableAllControls">
+        <strong>Note!</strong>Either Obligation statement exists or current activity is Process Statement - cannot modify
+    </div>
+
+    <h5 class="h5"> <span>Assign User</span></h5>
+    <div class="row hidden-xs">
+        <div class="col-xs-1">
+            <strong class="vp-title"> Active</strong>
+        </div>
+        <div class="col-xs-12 col-sm-4">
+            <strong class="vp-title">Assigned To <span class="k-required"> * </span></strong>
+        </div>
+        <div class="col-xs-12 col-sm-3">
+            <strong class="vp-title">Role</strong>
+        </div>
+        <div class="col-xs-12 col-sm-2">
+            <strong class="vp-title">Activity</strong>
+        </div>
+        <div class="col-xs-12 col-sm-2">
+            <strong class="vp-title">Approval Level</strong>
+        </div>
+    </div>
+    <div class="short-divider hidden-xs">
+        <hr />
+    </div>
+    <div *ngFor=" let item of GridResult; let rowIndex = index; let odd=odd;" [class.alt-table-row]="odd" class="divtable-marg0">
+        <div class="row">
+            <div class="col-xs-2 visible-xs divtable-eqmarg">
+                <div class="form-group">
+                    <strong class="vp-title"> Active:</strong>
+                </div>
+            </div>
+            <div class="col-xs-6 col-sm-1 col-xs-pull-1 col-sm-pull-0 divtable-eqmarg">
+                <label class="control control-radio radio-inline">
+                    <input type="radio" name="currentActivityIndicator" [value]="item.currentActivityIndicator" [disabled]="item.disableActivityIndicator=='Y' || entity.disableControls || disableAllControls? 'disabled': null " (change)="onCurrentActivityClick(item.sequenceNumber)" [checked]="item.currentActivityIndicator == true" />
+                    <div class="control-indicator"></div>
+                </label>
+            </div>
+            <div class="col-xs-12 visible-xs">
+                <div class="form-group">
+                    <strong class="vp-title">Assigned To <span class="k-required"> * </span></strong>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-4">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="userTypeList[rowIndex]" (onValueChange)="userTypeDataChange(rowIndex,$event)" [selectedValue]="selectedUser[rowIndex]" [istoggle]="'true'" [Disabled]="!item.currentActivityIndicator || entity.disableControls || disableAllControls? 'disabled': null " class="cust-widget"></autocompletelist>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 visible-xs">
+                <div class="form-group">
+                    <strong class="vp-title"> Role:</strong>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-3">
+                <div class="form-group divtable-eqmarg">
+                    {{item?.deptCode + " " + item?.jobTitle }}
+                </div>
+            </div>
+            <div class="col-xs-12 visible-xs">
+                <div class="form-group">
+                    <strong class="vp-title">Activity:</strong>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-2">
+                <div class="form-group divtable-eqmarg">
+                    {{item?.activityDescription}}
+                </div>
+            </div>
+            <div class="col-xs-12 visible-xs">
+                <div class="form-group">
+                    <strong class="vp-title">Approval Level:</strong>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-2">
+                <div class="form-group divtable-eqmarg">
+                    {{item?.approver}}
+                </div>
+            </div>
+        </div>
+        <div class="short-divider visible-xs">
+            <hr />
+        </div>
+    </div>
+</div>
+<div class="cust-kendo-dialog-buttons text-right">
+    <savecancelbuttonpanel [disableSaveButton]="disableAllControls ||disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+</div>
+<loader *ngIf="isLoading"></loader>

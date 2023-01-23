@@ -1,0 +1,296 @@
+﻿<div class="row">
+    <div class="natural-source" #naturalSource>
+        <div class="text-center center-block ns-all-controls two-lvl-ctrl lg-ns-ctrl">
+            <div class="row">
+                <div class="col-xs-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker id="createdDateFrom" [(datepickerValue)]="entity.createdDateFrom" (onChange)="onChangeCreatedDateFrom($event)" (onClear)="onClearCreatedDateFrom($event)"
+                                        [(ngModel)]="searchModel.createdDateFrom" ngDefaultControl name="createdDateFrom" class=" cust-widget"></datepicker>
+                            <label class="control-label">Created (From) </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker id="createdDateTo" [(datepickerValue)]="entity.createdDateTo" (onChange)="onChangeCreatedDateTo($event)" (onClear)="onClearCreatedDateTo($event)"
+                                        [(ngModel)]="searchModel.createdDateTo" ngDefaultControl name="createdDateTo" class=" cust-widget"></datepicker>
+                            <label class="control-label">Created (To) </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker id="dayIdFrom" [(datepickerValue)]="entity.dayIdFrom" (onChange)="onChangeDayIdFrom($event)" (onClear)="onClearDayIdFrom($event)"
+                                        [(ngModel)]="entity.periodEndFrom" ngDefaultControl name="dayIdFrom" class=" cust-widget"></datepicker>
+                            <label class="control-label">Period End (From) </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker id="dayIdTo" [(datepickerValue)]="entity.dayIdTo" (onChange)="onChangeDayIdTo($event)" (onClear)="onClearDayIdTo($event)"
+                                        [(ngModel)]="entity.periodEndTo" ngDefaultControl name="dayIdTo" class=" cust-widget"></datepicker>
+                            <label class="control-label">Period End (To)</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker id="revisedDateFrom" [(datepickerValue)]="entity.revisedDateFrom" (onChange)="onChangeRevisedDateFrom($event)" (onClear)="onClearRevisedDateFrom($event)"
+                                        [(ngModel)]="searchModel.revisedDateFrom" ngDefaultControl name="revisedDateFrom" class=" cust-widget"></datepicker>
+                            <label class="control-label">Revised (From) </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker id="revisedDateTo" [(datepickerValue)]="entity.revisedDateTo" (onChange)="onChangeRevisedDateTo($event)" (onClear)="onClearRevisedDateTo($event)"
+                                        [(ngModel)]="searchModel.revisedDateTo" ngDefaultControl name="revisedDateTo" class=" cust-widget"></datepicker>
+                            <label class="control-label">Revised (To) </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-6 col-md-4">
+                    <div class="form-group">
+                        <div class="mask-text data-clear-button">
+                            <input type="text" maxlength="40" name="contractGroup" inputfocus [ngModel]="searchModel.contractGroupName" (ngModelChange)="onContractGroupChange($event)" required />
+                            <label class="control-label" for="contractGroup"> Contract Group <span class="k-required">*</span></label>
+                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="onClearContractGroup()">
+                            </span>
+                            <span class="cust-side-btn" (click)="openContractGroupFlyoffSearch()" title="Flyoff Search">
+                                <span class="k-icon k-i-find-and-replace"></span>
+                            </span>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-md-4">
+                    <div class="form-group">
+                        <div class="mask-text center-block ">
+                            <multiselect [(dataSource)]="reasonTypeData" (OnValueChange)="onReasonChange($event)" class="cust-widget"></multiselect>
+                            <label class="control-label">Reason</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-xs-offset-4 col-md-3 col-md-offset-0">
+                    <searchresetbuttonpanel (onSearchClick)="onClickSearch()" (onResetClick)="onClickReset()"></searchresetbuttonpanel>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <b>Comments Log</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdateRecord()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="form-group">
+                            <button (click)="onClickBack()" kendoButton>Back</button>
+                            <button (click)="pdf.saveAs('SetupContractComments.pdf')" kendoButton [primary]="true" [disabled]="(GridResult == null) || (GridResult.length == 0)">Print</button>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Comments Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label">
+                        <small>Mode : </small>  <span class="label label-info">{{mode}}</span>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Contract Group :</strong>
+                                    <p class="vp-value">{{searchModel.contractGroupName}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Created:</strong>
+                                    <p *ngIf="entity.createdDate" class="vp-value">{{entity.createdDate}} - {{entity.createdby}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Period End:</strong>
+                                    <p class="vp-value">{{entity.periodEndDate}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Revised:</strong>
+                                    <p *ngIf="entity.revisedDate" class="vp-value">{{entity.revisedDate}} - {{entity.revisedBy}}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <h5 class="h5"> <span> Comments Maintenance </span> </h5>
+                        <div class="row">
+                            <div class="col-xs-12 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Reason Category:</strong>
+                                    <p class="vp-value">{{entity.reason ? entity.reason : 'None'}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Comments:</strong>
+                                    <p class="vp-value" [innerHTML]="entity.commentDescription"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Contract Group :</strong>
+                                    <p class="vp-value">{{searchModel.contractGroupName}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Created:</strong>
+                                    <p *ngIf="entity.createdDate" class="vp-value">{{entity.createdDate}} - {{entity.createdby}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Period End:</strong>
+                                    <p class="vp-value">{{entity.periodEndDate}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Revised:</strong>
+                                    <p *ngIf="entity.revisedDate" class="vp-value">{{entity.revisedDate}} - {{entity.revisedBy}}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <h5 class="h5"> <span> Comments Maintenance </span> </h5>
+                        <div class="row">
+                            <div class="col-xs-12 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text center-block ">
+                                        <autocompletelist name="reason" [(AutodataSource)]="reasonTypeData" [(selectedValue)]="entity.reason" (onValueChange)="onReasonChangeEdit($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label">Reason Category</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-md-3">
+                                <div class="form-group">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <textarea rows="4" cols="200" id="Comments" name="Comments" inputfocus class="txtarea-noresize" [(ngModel)]="entity.commentDescription"> </textarea>
+                                            <label class="control-label"> Comments </label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                    <savecancelbuttonpanel [disableSaveButton]="false" (onSaveClick)="onClickSave()" (onCancelClick)="onClickCancel()"></savecancelbuttonpanel>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<kendo-dialog title="Search Detail" *ngIf="isContractGroupOpenSearch" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <contractgroupsearch *ngIf="isContractGroupOpenSearch" [ContractGroup]="searchModel.contractGroupName" (ondblClickContractGroupRow)="ondblClickContractGroup($event)" (onselContractGroupRow)="selectContractGroup($event)"></contractgroupsearch>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="onFlyOffOk()">OK</button>
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>
+
+<kendo-pdf-export #pdf paperSize="letter" landscape="true" [scale]="0.8" [margin]="{ top: '3cm', left: '0.1cm', right: '0.1cm', bottom: '0.5cm' }" [repeatHeaders]="true">
+    <div class="export-pdf-wrapper">
+        <ng-template kendoPDFTemplate let-pageNum="pageNum" let-totalPages="totalPages">
+            <div class="pageNum">
+                <div class="text-center pdf-heading">
+                    <p> <strong>Comments Log  Report </strong></p>
+                </div>
+                <div class="row">
+                    <div class="col-xs-12">
+                        <div class="pull-left">
+                            <table class="table table-condensed pp-left-content">
+                                <tr>
+                                    <td style="padding:0px; border:none;font-size:9px"> <strong> Contract Group : </strong></td>
+                                    <td style="padding:0px; border:none;font-size:9px"> {{ searchModel.contractGroupName}} </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:0px; border:none;font-size:9px"> <strong> Page : </strong></td>
+                                    <td style="padding:0px; border:none;font-size:9px"> {{ pageNum }} of {{ totalPages }} </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <table class="table table-condensed table-bordered">
+                    <thead>
+                        <tr>
+                            <th [style.width.px]="100"> Created</th>
+                            <th [style.width.px]="100"> Revised</th>
+                            <th [style.width.px]="100"> Category / Reason</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let record of GridResult;">
+                            <td>
+                                {{record['createdDate'] ? record['createdDate'] + ' - ' + record['createdby']: ''}}
+                                <span [innerHTML]="record['commentDescription'] ? record['commentDescription']:''"></span>
+                            </td>
+                            <td>{{record['revisedDate'] ? record['revisedDate'] + ' - ' + record['revisedBy'] : ''}}</td>
+                            <td>{{record['status'] ? record['status'] :''}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </ng-template>
+    </div>
+</kendo-pdf-export>

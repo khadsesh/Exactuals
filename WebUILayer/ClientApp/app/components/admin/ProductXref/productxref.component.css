@@ -1,0 +1,16 @@
+﻿.xref-prod-title
+{
+   margin-top: -11px;
+}
+
+.xref-prod-title > .kendo-panel-body 
+{
+    padding: 5PX;
+    color: #FFF;
+    line-height: 8px;
+}
+
+.xref-prod-title > .kendo-panel-body >p 
+{
+    margin-bottom: 0px;
+}

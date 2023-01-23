@@ -1,0 +1,140 @@
+﻿<div class="cust-kendo-content minHeight view-panel">
+    <section class="top-result-ctrl" #topResultCtrl>
+        <ng-container *ngIf="calledFrom=='Validate' || calledFrom=='Batch Files - Next Day' || calledFrom=='Batch Files - Immediate'">
+            <div class="row">
+                <div class="col-xs-12 col-md-6" *ngIf="calledFrom=='Validate'">
+                    <h5 class="h5"> <span> Process Mode </span></h5>
+                    <div class="form-group  control-inline-row">
+                        <label class="control control-radio radio-inline">
+                            Online
+                            <input type="radio" name="calledMode" [(ngModel)]="entity.calledMode" [value]="'online'" />
+                            <div class="control-indicator"></div>
+                        </label>
+                        <label class="control control-radio radio-inline">
+                            Offline
+                            <input type="radio" name="calledMode" [(ngModel)]="entity.calledMode" [value]="'offline'" />
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-md-6">
+                    <h5 class="h5"> <span> File Type Selection </span></h5>
+                    <div class="form-group  control-inline-row">
+                        <label class="control control-radio radio-inline">
+                            Payroll
+                            <input type="radio" name="processMode" [(ngModel)]="entity.processMode" [value]="'1'" />
+                            <div class="control-indicator"></div>
+                        </label>
+                        <label class="control control-radio radio-inline">
+                            Accounts Payable
+                            <input type="radio" name="processMode" [(ngModel)]="entity.processMode" [value]="'2'" />
+                            <div class="control-indicator"></div>
+                        </label>
+                        <label class="control control-radio radio-inline">
+                            Both
+                            <input type="radio" name="processMode" [(ngModel)]="entity.processMode" [value]="'3'" />
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </ng-container>
+        <ng-container *ngIf="calledFrom=='Release' && !releaseSubmitted">
+            <h5 class="h5"> <span> Release Date </span></h5>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker id="releaseDate" name="releaseDate" [(datepickerValue)]="entity.selectedReleaseDate" (onChange)="onChangeReleaseDate($event)" (onClear)="onClearReleaseDate($event)" [(ngModel)]="entity.releaseDate" ngDefaultControl class="cust-datepicker cust-widget" required></datepicker>
+                            <label class="control-label">Release Date</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <dropdownlist [(ListdataSource)]="printQueueData" (onValueChange)="onChangePrintQueue($event)" [(selectedValue)]="entity.selectedPrintQueueData" [istoggle]="'false'" class="cust-widget" ></dropdownlist>
+                            <label class="control-label">Print Queue <span *ngIf="!entity.selectedPrintQueueData" class="k-required">*</span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text cust-widget cust-text-focus">
+                            <kendo-numerictextbox [disabled]="entity.printQueue == '1'" name="copies" [format]="'#'" [decimals]="0" [value]="entity.copies" [step]="1" [(ngModel)]="entity.copies"> </kendo-numerictextbox>
+                            <label class="control-label">Copies</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <ng-container *ngIf="messageIndicator==true">
+                <div class="alert alert-info allow-wrap">
+                    <strong class="pull-left">Important Message !</strong><br>
+                    <ul class="info-list">
+                        <li> Payment amount to be approved is > your approval limit </li>
+                        <li> An email will be sent to the Vice President(s) for certification, upon "Submit".</li>
+                        <li> However, please ignore this warning if you are just "Un-Releasing" calculation(s)".</li>
+                    </ul>
+                </div>
+            </ng-container>
+        </ng-container>
+        <ng-container *ngIf="calledFrom=='Guild Report'">
+            <h5 class="h5"> <span> Guild Report Request </span></h5>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="collectionTypeData" (onValueChange)="onChangeCollectionType($event)" [(selectedValue)]="entity.selectedCollectionTypeData" [istoggle]="'false'" class="cust-widget" [AutoReset]="'true'"></autocompletelist>
+                            <label class="control-label">Collation Type</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-4">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <multiselect [(dataSource)]="guildList" [(selectedValues)]="entity.selectedGuild" class="cust-widget" (OnValueChange)="onChangeMultiselect($event,'Guild')"></multiselect>
+                            <label class="control-label">Guild </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </ng-container>
+    </section>
+    <div class="clearfix"></div>
+    <div class="row">
+        <div class="col-xs-12">
+            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" tooltipRequired="'true'" [(highlightedRow)]="highlightedRows"></gridview>
+        </div>
+    </div>
+</div>
+<div class="cust-kendo-dialog-buttons">
+    <div class="pull-left" *ngIf="calledFrom=='Validate'">
+        <strong *ngIf="searchModel?.endTime"> {{searchModel?.startTime }} &nbsp; {{ searchModel?.endTime}} </strong>
+    </div>
+    <div class="inline-control text-right">
+        <div *ngIf="calledFrom=='Validate'" class="inline-group">
+            <button class="k-button k-primary" (click)="onClickValidate()"> Validate </button>
+        </div>
+        <div *ngIf="calledFrom=='Batch Files - Next Day'" class="inline-group">
+            <button class="k-button k-primary" (click)="onClickValidate()"> Batch Files - Next Day </button>
+        </div>
+        <div *ngIf="calledFrom=='Batch Files - Immediate'" class="inline-group">
+            <button class="k-button k-primary" (click)="onClickValidate()"> Batch Files - Immediate </button>
+        </div>
+        <div *ngIf="calledFrom=='Release' && !releaseSubmitted" class="inline-group">
+            <button class="k-button k-primary" [disabled]="!entity.selectedPrintQueueData" (click)="onClickSubmit()"> Submit </button>
+        </div>
+        <div *ngIf="calledFrom=='Guild Report'" class="inline-group">
+            <button class="k-button k-primary" (click)="onClickView()"> View </button>
+        </div>
+        <div class="inline-group">
+            <button class="k-button k-primary" (click)="closeChild()">Close</button>
+        </div>
+    </div>
+</div>
+<loader *ngIf="isLoading"></loader>

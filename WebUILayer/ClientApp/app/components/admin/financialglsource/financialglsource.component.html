@@ -1,0 +1,127 @@
+﻿<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b> G/L Source </b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()"
+                                 [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="inline-control form-group">
+                                    <div class="inline-group">
+                                        <label class="control control-checkbox">
+                                            Only Display Most Recent Records
+                                            <input type="checkbox" name="recentRecords" (change)="onRecentChange($event)" [checked]="localVariables.formattedrecentIndicator" [(ngModel)]="localVariables.formattedrecentIndicator">
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                    </div>
+                                    <div class="inline-group">
+                                        <button (click)="onReactivateClick()" [disabled]="localVariables.disableReActivate" kendoButton [primary]="true" class="k-button">Reactivate</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="fix-panel">
+                                <gridview *ngIf="gridData" [data]="gridData" [excelExportData]="GridResult" [config]="config" [columns]="columns" [state]="state" (resetFilter)="resetFilter()" (onSelectrow)="onSelectrow($event)"
+                                          (ondblClickrow)="onDoubleClick($event)" (dataStateChange)="dataStateChange($event)" tooltipRequired="'true'" [(highlightedRow)]="highlightedRows"></gridview>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>G/L Source Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" *ngIf="!togglePanel.showPanelUpdate && togglePanel.showPanelDetail">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">GL Source Code:</strong>
+                                <p class="vp-value">{{entity.glSourceCode}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Description: </strong>
+                                <p class="vp-value">{{entity.glSourceDescription}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Effective Date:</strong>
+                                <p class="vp-value">{{entity.formattedEffectiveDate}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Expiration Date:</strong>
+                                <p class="vp-value">{{entity.formattedExpirationDate}}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <form>
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3 ">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <input type="text" name="GLSourceCode" #GLSourceCode="ngModel" maxlength="8" inputfocus [disabled]="mode == 'Edit' || mode =='Re-Activate'" [(ngModel)]="entity.glSourceCode" required />
+                                            <label class="control-label" for="GLSourceCode">G/L Source Code <span class="k-required">*</span> <i class="max-length-controller text-info"> (max length 8) </i></label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <input type="text" name="Description" #Description="ngModel" inputfocus [(ngModel)]="entity.glSourceDescription" required maxlength="20" />
+                                            <label class="control-label" for="Description">Description <span class="k-required">*</span> <i class="max-length-controller text-info"> (max length 20) </i></label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                    <div class="form-group">
+                                        <div class="mask-text cust-text-focus">
+                                            <datepicker id="effectiveDate" [(datepickerValue)]="entity.effectiveDate" [isDisabled]="mode == 'Edit'" (onChange)="onEffectiveDateChange($event)"  (onClear)="onEffectiveDateClear($event)" [(ngModel)]="entity.formattedEffectiveDate" ngDefaultControl name="effectiveDate" class=" cust-widget"></datepicker>
+                                            <label class="control-label"> Effective Date <span class="k-required"> * </span></label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                    <div class="form-group">
+                                        <div class="mask-text cust-text-focus">
+                                            <datepicker id="expirationDate" [(datepickerValue)]="entity.expirationDate" (onChange)="onExpirationChange($event)" (onClear)="onExpirationDateClear($event)" [(ngModel)]="entity.formattedExpirationDate" ngDefaultControl name="expirationDate" class=" cust-widget"></datepicker>
+                                            <label class="control-label"> Expiration Date </label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <auditdetail *ngIf="mode == 'Edit'" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+
+                            <div class="cust-kendo-dialog-buttons">
+                                <div class="text-right">
+                                    <savecancelbuttonpanel [disableSaveButton]="(entity.flag == ActionFlags.Add && !entity.glSourceCode ) || (entity.flag == ActionFlags.Add && !entity.effectiveDate) || !Description.valid ||  disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+
+<loader *ngIf="isLoading"></loader>

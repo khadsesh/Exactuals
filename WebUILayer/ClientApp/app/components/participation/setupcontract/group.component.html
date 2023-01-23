@@ -1,0 +1,99 @@
+﻿<div class="kendo-panel-body view-panel" [style.height.px]="kpScrollHeight">
+    <div class="fix-panel" *ngIf="mode== 'View'  || mode== 'Delete'">
+        <div class="contract-group-detail">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <strong class="vp-title">Contract Group Name:</strong>
+                    <p class="vp-value">{{entity.groupEntity.contractGroupDescription}}</p>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <strong class="vp-title">Default Department :</strong>
+                    <p class="vp-value">{{entity.groupEntity.defaultDepartmentData}}</p>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <strong class="vp-title">Status:</strong>
+                    <p class="vp-value">{{entity.groupEntity.groupStatusData}}</p>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <strong class="vp-title">Abstract Location:</strong>
+                    <p class="vp-value">{{entity.groupEntity.abstractUrl}}</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-4">
+                    <label class="control control-checkbox">
+                        Include in Automated Statement Review
+                        <input name="asrIndicator" type="checkbox" disabled="disabled" [checked]="entity.groupEntity.asrIndicator" [(ngModel)]="entity.groupEntity.asrIndicator" />
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="ad-ed-panel" *ngIf="mode== 'Add' || mode== 'Edit'">
+        <div class="contract-group-detail">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <input name="contractGroupDescription" type="text" #contractGroupDescription="ngModel" [(ngModel)]="entity.groupEntity.contractGroupDescription" maxlength="40" inputfocus required />
+                            <label class="control-label">Contract Group Name <span class="k-required"> * </span> </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="autoDataSource.defaultDepartmentData" (onValueChange)="onDefaultDepartmentChange($event)" [(selectedValue)]="entity.groupEntity.defaultDepartmentData" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                            <label class="control-label">Default Department <span class="k-required"> * </span> </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]=" autoDataSource.statusData" (onValueChange)="onStatusChange($event)" [(selectedValue)]="entity.groupEntity.groupStatusData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label">Status </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <input name="abstractUrl" type="text" #abstractUrl="ngModel" [(ngModel)]="entity.groupEntity.abstractUrl" maxlength="140" inputfocus />
+                            <label class="control-label">Abstract Location </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-4">
+                    <label class="control control-checkbox">
+                        Include in Automated Statement Review
+                        <input name="asrIndicator" type="checkbox" [checked]="entity.groupEntity.asrIndicator" [(ngModel)]="entity.groupEntity.asrIndicator" />
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="kendo-panel-footer" *ngIf="mode== 'View'  || mode== 'Delete'">
+    <auditdetail [CreatedBy]="entity.groupEntity.createdby" [CreatedOn]="entity.groupEntity.createdDate" [ModifiedBy]="entity.groupEntity.revisedBy" [ModifiedOn]="entity.groupEntity.revisedDate"></auditdetail>
+    <div class="text-right" *ngIf="mode =='Delete'">
+        <deletecancelbuttonpanel *ngIf="mode== 'Delete'" (onOkClick)="onClickDelete()" (onCancelClick)="closeChild()"></deletecancelbuttonpanel>
+    </div>
+</div>
+
+<div class="kendo-panel-footer" *ngIf="mode== 'Add' || mode== 'Edit'">
+    <auditdetail *ngIf="mode== 'Edit'" [CreatedBy]="entity.groupEntity.createdby" [CreatedOn]="entity.groupEntity.createdDate" [ModifiedBy]="entity.groupEntity.revisedBy" [ModifiedOn]="entity.groupEntity.revisedDate"></auditdetail>
+    <savecancelbuttonpanel [disableSaveButton]="!entity.groupEntity.contractGroupDescription || !entity.groupEntity.participationDepartmentCode || disableSaveButton " (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+</div>
+
+<loader *ngIf="isLoading"></loader>

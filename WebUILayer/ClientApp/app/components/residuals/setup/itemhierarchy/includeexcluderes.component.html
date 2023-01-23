@@ -1,0 +1,203 @@
+﻿<div class="kendo-panel-body view-panel" [style.height.px]="kpScrollHeight">
+    <div class="fix-panel" *ngIf="mode== 'View'|| mode== 'Delete'">
+        <div class="row">
+            <div class="col-xs-12 col-sm-6">
+                <div class="form-group">
+                    <strong class="vp-title">Item Code:</strong>
+                    <p class="vp-value">{{searchModel.itemCode}}</p>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Includes / Excludes - General </span></h5>
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="form-grop control-inline-row">
+                    <label class="control control-radio radio-inline">                        
+                        <input type="radio" name="includeIndicator" [(ngModel)]="entity.setupProductDetailItemHierIncExcEntity.excludeIndicator" [disabled]="true" [value]="0" />
+                        <span>Include</span>
+                        <div class="control-indicator"></div>
+                    </label>
+                    <label class="control control-radio radio-inline">                        
+                        <input type="radio" name="includeIndicator" [(ngModel)]="entity.setupProductDetailItemHierIncExcEntity.excludeIndicator" [disabled]="true" [value]="1" />
+                        <span>Exclude</span>
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Description:</strong>
+                    <p class="vp-value">{{entity.setupProductDetailItemHierIncExcEntity.excludeDescription}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Market:</strong>
+                    <p class="vp-value">{{entity.setupProductDetailItemHierIncExcEntity.marketGroupDesc}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Territory:</strong>
+                    <p class="vp-value">{{entity.setupProductDetailItemHierIncExcEntity.selectedTerritoryName}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Financial Sources:</strong>
+                    <p class="vp-value">{{entity.setupProductDetailItemHierIncExcEntity.financialSourceDesc}}</p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Dist Channel :</strong>
+                    <p class="vp-value">{{entity.setupProductDetailItemHierIncExcEntity.distChannelDesc}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Label:</strong>
+                    <p class="vp-value">{{entity.setupProductDetailItemHierIncExcEntity.labelDesc}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">License Source :</strong>
+                    <p class="vp-value">{{entity.setupProductDetailItemHierIncExcEntity.dataOriginDesc}}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="ad-ed-panel" *ngIf="mode== 'Add' || mode== 'Edit'">
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Item Code:</strong>
+                    <p class="vp-value">{{searchModel.itemCode}}</p>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Includes / Excludes - General </span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <label class="control control-radio radio-inline">
+                        Include
+                        <input type="radio" name="includeIndicator" [(ngModel)]="entity.setupProductDetailItemHierIncExcEntity.excludeIndicator" [value]="0">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <label class="control control-radio radio-inline">
+                        Exclude
+                        <input type="radio" name="includeIndicator" [(ngModel)]="entity.setupProductDetailItemHierIncExcEntity.excludeIndicator" [value]="1">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input name="Description" type="text" #includeexcludeItemName="ngModel" [(ngModel)]="entity.setupProductDetailItemHierIncExcEntity.excludeDescription" inputfocus maxlength="60" required />
+                        <label class="control-label">Description <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3 ">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist name="marketGroup" [(AutodataSource)]="autoDataSource.marketGroupList" [(selectedValue)]="entity.setupProductDetailItemHierIncExcEntity.marketGroupDesc" (onValueChange)="onChangeAutoComplete($event,'marketGroup')" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label">Market</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text data-clear-button">
+                        <input type="text" name="TerritoryName" #TerritoryName="ngModel" [(ngModel)]="entity.setupProductDetailItemHierIncExcEntity.selectedTerritoryName" readonly />
+                        <label class="control-label" for="TerritoryName"> Territory </label>
+                        <span class="cust-side-btn" (click)="openFlyoffSearch()" title="Flyoff Search">
+                            <span class="k-icon k-i-find-and-replace"></span>
+                        </span>
+                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'Territory')">
+                        </span>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.financialSourcesList" [(selectedValue)]="entity.setupProductDetailItemHierIncExcEntity.financialSourceDesc" (onValueChange)="onChangeAutoComplete($event,'financialSources')" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label">Financial Sources </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.distChannelList" [(selectedValue)]="entity.setupProductDetailItemHierIncExcEntity.distChannelDesc" (onValueChange)="onChangeAutoComplete($event,'distChannel')" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label">Dist Channel</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.labelList" [(selectedValue)]="entity.setupProductDetailItemHierIncExcEntity.labelDesc" (onValueChange)="onChangeAutoComplete($event,'label')" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label">Label </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3 ">
+                <div class="form-group">
+                    <div class="mask-text data-clear-button">
+                        <input type="text" name="DataSourceOrigin" #DataSource="ngModel" inputfocus [(ngModel)]="entity.setupProductDetailItemHierIncExcEntity.dataOriginDesc" readonly />
+                        <label class="control-label" for="DataSource">License Source  </label>
+                        <span class="cust-side-btn" (click)="openFlyoffSearch()" title="Flyoff Search" [class.disable-flyoff]="true">
+                            <span class="k-icon k-i-find-and-replace"></span>
+                        </span>
+                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event)">
+                        </span>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="kendo-panel-footer text-right" *ngIf="mode== 'View'|| mode== 'Delete'">
+    <deletecancelbuttonpanel *ngIf="mode== 'Delete'" (onOkClick)="onClickDelete()" (onCancelClick)="closeChild()"></deletecancelbuttonpanel>
+</div>
+<div class="kendo-panel-footer text-right" *ngIf="mode== 'Add' || mode== 'Edit'">
+    <savecancelbuttonpanel [disableSaveButton]="!entity.setupProductDetailItemHierIncExcEntity.excludeDescription||disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+</div>
+<kendo-dialog title="Search Detail" *ngIf="isOpenSearch" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <div class="cust-kendo-content minHeight">
+        <territorycodesearch *ngIf="isOpenSearch" [selectedNode]="selectedNode" (onDestinationNodeClick)="onClickflyoff($event)" (onDestinationRootNodeSelected)="onClickflyoff($event)" [calledFromFlyOff]="calledFromFlyOff"></territorycodesearch>
+    </div>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="onFlyOffOk()">OK</button>
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

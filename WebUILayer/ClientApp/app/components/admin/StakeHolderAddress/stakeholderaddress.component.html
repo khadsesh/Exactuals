@@ -1,0 +1,255 @@
+﻿<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [hidden]="globalSettings.mySelections.StakeHolderId == undefined" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Address</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" (onClickDelete)="onClickDelete()"
+                                 (onClickSearch)="onClickSearch()" (onClickReset)="onClickReset()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-12">
+                                <stackholdername></stackholdername>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="stakeHolderRoleTypeData" (onValueChange)="onStakeHolderRoleChange($event)" [selectedValue]="localvariables.selectedStakeHolderRoleData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label">Role</label>
+                                        <i class="bar"></i>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="row">
+                        <div class="col-sm-12 view-panel">
+                            <div class="fix-panel">
+                                <gridview [data]="gridData" [config]="config" [columns]="columns" [excelExportData]="GridResult" [state]="state" (resetFilter)="resetFilter()" tooltipRequired="'true'" (ondblClickrow)="onDoubleClick($event)" (dataStateChange)="dataStateChange($event)" (onSelectrow)="onSelectrow($event)" [(highlightedRow)]="highlightedRows"></gridview>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Address Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return" (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class="pull-right mode-label"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" *ngIf="!togglePanel.showPanelUpdate && togglePanel.showPanelDetail">
+                        <h5 class="h5"><span> Stakeholder Address Details</span></h5>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <label class="control control-checkbox">
+                                    Domestic
+                                    <input type="checkbox" disabled="disabled" name="domesticInd" [checked]="entity.domesticInd" [(ngModel)]="entity.domesticInd">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <label class="control control-checkbox">
+                                    Default
+                                    <input type="checkbox" disabled="disabled" name="defaultInd" [checked]="entity.defaultInd" [(ngModel)]="entity.defaultInd">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Address Type :</strong>
+                                <p class="vp-value">{{localvariables.selectedAddressTypeData}}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Street Addr 1:</strong>
+                                <p class="vp-value">{{ maskInd=='true' ? maskStreet(entity.addr1) : entity.addr1 }}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Street Addr 2:</strong>
+                                <p class="vp-value">{{maskInd=='true' ? maskStreet(entity.addr2) : entity.addr2 }}</p>
+                            </div>
+
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Street Addr 3:</strong>
+                                <p class="vp-value">{{maskInd=='true' ? maskStreet(entity.addr3) : entity.addr3}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Street Addr 4:</strong>
+                                <p class="vp-value">{{maskInd=='true' ? maskStreet(entity.addr4) : entity.addr4}}</p>
+                            </div>
+
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">City: </strong>
+                                <p class="vp-value">{{maskInd=='true' ? maskAddress(entity.city) : entity.city}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Country:</strong>
+                                <p class="vp-value">{{entity.country}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Postal Code :</strong>
+                                <p class="vp-value">{{maskInd=='true' ? maskAddress(entity.zip) : entity.zip}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Domestic State/ Prov:</strong>
+                                <p class="vp-value">{{localvariables.selectedDomesticStateData}}</p>
+                            </div>
+
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Foreign State/ Prov:</strong>
+                                <p class="vp-value">{{entity.foreignState}}</p>
+                            </div>
+                        </div>
+                        <auditdetail [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <label class="control control-checkbox">
+                                            Domestic
+                                            <input type="checkbox" name="domesticIndex" #domesticIndex="ngModel" (change)="ondomesticIndChange(domesticIndex.value)" [checked]="entity.domesticInd" [(ngModel)]="entity.domesticInd">
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <label class="control control-checkbox">
+                                            Default
+                                            <input type="checkbox" name="defaultIndex" [checked]="entity.defaultInd" [(ngModel)]="entity.defaultInd">
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="addressTypeData" (onValueChange)="onaddressTypeChange($event)" [(selectedValue)]="localvariables.selectedAddressTypeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label">Address Type <span class="k-required">*</span> </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="StreetAddress1" type="text" #StreetAddress1="ngModel" [(ngModel)]="entity.addr1" required inputfocus />
+                                        <label class="control-label" for="ApplicationDesc"> Street Address 1 <span class="k-required">*</span>  </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="StreetAddress2" #StreetAddress2="ngModel" type="text" [(ngModel)]="entity.addr2" inputfocus />
+                                        <label class="control-label" for="PresentationOrder"> Street Address 2  </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="StreetAddress3" type="text" #StreetAddress3="ngModel" [(ngModel)]="entity.addr3" inputfocus />
+                                        <label class="control-label" for="ApplicationDesc"> Street Address 3</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="StreetAddress4" #StreetAddress4="ngModel" type="text" [(ngModel)]="entity.addr4" inputfocus />
+                                        <label class="control-label" for="PresentationOrder"> Street Address 4   </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="City" #City="ngModel" type="text" [(ngModel)]="entity.city" inputfocus required />
+                                        <label class="control-label" for="City"> City <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="Country" #Country="ngModel" type="text" [(ngModel)]="entity.country" required inputfocus />
+                                        <label class="control-label" for="PresentationOrder"> Country <span class="k-required">*</span> </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="Postal" #Postal="ngModel" type="text" [(ngModel)]="entity.zip" inputfocus />
+                                        <label class="control-label" for="PresentationOrder"> Postal Code </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="domesticStateData" (onValueChange)="ondomesticStateTypeChange($event)" [Disabled]="!entity.domesticInd" [(selectedValue)]="localvariables.selectedDomesticStateData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label">Domestic St/Prov </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="Foreign" #Foreign="ngModel" type="text" [(ngModel)]="entity.foreignState" disabled="{{entity.domesticInd}}" inputfocus />
+                                        <label class="control-label" for="Foreign"> Foreign St/Prov </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cust-kendo-dialog-buttons">
+                            <auditdetail *ngIf="entity.flag == ActionFlags.Update;" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                            <div class="text-right">
+                                <savecancelbuttonpanel [disableSaveButton]="!entity.addrType || !Country.valid || !City.valid || !StreetAddress1.valid || disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

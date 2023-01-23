@@ -1,0 +1,47 @@
+﻿:host .cust-widget ::ng-deep input.form-control {
+    height: 28px;
+    border-radius: 0px;
+}
+
+:host .cust-widget ::ng-deep .filter::after {
+    top: -34px;
+}
+
+:host .cust-widget ::ng-deep div.record-picker li {
+    line-height: 12px;
+}
+
+:host .cust-widget ::ng-deep div.record-picker::-webkit-scrollbar {
+    width: 15px;
+}
+
+:host .cust-widget ::ng-deep div.record-picker::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border: thin solid transparent;
+    border-radius: 0px;
+}
+
+:host .cust-widget ::ng-deep div.record-picker::-webkit-scrollbar-track {
+    background: #ddd;
+    border-radius: 0px;
+}
+
+:host .cust-widget ::ng-deep div.record-picker::-webkit-scrollbar-button {
+    background: #ddd;
+    border-radius: 0px;
+}
+
+:host .cust-widget ::ng-deep div.record-picker::-webkit-scrollbar-thumb:hover {
+    background: #b5b5b5;
+}
+
+:host .cust-widget ::ng-deep div.record-picker, :host .cust-widget ::ng-deep div.record-picker li:first-child, :host .cust-widget ::ng-deep div.record-picker li:last-child,
+:host .cust-widget ::ng-deep .btn {
+    border-radius: 0px;
+}
+
+:host .cust-widget ::ng-deep .btn {
+    padding: 2px 8px;
+    font-size: 11px;
+    line-height: 19px;
+}

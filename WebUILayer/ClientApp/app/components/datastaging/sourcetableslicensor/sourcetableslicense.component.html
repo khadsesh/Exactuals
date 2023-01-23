@@ -1,0 +1,183 @@
+﻿<div class="row">
+    <div class="natural-source" #naturalSource>
+        <div class="text-center center-block ns-all-controls lg-ns-ctrl">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text ">
+                            <autocompletelist [(AutodataSource)]="sortTypeData" (onValueChange)="onSortTypeChange($event)" [istoggle]="'true'" [(selectedValue)]="localvariables.selectedSortTypeData" class="cust-widget"></autocompletelist>
+                            <label class="control-label">Sort Type</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group cust-text-focus">
+                        <div class="mask-text ">
+                            <input type="text" name="LicenseSourceCode" #LicenseSourceCode="ngModel" inputfocus [(ngModel)]="searchModel.LicenseSourceCode" />
+                            <label class="control-label">License Source Code</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text ">
+                            <input type="text" name="LicenseStartingWith" #LicenseStartingWith="ngModel" inputfocus [(ngModel)]="searchModel.StartLicenseCode" />
+                            <label class="control-label">License Starting With</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <searchresetbuttonpanel [AllowSearch]="!this.searchModel.SortType" (onSearchClick)="onClickSearch()" (onResetClick)="onClickReset()"></searchresetbuttonpanel>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>License Numbers</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()"
+                                 (onClickSearch)="onClickSearch()" (onClickReset)="onClickReset()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <section class="top-result-ctrl " #topResultCtrl>
+                        <div class="inline-control form-group">
+                            <div class="inline-group">
+                                <button (click)="onClickBack()" kendoButton [primary]="true" class="k-button">Back</button>
+                            </div>
+                            <div *ngIf="gridData" class="inline-group">
+                                <button [disabled]="gridData==null ||gridData?.total==0" (click)="onClickActivate()" kendoButton [primary]="true" class="k-button">Activate</button>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview *ngIf="gridData" [data]="gridData" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" [config]="config" [columns]="GridModel" [state]="state" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)"  [(highlightedRow)]="highlightedRows"></gridview>
+                            <div class="inline-control text-right" [hidden]="!gridData">
+                                <div class="inline-group form-group-reverse">
+                                    <button class="k-button k-primary " (click)="onClickGridPagging('T')" [disabled]="!gridData?.total>0"><i class="k-icon k-i-arrow-end-left"> </i></button>
+                                </div>
+                                <div class="inline-group form-group-reverse">
+                                    <button class="k-button k-primary " (click)="onClickGridPagging('P')" [disabled]="!gridData?.total>0"><i class="k-icon k-i-arrow-60-left"> </i></button>
+                                </div>
+                                <div class="inline-group form-group-reverse">
+                                    <button class="k-button k-primary " (click)="onClickGridPagging('N')" [disabled]="!gridData?.total>0"><i class="k-icon k-i-arrow-60-right"> </i></button>
+                                </div>
+                                <div class="inline-group form-group-reverse">
+                                    <button class="k-button k-primary " (click)="onClickGridPagging('L')" [disabled]="!gridData?.total>0"><i class="k-icon k-i-arrow-end-right"> </i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel  kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>License Detail <span class="prs-prim-text"></span></b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span class=" pull-right mode-label" *ngIf="togglePanel.showPanelUpdate"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" *ngIf="!togglePanel.showPanelUpdate && togglePanel.showPanelDetail">
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Licensee(sor) Source Code:</strong>
+                                <p class="vp-value">{{entity?.licenseSourceCode}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Licensee(sor) Number:</strong>
+                                <p class="vp-value">{{entity?.licenseCode}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Licensee(sor) Desc:</strong>
+                                <p class="vp-value">{{entity?.licenseName}}</p>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Effective Date:</strong>
+                                <p class="vp-value">{{entity?.formatedEffectiveDate}}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Expiration Date:</strong>
+                                <p class="vp-value">{{entity?.formatedExpireDate}}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group cust-text-focus">
+                                    <div class="mask-text">
+                                        <input name="LicenseSourceCode" type="text" #LicenseSourceCode="ngModel" [(ngModel)]="entity.licenseSourceCode" required inputfocus maxlength="20" disabled />
+                                        <label class="control-label" for="LicenseSourceCode"> Licensee(sor) Source Code <span class="k-required">*</span> <i class="max-length-controller text-info"> (max length 20) </i> </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group cust-text-focus">
+                                    <div class="mask-text">
+                                        <input name="LicensorNumber" type="text" #LicensorNumber="ngModel" [(ngModel)]="entity.licenseCode" required inputfocus maxlength="10" [disabled]="entity.Flag==ActionFlags.Update" />
+                                        <label class="control-label" for="LicensorNumber"> Licensee(sor) Number <span class="k-required">*</span><i class="max-length-controller text-info"> (max length 10) </i></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="LicensorDesc" type="text" #LicensorDesc="ngModel" [(ngModel)]="entity.licenseName" required inputfocus maxlength="40" />
+                                        <label class="control-label" for="LicensorDesc"> Licensee(sor) Desc <span class="k-required">*</span> <i class="max-length-controller text-info"> (max length 40) </i> </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <datepicker id="effectiveDate" [(datepickerValue)]="entity.effectiveDate" (onClear)="onEffectiveDateClear()" (onChange)="onEffectiveDateChange($event)" [(ngModel)]="entity.formatedEffectiveDate" ngDefaultControl class=" cust-widget" [isDisabled]="entity.Flag==ActionFlags.Update"></datepicker>
+                                        <label class="control-label">Effective Date <span class="k-required">*</span> </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <datepicker id="expireDate" [(datepickerValue)]="entity.expireDate" (onClear)="onExpireDateClear()" (onChange)="onExpireDateChange($event)" [(ngModel)]="entity.formatedExpireDate" ngDefaultControl class=" cust-widget"></datepicker>
+                                        <label class="control-label"> Expiration Date </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="!togglePanel.showPanelUpdate && togglePanel.showPanelDetail">
+                    <auditdetail [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                    <auditdetail *ngIf="entity.Flag == ActionFlags.Update;" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                    <savecancelbuttonpanel [disableSaveButton]="!entity.licenseSourceCode || !entity.effectiveDate || !entity.licenseName || !entity.licenseCode || this.disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

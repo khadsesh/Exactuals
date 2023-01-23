@@ -1,0 +1,46 @@
+﻿<div class="cust-kendo-content minHeight">
+    <section class="top-result-ctrl" #topResultCtrl>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text ">
+                        <autocompletelist [(AutodataSource)]="calendarSourceData" [placeholderText]="'Calendar Source'" (onValueChange)="onCalendarSourceChange($event)" [selectedValue]="localvariables.selectedCalendarSource" [istoggle]="'true'" class="cust-widget " [Disabled]="isCalendarSource"></autocompletelist>
+                        <label class="control-label">Calendar Source <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text ">
+                        <autocompletelist [(AutodataSource)]="frequencyData" [placeholderText]="'Source Frequency'" (onValueChange)="onFrequencyChange($event)" [selectedValue]="localvariables.selectedFrequency" [istoggle]="'true'" class="cust-widget " [Disabled]="isSourceFrequency"></autocompletelist>
+                        <label class="control-label">Source Frequency <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker id="searchPeriod" name="searchPeriod" [(datepickerValue)]="searchPeriodDate" (onChange)="onPeriodChange($event)" [(ngModel)]="entity.period" ngDefaultControl class="cust-widget"></datepicker>
+                        <label class="control-label" for="period"> Start Date <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3 text-left">
+                <div class="form-group">
+                    <button class="k-button k-primary" (click)="onClickSearch()">Search</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="clearfix"></div>
+    <div class="row">
+        <div class="col-xs-12">
+            <gridview [data]="gridData" [config]="gridConfig" [columns]="columns" [state]="state" (dataStateChange)="dataStateChange($event)" (onSelectrow)="onSelectrow($event)" (ondblClickrow)="ondblClickrow($event)"></gridview>
+        </div>
+    </div>
+    
+</div>
+<loader *ngIf="isLoading"></loader>

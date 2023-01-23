@@ -1,0 +1,124 @@
+﻿<div class="cust-kendo-content view-panel">
+    <h5 class="h5"><span>Search Criteria</span></h5>
+    <div class="row">
+        <div class="col-xs-12 col-xs-6 col-md-3">
+            <div class="btn-txt-grp cover-width form-group ">
+                <div class="lt-control">
+                    <div class="mask-text ">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.expressionFunctionTypeData " (onValueChange)="onExpressionFunctionChange($event)" [(selectedValue)]="entity.expressionFunctionData" [istoggle]="'true'" class="cust-widget" [Disabled]="!accessControl"></autocompletelist>
+                        <label class="control-label" for="Function">Function</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+                <div class="rt-control">
+                    <button (click)="insertAtCaret(Expression,entity.expressionFunctionId);storeCaret(Expression)" kendoButton [primary]="true" class="k-button" [disabled]="!entity.expressionFunctionId">Apply</button>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-xs-6 col-md-3">
+            <div class="btn-txt-grp cover-width form-group">
+                <div class="lt-control">
+                    <div class="mask-text ">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.expressionOperatorTypeData" (onValueChange)="onExpressionOperatorChange($event)" [(selectedValue)]="entity.expressionOperatorData" [istoggle]="'true'" class="cust-widget" [Disabled]="!accessControl"></autocompletelist>
+                        <label class="control-label" for="Function">Operator</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+                <div class="rt-control">
+                    <button (click)="insertAtCaret(Expression,entity.expressionOperatorData);storeCaret(Expression)" kendoButton [primary]="true" class="k-button" [disabled]="!entity.expressionOperatorId">Apply</button>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-xs-6 col-md-3">
+            <div class="btn-txt-grp cover-width form-group">
+                <div class="lt-control">
+                    <div class="mask-text data-clear-button">
+                        <input type="text" name="statementItemCode" [ngModel]="entity.expStatementItemCode" inputfocus readonly />
+                        <label class="control-label" for="statementItemCode"> Statement Item</label>
+                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'S')">
+                        </span>
+                        <span class="cust-side-btn" (click)="openFlyoffSearch('S')" title="Flyoff Search" [class.disable-flyoff]="!accessControl">
+                            <span class="k-icon k-i-find-and-replace"></span>
+                        </span>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+                <div class="rt-control">
+                    <button (click)="onApplyClick('S',Expression)" kendoButton [primary]="true" class="k-button">Apply</button>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-xs-6 col-md-3">
+            <div class="btn-txt-grp cover-width form-group">
+                <div class="lt-control">
+                    <div class="mask-text data-clear-button">
+                        <input type="text" name="ItemCode" [ngModel]="entity.expItemCode" inputfocus readonly />
+                        <label class="control-label" for="ItemCode">GL Item </label>
+                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'I')">
+                        </span>
+                        <span class="cust-side-btn" (click)="openFlyoffSearch('I')" title="Flyoff Search" [class.disable-flyoff]="!accessControl">
+                            <span class="k-icon k-i-find-and-replace"></span>
+                        </span>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+                <div class="rt-control">
+                    <button (click)="onApplyClick('I',Expression)" kendoButton [primary]="true" class="k-button">Apply</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12 col-xs-6 col-md-3">
+            <div class="form-group">
+                <div class="mask-text">
+                    <autocompletelist [(AutodataSource)]="autoDataSource.ObligationData" [(selectedValue)]="entity.statementIdData" (onValueChange)="onObligationChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget" [Disabled]="!accessControl"></autocompletelist>
+                    <label class="control-label">Obligation Id</label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <h5 class="h5"><span>Expression</span></h5>
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="form-group">
+                <div class="mask-text">
+                    <textarea name="Expression" #Expression [(ngModel)]="entity.itemHierExpressionEntity.expression" rows="5" cols="70" inputfocus (select)="storeCaret(Expression)" (click)="storeCaret(Expression)" (keyup)="storeCaret(Expression)" [disabled]="!accessControl"></textarea>
+                    <label class="control-label"> Expression</label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="cust-kendo-dialog-buttons">
+    <div class="inline-control text-right">
+        <div class="inline-group">
+            <button *ngIf="accessControl" (click)="onClickClear()" kendoButton [primary]="true" class="k-button">Clear</button>
+        </div>
+        <div class="inline-group">
+            <button *ngIf="accessControl" (click)="onVerifyClick()" [disabled]="!entity.statementId || disableSaveButton" kendoButton [primary]="true" class="k-button">Verify</button>
+        </div>
+        <div class="inline-group">
+            <button *ngIf="accessControl" (click)="onClickSave()" [disabled]="!entity.statementId || disableSaveButton" kendoButton [primary]="true" class="k-button">OK</button>
+        </div>
+        <div class="inline-group">
+            <button (click)="closeChild()" kendoButton class="k-button">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<kendo-dialog title="Search Detail" *ngIf="flyOffMode" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <div class="row">
+        <glitemcodesearch (ondblClickGLItemRow)="ondblClickflyoff($event)" (onselGLItemRow)="onClickflyoff($event)" [GLIndicator]="flyOffMode == 'S' ? '0' : '1'" [statementId]="flyOffMode == 'S' ? entity.statementId:null" [GLSearchModuleType]="flyOffMode == 'S' ? '2': '1'"></glitemcodesearch>
+        <div class="cust-kendo-dialog-buttons text-right">
+            <button class="k-button k-primary" (click)="onFlyOffOk()">OK</button>
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+
+<loader *ngIf="isLoading"></loader>

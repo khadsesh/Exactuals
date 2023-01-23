@@ -1,0 +1,435 @@
+﻿<div class="row">
+    <div class="natural-source " #naturalSource>
+        <div class="text-center center-block ns-all-controls">
+            <div class="row">
+                <div class="col-lg-2 col-md-2 col-sm-4 col-xs-12">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <input type="text" name="firstName" #firstName="ngModel" inputfocus [(ngModel)]="searchModel.FirstName" />
+                            <label class="control-label">First Name</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-2 col-sm-4 col-xs-12">
+                    <div class="form-group">
+                        <div class="mask-text ">
+                            <input type="text" name="LastName" #LastName="ngModel" inputfocus [(ngModel)]="searchModel.LastName" />
+                            <label class="control-label">Last Name</label>
+                            <i class="bar"></i>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-2 col-sm-4 col-xs-12">
+                    <div class="form-group">
+                        <div class="mask-text ">
+                            <input type="text" name="CorporateName" #CorporateName="ngModel" inputfocus [(ngModel)]="searchModel.CorporateName" />
+                            <label class="control-label">Corporate Name</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                    <div class="row">
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+                            <div class="form-group">
+                                <searchresetbuttonpanel [AllowSearch]="!searchModel.Indicator" (onSearchClick)="onClickSearch()" (onResetClick)="onClickReset()"></searchresetbuttonpanel>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12 text-left">
+                            <div class="form-group">
+                                <span class="ad-search"> Advance Search </span>
+                                <kendo-switch [(ngModel)]="togglePanel.showAdvancedSearch" (click)="toggleAdvanceSearch()"></kendo-switch>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showAdvancedSearch" #advanceSearchElm>
+    <div class="kendo-panel-heading" data-panel="data-panel">
+        <b> Advance Search</b>
+        <i (click)="toggleAdvanceSearch()" *ngIf="togglePanel.showAdvancedSearch" class="k-icon k-i-arrow-chevron-down pull-right"> </i>
+        <i (click)="toggleAdvanceSearch()" *ngIf="!togglePanel.showAdvancedSearch" class="k-icon k-i-arrow-chevron-up pull-right"> </i>
+    </div>
+    <div class="kendo-panel-body">
+        <div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                    <div class="form-group">
+                        <div class="mask-text ">
+                            <input type="text" name="MiddleName" #MiddleName="ngModel" inputfocus [(ngModel)]="searchModel.MiddleName" />
+                            <label class="control-label">Middle Name</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <div class="mask-text ">
+                                    <autocompletelist [(AutodataSource)]="taxIdTypeData" (onValueChange)="onTaxIdValueChange($event)" [(selectedValue)]="searchModel.selectedTaxIdData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                    <label class="control-label">Tax Id</label>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+
+
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <div class="mask-text">
+                                    <input type="text" name="PTaxID" #PTaxID="ngModel" inputfocus [(ngModel)]="searchModel.TaxId" />
+                                    <label class="control-label">SSN/TIN</label>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                    <div class="form-group">
+                        <div class="mask-text ">
+                            <input type="text" name="EmoloyeeId" #EmoloyeeId="ngModel" inputfocus [(ngModel)]="searchModel.EmplClassId" />
+                            <label class="control-label">Employee Id</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                    <div class="form-group">
+                        <div class="mask-text ">
+                            <input type="text" name="SapId" #SapId="ngModel" inputfocus [(ngModel)]="searchModel.SapVendorId" />
+                            <label class="control-label">SAP Id</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <div class="mask-text ">
+                                    <label class="control control-radio">
+                                        MasterName
+                                        <input type="radio" name="period" (click)="onMasterRadioClick()" [(ngModel)]="searchModel.Indicator" [value]="1" />
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <div class="mask-text ">
+                                    <label class="control control-radio">
+                                        Role
+                                        <input type="radio" name="period" [(ngModel)]="searchModel.Indicator" (click)="onRoleRadioClick()" [value]="2" />
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                    <div class="form-group">
+                        <div class="mask-text ">
+                            <autocompletelist [(AutodataSource)]="stakeHolderRoleTypeData" (onValueChange)="onStakeHolderRoleChange($event)" [Disabled]="localvariables.isHolderDisabled" [selectedValue]="localvariables.selectedStakeHolderRoleData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label">Stakeholder Role</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default collapsable-grid" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b> Stakeholder Result </b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" (onClickDelete)="onClickDelete()"
+                                 (onClickSearch)="onClicksearch()" (onClickReset)="onClickReset()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div>
+                    <div class="kendo-panel-body">
+                        <gridview *ngIf="gridData;" [data]="gridData" [excelExportData]="GridResult" [isGroupable]="'true'" [group]="group" [config]="config" [columns]="columns" [state]="state" (resetFilter)="resetFilter()" (onSelectrow)="onSelectrow($event)" (ondblClickrow)="onDoubleClick($event)" (dataStateChange)="dataStateChange($event)" tooltipRequired="'true'" [(highlightedRow)]="highlightedRows"></gridview>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel  kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b> Stakeholder Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn()">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+                <div class="kendo-panel-body">
+                    <div class="row">
+                        <div class="col-sm-12 view-panel">
+                            <div class="fix-panel" *ngIf="!togglePanel.showPanelUpdate && togglePanel.showPanelDetail">
+                                <stackholdername></stackholdername>
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <label class="control control-radio">
+                                            Business
+                                            <input type="radio" disabled="disabled" name="Business" [(ngModel)]="entity.corporateIndicator" [value]="true" />
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="control control-radio">
+                                            Individual
+                                            <input type="radio" disabled="disabled" name="Individual" [(ngModel)]="entity.corporateIndicator" [value]="false" />
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                    </div>
+
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                        <strong class="vp-title">First Name:</strong>
+                                        <p class="vp-value">{{entity.firstName}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                        <strong class="vp-title">Middle Name:</strong>
+                                        <p class="vp-value">{{entity.middleName}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                        <strong class="vp-title">Last Name:</strong>
+                                        <p class="vp-value">{{entity.lastName}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                        <strong class="vp-title">Business Name:</strong>
+                                        <p class="vp-value">{{entity.corporateName}}</p>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                        <strong class="vp-title">Date Of Death:</strong>
+                                        <p class="vp-value">{{entity.dateOfDeath}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                        <strong class="vp-title">Tax Id:</strong>
+                                        <p class="vp-value">{{ maskInd=='true' ? maskTaxId(entity.taxId) : entity.taxId }}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                        <strong class="vp-title">Statement Delivery Method:</strong>
+                                        <p class="vp-value">{{entity.statementDeliveryMethod}}</p>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                        <strong class="vp-title">SAP Vendor ID:</strong>
+                                        <p class="vp-value">{{entity.sapVendorId}}</p>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <label class="control control-checkbox">
+                                            Foreign Entity
+                                            <input type="checkbox" disabled="disabled" name="foreignEntity" [checked]="entity.foreignEntity" [(ngModel)]="entity.foreignEntity">
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="control control-checkbox">
+                                            Non CA Corp
+                                            <input type="checkbox" disabled="disabled" name="nonCalifCorp" [checked]="entity.nonCalifCorp" [(ngModel)]="entity.nonCalifCorp">
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                    </div>
+
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12 form-group-reverse">
+                                        <gridview *ngIf="gridResultVendor;" [data]="gridDataVendor" [excelExportData]="gridResultVendor" [config]="gridDataVendorConfig" [columns]="vendorColumns" [state]="state" [tooltipRequired]="'false'"></gridview>
+                                    </div>
+                                </div>
+
+
+                            </div>
+
+                            <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate && togglePanel.showPanelDetail">
+                                <form>
+                                    <stackholdername *ngIf="entity.Flag == ActionFlags.Update;"></stackholdername>
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <div class="form-group">
+                                                <label class="control control-radio">
+                                                    Business
+                                                    <input type="radio" name="corporateind" (click)="onRdCorporateBusinessClick()" [(ngModel)]="entity.corporateIndicator" [value]="true" />
+                                                    <div class="control-indicator"></div>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <div class="form-group">
+                                                <label class="control control-radio">
+                                                    Individual
+                                                    <input type="radio" name="corporateind" (click)="onRdCorporateIndividualClick()" [(ngModel)]="entity.corporateIndicator" [value]="false" />
+                                                    <div class="control-indicator"></div>
+                                                </label>
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <div class="form-group">
+                                                <div class="mask-text ">
+                                                    <input type="text" inputfocus name="FirstNameUpdate" [disabled]="entity.corporateIndicator" #FirstNameUpdate="ngModel" [(ngModel)]="entity.firstName" maxlength="40" required />
+                                                    <label class="control-label">First Name <span *ngIf="!entity.corporateIndicator" class="k-required">*</span></label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <div class="form-group">
+                                                <div class="mask-text ">
+                                                    <input type="text" inputfocus name="MiddleName" [disabled]="entity.corporateIndicator" #MiddleName="ngModel" maxlength="40" [(ngModel)]="entity.middleName" />
+                                                    <label class="control-label">Middle Name</label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <div class="form-group">
+                                                <div class="mask-text ">
+                                                    <input type="text" inputfocus name="LastNameUpdate" [disabled]="entity.corporateIndicator" #LastNameUpdate="ngModel" [(ngModel)]="entity.lastName" maxlength="40" required />
+                                                    <label class="control-label">Last Name <span *ngIf="!entity.corporateIndicator" class="k-required">*</span></label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <div class="form-group">
+                                                <div class="mask-text ">
+                                                    <input type="text" inputfocus name="BusinessNameUpdate" [disabled]="!entity.corporateIndicator" #BusinessNameUpdate="ngModel" [(ngModel)]="entity.corporateName" maxlength="60" required />
+                                                    <label class="control-label">Business Name <span *ngIf="entity.corporateIndicator" class="k-required">*</span></label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <div class="form-group">
+                                                <div class="mask-text cust-text-focus">
+                                                    <datepicker id="FormatedDateOfDeath" [(datepickerValue)]="entity.formatedDateOfDeath" (onChange)="onDeathDateChange($event)" (onClear)="onClearDeathDate($event)" [(ngModel)]="entity.dateOfDeath" ngDefaultControl name="DateOfDeath" class=" cust-widget"></datepicker>
+                                                    <label class="control-label"> Date of Death </label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <div class="row">
+                                                <div class="col-sm-6">
+                                                    <div class="form-group">
+                                                        <div class="mask-text ">
+                                                            <autocompletelist [(AutodataSource)]="taxIdUpdateTypeData" (onValueChange)="onTaxIdValueChangeUpdate($event)" [(selectedValue)]="localvariables.selectedTaxIdData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                                            <label class="control-label"> Tax Id </label>
+                                                            <i class="bar"></i>
+                                                        </div>
+                                                    </div>
+
+
+                                                </div>
+                                                <div class="col-sm-6">
+                                                    <div class="form-group">
+                                                        <div class="mask-text">
+                                                            <input type="text" inputfocus name="PTaxID" #PTaxID="ngModel" [(ngModel)]="entity.taxId" ssn maxlength="11" />
+                                                            <label class="control-label">Tax ID</label>
+                                                            <i class="bar"></i>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <div class="form-group">
+                                                <div class="mask-text ">
+                                                    <input type="text" inputfocus name="SapVendorId" #SapVendorId="ngModel" [(ngModel)]="entity.sapVendorId" maxlength="40" />
+                                                    <label class="control-label">SAP Vendor ID</label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <div class="row">
+                                                <div class="col-sm-6">
+                                                    <div class="form-group">
+                                                        <label class="control control-checkbox">
+                                                            Foreign Entity
+                                                            <input type="checkbox" name="foreignEntity" [checked]="entity.foreignEntity" [(ngModel)]="entity.foreignEntity">
+                                                            <div class="control-indicator"></div>
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-6">
+                                                    <div class="form-group">
+                                                        <label class="control control-checkbox">
+                                                            Non CA Corp
+                                                            <input type="checkbox" name="nonCalifCorp" [checked]="entity.nonCalifCorp" [(ngModel)]="entity.nonCalifCorp">
+                                                            <div class="control-indicator"></div>
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                            <div class="form-group">
+                                                <div class="mask-text">
+                                                    <autocompletelist [(AutodataSource)]="statementDeliveryMethodData"
+                                                                      (onValueChange)="onStatementDeliveryMethodValuechange($event)"
+                                                                      [(selectedValue)]="localvariables.selectedStatementDeliveryData"
+                                                                      [istoggle]="'true'" class="cust-widget">
+                                                    </autocompletelist>
+                                                    <label class="control-label"> Statement Delivery Method <span class="k-required">*</span></label>
+                                                    <i class="bar"></i>
+                                                    <!--PTaxInd-->
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="cust-kendo-dialog-buttons">
+                                        <auditdetail *ngIf="entity.Flag == ActionFlags.Update;" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                                        <div class="text-right">
+                                            <savecancelbuttonpanel [disableSaveButton]="!localvariables.selectedStatementDeliveryValue ||(!entity.corporateIndicator && (!LastNameUpdate.valid || !FirstNameUpdate.valid)) || (entity.corporateIndicator && !BusinessNameUpdate.valid) || disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

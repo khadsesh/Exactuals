@@ -1,0 +1,516 @@
+﻿<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b> G/L Codes</b>
+                    <buttonpanel *ngIf="localVariables.type == '1'" (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" (onClickDelete)="onClickDelete()"
+                                 [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <div class=" view-panel">
+                        <section class="top-result-ctrl" #topResultCtrl>
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-3 col-md-3 col-lg-3">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <autocompletelist [(AutodataSource)]="viewTypeData" [(selectedValue)]="localVariables.selectedType" (onValueChange)="onviewTypeChange($event)" [istoggle]="'true'" class="cust-widget" [AutoReset]="'true'"></autocompletelist>
+                                            <label class="control-label">Type</label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row" *ngIf="localVariables.type == '1'">
+                                <div class="col-sm-12 ">
+                                    <h5 class="h5"><span>Search Criteria</span></h5>
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-3 col-md-3 col-lg-3">
+                                            <div class="form-group">
+                                                <div class="mask-text">
+                                                    <autocompletelist [(AutodataSource)]="glSourceTypeData" (onValueChange)="onGLSourceTypeChange($event)" [(selectedValue)]="localVariables.selectedSearchGLSourceCodeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                                    <label class="control-label" for="glsource">G/L Source</label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-3 col-md-3 col-lg-3">
+                                            <div class="form-group">
+                                                <div class="mask-text ">
+                                                    <input name="Level1" type="text" [(ngModel)]="searchModelEntity.level1" inputfocus />
+                                                    <label class="control-label" for="Level1">G/L Lvl 1 </label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-3 col-md-3 col-lg-3">
+                                            <div class="form-group">
+                                                <div class="mask-text ">
+                                                    <input name="Level2" type="text" [(ngModel)]="searchModelEntity.level2" inputfocus />
+                                                    <label class="control-label" for="Level2">G/L Lvl 2 </label>
+                                                    <i class="bar"></i>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-3 col-md-3 col-lg-3">
+                                            <div class="form-group">
+                                                <div class="mask-text ">
+                                                    <input name="Level3" type="text" [(ngModel)]="searchModelEntity.level3" inputfocus />
+                                                    <label class="control-label" for="Level3">G/L Lvl 3 </label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-3 col-md-3 col-lg-3">
+                                            <div class="form-group">
+                                                <div class="mask-text ">
+                                                    <input name="GLCode" type="text" [(ngModel)]="searchModelEntity.glCode" inputfocus />
+                                                    <label class="control-label" for="GLCode">G/L Code</label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-3 col-md-3 col-lg-3">
+                                            <div class="form-group">
+                                                <div class="mask-text ">
+                                                    <input name="Level4" type="text" [(ngModel)]="searchModelEntity.level4" inputfocus />
+                                                    <label class="control-label" for="Level4">G/L Lvl 4 </label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-3 col-md-3 col-lg-3">
+                                            <div class="form-group">
+                                                <div class="mask-text ">
+                                                    <input type="text" [(ngModel)]="searchModelEntity.level5" inputfocus />
+                                                    <label class="control-label">G/L Lvl 5 </label>
+                                                    <i class="bar"></i>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-3 col-md-3 col-lg-3">
+                                            <div class="form-group">
+                                                <div class="mask-text ">
+                                                    <input name="Level6" type="text" [(ngModel)]="searchModelEntity.level6" inputfocus />
+                                                    <label class="control-label" for="Level6">G/L Lvl 6 </label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-3 col-md-3 col-lg-3">
+                                            <div class="form-group">
+                                                <div class="mask-text ">
+                                                    <input name="Description" type="text" [(ngModel)]="searchModelEntity.glDescription" inputfocus />
+                                                    <label class="control-label" for="Description">G/L Desc</label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-9 col-sm-9 col-md-9 col-lg-9 ">
+                                            <div class="inline-control">
+                                                <div class="inline-group">
+                                                    <searchresetbuttonpanel [AllowSearch]="!searchModelEntity.glSourceCode" (onSearchClick)="onClickSearch()" (onResetClick)="onClickReset()" class="sr-notfor-ns"></searchresetbuttonpanel>
+                                                </div>
+                                                <div class="inline-group">
+                                                    <button (click)="onReactivateClick()" *ngIf="gridData" kendoButton [primary]="true" class="k-button">Reactivate</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row sexy" [class.hide]="localVariables.type != '2'">
+                                <div class="col-sm-12">
+                                    <h5 class="h5"><span>Search Criteria</span></h5>
+                                    <div class="fix-panel">
+                                        <div class="row">
+                                            <div class="col-xs-12 col-sm-3 col-md-3 col-lg-3">
+                                                <div class="form-group">
+                                                    <div class="mask-text">
+                                                        <autocompletelist [(AutodataSource)]="glSourceTypeData" (onValueChange)="onGLSourceUpdateTypeChange($event)" [(selectedValue)]="searchModelEntity.glSourceCodeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                                        <label class="control-label" for="glsource">G/L Source <span class="k-required">*</span></label>
+                                                        <i class="bar"></i>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-5 col-md-5 col-lg-5">
+                                                <div class="form-group dynamic-textarea">
+                                                    <div class="mask-text">
+                                                        <textarea rows="1" id="glCodes" [(ngModel)]="localVariables.glCode" name="glCodes" inputfocus class="txtarea-noresize"></textarea>
+                                                        <label class="control-label"> Input G/L Code(s) <span class="k-required">*</span> </label>
+                                                        <i class="bar"></i>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4 ">
+                                                <div class="inline-control">
+                                                    <div class="inline-group">
+                                                        <button (click)="onClickUpdateGLSearch()" [disabled]="!searchModelEntity.glSourceCode || !localVariables.glCode" kendoButton [primary]="true" class="k-button">Search</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <div class="col-sm-12" *ngIf="localVariables.type == '1'">
+                            <gridview *ngIf="gridData" [data]="gridData" [excelExportData]="GridResult" [config]="config" [columns]="columns" [state]="state" (resetFilter)="resetFilter()" (onSelectrow)="onSelectrow($event)" (ondblClickrow)="onDoubleClick($event)"
+                                      (dataStateChange)="dataStateChange($event)" tooltipRequired="'true'" [(highlightedRow)]="highlightedRows"></gridview>
+                            <div class="clearfix"> </div>
+                            <section class="top-result-ctrl" #topResultCtrl>
+                                <div class="inline-control text-right" [hidden]="!gridData">
+                                    <div class="inline-group form-group-reverse">
+                                        <button class="k-button k-primary " (click)="onClickGridPagging('T')" [disabled]="!gridData?.total>0"><i class="k-icon k-i-arrow-end-left"> </i></button>
+                                    </div>
+                                    <div class="inline-group form-group-reverse">
+                                        <button class="k-button k-primary " (click)="onClickGridPagging('P')" [disabled]="!gridData?.total>0"><i class="k-icon k-i-arrow-60-left"> </i></button>
+                                    </div>
+                                    <div class="inline-group form-group-reverse">
+                                        <button class="k-button k-primary " (click)="onClickGridPagging('N')" [disabled]="!gridData?.total>0"><i class="k-icon k-i-arrow-60-right"> </i></button>
+                                    </div>
+                                    <div class="inline-group form-group-reverse">
+                                        <button class="k-button k-primary " (click)="onClickGridPagging('L')" [disabled]="!gridData?.total>0"><i class="k-icon k-i-arrow-end-right"> </i></button>
+                                    </div>
+                                </div>
+                            </section>
+                            <div class="clearfix"> </div>
+                        </div>
+                        <div class="clearfix"> </div>
+                    </div>
+                    <div *ngIf="localVariables.type == '2'">
+                        <div class="row ">
+                            <div class="col-xs-12">
+                                <kendo-grid *ngIf="gridUpdateglData" [data]="gridUpdateglData"
+                                            [height]="config.height"
+                                            [pageSize]="gridState.take" [skip]="gridState.skip" [sort]="false"
+                                            [pageable]="false" [sortable]="true"
+                                            class="cust-grid-ctrl" [resizable]="true" [filterable]="false">
+                                    <kendo-grid-column field="glCode" title="GL Code" width="50">
+                                    </kendo-grid-column>
+                                    <kendo-grid-column field="glDescription" title="Description" width="140">
+                                    </kendo-grid-column>
+                                    <kendo-grid-column field="releaseToMarketCode" title="R2M" width="100">
+                                        <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                                            <kendo-autocomplete #autocomplete [data]="r2mTypeData"
+                                                                [valueField]="'itemData'"
+                                                                [(ngModel)]="dataItem.releaseToMarketCode"
+                                                                [suggest]="true" Class="cust-widget"
+                                                                (click)="releaseautCompleteClick(rowIndex,$event)"
+                                                                (valueChange)="onGridR2MChange(rowIndex,$event)">
+                                            </kendo-autocomplete>
+                                        </ng-template>
+                                    </kendo-grid-column>
+                                    <kendo-grid-column field="releaseToMarketCodeOverrideIndicator" title="R2M Override" width="80">
+                                        <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                                            <kendo-autocomplete #overRideautocomplete [data]="overRideTypeData"
+                                                                [valueField]="'itemData'"
+                                                                [(ngModel)]="dataItem.releaseToMarketCodeOverride"
+                                                                [suggest]="true"
+                                                                (click)="overRideautocompleteClick(rowIndex,$event)"
+                                                                (valueChange)="onGridOverRideTypeDataChange(rowIndex,$event)">
+                                            </kendo-autocomplete>
+                                        </ng-template>
+                                    </kendo-grid-column>
+                                    <kendo-grid-column field="territoryCode" width="80" title="Terr Code">
+                                        <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                                            <div class="form-group flyofsearch-in-grid">
+                                                <div class="mask-text data-clear-button">
+                                                    <input type="text" name="TerritoryCode" #TerritoryCode="ngModel" [(ngModel)]="dataItem.territoryCode" [value]="dataItem.territoryCode" readonly />
+                                                    <span class="cust-side-btn" (click)="openTerritoryFlyoffSearch(rowIndex)" title="Flyoff Search">
+                                                        <span class="k-icon k-i-find-and-replace"></span>
+                                                    </span>
+                                                    <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearchCustom($event,rowIndex,'TerritoryCode')">
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </ng-template>
+                                    </kendo-grid-column>
+                                    <kendo-grid-column field="territoryCodeOverrideIndicator" title="Terr Override" width="80">
+                                        <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                                            <kendo-autocomplete #territoryoverRideautocomplete [data]="overRideTypeData"
+                                                                [valueField]="'itemData'"
+                                                                [(ngModel)]="dataItem.territoryCodeOverride"
+                                                                [suggest]="true"
+                                                                (click)="territoryoverRideautocompleteClick(rowIndex,$event)"
+                                                                (valueChange)="onGridTerritoryCodeOverrideChange(rowIndex,$event)">
+                                            </kendo-autocomplete>
+                                        </ng-template>
+                                    </kendo-grid-column>
+                                    <kendo-grid-column field="excludItemMappingIndicator" editor="boolean" width="70" title="Excl. Item Mapping">
+                                        <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                                            <div class="form-group ">
+                                                <label class="control control-checkbox">
+                                                    <input type="checkbox" name="ExcludItemMapping" #ExcludItemMapping="ngModel" [checked]="dataItem.excludItemMappingIndicator" [(ngModel)]="dataItem.excludItemMappingIndicator" />
+                                                    <div class="control-indicator"></div>
+                                                </label>
+                                            </div>
+                                        </ng-template>
+                                    </kendo-grid-column>
+                                </kendo-grid>
+                            </div>
+                        </div>
+                        <div class="row form-group-reverse" *ngIf="gridUpdateglData">
+                            <div class="col-xs-12">
+                                <div class="inline-control pull-right">
+                                    <div class="inline-group">
+                                        <button (click)="onOKUpdateGLClick()" [disabled]="updateglGridData?.total < 1" kendoButton [primary]="true" class="k-button">OK</button>
+                                    </div>
+                                    <div class="inline-group">
+                                        <button (click)="onCancelUpdateGLClick()" kendoButton [primary]="true" class="k-button">Cancel</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>G/L Code Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">
+                            {{
+mode
+                            }}
+                        </span> &nbsp;
+                    </span>
+                </div>
+                <div class="kendo-panel-body  view-panel">
+                    <div class="fix-panel" *ngIf="!togglePanel.showPanelUpdate && togglePanel.showPanelDetail">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">G/L Source Code:</strong>
+                                <p class="vp-value">{{entity.glSourceCode}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">G/L Lvl 1:</strong>
+                                <p class="vp-value">{{entity.level1}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">G/L Lvl 2:</strong>
+                                <p class="vp-value">{{entity.level2}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">G/L Lvl 3:</strong>
+                                <p class="vp-value">{{entity.level3}}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">G/L Lvl 4:</strong>
+                                <p class="vp-value">{{entity.level4}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">G/L Lvl 5:</strong>
+                                <p class="vp-value">{{entity.level5}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">G/L Lvl 6:</strong>
+                                <p class="vp-value">{{entity.level6}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Description:</strong>
+                                <p class="vp-value">{{entity.glDescription}}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Effective Date:</strong>
+                                <p class="vp-value">{{entity.formattedEffectiveDate}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Expiration Date:</strong>
+                                <p class="vp-value">{{entity.formattedExpirationDate}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Release Market:</strong>
+                                <p class="vp-value">{{localVariables.selectedreleaseToMarketCodeData}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <label class="control control-checkbox">
+                                    Reverse Sign
+                                    <input type="checkbox" disabled="disabled" name="reverseSign" [checked]="entity.reverseSignIndicator" [(ngModel)]="entity.reverseSignIndicator">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <label class="control control-checkbox">
+                                    Exclude from Item Mapping
+                                    <input type="checkbox" disabled="disabled" name="excludItemMappingIndicator" [checked]="entity.excludItemMappingIndicator" [(ngModel)]="entity.excludItemMappingIndicator">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <form>
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <autocompletelist [(AutodataSource)]="glSourceTypeData" (onValueChange)="onGLSourceTypeUpdateChange($event)" [(selectedValue)]="localVariables.selectedGLSourceCodeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                            <label class="control-label" for="glsourcecode">G/L Source Code <span class="k-required"> * </span></label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                    <div class="form-group">
+                                        <div class="mask-text focused">
+                                            <input name="Level1" type="text" [disabled]="mode != 'Add'" [(ngModel)]="entity.level1" maxlength="10" inputfocus />
+                                            <label class="control-label" for="Level1">G/L Lvl 1 <span class="k-required"> * </span></label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                    <div class="form-group">
+                                        <div class="mask-text focused">
+                                            <input name="Level2" type="text" [disabled]="mode != 'Add'" [(ngModel)]="entity.level2" maxlength="10" inputfocus />
+                                            <label class="control-label" for="Level2">G/L Lvl 2 </label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                    <div class="form-group">
+                                        <div class="mask-text focused">
+                                            <input name="Level3" type="text" [disabled]="mode != 'Add'" [(ngModel)]="entity.level3" maxlength="10" inputfocus />
+                                            <label class="control-label" for="Level3">G/L Lvl 3 </label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                    <div class="form-group">
+                                        <div class="mask-text focused">
+                                            <input name="Level4" type="text" [disabled]="mode != 'Add'" [(ngModel)]="entity.level4" maxlength="10" inputfocus />
+                                            <label class="control-label" for="Level4">G/L Lvl 4 </label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                    <div class="form-group">
+                                        <div class="mask-text focused">
+                                            <input name="Level5" type="text" [disabled]="mode != 'Add'" [(ngModel)]="entity.level5" maxlength="10" inputfocus />
+                                            <label class="control-label" for="Level5">G/L Lvl 5 </label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                    <div class="form-group">
+                                        <div class="mask-text focused">
+                                            <input name="Level6" type="text" [disabled]="mode != 'Add'" [(ngModel)]="entity.level6" maxlength="10" inputfocus />
+                                            <label class="control-label" for="Level2">G/L Lvl 6 </label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                    <div class="form-group">
+                                        <div class="mask-text cust-text-focus">
+                                            <datepicker id="effectiveDate" [(datepickerValue)]="entity.effectiveDate" [isDisabled]="mode == 'Edit'" (onChange)="onEffectiveDateChange($event)" (onClear)="onEffectiveDateClear($event)" [(ngModel)]="entity.formattedEffectiveDate" ngDefaultControl name="effectiveDate" class=" cust-widget"></datepicker>
+                                            <label class="control-label"> Effective Date <span class="k-required"> * </span></label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                    <div class="form-group">
+                                        <div class="mask-text cust-text-focus">
+                                            <datepicker id="expirationDate" [(datepickerValue)]="entity.expirationDate" (onChange)="onExpirationChange($event)" (onClear)="onExpirationClear($event)" [(ngModel)]="entity.formattedExpirationDate" ngDefaultControl name="expirationDate" class=" cust-widget"></datepicker>
+                                            <label class="control-label"> Expiration Date </label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                    <div class="form-group">
+                                        <div class="mask-text focused">
+                                            <input name="Description" type="text" [(ngModel)]="entity.glDescription" inputfocus maxlength="40" />
+                                            <label class="control-label" for="Description">Description <span class="k-required"> * </span> <i class="max-length-controller text-info"> (max length 40) </i></label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                    <div class="form-group">
+                                        <div class="mask-text">
+                                            <autocompletelist [(AutodataSource)]="r2mTypeData" (onValueChange)="onReleaseMarketTypeChange($event)" [(selectedValue)]="localVariables.selectedreleaseToMarketCodeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                            <label class="control-label" for="glsourcecode">Release Market</label>
+                                            <i class="bar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                    <div class="form-group">
+                                        <label class="control control-checkbox">
+                                            Reverse Sign
+                                            <input type="checkbox" name="reverseSignIndicator" [checked]="entity.reverseSignIndicator" [(ngModel)]="entity.reverseSignIndicator">
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                    <div class="form-group">
+                                        <label class="control control-checkbox">
+                                            Exclude from Item Mapping
+                                            <input type="checkbox" name="excludItemMappingIndicator" [checked]="entity.excludItemMappingIndicator" [(ngModel)]="entity.excludItemMappingIndicator">
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <auditdetail *ngIf="entity.flag == ActionFlags.Update" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+
+                            <div class="cust-kendo-dialog-buttons">
+                                <div class="text-right">
+                                    <savecancelbuttonpanel [disableSaveButton]="!entity.glSourceCode ||!entity.level1 || !entity.glDescription || disableSaveButton || (entity.flag == ActionFlags.Add && !entity.effectiveDate)" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+
+<kendo-dialog title="Search Territory" *ngIf="isOpenedSearch" (close)="onCloseSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <div class="cust-kendo-content minHeight">
+        <territorycodesearch [selectedNode]="selectedNode" (onDestinationNodeClick)="onDestinationNodeClick($event)"></territorycodesearch>
+    </div>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="selectterritoryCode()">OK</button>
+            <button class="k-button" (click)="onCloseSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+
+<loader *ngIf="isLoading"></loader>

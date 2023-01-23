@@ -1,0 +1,71 @@
+﻿<h5 class="h5"><span>{{tableHeading}}</span></h5>
+<div class="table-responsive">
+    <table class="table table-bordered table-condensed" border="1" cellspacing="0" cellpadding="0" align="center" style="width:100%">
+        <tr class="ColumnHeading">
+            <th>&nbsp;</th>
+            <th class="textlable1 text-center" colspan="3">SUCCESSFUL</th>
+            <th class="textlable1 text-center" colspan="3">ERRORS</th>
+            <th class="textlable1 text-center" colspan="3">TOTAL</th>
+        </tr>
+        <tr class="ColumnHeading">
+            <th>&nbsp;</th>
+            <th class="textlable1 text-center" style="width:10%">Actual Debit (+)</th>
+            <th class="textlable1 text-center" style="width:10%">Actual Credit (-)</th>
+            <th class="textlable1 text-center" style="width:10%">Actual Total</th>
+            <th class="textlable1 text-center" style="width:10%">Error Debit (+)</th>
+            <th class="textlable1 text-center" style="width:10%">Error Credit (-)</th>
+            <th class="textlable1 text-center" style="width:10%">Error Total</th>
+            <th class="textlable1 text-center" style="width:10%">Total Debit (+)</th>
+            <th class="textlable1 text-center" style="width:10%">Total Credit (-)</th>
+            <th class="textlable1 text-center" style="width:10%">Total</th>
+        </tr>
+        <tr>
+            <td class="TextLable1">Dollars</td>
+            <td class="TextLable2" style="text-align:right;width:10%">{{data?.actualDebitDollar}}</td>
+            <td class="TextLable2" style="text-align:right;width:10%">{{data?.actualCreditDollar}}</td>
+            <td class="TextLable2" style="text-align:right;width:10%">{{(data?.actualCreditDollar==NaN?'':data?.actualCreditDollar) + (data?.actualDebitDollar==NaN?'':data?.actualDebitDollar)}}</td>
+            <td class="TextLable2" style="text-align:right;width:10%">{{data?.errorDebitDollar}}</td>
+            <td class="TextLable2" style="text-align:right;width:10%">{{data?.errorCreditDollar}}</td>
+            <td class="TextLable2" style="text-align:right;width:10%">{{(data?.errorDebitDollar==NaN?'':data?.errorDebitDollar) +(data?.errorCreditDollar==NaN?'':data?.errorCreditDollar)}}</td>
+            <td class="TextLable2" style="text-align:right;width:10%">{{(data?.actualDebitDollar==NaN?'':data?.actualDebitDollar) +(data?.errorDebitDollar==NaN?'':data?.errorDebitDollar)}}</td>
+            <td class="TextLable2" style="text-align:right;width:10%">{{(data?.actualCreditDollar==NaN?'':data?.actualCreditDollar ) +(data?.errorCreditDollar==NaN?'':data?.errorCreditDollar)}}</td>
+            <td class="TextLable2" style="text-align:right;width:10%">{{(data?.actualCreditDollar==NaN?'':data?.actualCreditDollar ) +(data?.actualDebitDollar==NaN?'':data?.actualDebitDollar)+(data?.errorDebitDollar==NaN?'':data?.errorDebitDollar) + (data?.errorCreditDollar==NaN?'':data?.errorCreditDollar) }}</td>
+        </tr>
+        <tr>
+            <td class="TextLable1">Dollar Count</td>
+            <td class="TextLable2" style="text-align:right;width:10%">{{data?.actualDebitDollarCount}}</td>
+            <td class="TextLable2" style="text-align:right;width:10%">{{data?.actualCreditDollarCount}}</td>
+            <td class="TextLable2" style="text-align:right;width:10%">{{(data.actualDebitDollarCount==NaN?'':data?.actualDebitDollarCount) +(data?.actualCreditDollarCount==NaN?'':data?.actualCreditDollarCount) }}</td>
+            <td class="TextLable2" style="text-align:right;width:10%">{{data?.errorDebitDollarCount}}</td>
+            <td class="TextLable2" style="text-align:right;width:10%">{{data?.errorCreditDollarCount}}</td>
+            <td class="TextLable2" style="text-align:right;width:10%">{{(data?.errorDebitDollarCount==NaN?'':data?.errorDebitDollarCount) +(data?.errorCreditDollarCount==NaN?'':data?.errorCreditDollarCount)}}</td>
+            <td class="TextLable2" style="text-align:right;width:10%">{{(data?.actualDebitDollarCount==NaN?'':data?.actualDebitDollarCount) +(data?.errorDebitDollarCount==NaN?'':data?.errorDebitDollarCount)}}</td>
+            <td class="TextLable2" style="text-align:right;width:10%">{{(data?.actualCreditDollarCount==NaN?'':data?.actualCreditDollarCount ) +(data?.errorCreditDollarCount==NaN?'':data?.errorCreditDollarCount)}}</td>
+            <td class="TextLable2" style="text-align:right;width:10%">{{(data?.actualCreditDollarCount==NaN?'':data?.actualCreditDollarCount ) +(data?.actualDebitDollarCount==NaN?'':data?.actualDebitDollarCount)+(data?.errorDebitDollarCount==NaN?'':data?.errorDebitDollarCount) + (data?.errorCreditDollarCount==NaN?'':data?.errorCreditDollarCount) }}</td>
+        </tr>
+        <tr>
+            <td class="TextLable1">Units</td>
+            <td class="TextLable2" style="text-align:right;width:10%">{{data?.actualDebitUnit}}</td>
+            <td class="TextLable2" style="text-align:right;width:10%">{{data?.actualCreditUnit}}</td>
+            <td class="TextLable2" style="text-align:right;width:10%">{{(data.actualDebitUnit==NaN?'':data?.actualDebitUnit) +(data?.actualCreditUnit==NaN?'':data?.actualCreditUnit) }}</td>
+            <td class="TextLable2" style="text-align:right;width:10%">{{data?.errorDebitUnit}}</td>
+            <td class="TextLable2" style="text-align:right;width:10%">{{data?.errorCreditUnit}}</td>
+            <td class="TextLable2" style="text-align:right;width:10%">{{(data?.errorDebitUnit==NaN?'':data?.errorDebitUnit) +(data?.errorCreditUnit==NaN?'':data?.errorCreditUnit)}}</td>
+            <td class="TextLable2" style="text-align:right;width:10%">{{(data?.actualDebitUnit==NaN?'':data?.actualDebitUnit ) +(data?.errorDebitUnit==NaN?'':data?.errorDebitUnit)}}</td>
+            <td class="TextLable2" style="text-align:right;width:10%">{{(data?.actualCreditUnit==NaN?'':data?.actualCreditUnit ) +(data?.errorCreditUnit==NaN?'':data?.errorCreditUnit)}}</td>
+            <td class="TextLable2" style="text-align:right;width:10%">{{(data?.actualCreditUnit==NaN?'':data?.actualCreditUnit ) +(data?.actualDebitUnit==NaN?'':data?.actualDebitUnit)+(data?.errorDebitUnit==NaN?'':data?.errorDebitUnit) + (data?.errorCreditUnit==NaN?'':data?.errorCreditUnit) }}</td>
+        </tr>
+        <tr>
+            <td class="TextLable1">Unit Count</td>
+            <td class="TextLable2" style="text-align:right;width:10%">{{data?.actualDebitUnitCount}}</td>
+            <td class="TextLable2" style="text-align:right;width:10%">{{data?.actualCreditUnitCount}}</td>
+            <td class="TextLable2" style="text-align:right;width:10%">{{(data?.actualDebitUnitCount==NaN?'':data?.actualDebitUnitCount) +(data?.actualCreditUnitCount==NaN?'':data?.actualCreditUnitCount) }}</td>
+            <td class="TextLable2" style="text-align:right;width:10%">{{data?.errorDebitUnitCount}}</td>
+            <td class="TextLable2" style="text-align:right;width:10%">{{data?.errorCreditUnitCount}}</td>
+            <td class="TextLable2" style="text-align:right;width:10%">{{(data?.errorDebitUnitCount==NaN?'':data?.errorDebitUnitCount ) +(data?.errorCreditUnitCount==NaN?'':data?.errorCreditUnitCount)}}</td>
+            <td class="TextLable2" style="text-align:right;width:10%">{{(data?.actualDebitUnitCount==NaN?'':data?.actualDebitUnitCount ) +(data?.errorDebitUnitCount==NaN?'':data?.errorDebitUnitCount)}}</td>
+            <td class="TextLable2" style="text-align:right;width:10%">{{(data?.actualCreditUnitCount==NaN?'':data?.actualCreditUnitCount ) +(data?.errorCreditUnitCount==NaN?'':data?.errorCreditUnitCount)}}</td>
+            <td class="TextLable2" style="text-align:right;width:10%">{{(data?.actualCreditUnitCount==NaN?'':data?.actualCreditUnitCount ) +(data?.actualDebitUnitCount==NaN?'':data?.actualDebitUnitCount)+(data?.errorDebitUnitCount==NaN?'':data?.errorDebitUnitCount) + (data?.errorCreditUnitCount==NaN?'':data?.errorCreditUnitCount) }}</td>
+        </tr>
+    </table>
+    </div>

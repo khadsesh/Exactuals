@@ -1,0 +1,175 @@
+﻿<div class="row">
+    <div class="natural-source" #naturalSource>
+        <div class="text-center center-block ns-all-controls two-lvl-ctrl full-width">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text center-block ">
+                            <autocompletelist name="contractgroup" [(AutodataSource)]="autoDataSource.contractGroupList" [showsuggestion]="false" [isfilterable]="'true'" [(selectedValue)]="searchModel.contractGroupName" (onValueChange)="onChangeContractGroup($event)" (onFilter)="onFilterContractGroup($event)" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label"> Contract Group </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker id="requestDatePicker" [(datepickerValue)]="searchModel.requestDate" (onClear)="onRequestDateClear()" (onChange)="onRequestDateChange($event)" [(ngModel)]="searchModel.requestDateFormatted" ngDefaultControl class=" cust-widget"></datepicker>
+                            <label class="control-label">Request Date </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker id="periodEndDate" name="periodEndDate" [(datepickerValue)]="searchModel.periodEndDate" (onClear)="onPeriodDateClear()" (onChange)="onPeriodDateChange($event)" [(ngModel)]="searchModel.periodEndDateFormatted" ngDefaultControl class=" cust-widget"></datepicker>
+                            <label class="control-label">Period </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="autoDataSource.user" (onValueChange)="onUserChange($event)" [(selectedValue)]="searchModel.userData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label">User </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]=" autoDataSource.department" (onValueChange)="onDepartmentChange($event)" [(selectedValue)]="searchModel.departmentData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label">Department</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]=" autoDataSource.processingStatus" (onValueChange)="onProcessingStatusChange($event)" [(selectedValue)]="searchModel.processingStatusData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label">Processing Status</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]=" autoDataSource.processMode" (onValueChange)="onProcessModeChange($event)" [(selectedValue)]="searchModel.processModeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label">Process Mode </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-2">
+                    <div class="form-group">
+                        <div class="mask-text data-clear-button">
+                            <input type="text" name="product" inputfocus [(ngModel)]="searchModel.productTitle" readonly />
+                            <label class="control-label" for="contractgroup"> Product </label>
+                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="postClearFlyOffSearch('product')">
+                            </span>
+                            <span class="cust-side-btn" (click)="openFlyoffSearch('product')" title="Flyoff Search">
+                                <span class="k-icon k-i-find-and-replace"></span>
+                            </span>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-xs-offset-3 col-sm-offset-0 col-md-3 col-lg-2">
+                    <div class="form-group">
+                        <searchresetbuttonpanel (onSearchClick)="onClickSearch()" (onResetClick)="onClickReset()"></searchresetbuttonpanel>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b> Modify Batch Queue</b>
+                    <buttonpanel [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="row">
+                            <div class="col-xs-12 form-group">
+                                <div class="inline-control">
+                                    <div class="inline-group form-group">
+                                        <button (click)="onClickButtonAction('Delete Batch')" [disabled]="(GridResult == null || GridResult.length == 0)" kendoButton [primary]="true">Delete Batch</button>
+                                    </div>
+                                    <div class="inline-group form-group">
+                                        <button (click)="onClickButtonAction('Hold Release')" [disabled]="(GridResult == null || GridResult.length == 0)" kendoButton [primary]="true">Hold / Release</button>
+                                    </div>
+                                    <div class="inline-group form-group">
+                                        <button (click)="onClickButtonAction('Resequence')" [disabled]="(GridResult == null || GridResult.length == 0)" kendoButton [primary]="true">Resequence</button>
+                                    </div>
+                                    <div class="inline-group form-group">
+                                        <button (click)="onClickButtonAction('User Priority')" kendoButton [primary]="true">User Priority</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="clearfix"></div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridviewcomplexdraggable *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" [selectAll]="'true'" [(mySelection)]="mySelection" (onMultiSelect)="onMultiselect($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [IsDraggable]="'true'"></gridviewcomplexdraggable>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<kendo-dialog title="Select Item" *ngIf="flyOffMode =='contractgroup' " (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <contractgroupsearch *ngIf="flyOffMode=='contractgroup'" (ondblClickContractGroupRow)="ondblClickflyoff($event)" [ContractGroup]="searchModel.groupName" (onselContractGroupRow)="onClickFlyoffRow($event)"></contractgroupsearch>    
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="onFlyOffOk()">OK</button>
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+<kendo-dialog title="Assign User Priority" *ngIf="isOpenedAssignUserPriorityDlg" (close)="closeDlg()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <div class="kendo-panel-body view-panel" [style.height.px]="kpScrollHeight">
+        <div class="ad-ed-panel">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="autoDataSource.user" (onValueChange)="onUserChangeUpdPriority($event)" [(selectedValue)]="entity.userDataUpdPriority" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                            <label class="control-label">User <span class="k-required"> * </span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text focused cust-widget">
+                            <kendo-numerictextbox [value]="entity.updPriority" [format]="'#'" [min]="1" [max]="10" [autoCorrect]="true" [(ngModel)]="entity.updPriority"></kendo-numerictextbox>
+                            <label class="control-label">Priority <span class="k-required"> * </span> </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="kendo-panel-footer">
+        <savecancelbuttonpanel [disableSaveButton]="(!entity.updPriority)" (onSaveClick)="onClickSave('User Priority')" (onCancelClick)="closeDlg()" class="text-right"></savecancelbuttonpanel>
+    </div>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

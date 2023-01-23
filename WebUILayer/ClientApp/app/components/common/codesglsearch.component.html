@@ -1,0 +1,124 @@
+﻿<div class="cust-kendo-content minHeight">
+    <section class="top-result-ctrl" #topResultCtrl>
+        <div class="row">
+            <div class="col-xs-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="glSourceTypeData" (onValueChange)="glSourceValueChange($event)" [(selectedValue)]="localvariables.selectedGlSourceTypeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label" for="glsource">G/L Source</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text ">
+                        <input name="Level1" type="text" [(ngModel)]="searchModel.level1" inputfocus />
+                        <label class="control-label" for="Level1">Lvl 1 </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text ">
+                        <input name="Level2" type="text" [(ngModel)]="searchModel.level2" inputfocus />
+                        <label class="control-label" for="Level2">Lvl 2 </label>
+                        <i class="bar"></i>
+                    </div>
+
+                </div>
+            </div>
+            <div class="col-xs-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text ">
+                        <input name="Level3" type="text" [(ngModel)]="searchModel.level3" inputfocus />
+                        <label class="control-label" for="Level3">Lvl 3 </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text ">
+                        <input name="GLCode" type="text" [(ngModel)]="searchModel.glCode" inputfocus />
+                        <label class="control-label" for="GLCode">G/L Code</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text ">
+                        <input name="Level4" type="text" [(ngModel)]="searchModel.level4" inputfocus />
+                        <label class="control-label" for="Level4">Lvl 4 </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text ">
+                        <input type="text" [(ngModel)]="searchModel.level5" inputfocus />
+                        <label class="control-label">Lvl 5 </label>
+                        <i class="bar"></i>
+                    </div>
+
+                </div>
+            </div>
+            <div class="col-xs-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text ">
+                        <input name="Level6" type="text" [(ngModel)]="searchModel.level6" inputfocus />
+                        <label class="control-label" for="Level6">Lvl 6 </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text ">
+                        <input name="Description" type="text" [(ngModel)]="searchModel.glDescription" inputfocus />
+                        <label class="control-label" for="Description">Description</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-6 col-md-3">
+                <div class="form-group">
+                    <searchresetbuttonpanel (onSearchClick)="onClickSearch()" (onResetClick)="onClickReset()" class="sr-notfor-ns"></searchresetbuttonpanel>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="clearfix"> </div>
+    <div class="row">
+        <div class="col-sm-12" *ngIf="gridData">
+            <gridview *ngIf="gridData" [data]="gridData" [excelExportData]="GridResult" [config]="config" [columns]="GridModel" [state]="state" (resetFilter)="resetFilter()" (onSelectrow)="onSelectrow($event)" (ondblClickrow)="ondblClickrow($event)"
+                      (dataStateChange)="dataStateChange($event)" tooltipRequired="'true'"></gridview>
+            <div class="clearfix"> </div>
+            <section class="top-result-ctrl" #topResultCtrl>
+                <div class="inline-control text-right" [hidden]="!gridData">
+                    <div class="inline-group form-group-reverse">
+                        <button class="k-button k-primary " (click)="onClickGridPagging('T')" [disabled]="!gridData?.total>0"><i class="k-icon k-i-arrow-end-left"> </i></button>
+                    </div>
+                    <div class="inline-group form-group-reverse">
+                        <button class="k-button k-primary " (click)="onClickGridPagging('P')" [disabled]="!gridData?.total>0"><i class="k-icon k-i-arrow-60-left"> </i></button>
+                    </div>
+                    <div class="inline-group form-group-reverse">
+                        <button class="k-button k-primary " (click)="onClickGridPagging('N')" [disabled]="!gridData?.total>0"><i class="k-icon k-i-arrow-60-right"> </i></button>
+                    </div>
+                    <div class="inline-group form-group-reverse">
+                        <button class="k-button k-primary " (click)="onClickGridPagging('L')" [disabled]="!gridData?.total>0"><i class="k-icon k-i-arrow-end-right"> </i></button>
+                    </div>
+                </div>
+            </section>
+            <div class="clearfix"> </div>
+        </div>
+    </div>
+</div>
+<loader *ngIf="isLoading"></loader>

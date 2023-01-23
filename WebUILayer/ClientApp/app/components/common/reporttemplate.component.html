@@ -1,0 +1,25 @@
+﻿<div class="tbl-header" #tblHeader> 
+    <table cellpadding="0" cellspacing="0" border="0" class="table-bordered">
+        <thead>
+            <tr>
+                <th class="text-center" [sort-column]="column.sortable? column.field : ''" *ngFor="let column of columns" [style.width.%]="column.width">
+                    {{column.title}}
+                </th>
+            </tr>
+            <tr *ngIf="isRowfilterable">
+                <td *ngFor="let column of columns" [style.width.%]="column.width">
+                    <ngfilter *ngIf="column.filterable" [column]="column"></ngfilter>
+                </td>
+            </tr>
+        </thead>
+    </table>
+</div>
+<div class="tbl-content" [style.height.px]="newDynamicHeight" #tblContent>
+    <table cellpadding="0" cellspacing="0" border="0" class="table-bordered" #tblMain>
+        <tbody>
+            <tr *ngFor="let record of data;  let last = last;" [ngClass]="record['rowClass']">
+                <td [style.text-align]="column.align" *ngFor="let column of columns" [class.rpt-last-rw-highlight]="last" [style.width.%]="column.width">{{record[column.field]}}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

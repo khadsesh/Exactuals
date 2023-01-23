@@ -1,0 +1,215 @@
+﻿<div [ngClass]="{'kendo-panel-body': templateType =='kendoPanel','cust-kendo-content': templateType =='kendoPopup'}" [ngStyle]="setScrollHeight()">
+    <div class="view-panel">
+        <div class="ad-ed-panel" *ngIf="mode== 'Add' || mode== 'Edit'">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group control-inline-row">
+                        <label class="control control-radio radio-inline">
+                            Temporary
+                            <input type="radio" name="temporaryradio" [disabled]="mode != 'Add'" [(ngModel)]="entity.itemHierAdjustmentItemDetailEntity.tempIndicator" [value]="true" (click)="OnTemporaryRadioChange($event)" />
+                            <span class="control-indicator"></span>
+                        </label>
+                        <label class="control control-radio radio-inline">
+                            Permanent
+                            <input type="radio" name="temporaryradio" [disabled]="mode != 'Add'" [checked]="entity.itemHierAdjustmentItemDetailEntity.tempIndicator == false" [(ngModel)]="entity.itemHierAdjustmentItemDetailEntity.tempIndicator" [value]="false" (click)="OnTemporaryRadioChange($event)" />
+                            <span class="control-indicator"></span>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker id="adjustEffDayId" [(datepickerValue)]="entity.itemHierAdjustmentItemDetailEntity.adjustEffDay" (onClear)="onBeginAdjustmentPeriodEndClear()" (onChange)="onBeginAdjustmentPeriodEndChange($event)" [(ngModel)]="entity.itemHierAdjustmentItemDetailEntity.adjustEffDayIdFormatted" ngDefaultControl class=" cust-widget" required></datepicker>
+                            <label class="control-label"> Begin Adjustment Period End <span class="k-required"> * </span> </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker name="adjustExpDayId" id="adjustExpDayId" [isDisabled]="entity.itemHierAdjustmentItemDetailEntity.tempIndicator == false" [(datepickerValue)]="entity.itemHierAdjustmentItemDetailEntity.adjustExpDay" (onClear)="onEndAdjustmentPeriodEndClear()" (onChange)="onEndAdjustmentPeriodEndChange($event)" [(ngModel)]="entity.itemHierAdjustmentItemDetailEntity.adjustExpDayIdFormatted" ngDefaultControl class=" cust-widget"></datepicker>
+                            <label class="control-label"> End Adjustment Period End  <span class="k-required" *ngIf="entity.itemHierAdjustmentItemDetailEntity.tempIndicator == true"> * </span> </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker id="processEffDayId" [(datepickerValue)]="entity.itemHierAdjustmentItemDetailEntity.processEffDay" (onClear)="onApplyBeginningOnClear()" (onChange)="onApplyBeginningOnChange($event)" [(ngModel)]="entity.itemHierAdjustmentItemDetailEntity.processEffDayIdFormatted" ngDefaultControl class=" cust-widget" required></datepicker>
+                            <label class="control-label"> Apply Beginning On <span class="k-required"> * </span> </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="autoDataSource.reason" [Disabled]="mode != 'Add'" [(selectedValue)]="entity.itemHierAdjustmentItemDetailEntity.adjustReasonCodeData" (onValueChange)="onReasonChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget" required></autocompletelist>
+                            <label class="control-label">Reason <span class="k-required"> * </span> </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-6 or-operator-wrap">
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-4 more-or-operator">
+                            <div class="form-group">
+                                <div class="mask-text cust-widget cust-text-focus">
+                                    <kendo-numerictextbox name="adjustAmount" [disabled]="mode != 'Add'" [value]="entity.itemHierAdjustmentItemDetailEntity.adjustAmount" [format]="'#'" [min]="-999999999999" [max]="999999999999" [autoCorrect]="true" [(ngModel)]="entity.itemHierAdjustmentItemDetailEntity.adjustAmount" class="cust-widget"></kendo-numerictextbox>
+                                    <label class="control-label"> Amount </label>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                            <span class="or-operator">
+                                <strong>OR</strong>
+                            </span>
+                        </div>
+                        <div class="col-xs-12 col-sm-4">
+                            <div class="form-group">
+                                <div class="mask-text cust-widget cust-text-focus">
+                                    <kendo-numerictextbox name="adjustUnits" [disabled]="mode != 'Add'" [value]="entity.itemHierAdjustmentItemDetailEntity.adjustUnits" [format]="'#'" [min]="-999999999999" [max]="999999999999" [autoCorrect]="true" [(ngModel)]="entity.itemHierAdjustmentItemDetailEntity.adjustUnits" class="cust-widget"></kendo-numerictextbox>
+                                    <label class="control-label"> Units </label>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <h5 class="h5"> <span> Other Detail </span></h5>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="autoDataSource.product" [Disabled]="mode != 'Add'" [(selectedValue)]="entity.itemHierAdjustmentItemDetailEntity.productIdData" (onValueChange)="onProductChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget" required></autocompletelist>
+                            <label class="control-label">Product <span class="k-required"> * </span> </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text data-clear-button">
+                            <input type="text" name="Territory" [(ngModel)]="entity.itemHierAdjustmentItemDetailEntity.terrCodeData" inputfocus [disabled]="mode != 'Add'" required />
+                            <label class="control-label" for="Territory"> Territory  <span class="k-required"> * </span> </label>
+                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'territory')" *ngIf="mode == 'Add'">
+                            </span>
+                            <span class="cust-side-btn" (click)="openFlyoffSearch('territory')" title="Flyoff Search" *ngIf="mode == 'Add'">
+                                <span class="k-icon k-i-find-and-replace"></span>
+                            </span>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist name="marketSource" [(AutodataSource)]="autoDataSource.marketSource" [Disabled]="mode != 'Add'" [(selectedValue)]="entity.itemHierAdjustmentItemDetailEntity.r2MCodeData" (onValueChange)="onMarketSourceChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label">Market/Source  <span class="k-required" *ngIf="entity.itemHierAdjustmentItemDetailEntity.totalOnlyIndicator == false"> * </span> </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="autoDataSource.source" [Disabled]="mode != 'Add'" [(selectedValue)]="entity.itemHierAdjustmentItemDetailEntity.sourceCode" (onValueChange)="onSourceChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label">Source  <span class="k-required" *ngIf="entity.itemHierAdjustmentItemDetailEntity.totalOnlyIndicator == false"> * </span> </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <input type="text" name="descriptiontxt" [(ngModel)]="entity.itemHierAdjustmentItemDetailEntity.adjustComment" class="input-text" maxlength="40" inputfocus required />
+                            <label class="control-label" for="descriptiontxt">Comment <span class="k-required"> * </span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <h5 class="h5"> <span> Video Optional </span></h5>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <label class="control control-checkbox">
+                        Video
+                        <input type="checkbox" [disabled]="mode != 'Add'" name="videoIndicator" [checked]="entity.itemHierAdjustmentItemDetailEntity.videoIndicator" [(ngModel)]="entity.itemHierAdjustmentItemDetailEntity.videoIndicator" (change)="onVideoIndicatorChange(entity.itemHierAdjustmentItemDetailEntity.videoIndicator)">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="autoDataSource.selection" [Disabled]="!entity.itemHierAdjustmentItemDetailEntity.videoIndicator" [(selectedValue)]="entity.itemHierAdjustmentItemDetailEntity.selectionIdData" (onValueChange)="onSelectionChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label">Selection <span class="k-required" *ngIf="entity.itemHierAdjustmentItemDetailEntity.videoIndicator"> * </span> </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="autoDataSource.licensor" [Disabled]="!entity.itemHierAdjustmentItemDetailEntity.videoIndicator" [(selectedValue)]="entity.itemHierAdjustmentItemDetailEntity.dataOriginCodeData" (onValueChange)="onLicensorChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label">Licensor <span class="k-required" *ngIf="entity.itemHierAdjustmentItemDetailEntity.videoIndicator"> * </span> </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="autoDataSource.revenueType" [Disabled]="!entity.itemHierAdjustmentItemDetailEntity.videoIndicator" [(selectedValue)]="entity.itemHierAdjustmentItemDetailEntity.revTypeCodeData" (onValueChange)="onRevenueTypeChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label">Revenue Type <span class="k-required" *ngIf="entity.itemHierAdjustmentItemDetailEntity.videoIndicator"> * </span> </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="autoDataSource.collectionType" [Disabled]="!entity.itemHierAdjustmentItemDetailEntity.videoIndicator" [(selectedValue)]="entity.itemHierAdjustmentItemDetailEntity.collTypeCodeData" (onValueChange)="onCollectionTypeChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label">Collection Type <span class="k-required" *ngIf="entity.itemHierAdjustmentItemDetailEntity.videoIndicator"> * </span> </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="autoDataSource.distributionChannel" [Disabled]="!entity.itemHierAdjustmentItemDetailEntity.videoIndicator" [(selectedValue)]="entity.itemHierAdjustmentItemDetailEntity.distChannelIdData" (onValueChange)="onDistributionChannelChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label">Distribution Channel <span class="k-required" *ngIf="entity.itemHierAdjustmentItemDetailEntity.videoIndicator"> * </span> </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div *ngIf="mode== 'Add' || mode== 'Edit'" [ngClass]="{'kendo-panel-footer': templateType =='kendoPanel','cust-kendo-dialog-buttons': templateType =='kendoPopup'}">
+    <div class="inline-control text-right">
+        <div class="inline-group"><savecancelbuttonpanel [disableSaveButton]="checkFormValid()" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()" class="text-right"></savecancelbuttonpanel></div>
+        <div *ngIf="mode== 'Add'" class="inline-group"><button (click)="onClickSave('Next')" [primary]="true" kendoButton [disabled]="checkFormValid()">Next</button></div>
+    </div>
+</div>
+<kendo-dialog title="Select Territory" *ngIf="flyOffMode !=''" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <territorysearch [TerritoryName]="entity.itemHierAdjustmentItemDetailEntity.terrCodeData" [ContractId]="entity.itemHierAdjustmentItemDetailEntity.contractId" (ondblClickTerritoryRow)="ondblClickflyoff($event)" (onselTerritoryRow)="onClickflyoff($event)"></territorysearch>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="onFlyOffOk()">OK</button>
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

@@ -1,0 +1,189 @@
+﻿<div class="kendo-panel-body view-panel" [style.height.px]="kpScrollHeight">
+    <div class="fix-panel" *ngIf="mode== 'View'  || mode== 'Delete'">
+        <h5 class="h5"> <span>Select Existing Event or New ?</span></h5>
+        <div class=" row">
+            <div class="col-xs-6 col-sm-3">
+                <label class="control control-radio">
+                    Search thru only events for this Statement
+                    <input type="radio" name="selectionIndicator" [(ngModel)]="entity.itemHierEventEntity.selectionIndicator" [disabled]="true" [value]="'STMT'" />
+                    <div class="control-indicator"></div>
+                </label>
+            </div>
+            <div class="col-xs-6 col-sm-3 ">
+                <label class="control control-radio">
+                    New event for this Statement
+                    <input type="radio" name="selectionIndicator" [(ngModel)]="entity.itemHierEventEntity.selectionIndicator" [disabled]="true" [value]="'NEW'" />
+                    <div class="control-indicator"></div>
+                </label>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Event Detail</span></h5>
+        <div class=" row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <strong class="vp-title">Event Code :</strong>
+                <p class="vp-value">{{entity.itemHierEventEntity.eventCode}}</p>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <strong class="vp-title">Event Description:</strong>
+                <p class="vp-value">{{entity.itemHierEventEntity.eventDescription}}</p>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <strong class="vp-title">Event Type:</strong>
+                <p class="vp-value">{{entity.itemHierEventEntity.eventTypeDescription}}</p>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <strong class="vp-title">Event Frequency :</strong>
+                <p class="vp-value">{{entity.itemHierEventEntity.eventFrequencyDescription}}</p>
+            </div>
+        </div>
+        <div class=" row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <strong class="vp-title">Every:</strong>
+                <p class="vp-value">{{entity.itemHierEventEntity.everyNumber}}</p>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Event Expression</span></h5>
+        <div class=" row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <strong class="vp-title">Event Expression :</strong>
+                <p class="vp-value">{{entity.itemHierEventEntity.expressionDescription}}</p>
+            </div>
+        </div>
+    </div>
+    <div class="ad-ed-panel" *ngIf="mode== 'Add' || mode== 'Edit'">
+        <h5 class="h5"> <span> Select Existing Event or New ? </span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <label class="control control-radio radio-inline">
+                        Search thru only events for this Statement
+                        <input type="radio" name="selectionIndicator" [(ngModel)]="entity.itemHierEventEntity.selectionIndicator" [disabled]="mode=='Edit'" [value]="'STMT'" (click)="onEventRadioChange($event)">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <label class="control control-radio radio-inline">
+                        New event for this Statement
+                        <input type="radio" name="selectionIndicator" [(ngModel)]="entity.itemHierEventEntity.selectionIndicator" [disabled]="mode=='Edit'" [value]="'NEW'" (click)="onEventRadioChange($event)">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Event Detail</span></h5>
+        <div class=" row">
+            <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="entity.itemHierEventEntity.selectionIndicator=='NEW' || mode=='Edit'">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input name="eventCode1" type="text" #itemCode="ngModel" [(ngModel)]="entity.itemHierEventEntity.eventCode" [disabled]="mode=='Edit'" maxlength="40" inputfocus required />
+                        <label class="control-label">Event Code <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="entity.itemHierEventEntity.selectionIndicator=='STMT'">
+                <div class="form-group">
+                    <div class="mask-text data-clear-button">
+                        <input type="text" name="eventCode2" inputfocus [(ngModel)]="entity.itemHierEventEntity.eventCode" readonly required />
+                        <label class="control-label" for="eventCode2">Event Code <span class="k-required"> * </span></label>
+                        <span class="cust-side-btn" (click)="openFlyoffSearch()" title="Flyoff Search">
+                            <span class="k-icon k-i-find-and-replace"></span>
+                        </span>
+                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="postClearFlyOffSearch($event)">
+                        </span>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                         <input name="itemCode" type="text" #itemCode="ngModel" [(ngModel)]="entity.itemHierEventEntity.eventDescription" maxlength="40" inputfocus [attr.readonly]="entity.itemHierEventEntity.selectionIndicator=='STMT'?'':null" required />
+                        <label class="control-label">Event Description <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="entity.itemHierEventEntity.selectionIndicator=='NEW'|| mode=='Edit'">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist name="eventType1" [(AutodataSource)]="autoDataSource.eventtypeList" [(selectedValue)]="entity.itemHierEventEntity.eventTypeDescription" (onValueChange)="onEventTypeChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget" required></autocompletelist>
+                        <label class="control-label">Event Type <span class="k-required">*</span> </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="entity.itemHierEventEntity.selectionIndicator=='STMT'">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input name="eventType2" type="text" #itemCode="ngModel" [(ngModel)]="entity.itemHierEventEntity.eventTypeDescription" inputfocus readonly required />
+                        <label class="control-label">Event Type <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="entity.itemHierEventEntity.selectionIndicator=='NEW' || mode=='Edit'">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist name="eventFrequency1"  [(AutodataSource)]="autoDataSource.eventfrequencyList" [(selectedValue)]="entity.itemHierEventEntity.eventFrequencyDescription" (onValueChange)="onEventFrequencyChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget" required></autocompletelist>
+                        <label class="control-label">Event Frequency <span class="k-required">*</span> </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="entity.itemHierEventEntity.selectionIndicator=='STMT'">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input name="eventFrequency2" type="text" #itemCode="ngModel" [(ngModel)]="entity.itemHierEventEntity.eventFrequencyDescription" inputfocus readonly required />
+                        <label class="control-label">Event Frequency <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class=" row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-widget cust-text-focus">
+                        <kendo-numerictextbox [value]="entity.itemHierEventEntity.everyNumber" [format]="'#'" [autoCorrect]="true" [min]="0" [max]="999" [step]="1" [(ngModel)]="entity.itemHierEventEntity.everyNumber"></kendo-numerictextbox>
+                        <label class="control-label">Every </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Event Expression</span></h5>
+        <div class=" row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input name="itemCode" type="text" #itemCode="ngModel" [(ngModel)]="entity.itemHierEventEntity.expressionDescription" [disabled]="true" maxlength="40" inputfocus />
+                        <label class="control-label">Event Expression </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="kendo-panel-footer" *ngIf="mode== 'View'  || mode== 'Delete'">
+    <div class="text-right" *ngIf="mode == 'Delete'">
+        <deletecancelbuttonpanel (onOkClick)="onClickDelete()" (onCancelClick)="closeChild()"></deletecancelbuttonpanel>
+    </div>
+</div>
+<div class="kendo-panel-footer" *ngIf="mode== 'Add' || mode== 'Edit'">
+    <savecancelbuttonpanel [disableSaveButton]="checkFormValid()" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+</div>
+<kendo-dialog title="Search Detail" *ngIf="isEventOpenSearch" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <eventcodesearch [StmtId]="stmtId" [Indicator]="1" (ondblClickEventCodeRow)="ondblClickflyoff($event)" (onselEventCodeRow)="onClickflyoff($event)"></eventcodesearch>
+    <div class="cust-kendo-dialog-buttons text-right">
+        <button class="k-button k-primary" (click)="onFlyOffOk()">OK</button>
+        <button class="k-button" (click)="closeSearch()">Cancel</button>
+    </div>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>
+

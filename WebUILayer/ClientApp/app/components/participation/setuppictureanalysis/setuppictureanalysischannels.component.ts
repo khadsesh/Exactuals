@@ -1,0 +1,107 @@
+﻿import { Component, ViewContainerRef, Router, Output, EventEmitter, NgZone, Input } from '../../angular.component';
+import { BaseComponent, ItemData } from '../../common/base.component';
+import { ParisDBService, AuthenticationService } from '../../../../providers/providers.component';
+import { DialogService } from '@progress/kendo-angular-dialog';
+import { ToastsManager, ToastOptions } from 'ng2-toastr/ng2-toastr';
+import { forkJoin } from 'rxjs/observable/forkJoin';
+import { UserMessages } from '../../common/constants';
+
+@Component({
+    selector: 'setuppictureanalysischannels',
+    templateUrl: './setuppictureanalysischannels.component.html',
+    host: { '(window:resize)': 'onWindowResize($event)' }
+})
+
+export class SetupPictureAnalysisChannels extends BaseComponent {   
+    @Input('rptCode') rptCode;
+    @Input('rowNumber') rowNumber;
+    private assignedChannels: Array<ItemData>;
+    private initialMappedChannels: Array<ItemData>;
+    private unassignedChannels: Array<ItemData>;
+    
+    @Output('onSaveSuccess') onSaveSuccess = new EventEmitter<any>();
+    @Output("onclickCancel") onclickCancel = new EventEmitter<any>();
+    constructor(public _router: Router,public aservice: AuthenticationService, public _message: DialogService, public toastr: ToastsManager, public vcr: ViewContainerRef, public toastrOptions: ToastOptions, public service: ParisDBService, public zone: NgZone) {
+        super(_router, aservice, _message, toastr, vcr, toastrOptions, null);
+        this.controllerName = 'SetupPictureAnalysisSchedule';
+        this.entity = new Entity();
+        this.isLoading = true;
+    }
+
+    ngOnInit() {
+        this.setEntity();
+        this.getAssignUnassignRecord();
+    }
+
+    public setEntity() {
+        this.entity.rptCode = this.rptCode;
+        this.entity.rowNumber = this.rowNumber;
+    }
+
+    private getAssignUnassignRecord() {
+        this.isLoading = true;
+        this.assignedChannels = new Array<ItemData>();
+        this.unassignedChannels = new Array<ItemData>();
+        this.initialMappedChannels = null;
+        forkJoin([this.service.SearchData({ rptCode: this.rptCode, rowNumber: this.rowNumber, mode: "Channel", assignInd: 'U' }, this.controllerName),
+            this.service.SearchData({ rptCode: this.rptCode, rowNumber: this.rowNumber, mode: "Channel", assignInd: 'A' }, this.controllerName)]
+        ).subscribe(results => {
+            if (results[0].json().message.status) {
+                results[0].json().entityList.forEach(d => {
+                    this.unassignedChannels.push({ itemData: d.distChannelDesc, itemValue: d.distChannelId });
+                });
+            }
+            else
+                this.showMessage(results[0].json().message.lastUserMessage, UserMessages.showMessageTitle, results[0].json().message.userMessages);
+            if (results[1].json().message.status) {
+                results[1].json().entityList.forEach(d => {
+                    this.assignedChannels.push({ itemData: d.distChannelDesc, itemValue: d.distChannelId });
+                    this.unassignedChannels.push({ itemData: d.distChannelDesc, itemValue: d.distChannelId });
+                });
+                this.initialMappedChannels = this.assignedChannels.slice();
+            }
+            else
+                this.showMessage(results[1].json().message.lastUserMessage, UserMessages.showMessageTitle, results[1].json().message.userMessages);
+            this.isLoading = false;
+        }, errData => { this.isLoading = false });
+    }
+
+    private onClickSave() {
+        this.isLoading = true;
+        this.disableSaveButton = true;
+        this.entity.assignRemoveEntity = [];
+        this.differenceWith(this.initialMappedChannels, this.assignedChannels, "itemValue").forEach(d => { this.entity.assignRemoveEntity.push({ status: "U", distId: d.itemValue }) });
+        this.differenceWith(this.assignedChannels, this.initialMappedChannels, "itemValue").forEach(d => { this.entity.assignRemoveEntity.push({ status: "A", distId: d.itemValue }) });
+        this.entity.mode = "Channel";
+        this.service.PostData(this.entity, this.controllerName, "AssignUnassign").subscribe(result => {
+            this.disableSaveButton = false;
+            this.message = result.json();
+            this.isLoading = false;
+            if (this.message.status) {
+                this.onSaveSuccess.emit(this.message);
+            }
+            else
+                this.showMessage(this.message.lastUserMessage, UserMessages.showMessageTitle, this.message.userMessages);
+        },
+            errData => {
+                this.disableSaveButton = false;
+                this.isLoading = false;
+            });
+    }
+
+    private closeChild() {
+        this.onclickCancel.emit();
+    }
+}
+
+class Entity {
+    labelCode: string;
+    labelDescription: string;
+    distChannelId: number;
+    distChannelDesc: string;
+    mode: string;
+    rowNumber: number;
+    rptCode: string;
+    assignInd: string;
+    assignRemoveEntity: any = [];
+}

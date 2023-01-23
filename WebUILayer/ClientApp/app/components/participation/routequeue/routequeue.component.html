@@ -1,0 +1,125 @@
+﻿<div class="row">
+    <div class="natural-source" #naturalSource>
+        <div class="center-block ns-all-controls two-lvl-ctrl view-panel">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text center-block ">
+                            <autocompletelist name="contractgroup" [(AutodataSource)]="autoDataSource.contractGroupList" [showsuggestion]="false" [isfilterable]="'true'" [(selectedValue)]="searchModel.contractGroupName" (onValueChange)="onChangeContractGroup($event)" (onFilter)="onFilterContractGroup($event)" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label"> Contract Group </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker name="periodEndDate" id="periodDatePicker" [(datepickerValue)]="searchModel.selectedPeriodEnd" (onClear)="onPeriodEndDateClear()" (onChange)="onPeriodEndDateChange($event)" [(ngModel)]="searchModel.periodEndDate" ngDefaultControl class=" cust-widget"></datepicker>
+                            <label class="control-label">Period End Date </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="autoDataSource.groupTypeList" [(selectedValue)]="searchModel.groupTypeData" (onValueChange)="onGroupTypeChange($event)" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label">Group Type </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="autoDataSource.financialStatusList" [(selectedValue)]="searchModel.selectedFinancialStatusData" (onValueChange)="onFinancialStatusChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget" required></autocompletelist>
+                            <label class="control-label">Financial Status </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="autoDataSource.sortOrderList" [(selectedValue)]="searchModel.sortOrderData" (onValueChange)="onSortOrderChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget" required></autocompletelist>
+                            <label class="control-label">Sort Order </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-md-9">
+                    <div class="control-inline-row">
+                        <label class="control control-checkbox checkbox-inline form-group">
+                            Priority
+                            <input type="checkbox" name="Priority" [(ngModel)]="searchModel.priority">
+                            <div class="control-indicator"></div>
+                        </label>
+                        <label class="control control-checkbox checkbox-inline form-group">
+                            Audit
+                            <input type="checkbox" name="Audit" [(ngModel)]="searchModel.audit">
+                            <div class="control-indicator"></div>
+                        </label>
+                        <label class="control control-checkbox checkbox-inline form-group">
+                            Litigation
+                            <input type="checkbox" name="Litigation" [(ngModel)]="searchModel.litigation">
+                            <div class="control-indicator"></div>
+                        </label>
+                        <label class="control control-checkbox checkbox-inline form-group">
+                            Descending
+                            <input type="checkbox" name="descending" [(ngModel)]="searchModel.descending">
+                            <div class="control-indicator"></div>
+                        </label>
+                        <label class="control control-checkbox checkbox-inline form-group">
+                            Show Backup Q
+                            <input type="checkbox" name="BackupIndicator" [(ngModel)]="searchModel.BackupIndicator">
+                            <div class="control-indicator"></div>
+                        </label>
+                        <label class="control control-checkbox checkbox-inline form-group  col-xs-push-0 col-sm-push-4 col-md-push-0">
+                            <searchresetbuttonpanel (onSearchClick)="onClickSearch()" (onResetClick)="onClickReset()"></searchresetbuttonpanel>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Contract Queue</b>
+                    <buttonpanel [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridviewcomplex *ngIf="gridData" [selectAll]="true" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)"
+                                             (onSelectrow)="onSelectGridRow($event)" [isContextMenu]="true" [menuItems]="menuItems" (onMultiSelect)="onMultiselect($event)" (onClickContextMenu)="onMenuItemClicked($event)" (onRightClick)="onRightClick($event)"></gridviewcomplex>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+
+<kendo-dialog title={{dialogTitle}} *ngIf="dialogMode!='' && dialogMode!='Process'" (close)="closeDlg()" [attr.class]="(dialogMode=='Rework' || dialogMode =='Route to Setup' ||  dialogMode =='Ultimate') ? 'cust-kendo-dialog edit-dialog': 'cust-kendo-dialog edit-dialog lg-dialog'" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <setupcontractsnapshot *ngIf="dialogMode=='Snapshot'"></setupcontractsnapshot>
+    <routequeue-updateactivity *ngIf=" (dialogMode=='Rework' || dialogMode =='Route to Setup' ||  dialogMode =='Ultimate')" [mode]="dialogMode" [mySelection]="mySelection" [multipleGroupIndicator]="multipleGroupIndicator" (onclickCancel)="closeDlg()" (onSaveSuccess)="onclickSaveSuccess($event)"></routequeue-updateactivity>    
+    <routequeue-updateincomingpayment *ngIf="dialogMode=='IncomingPayment'" [selectedContractRow]="mySelection[0]" (close)="closeDlg()" (onSaveSuccess)="onclickSaveSuccess($event)"></routequeue-updateincomingpayment>
+    <routecontract-reassign *ngIf="dialogMode=='Statement Routing'" [contractGroupDesc]="mySelection[0].groupDesc" [routeControlId]="mySelection[0].routeControlId" [enableAll]="true" (onclickCancel)="closeDlg()" (onSaveSuccess)="onclickSaveSuccess($event)"></routecontract-reassign>
+    <routequeue-batchrequest *ngIf="dialogMode=='Batch Request'" [mySelection]="mySelection" [multipleGroupIndicator]="multipleGroupIndicator" (onclickCancel)="closeDlg()" (onSaveSuccess)="onclickSaveSuccess($event)"></routequeue-batchrequest>
+    <routequeue-contractrouting *ngIf="dialogMode=='Contract Routing'" [mySelection]="mySelection" [multipleGroupIndicator]="multipleGroupIndicator" (onclickCancel)="closeDlg()" (onSaveSuccess)="onclickSaveSuccess($event)"></routequeue-contractrouting>
+</kendo-dialog>
+
+<kendo-dialog title={{dialogTitle}} *ngIf="dialogMode=='Process' " (close)="closeDlg()" class="cust-kendo-dialog edit-dialog full-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <routequeueapprovalstmt *ngIf="dialogMode=='Process'" [selectedContractRow]="mySelection[0]" (close)="closeDlg()"></routequeueapprovalstmt>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

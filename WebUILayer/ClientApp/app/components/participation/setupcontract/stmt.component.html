@@ -1,0 +1,744 @@
+﻿<div class="kendo-panel-body view-panel" [style.height.px]="kpScrollHeight">
+    <div class="fix-panel" *ngIf="mode== 'View'  || mode== 'Delete'">
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Statement Name:</strong>
+                    <p class="vp-value">{{entity.stmtEntity.statementDescription}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Old Obligation:</strong>
+                    <p class="vp-value">{{entity.stmtEntity.oldObligationNumber}}</p>
+                </div>
+            </div>
+
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Statement Template:</strong>
+                    <p class="vp-value">{{entity.stmtEntity.selectedcontractExhibitData}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Episode Count:</strong>
+                    <p class="vp-value">{{entity.stmtEntity.overEpisodeCount}}</p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Category:</strong>
+                    <p class="vp-value">{{entity.stmtEntity.selectedCategoryData}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Fee Template:</strong>
+                    <p class="vp-value">{{entity.stmtEntity.selectedFeeTemplateData}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Activity Code:</strong>
+                    <p class="vp-value">{{entity.stmtEntity.selectedActivityCodeData}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Triggering Statement:</strong>
+                    <p class="vp-value">{{entity.stmtEntity.selectedtriggerStatementData}}</p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Like Statement:</strong>
+                    <p class="vp-value">{{entity.stmtEntity.selectedLikeData}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Contract Type (Override) :</strong>
+                    <p class="vp-value">{{entity.stmtEntity.contractTypeOverride}} </p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group control-inline-row">
+                    <label class="control radio-inline pad0">
+                        Net/Gross: <span class="k-required"> * </span>
+                    </label>
+                    <label class="control control-radio radio-inline">
+                        Net
+                        <input type="radio" [(ngModel)]="entity.stmtEntity.netGrossIndicator" [value]="'N'" disabled>
+                        <div class="control-indicator"></div>
+                    </label>
+                    <label class="control control-radio radio-inline">
+                        Gross
+                        <input type="radio" [(ngModel)]="entity.stmtEntity.netGrossIndicator" [value]="'G'" disabled>
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group control-inline-row">
+                    <label class="control radio-inline pad0">
+                        Access stmt Type:
+                    </label>
+                    <label class="control control-radio radio-inline">
+                        Fixed
+                        <input type="radio" [(ngModel)]="entity.stmtEntity.breakEvenIndicator" [value]="'F'" disabled>
+                        <div class="control-indicator"></div>
+                    </label>
+                    <label class="control control-radio radio-inline">
+                        Rolling
+                        <input type="radio" [(ngModel)]="entity.stmtEntity.breakEvenIndicator" [value]="'R'" disabled>
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-2">
+                <div class="form-group">
+                    <label class="control control-checkbox">
+                        Number Statement
+                        <input type="checkbox" [checked]="entity.stmtEntity.statementNumberIndicator" disabled>
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+
+            <div class="col-xs-12 col-sm-6 col-md-2">
+                <div class="form-group">
+                    <label class="control control-checkbox">
+                        Recon Report
+                        <input type="checkbox" [checked]="entity.stmtEntity.reconReportIndicator" disabled>
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+
+            <div class="col-xs-12 col-sm-6 col-md-2">
+                <div class="form-group">
+                    <label class="control control-checkbox">
+                        Drilldown Report
+                        <input type="checkbox" [checked]="entity.stmtEntity.drilldownReportIndicator" disabled>
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+
+            <div class="col-xs-12 col-sm-6 col-md-2">
+                <div class="form-group">
+                    <label class="control control-checkbox">
+                        Pro Rate Expenses
+                        <input type="checkbox" [checked]="entity.stmtEntity.prorateExpensesIndicator" disabled>
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+
+            <div class="col-xs-12 col-sm-6 col-md-2">
+                <div class="form-group">
+                    <label class="control control-checkbox">
+                        Roll 3rd Party
+                        <input type="checkbox" [checked]="entity.stmtEntity.roll3rdPartyIndicator" disabled>
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-2">
+                <div class="form-group">
+                    <label class="control control-checkbox">
+                        Series Summary Report
+                        <input type="checkbox" [checked]="entity.stmtEntity.seriesSummaryReport" disabled>
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Property Title</span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Override:</strong>
+                    <p class="vp-value">{{entity.stmtEntity.propertyTitleOverride}}</p>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Formatting Defaults </span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-md-5 col-lg-3">
+                <div class="form-group control-inline-row">
+                    <label class="control radio-inline pad0">
+                        Orientation: <span class="k-required"> * </span>
+                    </label>
+                    <label class="control control-radio radio-inline">
+                        Portrait
+                        <input type="radio" [(ngModel)]="entity.stmtEntity.orientationIndicator" [value]="1" disabled>
+                        <div class="control-indicator"></div>
+                    </label>
+                    <label class="control control-radio radio-inline">
+                        Landscape
+                        <input type="radio" [(ngModel)]="entity.stmtEntity.orientationIndicator" [value]="0" disabled>
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-5 col-lg-3">
+                <div class="form-group control-inline-row">
+                    <label class="control radio-inline pad0">
+                        Paper Size: <span class="k-required"> * </span>
+                    </label>
+                    <label class="control control-radio radio-inline">
+                        Letter
+                        <input type="radio" [(ngModel)]="entity.stmtEntity.paperSizeIndicator" [value]="0" disabled>
+                        <div class="control-indicator"></div>
+                    </label>
+                    <label class="control control-radio radio-inline">
+                        Legal
+                        <input type="radio" [(ngModel)]="entity.stmtEntity.paperSizeIndicator" [value]="1" disabled>
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Font:</strong>
+                    <p class="vp-value">{{entity.stmtEntity.selectedFontData}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Point Size:</strong>
+                    <p class="vp-value">{{entity.stmtEntity.selectedPointSizeData}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Font Style:</strong>
+                    <p class="vp-value">{{entity.stmtEntity.selectedFontStyleData}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Font Color:</strong>
+                    <p class="vp-value">{{entity.stmtEntity.selectedFontColorData}}</p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Horizontal:</strong>
+                    <p class="vp-value">{{entity.stmtEntity.selectedHorizontalData}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Vertical:</strong>
+                    <p class="vp-value">{{entity.stmtEntity.selectedVerticalData}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="row">
+                    <div class="col-xs-6">
+                        <div class="form-group">
+                            <label class="control control-checkbox">
+                                Multi-Product
+                                <input type="checkbox" [checked]="entity.stmtEntity.multiProductIndicator" disabled>
+                                <div class="control-indicator"></div>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-xs-6">
+                        <div class="form-group">
+                            <strong class="vp-title">Per Page:</strong>
+                            <p class="vp-value">{{entity.stmtEntity.productsPerPage}}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Statement Package:</strong>
+                    <p class="vp-value">{{entity.stmtEntity.selectedStatementPackageData}}</p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6">
+                <div class="form-group control-inline-row">
+                    <label class="control radio-inline pad0">
+                        Product Sort Order:
+                    </label>
+                    <label class="control control-radio radio-inline">
+                        Title
+                        <input type="radio" [(ngModel)]="entity.stmtEntity.multiProductSortIndicator" [value]="0" disabled>
+                        <div class="control-indicator"></div>
+                    </label>
+                    <label class="control control-radio radio-inline">
+                        Release Date
+                        <input type="radio" [(ngModel)]="entity.stmtEntity.multiProductSortIndicator" [value]="1" disabled>
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <label class="control control-checkbox">
+                        Include Total Column
+                        <input type="checkbox" [checked]="entity.stmtEntity.totalColumnVisibleIndicator" disabled>
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <label class="control control-checkbox">
+                        Recon Multi-Product
+                        <input type="checkbox" [checked]="entity.stmtEntity.reconReportMultiProductIndicator" disabled>
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="form-group control-inline-row">
+                    <label class="control checkbox-inline pad0">
+                        Participant Schedule A:
+                    </label>
+                    <label class="control control-checkbox checkbox-inline">
+                        ITD
+                        <input type="checkbox" [checked]="entity.stmtEntity.itd" disabled>
+                        <div class="control-indicator"></div>
+                    </label>
+                    <label class="control control-checkbox checkbox-inline">
+                        Current Period
+                        <input type="checkbox" [checked]="entity.stmtEntity.currentPeriod" disabled>
+                        <div class="control-indicator"></div>
+                    </label>
+                    <label class="control control-checkbox checkbox-inline">
+                        Collapse
+                        <input type="checkbox" [checked]="entity.stmtEntity.collapse" disabled>
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="ad-ed-panel" *ngIf="mode== 'Add' || mode== 'Edit'">
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input type="text" name="statementDescription" inputfocus required maxlength="40" [(ngModel)]="entity.stmtEntity.statementDescription" />
+                        <label class="control-label">Statement Name <span class="k-required"> * </span> </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input type="text" name="oldObligationNumber" inputfocus maxlength="25" [(ngModel)]="entity.stmtEntity.oldObligationNumber" />
+                        <label class="control-label">Old Obligation</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.contractExhibitList" (onValueChange)="onContractExhibitChange($event)" [(selectedValue)]="entity.stmtEntity.selectedcontractExhibitData" [istoggle]="'true'" class="cust-widget" [AutoReset]="'true'" [Disabled]="mode== 'Edit'"></autocompletelist>
+                        <label class="control-label">Statement Template </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text focused cust-widget">
+                        <kendo-numerictextbox name="overEpisodeCount" [value]="entity.stmtEntity.overEpisodeCount" [min]="0" [max]="999" [step]="1" [autoCorrect]="true" [disabled]="entity.stmtEntity.disableEpisodeCount" [format]="'#'" >
+                        </kendo-numerictextbox>
+                        <label class="control-label" for="Rate">Episode Count </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.categoryList" (onValueChange)="onCategoryChange($event)" [(selectedValue)]="entity.stmtEntity.selectedCategoryData" [istoggle]="'true'" class="cust-widget" [AutoReset]="'true'" required></autocompletelist>
+                        <label class="control-label">Category <span class="k-required"> * </span> </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.feeTemplateList" (onValueChange)="onFeeTemplateChange($event)" [(selectedValue)]="entity.stmtEntity.selectedFeeTemplateData" [istoggle]="'true'" class="cust-widget" [AutoReset]="'true'" required></autocompletelist>
+                        <label class="control-label"> Fee Template <span class="k-required"> * </span> </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.activityCodeList" (onValueChange)="onActivityCodeChange($event)" [(selectedValue)]="entity.stmtEntity.selectedActivityCodeData" [istoggle]="'true'" class="cust-widget" [AutoReset]="'true'" required></autocompletelist>
+                        <label class="control-label"> Activity Code <span class="k-required"> * </span> </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.triggeringStmtList" (onValueChange)="onTriggerStatementDataChange($event)" [(selectedValue)]="entity.stmtEntity.selectedtriggerStatementData" [istoggle]="'true'" class="cust-widget" [AutoReset]="'true'" [Disabled]="controls.disableTriggerStatement"></autocompletelist>
+                        <label class="control-label"> Triggering Statement </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.likeStmtList" (onValueChange)="onLikeStatementChange($event)" [(selectedValue)]="entity.stmtEntity.selectedLikeData" [istoggle]="'true'" class="cust-widget" [AutoReset]="'true'"></autocompletelist>
+                        <label class="control-label"> Like Statement </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input type="text" name="contractTypeOverride" inputfocus maxlength="100" [(ngModel)]="entity.stmtEntity.contractTypeOverride" />
+                        <label class="control-label"> Contract Type (Override)</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group control-inline-row">
+                    <label class="control radio-inline pad0">
+                        Net or Gross: <span class="k-required"> * </span>
+                    </label>
+                    <label class="control control-radio radio-inline">
+                        Net
+                        <input type="radio" name="grossNet" [(ngModel)]="entity.stmtEntity.netGrossIndicator" [value]="'N'" (click)="onRdClickNet()">
+                        <div class="control-indicator"></div>
+                    </label>
+                    <label class="control control-radio radio-inline">
+                        Gross
+                        <input type="radio" name="grossNet" [(ngModel)]="entity.stmtEntity.netGrossIndicator" [value]="'G'" (click)="onRdClickGross()">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group control-inline-row">
+                    <label class="control radio-inline pad0">
+                        Access Stmt Type:
+                    </label>
+                    <label class="control control-radio radio-inline">
+                        Fixed
+                        <input type="radio" name="breakEvenIndicator" [(ngModel)]="entity.stmtEntity.breakEvenIndicator" [value]="'F'" [disabled]="controls.disableBreakEvenIndicator" (click)="onRdClickFixed()">
+                        <div class="control-indicator"></div>
+                    </label>
+                    <label class="control control-radio radio-inline">
+                        Rolling
+                        <input type="radio" name="breakEvenIndicator" [(ngModel)]="entity.stmtEntity.breakEvenIndicator" [value]="'R'" [disabled]="controls.disableBreakEvenIndicator">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-2">
+                <div class="form-group">
+                    <label class="control control-checkbox">
+                        Number Statement
+                        <input type="checkbox" name="statementNumberIndicator" [checked]="entity.stmtEntity.statementNumberIndicator" [(ngModel)]="entity.stmtEntity.statementNumberIndicator">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-2">
+                <div class="form-group">
+                    <label class="control control-checkbox">
+                        Recon Report
+                        <input type="checkbox" name="reconReportIndicator" [checked]="entity.stmtEntity.reconReportIndicator" [(ngModel)]="entity.stmtEntity.reconReportIndicator">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-2">
+                <div class="form-group">
+                    <label class="control control-checkbox">
+                        Drilldown Report
+                        <input type="checkbox" name="drilldownReportIndicator" [checked]="entity.stmtEntity.drilldownReportIndicator" [(ngModel)]="entity.stmtEntity.drilldownReportIndicator">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-2">
+                <div class="form-group">
+                    <label class="control control-checkbox">
+                        Pro Rate Expenses
+                        <input type="checkbox" name="prorateExpensesIndicator" [checked]="entity.stmtEntity.prorateExpensesIndicator" [disabled]="controls.disableProrateIndicator" [(ngModel)]="entity.stmtEntity.prorateExpensesIndicator">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+
+            <div class="col-xs-12 col-sm-6 col-md-2">
+                <div class="form-group">
+                    <label class="control control-checkbox">
+                        Roll 3rd Party
+                        <input type="checkbox" name="roll3rdPartyIndicator" [checked]="entity.stmtEntity.roll3rdPartyIndicator" [disabled]="entity.stmtEntity.breakEvenIndicator != 'R'" [(ngModel)]="entity.stmtEntity.roll3rdPartyIndicator">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-2">
+                <div class="form-group">
+                    <label class="control control-checkbox">
+                        Series Summary Report
+                        <input type="checkbox" name="seriesSummaryReport" [checked]="entity.stmtEntity.seriesSummaryReport" [(ngModel)]="entity.stmtEntity.seriesSummaryReport">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Property Title</span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input type="text" name="propertyTitleOverride" inputfocus maxlength="40" [(ngModel)]="entity.stmtEntity.propertyTitleOverride" />
+                        <label class="control-label"> Override </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Formatting Defaults </span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-md-5 col-lg-3">
+                <div class="form-group control-inline-row">
+                    <label class="control radio-inline pad0">
+                        Orientation: <span class="k-required"> * </span>
+                    </label>
+                    <label class="control control-radio radio-inline">
+                        Portrait
+                        <input type="radio" name="orientationIndicator" [(ngModel)]="entity.stmtEntity.orientationIndicator" [value]="1">
+                        <div class="control-indicator"></div>
+                    </label>
+                    <label class="control control-radio radio-inline">
+                        Landscape
+                        <input type="radio" name="orientationIndicator" [(ngModel)]="entity.stmtEntity.orientationIndicator" [value]="0">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-5 col-lg-3">
+                <div class="form-group control-inline-row">
+                    <label class="control radio-inline pad0">
+                        Paper Size: <span class="k-required"> * </span>
+                    </label>
+                    <label class="control control-radio radio-inline">
+                        Letter
+                        <input type="radio" name="paperSizeIndicator" [(ngModel)]="entity.stmtEntity.paperSizeIndicator" [value]="0">
+                        <div class="control-indicator"></div>
+                    </label>
+                    <label class="control control-radio radio-inline">
+                        Legal
+                        <input type="radio" name="paperSizeIndicator" [(ngModel)]="entity.stmtEntity.paperSizeIndicator" [value]="1">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.fontFamilyList" (onValueChange)="onFontChange($event)" [(selectedValue)]="entity.stmtEntity.selectedFontData" [istoggle]="'true'" class="cust-widget" [AutoReset]="'true'"></autocompletelist>
+                        <label class="control-label">Font  </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.pointSizeList" (onValueChange)="onPointSizeChange($event)" [(selectedValue)]="entity.stmtEntity.selectedPointSizeData" [istoggle]="'true'" class="cust-widget" [AutoReset]="'true'"></autocompletelist>
+                        <label class="control-label">Point Size  </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.fontStyleList" (onValueChange)="onFontStyleChange($event)" [(selectedValue)]="entity.stmtEntity.selectedFontStyleData" [istoggle]="'true'" class="cust-widget" [AutoReset]="'true'"></autocompletelist>
+                        <label class="control-label">Font Style  </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.fontColorList" (onValueChange)="onFontColorChange($event)" [(selectedValue)]="entity.stmtEntity.selectedFontColorData" [istoggle]="'true'" class="cust-widget" [AutoReset]="'true'"></autocompletelist>
+                        <label class="control-label">Font Color  </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.horizontalList" (onValueChange)="onHorizontalChange($event)" [(selectedValue)]="entity.stmtEntity.selectedHorizontalData" [istoggle]="'true'" class="cust-widget" [AutoReset]="'true'"></autocompletelist>
+                        <label class="control-label">Horizontal  </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.verticalList" (onValueChange)="onVerticalChange($event)" [(selectedValue)]="entity.stmtEntity.selectedVerticalData" [istoggle]="'true'" class="cust-widget" [AutoReset]="'true'"></autocompletelist>
+                        <label class="control-label">Vertical </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-6">
+                <div class="row">
+                    <div class="col-xs-4">
+                        <div class="form-group">
+                            <label class="control control-checkbox">
+                                Multi-Product
+                                <input type="checkbox" name="multiProductIndicator" [checked]="entity.stmtEntity.multiProductIndicator" (change)="onClickMultiProduct(entity.stmtEntity.multiProductIndicator)" [(ngModel)]="entity.stmtEntity.multiProductIndicator">
+                                <div class="control-indicator"></div>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-xs-8">
+                        <div class="form-group">
+                            <div class="mask-text focused cust-widget">
+                                <kendo-numerictextbox name="productsPerPage" [value]="entity.stmtEntity.productsPerPage" [min]="0" [max]="999" [step]="1" [autoCorrect]="true" [(ngModel)]="entity.stmtEntity.productsPerPage" [format]="'#'" >
+                                </kendo-numerictextbox>
+                                <label class="control-label" for="Rate">Per Page <span *ngIf="entity.stmtEntity.multiProductIndicator" class="k-required"> * </span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.stmtPackageList" (onValueChange)="onStatementPackageChange($event)" [(selectedValue)]="entity.stmtEntity.selectedStatementPackageData" [istoggle]="'true'" class="cust-widget" [AutoReset]="'true'" required></autocompletelist>
+                        <label class="control-label">Statement Package  <span class="k-required"> * </span> </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-6">
+                <div class="form-group control-inline-row">
+                    <label class="control radio-inline pad0">
+                        Product Sort Order:
+                    </label>
+                    <label class="control control-radio radio-inline">
+                        Product Title
+                        <input type="radio" name="multiProductSortIndicator" [(ngModel)]="entity.stmtEntity.multiProductSortIndicator" [value]="0">
+                        <div class="control-indicator"></div>
+                    </label>
+                    <label class="control control-radio radio-inline">
+                        Release Date
+                        <input type="radio" name="multiProductSortIndicator" [(ngModel)]="entity.stmtEntity.multiProductSortIndicator" [value]="1">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <label class="control control-checkbox">
+                        Include Total Column
+                        <input type="checkbox" name="totalColumnVisibleIndicator" [checked]="entity.stmtEntity.totalColumnVisibleIndicator" [disabled]="!entity.stmtEntity.multiProductIndicator" [(ngModel)]="entity.stmtEntity.totalColumnVisibleIndicator">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <label class="control control-checkbox">
+                        Recon Multi-Product
+                        <input type="checkbox" name="reconReportMultiProductIndicator" [checked]="entity.stmtEntity.reconReportMultiProductIndicator" [(ngModel)]="entity.stmtEntity.reconReportMultiProductIndicator">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-6">
+                <div class="form-group control-inline-row">
+                    <label class="control checkbox-inline pad0">
+                        Participant Schedule A:
+                    </label>
+                    <label class="control control-checkbox checkbox-inline">
+                        ITD
+                        <input type="checkbox" name="itd" [checked]="entity.stmtEntity.itd" [(ngModel)]="entity.stmtEntity.itd">
+                        <div class="control-indicator"></div>
+                    </label>
+                    <label class="control control-checkbox checkbox-inline">
+                        Current Period
+                        <input type="checkbox" name="currentPeriod" [checked]="entity.stmtEntity.currentPeriod" [(ngModel)]="entity.stmtEntity.currentPeriod">
+                        <div class="control-indicator"></div>
+                    </label>
+                    <label class="control control-checkbox checkbox-inline">
+                        Collapse
+                        <input type="checkbox" name="collapse" [checked]="entity.stmtEntity.collapse" [(ngModel)]="entity.stmtEntity.collapse">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="kendo-panel-footer" *ngIf="mode== 'View'  || mode== 'Delete'">
+    <auditdetail [CreatedBy]="entity.stmtEntity.createdby" [CreatedOn]="entity.stmtEntity.createdDate | date" [ModifiedBy]="entity.stmtEntity.revisedBy" [ModifiedOn]="entity.stmtEntity.revisedDate | date"></auditdetail>
+    <div class="text-right" *ngIf="mode=='Delete'">
+        <deletecancelbuttonpanel (onOkClick)="onClickDelete()" (onCancelClick)="closeChild()"></deletecancelbuttonpanel>
+    </div>
+</div>
+
+<div class="kendo-panel-footer" *ngIf="mode== 'Add' || mode== 'Edit'">
+    <auditdetail *ngIf="mode=='Edit'" [CreatedBy]="entity.stmtEntity.createdby" [CreatedOn]="entity.stmtEntity.createdDate | date" [ModifiedBy]="entity.stmtEntity.revisedBy" [ModifiedOn]="entity.stmtEntity.revisedDate | date"></auditdetail>
+    <div class="text-right">
+        <savecancelbuttonpanel [disableSaveButton]="checkFormValid()" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+    </div>
+</div>
+
+<loader *ngIf="isLoading"></loader>

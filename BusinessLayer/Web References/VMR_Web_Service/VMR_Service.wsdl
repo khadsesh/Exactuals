@@ -1,0 +1,4527 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="urn:paramount:SAPPortalService" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="urn:paramount:SAPPortalService" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="urn:paramount:SAPPortalService">
+      <s:element name="FetchCountry">
+        <s:complexType />
+      </s:element>
+      <s:element name="FetchCountryResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchCountryResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchTradingPartner">
+        <s:complexType />
+      </s:element>
+      <s:element name="FetchTradingPartnerResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchTradingPartnerResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchWTCountryCode">
+        <s:complexType />
+      </s:element>
+      <s:element name="FetchWTCountryCodeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchWTCountryCodeResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchBU">
+        <s:complexType />
+      </s:element>
+      <s:element name="FetchBUResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchBUResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchRequestStatus">
+        <s:complexType />
+      </s:element>
+      <s:element name="FetchRequestStatusResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchRequestStatusResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchSICCodes">
+        <s:complexType />
+      </s:element>
+      <s:element name="FetchSICCodesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchSICCodesResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchWithholdingTaxCode">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="strCountryID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="strWithholdingTaxTypeID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchWithholdingTaxCodeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchWithholdingTaxCodeResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchVendorPartnerType1">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="strClassificationCode" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchVendorPartnerType1Response">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchVendorPartnerType1Result">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckIfPurchasingOrgDetailsExist">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="strVendorID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckIfPurchasingOrgDetailsExistResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CheckIfPurchasingOrgDetailsExistResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchWithholdingTaxType">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="strCountryID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchWithholdingTaxTypeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchWithholdingTaxTypeResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchRecepientType">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="strCountryID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="strWithholdingTaxTypeID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchRecepientTypeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchRecepientTypeResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchDepartment">
+        <s:complexType />
+      </s:element>
+      <s:element name="FetchDepartmentResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchDepartmentResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchVendorType">
+        <s:complexType />
+      </s:element>
+      <s:element name="FetchVendorTypeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchVendorTypeResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchExemptionReason">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="strCountryID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchExemptionReasonResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchExemptionReasonResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchPaymentBlock">
+        <s:complexType />
+      </s:element>
+      <s:element name="FetchPaymentBlockResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchPaymentBlockResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchPendingRequests">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="strGroupList" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="strUserName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="strEmailId" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchPendingRequestsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchPendingRequestsResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchMyRequests">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="strUserName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchMyRequestsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchMyRequestsResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchVendorInflightHistory">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="intRequestID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchVendorInflightHistoryResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchVendorInflightHistoryResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchVendorRequestVersion">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="intRequestID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchVendorRequestVersionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchVendorRequestVersionResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchVendorIDOC">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="VendorID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchVendorIDOCResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchVendorIDOCResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchVendorHistoryPending">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="intRequestID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchVendorHistoryPendingResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchVendorHistoryPendingResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchVendorHistorySearch">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="strVendorID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchVendorHistorySearchResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchVendorHistorySearchResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchCurrency">
+        <s:complexType />
+      </s:element>
+      <s:element name="FetchCurrencyResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchCurrencyResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchPreviousBUHeadApprovers">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="intID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchPreviousBUHeadApproversResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchPreviousBUHeadApproversResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchPreviousGroupApprovers">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="intID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchPreviousGroupApproversResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchPreviousGroupApproversResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchPaymentMethod">
+        <s:complexType />
+      </s:element>
+      <s:element name="FetchPaymentMethodResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchPaymentMethodResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchReconnAccounts">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="strVendorType" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchReconnAccountsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchReconnAccountsResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchSortKey">
+        <s:complexType />
+      </s:element>
+      <s:element name="FetchSortKeyResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchSortKeyResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchStates">
+        <s:complexType />
+      </s:element>
+      <s:element name="FetchStatesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchStatesResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchPaymentTerms">
+        <s:complexType />
+      </s:element>
+      <s:element name="FetchPaymentTermsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchPaymentTermsResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SearchVendorRequests">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="strVendorID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="strVendorName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="strVendorContactName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="strSearchTerm" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="strFedID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="strCompanyCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="strSICCode" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SearchVendorRequestsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SearchVendorRequestsResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SearchVendorPendingRequests">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="strVendorID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="strVendorName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="strRequestId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="strRequestor" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="strRequestStatus" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="strRequestDate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="strCompanyCode" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SearchVendorPendingRequestsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SearchVendorPendingRequestsResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ValidateRefMainVendor">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="strRefMainVendor" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="strVendorType" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ValidateRefMainVendorResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ValidateRefMainVendorResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ValidateAlternatePayee">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="strAlternatePayee" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="strVendorType" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ValidateAlternatePayeeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ValidateAlternatePayeeResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchVendorRequestWorkflowDetails">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="intRequestID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchVendorRequestWorkflowDetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchVendorRequestWorkflowDetailsResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchVendorRequestVendorIDocDetails">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="intRequestID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchVendorRequestVendorIDocDetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchVendorRequestVendorIDocDetailsResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchVendorNoConfigDetails">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="strAccountGroup" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchVendorNoConfigDetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchVendorNoConfigDetailsResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateVendorNoConfigDetails">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="strAccountGroup" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateVendorNoConfigDetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="UpdateVendorNoConfigDetailsResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertVendorRequest">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="dsWorkFlowFields">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="0" maxOccurs="1" name="dsVendorIDOCs">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="1" maxOccurs="1" name="intID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertVendorRequestResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="InsertVendorRequestResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateVendorRequest">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="dsWorkFlowFields">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="0" maxOccurs="1" name="dsVendorIDOCs">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateVendorRequestResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="UpdateVendorRequestResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchCompanyCodes">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="strBUCode" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchCompanyCodesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchCompanyCodesResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchVendorPartnerTypeOnReconAndBU">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="strBUCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="strGLAcc" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchVendorPartnerTypeOnReconAndBUResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchVendorPartnerTypeOnReconAndBUResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchCompanyBUCode">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="strCompanyCode" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchCompanyBUCodeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchCompanyBUCodeResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchPurchasingOrganization">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="strPurchasingOrganization" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchPurchasingOrganizationResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchPurchasingOrganizationResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchRequestID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="strVendorNumber" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchRequestIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="FetchRequestIDResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchVendorMasterVendorIDocDetails">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="strVendorId" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchVendorMasterVendorIDocDetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchVendorMasterVendorIDocDetailsResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchVendorMasterPending">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="strVendorId" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchVendorMasterPendingResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="FetchVendorMasterPendingResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchVendorMasterRequestDetail">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="strVendorId" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchVendorMasterRequestDetailResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchVendorMasterRequestDetailResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchServiceLocations">
+        <s:complexType />
+      </s:element>
+      <s:element name="FetchServiceLocationsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchServiceLocationsResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CancelVendorRequestStatus">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="requestStatus" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="intID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CancelVendorRequestStatusResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CancelVendorRequestStatusResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchRequestDetailsForViewChanges">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="vendorId" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchRequestDetailsForViewChangesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchRequestDetailsForViewChangesResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchBUByCountry">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Country_ID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchBUByCountryResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchBUByCountryResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchCountry_paramount">
+        <s:complexType />
+      </s:element>
+      <s:element name="FetchCountry_paramountResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchCountry_paramountResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchLists">
+        <s:complexType />
+      </s:element>
+      <s:element name="FetchListsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchListsResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchBankCategory">
+        <s:complexType />
+      </s:element>
+      <s:element name="FetchBankCategoryResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchBankCategoryResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchPaymentMethod_Paramount">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Country_ID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchPaymentMethod_ParamountResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchPaymentMethod_ParamountResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchWTCountryCode_Int">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Country_code" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchWTCountryCode_IntResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchWTCountryCode_IntResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchWithholdingTaxType_Int">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="strCountryID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchWithholdingTaxType_IntResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchWithholdingTaxType_IntResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchWithholdingTaxCode_Int">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="strCountryID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="strWithholdingTaxTypeID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchWithholdingTaxCode_IntResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchWithholdingTaxCode_IntResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchRecepientType_Int">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="strCountryID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="strWithholdingTaxTypeID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchRecepientType_IntResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchRecepientType_IntResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchPricingScheme">
+        <s:complexType />
+      </s:element>
+      <s:element name="FetchPricingSchemeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchPricingSchemeResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchHouseBank">
+        <s:complexType />
+      </s:element>
+      <s:element name="FetchHouseBankResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchHouseBankResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchFieldMap">
+        <s:complexType />
+      </s:element>
+      <s:element name="FetchFieldMapResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchFieldMapResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckBankCategory">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="strBankCategoryCode" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckBankCategoryResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CheckBankCategoryResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckBankKey">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="strBankKeyCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="strBankCountry" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckBankKeyResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CheckBankKeyResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchVendorPartnerType">
+        <s:complexType />
+      </s:element>
+      <s:element name="FetchVendorPartnerTypeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchVendorPartnerTypeResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchPOByCountry">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CountryID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchPOByCountryResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchPOByCountryResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchReconAcc_Int">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="BuCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="VendorPartnerType" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchReconAcc_IntResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchReconAcc_IntResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchCurrencyForInternational">
+        <s:complexType />
+      </s:element>
+      <s:element name="FetchCurrencyForInternationalResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchCurrencyForInternationalResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Fetch_Vendor_ID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="input" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Fetch_Vendor_IDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Fetch_Vendor_IDResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchSwiftCode">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="BankCountry" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="BankKey" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchSwiftCodeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchSwiftCodeResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchEU_ZONE">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CountryCode" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchEU_ZONEResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchEU_ZONEResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchCountryID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CountryName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchCountryIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchCountryIDResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchNextApprover">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RequestID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchNextApproverResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchNextApproverResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchCountryByPO">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="strPO" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchCountryByPOResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchCountryByPOResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchBUDetails">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="strCoCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="strPO" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchBUDetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchBUDetailsResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Fetch_Intl_CompanyCodesDetails">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="strBUCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="strCountryID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Fetch_Intl_CompanyCodesDetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Fetch_Intl_CompanyCodesDetailsResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckIFBUExits">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="strBUCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="strVendorID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="ID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckIFBUExitsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CheckIFBUExitsResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchReconAccAutoExtend">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="BuCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="VendorPartnerType" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchReconAccAutoExtendResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchReconAccAutoExtendResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchVendorPartnerTypeFromRecon">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="strReconAccount" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchVendorPartnerTypeFromReconResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchVendorPartnerTypeFromReconResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchBUByCompanyCode">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="strCoCode" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchBUByCompanyCodeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchBUByCompanyCodeResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchRequetsType">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="RequestID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchRequetsTypeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchRequetsTypeResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchBUByCountryAndCO">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="strCoCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CountryID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchBUByCountryAndCOResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchBUByCountryAndCOResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchIntlCountry">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="PO" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CoCode" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchIntlCountryResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchIntlCountryResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchExemptionReasonForWT">
+        <s:complexType />
+      </s:element>
+      <s:element name="FetchExemptionReasonForWTResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchExemptionReasonForWTResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchWithholdingTaxTypeForWT">
+        <s:complexType />
+      </s:element>
+      <s:element name="FetchWithholdingTaxTypeForWTResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchWithholdingTaxTypeForWTResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchRecipientTypeForWT">
+        <s:complexType />
+      </s:element>
+      <s:element name="FetchRecipientTypeForWTResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchRecipientTypeForWTResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchWithholdingTaxCodeForWT">
+        <s:complexType />
+      </s:element>
+      <s:element name="FetchWithholdingTaxCodeForWTResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchWithholdingTaxCodeForWTResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchBankNumber">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CountryId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="BankKey" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchBankNumberResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchBankNumberResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchCountryAndBU">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="strCoCode" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchCountryAndBUResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchCountryAndBUResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchCoCodeOnBU">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="strBUCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="strCountry" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchCoCodeOnBUResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchCoCodeOnBUResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchWithholdingTax_Master">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="VendorID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchWithholdingTax_MasterResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchWithholdingTax_MasterResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchWithholdingTax_Request">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="RequestID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchWithholdingTax_RequestResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchWithholdingTax_RequestResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FetchCountryBUCombination">
+        <s:complexType />
+      </s:element>
+      <s:element name="FetchCountryBUCombinationResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FetchCountryBUCombinationResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="VendorPortalValidationWebService">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sap_company" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="vendor_id" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="VendorPortalValidationWebServiceResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="VendorPortalValidationWebServiceResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="FetchCountrySoapIn">
+    <wsdl:part name="parameters" element="tns:FetchCountry" />
+  </wsdl:message>
+  <wsdl:message name="FetchCountrySoapOut">
+    <wsdl:part name="parameters" element="tns:FetchCountryResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchTradingPartnerSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchTradingPartner" />
+  </wsdl:message>
+  <wsdl:message name="FetchTradingPartnerSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchTradingPartnerResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchWTCountryCodeSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchWTCountryCode" />
+  </wsdl:message>
+  <wsdl:message name="FetchWTCountryCodeSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchWTCountryCodeResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchBUSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchBU" />
+  </wsdl:message>
+  <wsdl:message name="FetchBUSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchBUResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchRequestStatusSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchRequestStatus" />
+  </wsdl:message>
+  <wsdl:message name="FetchRequestStatusSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchRequestStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchSICCodesSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchSICCodes" />
+  </wsdl:message>
+  <wsdl:message name="FetchSICCodesSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchSICCodesResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchWithholdingTaxCodeSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchWithholdingTaxCode" />
+  </wsdl:message>
+  <wsdl:message name="FetchWithholdingTaxCodeSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchWithholdingTaxCodeResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchVendorPartnerType1SoapIn">
+    <wsdl:part name="parameters" element="tns:FetchVendorPartnerType1" />
+  </wsdl:message>
+  <wsdl:message name="FetchVendorPartnerType1SoapOut">
+    <wsdl:part name="parameters" element="tns:FetchVendorPartnerType1Response" />
+  </wsdl:message>
+  <wsdl:message name="CheckIfPurchasingOrgDetailsExistSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckIfPurchasingOrgDetailsExist" />
+  </wsdl:message>
+  <wsdl:message name="CheckIfPurchasingOrgDetailsExistSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckIfPurchasingOrgDetailsExistResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchWithholdingTaxTypeSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchWithholdingTaxType" />
+  </wsdl:message>
+  <wsdl:message name="FetchWithholdingTaxTypeSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchWithholdingTaxTypeResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchRecepientTypeSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchRecepientType" />
+  </wsdl:message>
+  <wsdl:message name="FetchRecepientTypeSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchRecepientTypeResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchDepartmentSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchDepartment" />
+  </wsdl:message>
+  <wsdl:message name="FetchDepartmentSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchDepartmentResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchVendorTypeSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchVendorType" />
+  </wsdl:message>
+  <wsdl:message name="FetchVendorTypeSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchVendorTypeResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchExemptionReasonSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchExemptionReason" />
+  </wsdl:message>
+  <wsdl:message name="FetchExemptionReasonSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchExemptionReasonResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchPaymentBlockSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchPaymentBlock" />
+  </wsdl:message>
+  <wsdl:message name="FetchPaymentBlockSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchPaymentBlockResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchPendingRequestsSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchPendingRequests" />
+  </wsdl:message>
+  <wsdl:message name="FetchPendingRequestsSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchPendingRequestsResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchMyRequestsSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchMyRequests" />
+  </wsdl:message>
+  <wsdl:message name="FetchMyRequestsSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchMyRequestsResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchVendorInflightHistorySoapIn">
+    <wsdl:part name="parameters" element="tns:FetchVendorInflightHistory" />
+  </wsdl:message>
+  <wsdl:message name="FetchVendorInflightHistorySoapOut">
+    <wsdl:part name="parameters" element="tns:FetchVendorInflightHistoryResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchVendorRequestVersionSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchVendorRequestVersion" />
+  </wsdl:message>
+  <wsdl:message name="FetchVendorRequestVersionSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchVendorRequestVersionResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchVendorIDOCSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchVendorIDOC" />
+  </wsdl:message>
+  <wsdl:message name="FetchVendorIDOCSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchVendorIDOCResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchVendorHistoryPendingSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchVendorHistoryPending" />
+  </wsdl:message>
+  <wsdl:message name="FetchVendorHistoryPendingSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchVendorHistoryPendingResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchVendorHistorySearchSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchVendorHistorySearch" />
+  </wsdl:message>
+  <wsdl:message name="FetchVendorHistorySearchSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchVendorHistorySearchResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchCurrencySoapIn">
+    <wsdl:part name="parameters" element="tns:FetchCurrency" />
+  </wsdl:message>
+  <wsdl:message name="FetchCurrencySoapOut">
+    <wsdl:part name="parameters" element="tns:FetchCurrencyResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchPreviousBUHeadApproversSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchPreviousBUHeadApprovers" />
+  </wsdl:message>
+  <wsdl:message name="FetchPreviousBUHeadApproversSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchPreviousBUHeadApproversResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchPreviousGroupApproversSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchPreviousGroupApprovers" />
+  </wsdl:message>
+  <wsdl:message name="FetchPreviousGroupApproversSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchPreviousGroupApproversResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchPaymentMethodSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchPaymentMethod" />
+  </wsdl:message>
+  <wsdl:message name="FetchPaymentMethodSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchPaymentMethodResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchReconnAccountsSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchReconnAccounts" />
+  </wsdl:message>
+  <wsdl:message name="FetchReconnAccountsSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchReconnAccountsResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchSortKeySoapIn">
+    <wsdl:part name="parameters" element="tns:FetchSortKey" />
+  </wsdl:message>
+  <wsdl:message name="FetchSortKeySoapOut">
+    <wsdl:part name="parameters" element="tns:FetchSortKeyResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchStatesSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchStates" />
+  </wsdl:message>
+  <wsdl:message name="FetchStatesSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchStatesResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchPaymentTermsSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchPaymentTerms" />
+  </wsdl:message>
+  <wsdl:message name="FetchPaymentTermsSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchPaymentTermsResponse" />
+  </wsdl:message>
+  <wsdl:message name="SearchVendorRequestsSoapIn">
+    <wsdl:part name="parameters" element="tns:SearchVendorRequests" />
+  </wsdl:message>
+  <wsdl:message name="SearchVendorRequestsSoapOut">
+    <wsdl:part name="parameters" element="tns:SearchVendorRequestsResponse" />
+  </wsdl:message>
+  <wsdl:message name="SearchVendorPendingRequestsSoapIn">
+    <wsdl:part name="parameters" element="tns:SearchVendorPendingRequests" />
+  </wsdl:message>
+  <wsdl:message name="SearchVendorPendingRequestsSoapOut">
+    <wsdl:part name="parameters" element="tns:SearchVendorPendingRequestsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ValidateRefMainVendorSoapIn">
+    <wsdl:part name="parameters" element="tns:ValidateRefMainVendor" />
+  </wsdl:message>
+  <wsdl:message name="ValidateRefMainVendorSoapOut">
+    <wsdl:part name="parameters" element="tns:ValidateRefMainVendorResponse" />
+  </wsdl:message>
+  <wsdl:message name="ValidateAlternatePayeeSoapIn">
+    <wsdl:part name="parameters" element="tns:ValidateAlternatePayee" />
+  </wsdl:message>
+  <wsdl:message name="ValidateAlternatePayeeSoapOut">
+    <wsdl:part name="parameters" element="tns:ValidateAlternatePayeeResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchVendorRequestWorkflowDetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchVendorRequestWorkflowDetails" />
+  </wsdl:message>
+  <wsdl:message name="FetchVendorRequestWorkflowDetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchVendorRequestWorkflowDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchVendorRequestVendorIDocDetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchVendorRequestVendorIDocDetails" />
+  </wsdl:message>
+  <wsdl:message name="FetchVendorRequestVendorIDocDetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchVendorRequestVendorIDocDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchVendorNoConfigDetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchVendorNoConfigDetails" />
+  </wsdl:message>
+  <wsdl:message name="FetchVendorNoConfigDetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchVendorNoConfigDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateVendorNoConfigDetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateVendorNoConfigDetails" />
+  </wsdl:message>
+  <wsdl:message name="UpdateVendorNoConfigDetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateVendorNoConfigDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="InsertVendorRequestSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertVendorRequest" />
+  </wsdl:message>
+  <wsdl:message name="InsertVendorRequestSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertVendorRequestResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateVendorRequestSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateVendorRequest" />
+  </wsdl:message>
+  <wsdl:message name="UpdateVendorRequestSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateVendorRequestResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchCompanyCodesSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchCompanyCodes" />
+  </wsdl:message>
+  <wsdl:message name="FetchCompanyCodesSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchCompanyCodesResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchVendorPartnerTypeOnReconAndBUSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchVendorPartnerTypeOnReconAndBU" />
+  </wsdl:message>
+  <wsdl:message name="FetchVendorPartnerTypeOnReconAndBUSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchVendorPartnerTypeOnReconAndBUResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchCompanyBUCodeSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchCompanyBUCode" />
+  </wsdl:message>
+  <wsdl:message name="FetchCompanyBUCodeSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchCompanyBUCodeResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchPurchasingOrganizationSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchPurchasingOrganization" />
+  </wsdl:message>
+  <wsdl:message name="FetchPurchasingOrganizationSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchPurchasingOrganizationResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchRequestIDSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchRequestID" />
+  </wsdl:message>
+  <wsdl:message name="FetchRequestIDSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchRequestIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchVendorMasterVendorIDocDetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchVendorMasterVendorIDocDetails" />
+  </wsdl:message>
+  <wsdl:message name="FetchVendorMasterVendorIDocDetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchVendorMasterVendorIDocDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchVendorMasterPendingSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchVendorMasterPending" />
+  </wsdl:message>
+  <wsdl:message name="FetchVendorMasterPendingSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchVendorMasterPendingResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchVendorMasterRequestDetailSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchVendorMasterRequestDetail" />
+  </wsdl:message>
+  <wsdl:message name="FetchVendorMasterRequestDetailSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchVendorMasterRequestDetailResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchServiceLocationsSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchServiceLocations" />
+  </wsdl:message>
+  <wsdl:message name="FetchServiceLocationsSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchServiceLocationsResponse" />
+  </wsdl:message>
+  <wsdl:message name="CancelVendorRequestStatusSoapIn">
+    <wsdl:part name="parameters" element="tns:CancelVendorRequestStatus" />
+  </wsdl:message>
+  <wsdl:message name="CancelVendorRequestStatusSoapOut">
+    <wsdl:part name="parameters" element="tns:CancelVendorRequestStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchRequestDetailsForViewChangesSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchRequestDetailsForViewChanges" />
+  </wsdl:message>
+  <wsdl:message name="FetchRequestDetailsForViewChangesSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchRequestDetailsForViewChangesResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchBUByCountrySoapIn">
+    <wsdl:part name="parameters" element="tns:FetchBUByCountry" />
+  </wsdl:message>
+  <wsdl:message name="FetchBUByCountrySoapOut">
+    <wsdl:part name="parameters" element="tns:FetchBUByCountryResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchCountry_paramountSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchCountry_paramount" />
+  </wsdl:message>
+  <wsdl:message name="FetchCountry_paramountSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchCountry_paramountResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchListsSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchLists" />
+  </wsdl:message>
+  <wsdl:message name="FetchListsSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchListsResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchBankCategorySoapIn">
+    <wsdl:part name="parameters" element="tns:FetchBankCategory" />
+  </wsdl:message>
+  <wsdl:message name="FetchBankCategorySoapOut">
+    <wsdl:part name="parameters" element="tns:FetchBankCategoryResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchPaymentMethod_ParamountSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchPaymentMethod_Paramount" />
+  </wsdl:message>
+  <wsdl:message name="FetchPaymentMethod_ParamountSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchPaymentMethod_ParamountResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchWTCountryCode_IntSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchWTCountryCode_Int" />
+  </wsdl:message>
+  <wsdl:message name="FetchWTCountryCode_IntSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchWTCountryCode_IntResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchWithholdingTaxType_IntSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchWithholdingTaxType_Int" />
+  </wsdl:message>
+  <wsdl:message name="FetchWithholdingTaxType_IntSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchWithholdingTaxType_IntResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchWithholdingTaxCode_IntSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchWithholdingTaxCode_Int" />
+  </wsdl:message>
+  <wsdl:message name="FetchWithholdingTaxCode_IntSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchWithholdingTaxCode_IntResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchRecepientType_IntSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchRecepientType_Int" />
+  </wsdl:message>
+  <wsdl:message name="FetchRecepientType_IntSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchRecepientType_IntResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchPricingSchemeSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchPricingScheme" />
+  </wsdl:message>
+  <wsdl:message name="FetchPricingSchemeSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchPricingSchemeResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchHouseBankSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchHouseBank" />
+  </wsdl:message>
+  <wsdl:message name="FetchHouseBankSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchHouseBankResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchFieldMapSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchFieldMap" />
+  </wsdl:message>
+  <wsdl:message name="FetchFieldMapSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchFieldMapResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckBankCategorySoapIn">
+    <wsdl:part name="parameters" element="tns:CheckBankCategory" />
+  </wsdl:message>
+  <wsdl:message name="CheckBankCategorySoapOut">
+    <wsdl:part name="parameters" element="tns:CheckBankCategoryResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckBankKeySoapIn">
+    <wsdl:part name="parameters" element="tns:CheckBankKey" />
+  </wsdl:message>
+  <wsdl:message name="CheckBankKeySoapOut">
+    <wsdl:part name="parameters" element="tns:CheckBankKeyResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchVendorPartnerTypeSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchVendorPartnerType" />
+  </wsdl:message>
+  <wsdl:message name="FetchVendorPartnerTypeSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchVendorPartnerTypeResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchPOByCountrySoapIn">
+    <wsdl:part name="parameters" element="tns:FetchPOByCountry" />
+  </wsdl:message>
+  <wsdl:message name="FetchPOByCountrySoapOut">
+    <wsdl:part name="parameters" element="tns:FetchPOByCountryResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchReconAcc_IntSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchReconAcc_Int" />
+  </wsdl:message>
+  <wsdl:message name="FetchReconAcc_IntSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchReconAcc_IntResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchCurrencyForInternationalSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchCurrencyForInternational" />
+  </wsdl:message>
+  <wsdl:message name="FetchCurrencyForInternationalSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchCurrencyForInternationalResponse" />
+  </wsdl:message>
+  <wsdl:message name="Fetch_Vendor_IDSoapIn">
+    <wsdl:part name="parameters" element="tns:Fetch_Vendor_ID" />
+  </wsdl:message>
+  <wsdl:message name="Fetch_Vendor_IDSoapOut">
+    <wsdl:part name="parameters" element="tns:Fetch_Vendor_IDResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchSwiftCodeSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchSwiftCode" />
+  </wsdl:message>
+  <wsdl:message name="FetchSwiftCodeSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchSwiftCodeResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchEU_ZONESoapIn">
+    <wsdl:part name="parameters" element="tns:FetchEU_ZONE" />
+  </wsdl:message>
+  <wsdl:message name="FetchEU_ZONESoapOut">
+    <wsdl:part name="parameters" element="tns:FetchEU_ZONEResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchCountryIDSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchCountryID" />
+  </wsdl:message>
+  <wsdl:message name="FetchCountryIDSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchCountryIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchNextApproverSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchNextApprover" />
+  </wsdl:message>
+  <wsdl:message name="FetchNextApproverSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchNextApproverResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchCountryByPOSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchCountryByPO" />
+  </wsdl:message>
+  <wsdl:message name="FetchCountryByPOSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchCountryByPOResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchBUDetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchBUDetails" />
+  </wsdl:message>
+  <wsdl:message name="FetchBUDetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchBUDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="Fetch_Intl_CompanyCodesDetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:Fetch_Intl_CompanyCodesDetails" />
+  </wsdl:message>
+  <wsdl:message name="Fetch_Intl_CompanyCodesDetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:Fetch_Intl_CompanyCodesDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckIFBUExitsSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckIFBUExits" />
+  </wsdl:message>
+  <wsdl:message name="CheckIFBUExitsSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckIFBUExitsResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchReconAccAutoExtendSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchReconAccAutoExtend" />
+  </wsdl:message>
+  <wsdl:message name="FetchReconAccAutoExtendSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchReconAccAutoExtendResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchVendorPartnerTypeFromReconSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchVendorPartnerTypeFromRecon" />
+  </wsdl:message>
+  <wsdl:message name="FetchVendorPartnerTypeFromReconSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchVendorPartnerTypeFromReconResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchBUByCompanyCodeSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchBUByCompanyCode" />
+  </wsdl:message>
+  <wsdl:message name="FetchBUByCompanyCodeSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchBUByCompanyCodeResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchRequetsTypeSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchRequetsType" />
+  </wsdl:message>
+  <wsdl:message name="FetchRequetsTypeSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchRequetsTypeResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchBUByCountryAndCOSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchBUByCountryAndCO" />
+  </wsdl:message>
+  <wsdl:message name="FetchBUByCountryAndCOSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchBUByCountryAndCOResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchIntlCountrySoapIn">
+    <wsdl:part name="parameters" element="tns:FetchIntlCountry" />
+  </wsdl:message>
+  <wsdl:message name="FetchIntlCountrySoapOut">
+    <wsdl:part name="parameters" element="tns:FetchIntlCountryResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchExemptionReasonForWTSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchExemptionReasonForWT" />
+  </wsdl:message>
+  <wsdl:message name="FetchExemptionReasonForWTSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchExemptionReasonForWTResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchWithholdingTaxTypeForWTSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchWithholdingTaxTypeForWT" />
+  </wsdl:message>
+  <wsdl:message name="FetchWithholdingTaxTypeForWTSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchWithholdingTaxTypeForWTResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchRecipientTypeForWTSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchRecipientTypeForWT" />
+  </wsdl:message>
+  <wsdl:message name="FetchRecipientTypeForWTSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchRecipientTypeForWTResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchWithholdingTaxCodeForWTSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchWithholdingTaxCodeForWT" />
+  </wsdl:message>
+  <wsdl:message name="FetchWithholdingTaxCodeForWTSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchWithholdingTaxCodeForWTResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchBankNumberSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchBankNumber" />
+  </wsdl:message>
+  <wsdl:message name="FetchBankNumberSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchBankNumberResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchCountryAndBUSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchCountryAndBU" />
+  </wsdl:message>
+  <wsdl:message name="FetchCountryAndBUSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchCountryAndBUResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchCoCodeOnBUSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchCoCodeOnBU" />
+  </wsdl:message>
+  <wsdl:message name="FetchCoCodeOnBUSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchCoCodeOnBUResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchWithholdingTax_MasterSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchWithholdingTax_Master" />
+  </wsdl:message>
+  <wsdl:message name="FetchWithholdingTax_MasterSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchWithholdingTax_MasterResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchWithholdingTax_RequestSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchWithholdingTax_Request" />
+  </wsdl:message>
+  <wsdl:message name="FetchWithholdingTax_RequestSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchWithholdingTax_RequestResponse" />
+  </wsdl:message>
+  <wsdl:message name="FetchCountryBUCombinationSoapIn">
+    <wsdl:part name="parameters" element="tns:FetchCountryBUCombination" />
+  </wsdl:message>
+  <wsdl:message name="FetchCountryBUCombinationSoapOut">
+    <wsdl:part name="parameters" element="tns:FetchCountryBUCombinationResponse" />
+  </wsdl:message>
+  <wsdl:message name="VendorPortalValidationWebServiceSoapIn">
+    <wsdl:part name="parameters" element="tns:VendorPortalValidationWebService" />
+  </wsdl:message>
+  <wsdl:message name="VendorPortalValidationWebServiceSoapOut">
+    <wsdl:part name="parameters" element="tns:VendorPortalValidationWebServiceResponse" />
+  </wsdl:message>
+  <wsdl:portType name="VMR_ServiceSoap">
+    <wsdl:operation name="FetchCountry">
+      <wsdl:input message="tns:FetchCountrySoapIn" />
+      <wsdl:output message="tns:FetchCountrySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchTradingPartner">
+      <wsdl:input message="tns:FetchTradingPartnerSoapIn" />
+      <wsdl:output message="tns:FetchTradingPartnerSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchWTCountryCode">
+      <wsdl:input message="tns:FetchWTCountryCodeSoapIn" />
+      <wsdl:output message="tns:FetchWTCountryCodeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchBU">
+      <wsdl:input message="tns:FetchBUSoapIn" />
+      <wsdl:output message="tns:FetchBUSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchRequestStatus">
+      <wsdl:input message="tns:FetchRequestStatusSoapIn" />
+      <wsdl:output message="tns:FetchRequestStatusSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchSICCodes">
+      <wsdl:input message="tns:FetchSICCodesSoapIn" />
+      <wsdl:output message="tns:FetchSICCodesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchWithholdingTaxCode">
+      <wsdl:input message="tns:FetchWithholdingTaxCodeSoapIn" />
+      <wsdl:output message="tns:FetchWithholdingTaxCodeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchVendorPartnerType1">
+      <wsdl:input message="tns:FetchVendorPartnerType1SoapIn" />
+      <wsdl:output message="tns:FetchVendorPartnerType1SoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckIfPurchasingOrgDetailsExist">
+      <wsdl:input message="tns:CheckIfPurchasingOrgDetailsExistSoapIn" />
+      <wsdl:output message="tns:CheckIfPurchasingOrgDetailsExistSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchWithholdingTaxType">
+      <wsdl:input message="tns:FetchWithholdingTaxTypeSoapIn" />
+      <wsdl:output message="tns:FetchWithholdingTaxTypeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchRecepientType">
+      <wsdl:input message="tns:FetchRecepientTypeSoapIn" />
+      <wsdl:output message="tns:FetchRecepientTypeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchDepartment">
+      <wsdl:input message="tns:FetchDepartmentSoapIn" />
+      <wsdl:output message="tns:FetchDepartmentSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchVendorType">
+      <wsdl:input message="tns:FetchVendorTypeSoapIn" />
+      <wsdl:output message="tns:FetchVendorTypeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchExemptionReason">
+      <wsdl:input message="tns:FetchExemptionReasonSoapIn" />
+      <wsdl:output message="tns:FetchExemptionReasonSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchPaymentBlock">
+      <wsdl:input message="tns:FetchPaymentBlockSoapIn" />
+      <wsdl:output message="tns:FetchPaymentBlockSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchPendingRequests">
+      <wsdl:input message="tns:FetchPendingRequestsSoapIn" />
+      <wsdl:output message="tns:FetchPendingRequestsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchMyRequests">
+      <wsdl:input message="tns:FetchMyRequestsSoapIn" />
+      <wsdl:output message="tns:FetchMyRequestsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchVendorInflightHistory">
+      <wsdl:input message="tns:FetchVendorInflightHistorySoapIn" />
+      <wsdl:output message="tns:FetchVendorInflightHistorySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchVendorRequestVersion">
+      <wsdl:input message="tns:FetchVendorRequestVersionSoapIn" />
+      <wsdl:output message="tns:FetchVendorRequestVersionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchVendorIDOC">
+      <wsdl:input message="tns:FetchVendorIDOCSoapIn" />
+      <wsdl:output message="tns:FetchVendorIDOCSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchVendorHistoryPending">
+      <wsdl:input message="tns:FetchVendorHistoryPendingSoapIn" />
+      <wsdl:output message="tns:FetchVendorHistoryPendingSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchVendorHistorySearch">
+      <wsdl:input message="tns:FetchVendorHistorySearchSoapIn" />
+      <wsdl:output message="tns:FetchVendorHistorySearchSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchCurrency">
+      <wsdl:input message="tns:FetchCurrencySoapIn" />
+      <wsdl:output message="tns:FetchCurrencySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchPreviousBUHeadApprovers">
+      <wsdl:input message="tns:FetchPreviousBUHeadApproversSoapIn" />
+      <wsdl:output message="tns:FetchPreviousBUHeadApproversSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchPreviousGroupApprovers">
+      <wsdl:input message="tns:FetchPreviousGroupApproversSoapIn" />
+      <wsdl:output message="tns:FetchPreviousGroupApproversSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchPaymentMethod">
+      <wsdl:input message="tns:FetchPaymentMethodSoapIn" />
+      <wsdl:output message="tns:FetchPaymentMethodSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchReconnAccounts">
+      <wsdl:input message="tns:FetchReconnAccountsSoapIn" />
+      <wsdl:output message="tns:FetchReconnAccountsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchSortKey">
+      <wsdl:input message="tns:FetchSortKeySoapIn" />
+      <wsdl:output message="tns:FetchSortKeySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchStates">
+      <wsdl:input message="tns:FetchStatesSoapIn" />
+      <wsdl:output message="tns:FetchStatesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchPaymentTerms">
+      <wsdl:input message="tns:FetchPaymentTermsSoapIn" />
+      <wsdl:output message="tns:FetchPaymentTermsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SearchVendorRequests">
+      <wsdl:input message="tns:SearchVendorRequestsSoapIn" />
+      <wsdl:output message="tns:SearchVendorRequestsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SearchVendorPendingRequests">
+      <wsdl:input message="tns:SearchVendorPendingRequestsSoapIn" />
+      <wsdl:output message="tns:SearchVendorPendingRequestsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ValidateRefMainVendor">
+      <wsdl:input message="tns:ValidateRefMainVendorSoapIn" />
+      <wsdl:output message="tns:ValidateRefMainVendorSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ValidateAlternatePayee">
+      <wsdl:input message="tns:ValidateAlternatePayeeSoapIn" />
+      <wsdl:output message="tns:ValidateAlternatePayeeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchVendorRequestWorkflowDetails">
+      <wsdl:input message="tns:FetchVendorRequestWorkflowDetailsSoapIn" />
+      <wsdl:output message="tns:FetchVendorRequestWorkflowDetailsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchVendorRequestVendorIDocDetails">
+      <wsdl:input message="tns:FetchVendorRequestVendorIDocDetailsSoapIn" />
+      <wsdl:output message="tns:FetchVendorRequestVendorIDocDetailsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchVendorNoConfigDetails">
+      <wsdl:input message="tns:FetchVendorNoConfigDetailsSoapIn" />
+      <wsdl:output message="tns:FetchVendorNoConfigDetailsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateVendorNoConfigDetails">
+      <wsdl:input message="tns:UpdateVendorNoConfigDetailsSoapIn" />
+      <wsdl:output message="tns:UpdateVendorNoConfigDetailsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertVendorRequest">
+      <wsdl:input message="tns:InsertVendorRequestSoapIn" />
+      <wsdl:output message="tns:InsertVendorRequestSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateVendorRequest">
+      <wsdl:input message="tns:UpdateVendorRequestSoapIn" />
+      <wsdl:output message="tns:UpdateVendorRequestSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchCompanyCodes">
+      <wsdl:input message="tns:FetchCompanyCodesSoapIn" />
+      <wsdl:output message="tns:FetchCompanyCodesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchVendorPartnerTypeOnReconAndBU">
+      <wsdl:input message="tns:FetchVendorPartnerTypeOnReconAndBUSoapIn" />
+      <wsdl:output message="tns:FetchVendorPartnerTypeOnReconAndBUSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchCompanyBUCode">
+      <wsdl:input message="tns:FetchCompanyBUCodeSoapIn" />
+      <wsdl:output message="tns:FetchCompanyBUCodeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchPurchasingOrganization">
+      <wsdl:input message="tns:FetchPurchasingOrganizationSoapIn" />
+      <wsdl:output message="tns:FetchPurchasingOrganizationSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchRequestID">
+      <wsdl:input message="tns:FetchRequestIDSoapIn" />
+      <wsdl:output message="tns:FetchRequestIDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchVendorMasterVendorIDocDetails">
+      <wsdl:input message="tns:FetchVendorMasterVendorIDocDetailsSoapIn" />
+      <wsdl:output message="tns:FetchVendorMasterVendorIDocDetailsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchVendorMasterPending">
+      <wsdl:input message="tns:FetchVendorMasterPendingSoapIn" />
+      <wsdl:output message="tns:FetchVendorMasterPendingSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchVendorMasterRequestDetail">
+      <wsdl:input message="tns:FetchVendorMasterRequestDetailSoapIn" />
+      <wsdl:output message="tns:FetchVendorMasterRequestDetailSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchServiceLocations">
+      <wsdl:input message="tns:FetchServiceLocationsSoapIn" />
+      <wsdl:output message="tns:FetchServiceLocationsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CancelVendorRequestStatus">
+      <wsdl:input message="tns:CancelVendorRequestStatusSoapIn" />
+      <wsdl:output message="tns:CancelVendorRequestStatusSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchRequestDetailsForViewChanges">
+      <wsdl:input message="tns:FetchRequestDetailsForViewChangesSoapIn" />
+      <wsdl:output message="tns:FetchRequestDetailsForViewChangesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchBUByCountry">
+      <wsdl:input message="tns:FetchBUByCountrySoapIn" />
+      <wsdl:output message="tns:FetchBUByCountrySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchCountry_paramount">
+      <wsdl:input message="tns:FetchCountry_paramountSoapIn" />
+      <wsdl:output message="tns:FetchCountry_paramountSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchLists">
+      <wsdl:input message="tns:FetchListsSoapIn" />
+      <wsdl:output message="tns:FetchListsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchBankCategory">
+      <wsdl:input message="tns:FetchBankCategorySoapIn" />
+      <wsdl:output message="tns:FetchBankCategorySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchPaymentMethod_Paramount">
+      <wsdl:input message="tns:FetchPaymentMethod_ParamountSoapIn" />
+      <wsdl:output message="tns:FetchPaymentMethod_ParamountSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchWTCountryCode_Int">
+      <wsdl:input message="tns:FetchWTCountryCode_IntSoapIn" />
+      <wsdl:output message="tns:FetchWTCountryCode_IntSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchWithholdingTaxType_Int">
+      <wsdl:input message="tns:FetchWithholdingTaxType_IntSoapIn" />
+      <wsdl:output message="tns:FetchWithholdingTaxType_IntSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchWithholdingTaxCode_Int">
+      <wsdl:input message="tns:FetchWithholdingTaxCode_IntSoapIn" />
+      <wsdl:output message="tns:FetchWithholdingTaxCode_IntSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchRecepientType_Int">
+      <wsdl:input message="tns:FetchRecepientType_IntSoapIn" />
+      <wsdl:output message="tns:FetchRecepientType_IntSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchPricingScheme">
+      <wsdl:input message="tns:FetchPricingSchemeSoapIn" />
+      <wsdl:output message="tns:FetchPricingSchemeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchHouseBank">
+      <wsdl:input message="tns:FetchHouseBankSoapIn" />
+      <wsdl:output message="tns:FetchHouseBankSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchFieldMap">
+      <wsdl:input message="tns:FetchFieldMapSoapIn" />
+      <wsdl:output message="tns:FetchFieldMapSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckBankCategory">
+      <wsdl:input message="tns:CheckBankCategorySoapIn" />
+      <wsdl:output message="tns:CheckBankCategorySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckBankKey">
+      <wsdl:input message="tns:CheckBankKeySoapIn" />
+      <wsdl:output message="tns:CheckBankKeySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchVendorPartnerType">
+      <wsdl:input message="tns:FetchVendorPartnerTypeSoapIn" />
+      <wsdl:output message="tns:FetchVendorPartnerTypeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchPOByCountry">
+      <wsdl:input message="tns:FetchPOByCountrySoapIn" />
+      <wsdl:output message="tns:FetchPOByCountrySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchReconAcc_Int">
+      <wsdl:input message="tns:FetchReconAcc_IntSoapIn" />
+      <wsdl:output message="tns:FetchReconAcc_IntSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchCurrencyForInternational">
+      <wsdl:input message="tns:FetchCurrencyForInternationalSoapIn" />
+      <wsdl:output message="tns:FetchCurrencyForInternationalSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Fetch_Vendor_ID">
+      <wsdl:input message="tns:Fetch_Vendor_IDSoapIn" />
+      <wsdl:output message="tns:Fetch_Vendor_IDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchSwiftCode">
+      <wsdl:input message="tns:FetchSwiftCodeSoapIn" />
+      <wsdl:output message="tns:FetchSwiftCodeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchEU_ZONE">
+      <wsdl:input message="tns:FetchEU_ZONESoapIn" />
+      <wsdl:output message="tns:FetchEU_ZONESoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchCountryID">
+      <wsdl:input message="tns:FetchCountryIDSoapIn" />
+      <wsdl:output message="tns:FetchCountryIDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchNextApprover">
+      <wsdl:input message="tns:FetchNextApproverSoapIn" />
+      <wsdl:output message="tns:FetchNextApproverSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchCountryByPO">
+      <wsdl:input message="tns:FetchCountryByPOSoapIn" />
+      <wsdl:output message="tns:FetchCountryByPOSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchBUDetails">
+      <wsdl:input message="tns:FetchBUDetailsSoapIn" />
+      <wsdl:output message="tns:FetchBUDetailsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Fetch_Intl_CompanyCodesDetails">
+      <wsdl:input message="tns:Fetch_Intl_CompanyCodesDetailsSoapIn" />
+      <wsdl:output message="tns:Fetch_Intl_CompanyCodesDetailsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckIFBUExits">
+      <wsdl:input message="tns:CheckIFBUExitsSoapIn" />
+      <wsdl:output message="tns:CheckIFBUExitsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchReconAccAutoExtend">
+      <wsdl:input message="tns:FetchReconAccAutoExtendSoapIn" />
+      <wsdl:output message="tns:FetchReconAccAutoExtendSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchVendorPartnerTypeFromRecon">
+      <wsdl:input message="tns:FetchVendorPartnerTypeFromReconSoapIn" />
+      <wsdl:output message="tns:FetchVendorPartnerTypeFromReconSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchBUByCompanyCode">
+      <wsdl:input message="tns:FetchBUByCompanyCodeSoapIn" />
+      <wsdl:output message="tns:FetchBUByCompanyCodeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchRequetsType">
+      <wsdl:input message="tns:FetchRequetsTypeSoapIn" />
+      <wsdl:output message="tns:FetchRequetsTypeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchBUByCountryAndCO">
+      <wsdl:input message="tns:FetchBUByCountryAndCOSoapIn" />
+      <wsdl:output message="tns:FetchBUByCountryAndCOSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchIntlCountry">
+      <wsdl:input message="tns:FetchIntlCountrySoapIn" />
+      <wsdl:output message="tns:FetchIntlCountrySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchExemptionReasonForWT">
+      <wsdl:input message="tns:FetchExemptionReasonForWTSoapIn" />
+      <wsdl:output message="tns:FetchExemptionReasonForWTSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchWithholdingTaxTypeForWT">
+      <wsdl:input message="tns:FetchWithholdingTaxTypeForWTSoapIn" />
+      <wsdl:output message="tns:FetchWithholdingTaxTypeForWTSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchRecipientTypeForWT">
+      <wsdl:input message="tns:FetchRecipientTypeForWTSoapIn" />
+      <wsdl:output message="tns:FetchRecipientTypeForWTSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchWithholdingTaxCodeForWT">
+      <wsdl:input message="tns:FetchWithholdingTaxCodeForWTSoapIn" />
+      <wsdl:output message="tns:FetchWithholdingTaxCodeForWTSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchBankNumber">
+      <wsdl:input message="tns:FetchBankNumberSoapIn" />
+      <wsdl:output message="tns:FetchBankNumberSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchCountryAndBU">
+      <wsdl:input message="tns:FetchCountryAndBUSoapIn" />
+      <wsdl:output message="tns:FetchCountryAndBUSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchCoCodeOnBU">
+      <wsdl:input message="tns:FetchCoCodeOnBUSoapIn" />
+      <wsdl:output message="tns:FetchCoCodeOnBUSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchWithholdingTax_Master">
+      <wsdl:input message="tns:FetchWithholdingTax_MasterSoapIn" />
+      <wsdl:output message="tns:FetchWithholdingTax_MasterSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchWithholdingTax_Request">
+      <wsdl:input message="tns:FetchWithholdingTax_RequestSoapIn" />
+      <wsdl:output message="tns:FetchWithholdingTax_RequestSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FetchCountryBUCombination">
+      <wsdl:input message="tns:FetchCountryBUCombinationSoapIn" />
+      <wsdl:output message="tns:FetchCountryBUCombinationSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="VendorPortalValidationWebService">
+      <wsdl:input message="tns:VendorPortalValidationWebServiceSoapIn" />
+      <wsdl:output message="tns:VendorPortalValidationWebServiceSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="VMR_ServiceSoap" type="tns:VMR_ServiceSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="FetchCountry">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchCountry" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchTradingPartner">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchTradingPartner" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchWTCountryCode">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchWTCountryCode" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchBU">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchBU" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchRequestStatus">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchRequestStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchSICCodes">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchSICCodes" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchWithholdingTaxCode">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchWithholdingTaxCode" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchVendorPartnerType1">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchVendorPartnerType1" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckIfPurchasingOrgDetailsExist">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/CheckIfPurchasingOrgDetailsExist" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchWithholdingTaxType">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchWithholdingTaxType" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchRecepientType">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchRecepientType" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchDepartment">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchDepartment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchVendorType">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchVendorType" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchExemptionReason">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchExemptionReason" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchPaymentBlock">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchPaymentBlock" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchPendingRequests">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchPendingRequests" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchMyRequests">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchMyRequests" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchVendorInflightHistory">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchVendorInflightHistory" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchVendorRequestVersion">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchVendorRequestVersion" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchVendorIDOC">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchVendorIDOC" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchVendorHistoryPending">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchVendorHistoryPending" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchVendorHistorySearch">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchVendorHistorySearch" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchCurrency">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchCurrency" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchPreviousBUHeadApprovers">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchPreviousBUHeadApprovers" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchPreviousGroupApprovers">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchPreviousGroupApprovers" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchPaymentMethod">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchPaymentMethod" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchReconnAccounts">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchReconnAccounts" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchSortKey">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchSortKey" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchStates">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchStates" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchPaymentTerms">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchPaymentTerms" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SearchVendorRequests">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/SearchVendorRequests" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SearchVendorPendingRequests">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/SearchVendorPendingRequests" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidateRefMainVendor">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/ValidateRefMainVendor" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidateAlternatePayee">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/ValidateAlternatePayee" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchVendorRequestWorkflowDetails">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchVendorRequestWorkflowDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchVendorRequestVendorIDocDetails">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchVendorRequestVendorIDocDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchVendorNoConfigDetails">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchVendorNoConfigDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateVendorNoConfigDetails">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/UpdateVendorNoConfigDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertVendorRequest">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/InsertVendorRequest" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateVendorRequest">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/UpdateVendorRequest" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchCompanyCodes">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchCompanyCodes" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchVendorPartnerTypeOnReconAndBU">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchVendorPartnerTypeOnReconAndBU" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchCompanyBUCode">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchCompanyBUCode" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchPurchasingOrganization">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchPurchasingOrganization" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchRequestID">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchRequestID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchVendorMasterVendorIDocDetails">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchVendorMasterVendorIDocDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchVendorMasterPending">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchVendorMasterPending" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchVendorMasterRequestDetail">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchVendorMasterRequestDetail" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchServiceLocations">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchServiceLocations" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CancelVendorRequestStatus">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/CancelVendorRequestStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchRequestDetailsForViewChanges">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchRequestDetailsForViewChanges" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchBUByCountry">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchBUByCountry" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchCountry_paramount">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchCountry_paramount" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchLists">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchLists" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchBankCategory">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchBankCategory" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchPaymentMethod_Paramount">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchPaymentMethod_Paramount" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchWTCountryCode_Int">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchWTCountryCode_Int" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchWithholdingTaxType_Int">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchWithholdingTaxType_Int" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchWithholdingTaxCode_Int">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchWithholdingTaxCode_Int" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchRecepientType_Int">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchRecepientType_Int" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchPricingScheme">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchPricingScheme" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchHouseBank">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchHouseBank" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchFieldMap">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchFieldMap" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckBankCategory">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/CheckBankCategory" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckBankKey">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/CheckBankKey" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchVendorPartnerType">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchVendorPartnerType" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchPOByCountry">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchPOByCountry" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchReconAcc_Int">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchReconAcc_Int" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchCurrencyForInternational">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchCurrencyForInternational" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Fetch_Vendor_ID">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/Fetch_Vendor_ID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchSwiftCode">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchSwiftCode" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchEU_ZONE">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchEU_ZONE" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchCountryID">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchCountryID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchNextApprover">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchNextApprover" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchCountryByPO">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchCountryByPO" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchBUDetails">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchBUDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Fetch_Intl_CompanyCodesDetails">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/Fetch_Intl_CompanyCodesDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckIFBUExits">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/CheckIFBUExits" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchReconAccAutoExtend">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchReconAccAutoExtend" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchVendorPartnerTypeFromRecon">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchVendorPartnerTypeFromRecon" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchBUByCompanyCode">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchBUByCompanyCode" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchRequetsType">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchRequetsType" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchBUByCountryAndCO">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchBUByCountryAndCO" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchIntlCountry">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchIntlCountry" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchExemptionReasonForWT">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchExemptionReasonForWT" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchWithholdingTaxTypeForWT">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchWithholdingTaxTypeForWT" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchRecipientTypeForWT">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchRecipientTypeForWT" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchWithholdingTaxCodeForWT">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchWithholdingTaxCodeForWT" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchBankNumber">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchBankNumber" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchCountryAndBU">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchCountryAndBU" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchCoCodeOnBU">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchCoCodeOnBU" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchWithholdingTax_Master">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchWithholdingTax_Master" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchWithholdingTax_Request">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchWithholdingTax_Request" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchCountryBUCombination">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/FetchCountryBUCombination" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VendorPortalValidationWebService">
+      <soap:operation soapAction="urn:paramount:SAPPortalService/VendorPortalValidationWebService" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="VMR_ServiceSoap12" type="tns:VMR_ServiceSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="FetchCountry">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchCountry" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchTradingPartner">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchTradingPartner" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchWTCountryCode">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchWTCountryCode" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchBU">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchBU" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchRequestStatus">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchRequestStatus" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchSICCodes">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchSICCodes" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchWithholdingTaxCode">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchWithholdingTaxCode" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchVendorPartnerType1">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchVendorPartnerType1" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckIfPurchasingOrgDetailsExist">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/CheckIfPurchasingOrgDetailsExist" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchWithholdingTaxType">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchWithholdingTaxType" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchRecepientType">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchRecepientType" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchDepartment">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchDepartment" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchVendorType">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchVendorType" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchExemptionReason">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchExemptionReason" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchPaymentBlock">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchPaymentBlock" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchPendingRequests">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchPendingRequests" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchMyRequests">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchMyRequests" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchVendorInflightHistory">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchVendorInflightHistory" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchVendorRequestVersion">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchVendorRequestVersion" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchVendorIDOC">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchVendorIDOC" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchVendorHistoryPending">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchVendorHistoryPending" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchVendorHistorySearch">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchVendorHistorySearch" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchCurrency">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchCurrency" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchPreviousBUHeadApprovers">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchPreviousBUHeadApprovers" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchPreviousGroupApprovers">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchPreviousGroupApprovers" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchPaymentMethod">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchPaymentMethod" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchReconnAccounts">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchReconnAccounts" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchSortKey">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchSortKey" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchStates">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchStates" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchPaymentTerms">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchPaymentTerms" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SearchVendorRequests">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/SearchVendorRequests" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SearchVendorPendingRequests">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/SearchVendorPendingRequests" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidateRefMainVendor">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/ValidateRefMainVendor" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidateAlternatePayee">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/ValidateAlternatePayee" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchVendorRequestWorkflowDetails">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchVendorRequestWorkflowDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchVendorRequestVendorIDocDetails">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchVendorRequestVendorIDocDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchVendorNoConfigDetails">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchVendorNoConfigDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateVendorNoConfigDetails">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/UpdateVendorNoConfigDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertVendorRequest">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/InsertVendorRequest" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateVendorRequest">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/UpdateVendorRequest" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchCompanyCodes">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchCompanyCodes" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchVendorPartnerTypeOnReconAndBU">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchVendorPartnerTypeOnReconAndBU" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchCompanyBUCode">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchCompanyBUCode" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchPurchasingOrganization">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchPurchasingOrganization" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchRequestID">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchRequestID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchVendorMasterVendorIDocDetails">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchVendorMasterVendorIDocDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchVendorMasterPending">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchVendorMasterPending" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchVendorMasterRequestDetail">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchVendorMasterRequestDetail" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchServiceLocations">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchServiceLocations" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CancelVendorRequestStatus">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/CancelVendorRequestStatus" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchRequestDetailsForViewChanges">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchRequestDetailsForViewChanges" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchBUByCountry">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchBUByCountry" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchCountry_paramount">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchCountry_paramount" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchLists">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchLists" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchBankCategory">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchBankCategory" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchPaymentMethod_Paramount">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchPaymentMethod_Paramount" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchWTCountryCode_Int">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchWTCountryCode_Int" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchWithholdingTaxType_Int">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchWithholdingTaxType_Int" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchWithholdingTaxCode_Int">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchWithholdingTaxCode_Int" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchRecepientType_Int">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchRecepientType_Int" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchPricingScheme">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchPricingScheme" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchHouseBank">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchHouseBank" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchFieldMap">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchFieldMap" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckBankCategory">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/CheckBankCategory" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckBankKey">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/CheckBankKey" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchVendorPartnerType">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchVendorPartnerType" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchPOByCountry">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchPOByCountry" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchReconAcc_Int">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchReconAcc_Int" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchCurrencyForInternational">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchCurrencyForInternational" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Fetch_Vendor_ID">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/Fetch_Vendor_ID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchSwiftCode">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchSwiftCode" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchEU_ZONE">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchEU_ZONE" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchCountryID">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchCountryID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchNextApprover">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchNextApprover" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchCountryByPO">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchCountryByPO" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchBUDetails">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchBUDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Fetch_Intl_CompanyCodesDetails">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/Fetch_Intl_CompanyCodesDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckIFBUExits">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/CheckIFBUExits" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchReconAccAutoExtend">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchReconAccAutoExtend" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchVendorPartnerTypeFromRecon">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchVendorPartnerTypeFromRecon" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchBUByCompanyCode">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchBUByCompanyCode" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchRequetsType">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchRequetsType" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchBUByCountryAndCO">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchBUByCountryAndCO" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchIntlCountry">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchIntlCountry" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchExemptionReasonForWT">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchExemptionReasonForWT" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchWithholdingTaxTypeForWT">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchWithholdingTaxTypeForWT" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchRecipientTypeForWT">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchRecipientTypeForWT" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchWithholdingTaxCodeForWT">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchWithholdingTaxCodeForWT" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchBankNumber">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchBankNumber" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchCountryAndBU">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchCountryAndBU" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchCoCodeOnBU">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchCoCodeOnBU" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchWithholdingTax_Master">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchWithholdingTax_Master" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchWithholdingTax_Request">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchWithholdingTax_Request" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FetchCountryBUCombination">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/FetchCountryBUCombination" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VendorPortalValidationWebService">
+      <soap12:operation soapAction="urn:paramount:SAPPortalService/VendorPortalValidationWebService" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="VMR_Service">
+    <wsdl:port name="VMR_ServiceSoap" binding="tns:VMR_ServiceSoap">
+      <soap:address location="http://portaleaiservice:8081/PortalServices/VMR_Service.asmx" />
+    </wsdl:port>
+    <wsdl:port name="VMR_ServiceSoap12" binding="tns:VMR_ServiceSoap12">
+      <soap12:address location="http://portaleaiservice:8081/PortalServices/VMR_Service.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

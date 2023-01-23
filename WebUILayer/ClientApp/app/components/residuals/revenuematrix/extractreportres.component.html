@@ -1,0 +1,77 @@
+﻿<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default">
+                <div class="kendo-panel-heading">
+                    <b>Extract Revenue Matrix Report</b>
+                    <buttonpanel [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="inline-control min-width all-top">
+                        <div class="inline-group">
+                            <div class="form-group">
+                                <div class="mask-text cust-text-focus">
+                                    <multiselect [(dataSource)]="reportGroupList" [(selectedValues)]="entity.selectedReportGroup" class="cust-widget" (OnValueChange)="onChangeReportGroup($event)"></multiselect>
+                                    <label class="control-label">Reporting Group</label>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="inline-group">
+                            <div class="form-group">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <datepicker name="periodEndDate" id="periodEnd" [(datepickerValue)]="entity.periodEndDate" (onChange)="onChangePeriodEndDate($event)" (onClear)="onClearPeriodEndDate($event)" [(ngModel)]="entity.periodEndDateFormatted" ngDefaultControl name="periodEndDate" class="cust-widget"></datepicker>
+                                        <label class="control-label"> Period End</label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-6 col-md-3">
+                            <div class="form-group">
+                                <div class="mask-text data-clear-button">
+                                    <input type="text" name="product" inputfocus [(ngModel)]="entity.seriesTitle" readonly />
+                                    <label class="control-label" for="product"> Family </label>
+                                    <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'product')">
+                                    </span>
+                                    <span class="cust-side-btn" (click)="openFlyoffSearch()" title="Flyoff Search">
+                                        <span class="k-icon k-i-find-and-replace"></span>
+                                    </span>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-6 col-md-3">
+                            <div class="form-group">
+                                <div class="mask-text">
+                                    <input type="text" name="familyProduct" inputfocus [(ngModel)]="entity.seasonTitle" readonly />
+                                    <label class="control-label">Product</label>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-6 col-md-3">
+                            <div class="form-group">
+                                <div class="mask-text">
+                                    <input type="text" name="issue" inputfocus [(ngModel)]="entity.episodeTitle" readonly />
+                                    <label class="control-label">Issue</label>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer">
+                    <div class="inline-control text-right">
+                        <div class="inline-group"><button (click)="onClickSubmit()" [primary]="true" kendoButton [disabled]="false">Submit</button></div>
+                        <div class="inline-group"><button (click)="onClickClear()" kendoButton [disabled]="false">Clear</button></div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

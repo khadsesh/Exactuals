@@ -1,0 +1,42 @@
+﻿<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" [disabled]="false" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default">
+                <div class="kendo-panel-heading">
+                    View Episodes<span *ngIf="searchModel"> for</span> <b>{{searchModel?.mpmNumber}} - {{searchModel?.productTitle}}</b>
+                    <buttonpanel (onClickUpdate)="onClickUpdate()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <div [class.hide]="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                        <section class="top-result-ctrl" #topResultCtrl>
+                            <div class="form-group">
+                                <div class="inline-control">
+                                    <div class="inline-group">
+                                        <button (click)="onClickBack()" kendoButton>Back</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                        <div class="clearfix"> </div>
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (ondblClickrow)="onDoubleClickGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows" tooltipRequired="'true'"></gridview>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kendo-panel  kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                        <div class="kendo-panel-heading">
+                            <b> Product Detail</b>
+                            <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="closeDlg()">
+                                <i class="glyphicon glyphicon-share-alt"> </i>
+                            </span>
+                            <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label"> <small> Mode : </small>  <span class="label label-info">Edit</span> &nbsp;</span>
+                        </div>
+                        <productdetailupdateres [mode]="'Edit'" [productId]="searchModel.productId" (onclickCancel)="closeDlg()" (onSaveSuccess)="onClickSaveSuccess($event)" [gridHeight]="gridHeight"></productdetailupdateres>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

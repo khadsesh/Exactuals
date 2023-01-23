@@ -1,0 +1,5 @@
+﻿<ul id="progressbar">
+    <li *ngFor="let itm of listItems" [class.active]="itm.isActive" [attr.data-tooltip-bottom]="itm.tooltipName">
+        <span></span>
+    </li>
+</ul>

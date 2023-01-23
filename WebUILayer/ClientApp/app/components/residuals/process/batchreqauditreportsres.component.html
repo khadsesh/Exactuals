@@ -1,0 +1,178 @@
+﻿<div class="kendo-panel-body view-panel only-vert-scroll" [style.height.px]="kpScrollHeight">
+    <div class="ad-ed-panel">
+        <h5 class="h5"> <span> Calculation  </span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <multiselect name="reports" id="reports" [(dataSource)]="autoDataSource.reportsList" [(selectedValues)]="entity.reportsDesc" class="cust-widget" (OnValueChange)="onChangeMultiselect($event,'reports')" [selectAll]="true"></multiselect>
+                        <label class="control-label">Reports <span class="k-required">*</span> </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker name="processingPeriod" id="processingPeriod" [(datepickerValue)]="entity.processingPeriod" (onClear)="onClearDate('processingPeriod')" (onChange)="onChangeDate($event,'processingPeriod')" [(ngModel)]="entity.processingPeriodFormatted" ngDefaultControl class=" cust-widget"></datepicker>
+                        <label class="control-label">Processing Period <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker name="periodFrom" id="periodFrom" [(datepickerValue)]="entity.periodFrom" (onClear)="onClearDate('periodFrom')" (onChange)="onChangeDate($event,'periodFrom')" [(ngModel)]="entity.periodFromFormatted" ngDefaultControl class=" cust-widget"></datepicker>
+                        <label class="control-label">Period From</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <dropdownlist [(ListdataSource)]="autoDataSource.processingModeList" [(selectedValue)]="entity.processingModeDesc" (onValueChange)="onChangeAutoComplete($event,'processingMode')" [istoggle]="'true'" class="cust-widget"></dropdownlist>
+                        <label class="control-label">Processing Mode </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <multiselect [(dataSource)]="autoDataSource.guildList" [(selectedValues)]="entity.guildDesc" class="cust-widget" (OnValueChange)="onChangeMultiselect($event,'guild')"></multiselect>
+                        <label class="control-label">Guild <span class="k-required">*</span> </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <multiselect [(dataSource)]="autoDataSource.r2mGroupList" [(selectedValues)]="entity.r2mGroupDesc" class="cust-widget" (OnValueChange)="onChangeMultiselect($event,'r2mGroup')"></multiselect>
+                        <label class="control-label">R2M Group </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Product Selection  </span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <dropdownlist [(ListdataSource)]="autoDataSource.reportingGroupList" [(selectedValue)]="entity.reportingGroupDesc" (onValueChange)="onChangeAutoComplete($event,'reportingGroup')" [istoggle]="'true'" class="cust-widget"></dropdownlist>
+                        <label class="control-label">Reporting Group <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.analystList" [(selectedValue)]="entity.analystDesc" (onValueChange)="onChangeAutoComplete($event,'analyst')" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label">Analyst </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.showTypeList" [(selectedValue)]="entity.showTypeDesc" (onValueChange)="onChangeAutoComplete($event,'showType')" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label">Show Type </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <multiselect [(dataSource)]="autoDataSource.mfmList" [(selectedValues)]="entity.mfmDesc" class="cust-widget" (OnValueChange)="onChangeMultiselect($event,'mfm')"></multiselect>
+                        <label class="control-label">MFM </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text data-clear-button">
+                        <input type="text" name="product" inputfocus [(ngModel)]="entity.productTitle" readonly />
+                        <label class="control-label" for="product"> Title </label>
+                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'product')">
+                        </span>
+                        <span class="cust-side-btn" (click)="openFlyoffSearch('product')" title="Flyoff Search">
+                            <span class="k-icon k-i-find-and-replace"></span>
+                        </span>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text data-clear-button">
+                        <input type="text" name="contractHierSearch" [(ngModel)]="entity.contractGroupName" readonly />
+                        <label class="control-label" for="contractHierSearch"> Contract </label>
+                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'contractHierSearch')">
+                        </span>
+                        <span class="cust-side-btn" (click)="openFlyoffSearch('contractHierSearch')" title="Flyoff Search">
+                            <span class="k-icon k-i-find-and-replace"></span>
+                        </span>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker name="photoDateFrom" id="photoDateFrom" [(datepickerValue)]="entity.photoDateFrom" (onClear)="onClearDate('photoDateFrom')" (onChange)="onChangeDate($event,'photoDateFrom')" [(ngModel)]="entity.photoDateFromFormatted" ngDefaultControl class=" cust-widget"></datepicker>
+                        <label class="control-label"> Photo Date From </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker name="photoDateTo" id="photoDateTo" [(datepickerValue)]="entity.photoDateTo" (onClear)="onClearDate('photoDateTo')" (onChange)="onChangeDate($event,'photoDateTo')" [(ngModel)]="entity.photoDateToFormatted" ngDefaultControl class=" cust-widget"></datepicker>
+                        <label class="control-label">Photo Date To </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center">
+            <div class="inline-control">
+                <div class="inline-group sr-notfor-ns">
+                    <searchresetbuttonpanel (onSearchClick)="onClickSearch()" (onResetClick)="onClickReset()"></searchresetbuttonpanel>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Selected Product  </span></h5>
+        <div class="row">
+            <div class="col-xs-12">
+                <gridviewcomplex [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" [selectAll]="'true'" [(mySelection)]="mySelection" (onMultiSelect)="onMultiselect($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" tooltipRequired="'true'"></gridviewcomplex>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="kendo-panel-footer">
+    <savecancelbuttonpanel [disableSaveButton]="!entity.guildStr||!entity.reportingGroupDesc" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+</div>
+<kendo-dialog title={{dialogTitle}} *ngIf="flyOffMode =='contractHierSearch'" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <div class="cust-kendo-content minHeight">
+        <contract-hier *ngIf="flyOffMode =='contractHierSearch'" (onNodeSelect)="onContractNodeSelect($event)"></contract-hier>        
+    </div>
+    <div class="cust-kendo-dialog-buttons text-right">
+        <button class="k-button k-primary" (click)="onFlyOffOk()">OK</button>
+        <button class="k-button" (click)="closeSearch()">Cancel</button>
+    </div>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

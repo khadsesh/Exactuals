@@ -1,0 +1,284 @@
+﻿<div class="kendo-panel-body view-panel" [style.height.px]="kpScrollHeight">
+    <div class="fix-panel" *ngIf="mode== 'View'  || mode== 'Delete'">
+        <div class="Payee Detail">
+            <h5 class="h5"> <span> Items Detail </span></h5>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title"> Item Code:</strong>
+                        <p class="vp-value">{{entity.itemHierarchyGetCellEntity.statementItemCode}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title"> Item Description:</strong>
+                        <p class="vp-value">{{entity.itemHierarchyGetCellEntity.statementItemDescription}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Effective Date:</strong>
+                        <p class="vp-value">{{entity.itemHierarchyGetCellEntity.effectiveDateFormatted}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Expiration Date:</strong>
+                        <p class="vp-value">{{entity.itemHierarchyGetCellEntity.expirationDateFormatted}}</p>
+                    </div>
+                </div>
+            </div>
+            <h5 class="h5"> <span> Get Cell Detail </span></h5>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3 ">
+                    <div class="form-group">
+                        <strong class="vp-title">Contract Group:  </strong>
+                        <p class="vp-value">{{entity.itemHierarchyGetCellEntity.cellStatementGroupDescription}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Obligation Id:</strong>
+                        <p class="vp-value">{{entity.itemHierarchyGetCellEntity.obligationDesc}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Item:</strong>
+                        <p class="vp-value">{{entity.itemHierarchyGetCellEntity.cellItemCode}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Column:</strong>
+                        <p class="vp-value">{{entity.itemHierarchyGetCellEntity.columnDesc}}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Ending As Of:</strong>
+                        <p class="vp-value">{{entity.itemHierarchyGetCellEntity.monthDesc}}</p>
+                    </div>
+                </div>
+            </div>
+            <h5 class="h5"> <span> Item Options </span></h5>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Report in Schedule A column :</strong>
+                        <p class="vp-value">{{entity.itemHierarchyGetCellEntity.scheduleDesc}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <label class="control control-checkbox">
+                            Exclude from Calculate
+                            <input type="checkbox" disabled name="excludeFromCalcIndicator" [checked]="entity.itemHierarchyGetCellEntity.excludeFromCalcIndicator" [(ngModel)]="entity.itemHierarchyGetCellEntity.excludeFromCalcIndicator">
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group control-inline-row">
+                        <label class="control control-radio radio-inline">
+                            Totals
+                            <input type="radio" name="totalOnlyIndicator" [(ngModel)]="entity.itemHierarchyGetCellEntity.totalOnlyIndicator" [disabled]="true" [value]="true" />
+                            <div class="control-indicator"></div>
+                        </label>
+                        <label class="control control-radio radio-inline">
+                            Detail
+                            <input type="radio" name="totalOnlyIndicator" [(ngModel)]="entity.itemHierarchyGetCellEntity.totalOnlyIndicator" [disabled]="true" [value]="false" />
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <label class="control control-checkbox">
+                            Wizard Item
+                            <input type="checkbox" disabled name="wizardIndicator" [checked]="entity.itemHierarchyGetCellEntity.wizardIndicator" [(ngModel)]="entity.itemHierarchyGetCellEntity.wizardIndicator">
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="ad-ed-panel" *ngIf="mode== 'Add' || mode== 'Edit'">
+        <h5 class="h5"> <span> Items Detail </span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input name="getCellItemCode" type="text" #itemCode="ngModel" [(ngModel)]="entity.itemHierarchyGetCellEntity.statementItemCode" [disabled]="mode=='Edit'" inputfocus required />
+                        <label class="control-label">Item Code <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <input name="itemCode" type="text" #itemCode="ngModel" [(ngModel)]="entity.itemHierarchyGetCellEntity.statementItemDescription" inputfocus required />
+                        <label class="control-label">Item Description <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker id="EffectiveDate" [(datepickerValue)]="entity.itemHierarchyGetCellEntity.effectiveDate" (onChange)="onChangeEffectiveDate($event)" (onClear)="onClearEffectiveDate($event)" [(ngModel)]="entity.itemHierarchyGetCellEntity.effectiveDateFormatted" ngDefaultControl name="EffectiveDate" class="cust-widget" [isDisabled]="mode=='Edit'" required></datepicker>
+                        <label class="control-label">Effective Date  <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker id="ExpirationDate" [(datepickerValue)]="entity.itemHierarchyGetCellEntity.expirationDate" (onChange)="onChangeExpirationDate($event)" (onClear)="onClearExpirationDate($event)" [(ngModel)]="entity.itemHierarchyGetCellEntity.expirationDateFormatted" ngDefaultControl name="ExpirationDate" class="cust-widget"></datepicker>
+                        <label class="control-label">Expiration Date </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Get Cell Detail </span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text data-clear-button">
+                        <input type="text" name="contractgroup" [ngModel]="entity.itemHierarchyGetCellEntity.cellStatementGroupDescription" (ngModelChange)="onContractGroupChange($event)" inputfocus required />
+                        <label class="control-label" for="contractgroup"> Contract Group </label>
+                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="postClearFlyOffSearch('contractgroup')">
+                        </span>
+                        <span class="cust-side-btn" (click)="openFlyoffSearch('contractgroup')" title="Flyoff Search">
+                            <span class="k-icon k-i-find-and-replace"></span>
+                        </span>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.obligationIdList" [(selectedValue)]="entity.itemHierarchyGetCellEntity.obligationDesc" (onValueChange)="onobligationIdChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label">Obligation Id  <span class="k-required">*</span> </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text data-clear-button">
+                        <input type="text" name="cellitemcodetxt" [(ngModel)]="entity.itemHierarchyGetCellEntity.cellItemCode" inputfocus readonly />
+                        <label class="control-label" for="contractgroup"> Item  <span class="k-required">*</span> </label>
+                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="postClearFlyOffSearch('item')">
+                        </span>
+                        <span class="cust-side-btn" (click)="openFlyoffSearch('item')" title="Flyoff Search">
+                            <span class="k-icon k-i-find-and-replace"></span>
+                        </span>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.columnList" [(selectedValue)]="entity.itemHierarchyGetCellEntity.columnDesc" (onValueChange)="oncolumnChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                        <label class="control-label">Column  <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.endingasofList" [(selectedValue)]="entity.itemHierarchyGetCellEntity.monthDesc" (onValueChange)="asofMonthChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget" [Disabled]="mode=='Add'"></autocompletelist>
+                        <label class="control-label">Ending As Of </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Item Options </span></h5>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <autocompletelist [(AutodataSource)]="autoDataSource.scheduleAList" [(selectedValue)]="entity.itemHierarchyGetCellEntity.scheduleDesc" (onValueChange)="onscheduleAChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget" [Disabled]="true"></autocompletelist>
+                        <label class="control-label">Report in Schedule A column </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-6 col-md-3">
+                <div class="form-group">
+                    <label class="control pad0"> Exclude from Calculate :</label>
+                    <label class="control control-checkbox checkbox-inline">
+                        Yes
+                        <input type="checkbox" name="excludeFromCalcIndicator" [checked]="entity.itemHierarchyGetCellEntity.excludeFromCalcIndicator" [(ngModel)]="entity.itemHierarchyGetCellEntity.excludeFromCalcIndicator">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-6 col-md-3">
+                <div class="form-group control-inline-row">
+                    <label class="control control-radio radio-inline">
+                        Total
+                        <input type="radio" name="totalOnlyIndicator" [(ngModel)]="entity.itemHierarchyGetCellEntity.totalOnlyIndicator" [disabled]="true" [value]="true">
+                        <div class="control-indicator"></div>
+                    </label>
+                    <label class="control control-radio radio-inline">
+                        Details
+                        <input type="radio" name="totalOnlyIndicator" [(ngModel)]="entity.itemHierarchyGetCellEntity.totalOnlyIndicator" [disabled]="true" [value]="false">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <label class="control control-checkbox">
+                        Wizard Item
+                        <input type="checkbox" name="wizardIndicator" [checked]="entity.itemHierarchyGetCellEntity.wizardIndicator" [(ngModel)]="entity.itemHierarchyGetCellEntity.wizardIndicator" [disabled]="entity.contractId>10">
+                        <div class="control-indicator"></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="kendo-panel-footer" *ngIf="mode== 'View'  || mode== 'Delete'">
+    <div class="text-right" *ngIf="mode == 'Delete'">
+        <deletecancelbuttonpanel (onOkClick)="onClickDelete()" (onCancelClick)="closeChild()"></deletecancelbuttonpanel>
+    </div>
+</div>
+
+<div class="kendo-panel-footer text-right" *ngIf="mode== 'Add' || mode== 'Edit'">
+    <savecancelbuttonpanel [disableSaveButton]="!entity.itemHierarchyGetCellEntity.statementItemCode ||  !entity.itemHierarchyGetCellEntity.statementItemDescription || !entity.itemHierarchyGetCellEntity.effectiveDateFormatted ||!entity.itemHierarchyGetCellEntity.obligationDesc  ||!entity.itemHierarchyGetCellEntity.cellItemCode||!entity.itemHierarchyGetCellEntity.columnDesc||disableSaveButton " (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+</div>
+
+<kendo-dialog title="Select Item" *ngIf="flyOffMode =='contractgroup' || flyOffMode =='item'" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <contractgroupsearch *ngIf="flyOffMode =='contractgroup'" (ondblClickContractGroupRow)="ondblClickflyoff($event)" [ContractGroup]="entity.groupName" (onselContractGroupRow)="onClickFlyoff($event)"></contractgroupsearch>
+    <glitemcodesearch *ngIf="flyOffMode =='item'" [GLIndicator]="'0'" [statementId]="entity.itemHierarchyGetCellEntity.cellStatementId" [GLSearchModuleType]="'2'" (onselGLItemRow)="onClickFlyoff($event)" (ondblClickGLItemRow)="ondblClickflyoff($event)"></glitemcodesearch>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="onFlyOffOk()">OK</button>
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+<kendo-dialog title="Item Deletion - Dependency List" *ngIf="showDependency" (close)="onClickClose()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <setupstmtItemHier-deletiondependency [itemCode]="itemCode" [stmtItemCode]="entity.itemHierarchyGetCellEntity.statementItemCode" [header]="header" [statementId]="entity.statementId" (onclickClose)="onClickClose($event)"></setupstmtItemHier-deletiondependency>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

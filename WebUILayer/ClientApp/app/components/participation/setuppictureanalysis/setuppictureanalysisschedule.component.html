@@ -1,0 +1,215 @@
+﻿<div #naturalSource>
+    <setup-pictureanalysis [selectedMenuValue]="selectedMenuValue"></setup-pictureanalysis>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default">
+                <div class="kendo-panel-heading">
+                    <b> {{ scheduleMode }} Row Format</b>
+                    <buttonpanel [PanelAccess]="buttonPanelAccess" (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdateRecord()" (onClickDelete)="onClickDeleteRecord()"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="inline-control form-group">
+                            <div class="inline-group">
+                                <button (click)="onClickButtonAction('Headings')" kendoButton [primary]="true">Headings</button>
+                            </div>
+                            <div class="inline-group" *ngIf="entity.rptCode == 'S1B'">
+                                <button (click)="onClickButtonAction('Label Codes')" [disabled]="(GridResult == null || GridResult.length == 0)" kendoButton [primary]="true">Label Codes</button>
+                            </div>
+                            <div class="inline-group" *ngIf="entity.rptCode == 'S1B'">
+                                <button (click)="onClickButtonAction('Channels')" [disabled]="(GridResult == null || GridResult.length == 0)" kendoButton [primary]="true">Channels</button>
+                            </div>
+                            <div class="inline-group">
+                                <button [disabled]="'true'" (click)="onClickButtonAction('Preview')" kendoButton [primary]="true">Preview</button>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="clearfix"></div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail ">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b> {{ scheduleMode }} Detail </b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onClickReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label">
+                        <small> Mode : </small>  <span class="label label-info">{{ mode }}</span>
+                    </span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                        <h5 class="h5"> <span>Row detail </span></h5>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Description:</strong>
+                                    <p class="vp-value">{{entity.description}}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <div class="form-group control-inline-row">
+                                    <label class="control radio-inline pad0">
+                                        Indent Level:
+                                    </label>
+                                    <label class="control control-radio radio-inline">
+                                        First
+                                        <input type="radio" name="indentLevel" [(ngModel)]="entity.indentLevel" [disabled]="true" [value]="1" />
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                    <label class="control control-radio radio-inline">
+                                        Second
+                                        <input type="radio" name="indentLevel" [(ngModel)]="entity.indentLevel" [disabled]="true" [value]="2" />
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                    <label class="control control-radio radio-inline">
+                                        Third
+                                        <input type="radio" name="indentLevel" [(ngModel)]="entity.indentLevel" [disabled]="true" [value]="3" />
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                    <label class="control control-radio radio-inline">
+                                        Fourth
+                                        <input type="radio" name="indentLevel" [(ngModel)]="entity.indentLevel" [disabled]="true" [value]="4" />
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <h5 class="h5"> <span>Row detail </span></h5>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Region :</strong>
+                                    <p class="vp-value">{{entity.regionName}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <label class="control control-checkbox">
+                                    Break Down by Country
+                                    <input type="checkbox" [checked]="entity.breakoutIndicator" disabled>
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>
+                        <h5 class="h5"> <span>Sources/Markets </span></h5>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <multiselect [(dataSource)]="autoDataSource.sourceList" [(selectedValues)]="entity.selectedSourceCode" [Disabled]="'true'" class="cust-widget"></multiselect>
+                                        <label class="control-label">Sources/Markets </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <h5 class="h5"> <span>Row detail </span></h5>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="Description " type="text" #Description="ngModel" [(ngModel)]="entity.description" inputfocus maxlength="40" required />
+                                        <label class="control-label">Description <span class="k-required"> * </span> </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <div class="col-xs-12">
+                                    <div class="form-group control-inline-row">
+                                        <label class="control radio-inline pad0">
+                                            Indent Level:
+                                        </label>
+                                        <label class="control control-radio radio-inline">
+                                            First
+                                            <input type="radio" name="indentLevel1" [(ngModel)]="entity.indentLevel" [value]="1">
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                        <label class="control control-radio radio-inline">
+                                            Second
+                                            <input type="radio" name="indentLevel1" [(ngModel)]="entity.indentLevel" [value]="2">
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                        <label class="control control-radio radio-inline">
+                                            Third
+                                            <input type="radio" name="indentLevel1" [(ngModel)]="entity.indentLevel" [value]="3">
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                        <label class="control control-radio radio-inline">
+                                            Fourth
+                                            <input type="radio" name="indentLevel1" [(ngModel)]="entity.indentLevel" [value]="4">
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <h5 class="h5"> <span>Row detail </span></h5>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="autoDataSource.regionList" [(selectedValue)]="entity.regionName" (onValueChange)="onRegionTypeChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label">Region </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <label class="control control-checkbox">
+                                        Break Down by Country
+                                        <input type="checkbox" name="breakoutIndicator" [checked]="entity.breakoutIndicator" [value]="false" [(ngModel)]="entity.breakoutIndicator" />
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <h5 class="h5"> <span>Sources/Markets </span></h5>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <multiselect [(dataSource)]="autoDataSource.sourceList" (OnValueChange)="onSourceChange($event)" [(selectedValues)]="entity.selectedSourceCode" class="cust-widget"></multiselect>
+                                        <label class="control-label">Sources/Markets </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="!togglePanel.showPanelUpdate">
+                    <auditdetail [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                </div>
+                <div class="kendo-panel-footer" *ngIf="togglePanel.showPanelUpdate">
+                    <auditdetail *ngIf="entity.Flag == ActionFlags.Update;" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                    <savecancelbuttonpanel [disableSaveButton]="!entity.description  || disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="onClickCancel()"></savecancelbuttonpanel>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<kendo-dialog title="{{dialogMode}} " *ngIf="dialogMode !=''" (close)="onCloseDlg()" class="cust-kendo-dialog edit-dialog lg-dialog " [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <setuppictureanalysislabelcode [rptCode]="entity.rptCode" [rowNumber]="entity.rowNumber" *ngIf="dialogMode =='Label Codes'" (onclickCancel)="onCloseDlg()" (onSaveSuccess)="onclickSaveSuccess($event)"></setuppictureanalysislabelcode>
+    <setuppictureanalysischannels [rptCode]="entity.rptCode" [rowNumber]="entity.rowNumber" *ngIf="dialogMode =='Channels'" (onclickCancel)="onCloseDlg()" (onSaveSuccess)="onclickSaveSuccess($event)"></setuppictureanalysischannels>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

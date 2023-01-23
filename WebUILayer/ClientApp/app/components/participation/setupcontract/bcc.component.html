@@ -1,0 +1,103 @@
+﻿<div class="kendo-panel-body view-panel" [style.height.px]="kpScrollHeight">
+    <div class="fix-panel" *ngIf="mode== 'View'|| mode== 'Delete'">
+        <div class="contract-group-detail">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">BCC Name:</strong>
+                        <p class="vp-value">{{entity.bccEntity.stakeholderName}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Address:</strong>
+                        <p class="vp-value">{{entity.bccEntity.address}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Effective Date:</strong>
+                        <p class="vp-value">{{entity.bccEntity.effectiveDate}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Expiration Date:</strong>
+                        <p class="vp-value">{{entity.bccEntity.expirationDate}}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="ad-ed-panel" *ngIf="mode== 'Add' || mode== 'Edit'">
+        <div class="row">
+            <div class="col-xs-12 col-md-6">
+                <div class="form-group">
+                    <div class="mask-text data-clear-button">
+                        <input type="text" name="BccName" inputfocus [(ngModel)]="entity.bccEntity.stakeholderName" readonly required />
+                        <label class="control-label" for="BccName"> BCC Name <span class="k-required">*</span></label>
+                        <span class="cust-side-btn" (click)="openFlyoffSearch('BccName')" title="Flyoff Search">
+                            <span class="k-icon k-i-find-and-replace"></span>
+                        </span>
+                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'BccName')">
+                        </span>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-6">
+                <div class="form-group">
+                    <div class="mask-text data-clear-button">
+                        <input type="text" name="Address" [ngModel]="entity.bccEntity.address" inputfocus readonly />
+                        <label class="control-label" for="Address"> Address </label>
+                        <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'Address')">
+                        </span>
+                        <span class="cust-side-btn" (click)="openFlyoffSearch('Address')" title="Flyoff Search">
+                            <span class="k-icon k-i-find-and-replace"></span>
+                        </span>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker id="effectiveDate" [(datepickerValue)]="entity.bccEntity.effectiveDateSelected" (onChange)="onChangeEffectiveDate($event)" (onClear)="onClearEffectiveDate($event)" [(ngModel)]="entity.bccEntity.effectiveDate" ngDefaultControl name="effectiveDate" class="cust-widget" [isDisabled]="mode=='Edit'" required></datepicker>
+                        <label class="control-label">Effective Date <span class="k-required">*</span></label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <div class="mask-text cust-text-focus">
+                        <datepicker name="expirationDate" id="expirationDate" [(datepickerValue)]="entity.bccEntity.expirationDateSelected" (onChange)="onChangeExpirationDate($event)" (onClear)="onClearExpirationDate($event)" [(ngModel)]="entity.bccEntity.expirationDate" ngDefaultControl class="cust-widget"></datepicker>
+                        <label class="control-label">Expiration Date</label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="kendo-panel-footer" *ngIf="mode== 'View'|| mode== 'Delete'">
+    <auditdetail [CreatedBy]="entity.bccEntity.createdby" [CreatedOn]="entity.bccEntity.createdDate | date" [ModifiedBy]="entity.bccEntity.revisedBy" [ModifiedOn]="entity.bccEntity.revisedDate | date"></auditdetail>
+    <deletecancelbuttonpanel *ngIf="mode== 'Delete'" (onOkClick)="onClickDelete()" (onCancelClick)="closeChild()" class="text-right"></deletecancelbuttonpanel>
+</div>
+<div class="kendo-panel-footer" *ngIf="mode== 'Add' || mode== 'Edit'">
+    <auditdetail *ngIf="mode=='Edit'" [CreatedBy]="entity.bccEntity.createdby" [CreatedOn]="entity.bccEntity.createdDate | date" [ModifiedBy]="entity.bccEntity.revisedBy" [ModifiedOn]="entity.bccEntity.revisedDate | date"></auditdetail>
+    <savecancelbuttonpanel [disableSaveButton]="!entity.bccEntity.effectiveDate|| !entity.bccEntity.stakeholderName|| disableSaveButton " (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+</div>
+<kendo-dialog title="Search Detail" *ngIf="flyOffMode =='BccName' || flyOffMode =='Address'" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <stakeholdersearch *ngIf="flyOffMode =='BccName'" (ondblClickStakeholderRow)="ondblClickflyoff($event)" (onselStakeholderRow)="onClickflyoff($event)" [ScreenId]="'2'" [RoleCode]="'BCC'"></stakeholdersearch>
+    <stakeholderaddresslist *ngIf="flyOffMode =='Address'" (ondblClickRow)="ondblClickflyoff($event)" (onselRow)="onClickflyoff($event)" [StackeholderName]="entity.bccEntity.stakeholderName" [StackeholderRoleId]="entity.bccEntity.stakeHolderRoleId"></stakeholderaddresslist>
+    <div class="cust-kendo-dialog-buttons text-right">
+        <button class="k-button k-primary" (click)="onFlyOffOk()">OK</button>
+        <button class="k-button" (click)="closeSearch()">Cancel</button>
+    </div>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

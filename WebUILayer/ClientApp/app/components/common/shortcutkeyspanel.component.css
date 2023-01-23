@@ -1,0 +1,121 @@
+﻿    .shorcutkeys-meta {
+    position: fixed;
+    background: rgba(68, 68, 68, 0.98);
+    width: 220px;
+    right: 0px;
+    bottom: 0px;
+    box-shadow: 0 0 5px 0 rgba(0, 0, 0, .2);
+    opacity: 0;
+    z-index: -9;
+    -webkit-transition: opacity ease 550ms;
+    transition: opacity ease 550ms;
+    }
+
+    .shorcutkeys-meta.toggle-skeyspanel {
+    opacity: 1;
+    z-index: 11;
+    }
+
+    .shorcutkeys-meta > h6 {
+    background: rgba(0, 0, 0, .05);
+    margin: 0px;
+    padding: 10px 2px;
+    color: #fff;
+    }
+
+    .shorcutkeys-meta > h6 > span {
+    position: absolute;
+    top: 5px;
+    padding: 5px;
+    background: #454545;
+    border-radius: 2px 2px 0px 0px;
+    display: inline-block;
+    right: 0;
+    }
+
+    .shorcutkeys-meta > h6 > span .k-icon {
+    background-color: #000000;
+    border-radius: 0px 5px 0px 5px;
+    cursor: pointer;
+    -webkit-transition: border-radius ease 550ms;
+    transition: border-radius ease 550ms;
+    }
+
+    .shorcutkeys-meta > h6 > span .k-icon:hover {
+    border-radius: 5px 0px 5px 0px;
+    }
+
+    .shorcutkeys-meta > ul {
+    height: calc(100vh - 300px);
+    overflow-y: hidden;
+    }
+
+    .shorcutkeys-meta > ul:hover {
+    overflow-y: auto;
+    }
+
+    .shorcutkeys-meta ul {
+    margin-left: 0px;
+    padding: 0px;
+    }
+
+    .shorcutkeys-meta ul li {
+    list-style-type: none;
+    float: left;
+    width: 100%;
+    border-top: 1px solid #404040;
+    color: #fff;
+    }
+
+    .shorcutkeys-meta ul li ul li {
+    -webkit-transition: transform ease 550ms;
+    transition: transform ease 550ms;
+    }
+
+    .shorcutkeys-meta ul li ul li:hover {
+    -webkit-transform: scale(0.9,0.9);
+    transform: scale(0.9,0.9);
+    }
+
+    .shorcutkeys-meta ul li > div {
+    padding: 2px 2px 2px 15px;
+    }
+
+    .shorcutkeys-meta ul li ul li:nth-of-type(odd) {
+    background: #464646;
+    }
+
+    .shorcutkeys-meta ul li input[type="checkbox"]:checked + label.sk-header + ul, .shorcutkeys-meta ul li label.sk-header .glyphicon-menu-left,
+    .shorcutkeys-meta ul li input[type="checkbox"]:checked + label.sk-header .glyphicon-menu-down {
+    display: none;
+    }
+
+    .shorcutkeys-meta ul li input[type="checkbox"]:checked + label.sk-header .glyphicon-menu-left {
+    display: inline-block;
+    }
+
+
+    .shorcutkeys-list label.sk-header {
+    margin-bottom: 0px;
+    background: #333;
+    cursor: pointer;
+    display: block;
+    color: #b7b7b7;
+    padding-left: 3px;
+    }
+
+    .shorcutkeys-meta ul li strong {
+    margin-left: 55px;
+    }
+
+    .shorcutkeys-meta ul li label > strong {
+    margin-left: 0px;
+    }
+
+    .shorcutkeys-meta ul li > div > mark {
+    padding: 0px 5px;
+    text-align: center;
+    border-radius: 2px;
+    color: #fff;
+    background: transparent;
+    }

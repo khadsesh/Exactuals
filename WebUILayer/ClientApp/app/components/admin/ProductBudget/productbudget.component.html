@@ -1,0 +1,95 @@
+﻿<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)" [disabled]="true">
+        <split-area [size]="panSize">
+            <div class="kendo-panel kendo-panel-default" [hidden]="globalSettings.mySelections.ProductId == undefined" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Budget</b>
+
+                    <buttonpanel (onClickUpdate)="onClickUpdate()"
+                                 (onClickSearch)="onClickSearch()" (onClickReset)="onClickReset()" [PanelAccess]="buttonPanelAccess" *ngIf="!pageIsInAddEditMode"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <div class="row">
+                        <div class="col-sm-12 view-panel">
+                            <div class="fix-panel">
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-12">
+                                        <section class="top-result-ctrl" #topResultCtrl>
+                                            <productname></productname>
+                                        </section>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                        <strong class="vp-title">Overall :</strong>
+                                        <span class="vp-value pull-right">{{entity.defaultOverallBudgetAmount | number : decimalFormatingForPipe}}</span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                        <strong class="vp-title">Above the Line Budget :</strong>
+                                        <span class="vp-value pull-right">{{entity.aboveLineBudgetAmount | number : decimalFormatingForPipe}}</span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                        <strong class="vp-title">Below the Line Budget :</strong>
+                                        <span class="vp-value pull-right">{{entity.belowLineBudgetAmount | number : decimalFormatingForPipe}}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Budget Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="close('cancel');ChangePanSizeToMax();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+                <div class="kendo-panel-body" *ngIf="togglePanel.showPanelUpdate">
+                    <div class="ad-ed-panel">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6 example-col">
+                                <div class="form-group">
+                                    <div class="mask-text focused cust-widget">
+                                        <kendo-numerictextbox [value]="entity.aboveLineBudgetAmount" [min]="0" [max]="99999999" [autoCorrect]="true" [(ngModel)]="entity.aboveLineBudgetAmount">
+                                        </kendo-numerictextbox>
+                                        <label class="control-label" for="AboveLineBudgetAmt">Above the Line Budget </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6 example-col">
+                                <div class="form-group">
+                                    <div class="mask-text focused cust-widget">
+                                        <kendo-numerictextbox [value]="entity.belowLineBudgetAmount" [min]="0" [max]="99999999" [autoCorrect]="true" [(ngModel)]="entity.belowLineBudgetAmount">
+                                        </kendo-numerictextbox>
+                                        <label class="control-label" for="BelowLineBudgetAmt">Below the Line Budget </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <auditdetail *ngIf="entity.flag == ActionFlags.Update;" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+
+                        <div class="cust-kendo-dialog-buttons">
+                            <div class="text-right">
+                                <savecancelbuttonpanel [disableSaveButton]="disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="close('cancel');ChangePanSizeToMax();"></savecancelbuttonpanel>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+
+<loader *ngIf="isLoading"></loader>
+

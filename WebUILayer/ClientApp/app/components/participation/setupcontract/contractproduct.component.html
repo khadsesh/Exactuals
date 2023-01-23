@@ -1,0 +1,111 @@
+﻿<div class="kendo-panel-body view-panel" [style.height.px]="kpScrollHeight">
+    <div class="fix-panel" *ngIf="mode== 'View'  || mode== 'Delete'">
+        <div class="contract-group-product-detail">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <strong class="vp-title">Product:</strong>
+                    <p class="vp-value badge badge-highlight">{{entity.contractProductEntity.productTitle}}</p>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <strong class="vp-title">Percent:</strong>
+                    <p class="vp-value">{{entity.contractProductEntity.allocatedPercent}}</p>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <strong class="vp-title">Effective Date:</strong>
+                    <p class="vp-value">{{entity.contractProductEntity.effectiveDateFormatted}}</p>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <strong class="vp-title">Expiration Date:</strong>
+                    <p class="vp-value">{{entity.contractProductEntity.expirationDateFormatted}}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="ad-ed-panel" *ngIf="mode== 'Edit'">
+        <div class="contract-group-product-detail">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Product:</strong>
+                        <p class="vp-value">{{entity.contractProductEntity.productTitle}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text focused cust-widget">
+                            <kendo-numerictextbox [value]="entity.contractProductEntity.allocatedPercent" [min]="0.00" [max]="99999999.99" [autoCorrect]="true" [(ngModel)]="entity.contractProductEntity.allocatedPercent"></kendo-numerictextbox>
+                            <label class="control-label">Percent <span class="k-required"> * </span> </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker id="periodEffectiveDate" [(datepickerValue)]="entity.contractProductEntity.effectiveDate" (onClear)="onEffectiveDateClear()" (onChange)="onEffectiveDateChange($event)" [(ngModel)]="entity.contractProductEntity.effectiveDateFormatted" ngDefaultControl class=" cust-widget" required></datepicker>
+                            <label class="control-label">Effective Date <span class="k-required"> * </span> </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker name="expirationDate" id="periodEndDate" [(datepickerValue)]="entity.contractProductEntity.expirationDate" (onClear)="onExpirationDateClear()" (onChange)="onExpirationDateChange($event)" [(ngModel)]="entity.contractProductEntity.expirationDateFormatted" ngDefaultControl class=" cust-widget"></datepicker>
+                            <label class="control-label"> Expiration Date </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="ad-ed-panel" *ngIf="mode== 'Add'">
+        <div class="contract-group-product-detail">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="entity.calledFrom =='C'">
+                    <div class="form-group">
+                        <label class="control control-checkbox">
+                            Assign or Remove from all Statements
+                            <input type="checkbox" name="addToAllContractStmt" [checked]="entity.contractProductEntity.applyToAllIndicator" [(ngModel)]="entity.contractProductEntity.applyToAllIndicator">
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [Disabled]="entity.parDeptCode != 1226" [(AutodataSource)]="autoDataDisplayTitlesLevelList" [(selectedValue)]="entity.displayTitlesLevelListData" (onValueChange)="onDataDisplayTitlesLevelListChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label">Display titles at Level</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-6 view-panel">
+                    <h5 class="h5"> <span> {{entity.calledFrom =='C' ? 'Contract Group Titles' : 'Contract Titles'}} </span></h5>
+                </div>
+                <div class="col-xs-6 view-panel">
+                    <h5 class="h5"> <span> {{entity.calledFrom =='C' ? 'Contract Titles' : 'Statement Titles'}} </span></h5>
+                </div>
+            </div>
+            <duallistview [dataSource]="unMappedProductList" name="assignremoveproduct" [filter]="'true'" [(selectedDataSource)]="mappedProductList"></duallistview>
+        </div>
+    </div>
+</div>
+<div class="kendo-panel-footer" *ngIf="mode== 'View'  || mode== 'Delete'">
+    <auditdetail [CreatedBy]="entity.contractProductEntity.createdby" [CreatedOn]="entity.contractProductEntity.createdDate | date" [ModifiedBy]="entity.contractProductEntity.revisedBy" [ModifiedOn]="entity.contractProductEntity.revisedDate | date"></auditdetail>
+    <div class="text-right" *ngIf="mode == 'Delete'">
+        <deletecancelbuttonpanel (onOkClick)="onClickDelete()" (onCancelClick)="closeChild()"></deletecancelbuttonpanel>
+    </div>
+</div>
+<div class="kendo-panel-footer" *ngIf="mode== 'Edit'">
+    <auditdetail *ngIf="mode== 'Edit'" [CreatedBy]="entity.contractProductEntity.createdby" [CreatedOn]="entity.contractProductEntity.createdDate | date" [ModifiedBy]="entity.contractProductEntity.revisedBy" [ModifiedOn]="entity.contractProductEntity.revisedDate | date"></auditdetail>
+    <savecancelbuttonpanel [disableSaveButton]="checkFormValid()" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()" class="text-right"></savecancelbuttonpanel>
+</div>
+
+<div class="kendo-panel-footer" *ngIf="mode== 'Add'">
+    <savecancelbuttonpanel [disableSaveButton]="checkFormValid()" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+</div>
+<loader *ngIf="isLoading"></loader>

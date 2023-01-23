@@ -1,0 +1,146 @@
+﻿<div class="kendo-panel-body view-panel" [style.height.px]="kpScrollHeight">
+    <div class="fix-panel" *ngIf="mode== 'View'  || mode== 'Delete'">
+        <section class="top-result-ctrl" #topResultCtrl>
+            <h5 class="h5"> <span>Item Detail</span></h5>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Item : </strong>
+                        <p class="vp-value">{{entity.itemHierarchyHomeVideoRoyaltyEntity.stmtItemCode}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Description: </strong>
+                        <p class="vp-value">{{entity.itemHierarchyHomeVideoRoyaltyEntity.stmtItemDescription}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Effective Date:  </strong>
+                        <p class="vp-value">{{entity.itemHierarchyHomeVideoRoyaltyEntity.effectiveDateFormatted}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Expiration Date: </strong>
+                        <p class="vp-value">{{entity.itemHierarchyHomeVideoRoyaltyEntity.expirationDateFormatted}}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Format: </strong>
+                        <p class="vp-value">{{entity.itemHierarchyHomeVideoRoyaltyEntity.selectedMarketType}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3 ">
+                    <div class="form-group control-inline-row">
+                        <label class="control control-radio radio-inline">
+                            Deduct Reserve
+                            <input type="radio" name="reserveradio" [(ngModel)]="entity.itemHierarchyHomeVideoRoyaltyEntity.deductReservesIndicator" [value]="true" [disabled]="true" />
+                            <div class="control-indicator"></div>
+                        </label>
+                        <label class="control control-radio radio-inline">
+                            Do Not Deduct Reserve
+                            <input type="radio" name="reserveradio" [(ngModel)]="entity.itemHierarchyHomeVideoRoyaltyEntity.deductReservesIndicator" [value]="false" [disabled]="true" />
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="clearfix"></div>
+        <div class="row">
+            <div class="col-xs-12">
+                <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)"></gridview>
+            </div>
+        </div>
+    </div>
+    <div class="ad-ed-panel" *ngIf="mode== 'Add' || mode== 'Edit'">
+        <section class="top-result-ctrl" #topResultCtrl>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <input type="text" name="itemCode" [(ngModel)]="entity.itemHierarchyHomeVideoRoyaltyEntity.stmtItemCode" [disabled]="mode=='Edit'" class="input-text" maxlength="20" inputfocus required />
+                            <label class="control-label" for="itemtxt">Item <span class="k-required"> * </span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <input type="text" name="descriptiontxt" [(ngModel)]="entity.itemHierarchyHomeVideoRoyaltyEntity.stmtItemDescription" class="input-text" maxlength="40" inputfocus required />
+                            <label class="control-label" for="descriptiontxt">Description <span class="k-required"> * </span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker id="effDatePicker" [(datepickerValue)]="entity.itemHierarchyHomeVideoRoyaltyEntity.effectiveDate" (onClear)="onEffectiveDateClear()" (onChange)="onEffectiveDateChange($event)" [(ngModel)]="entity.itemHierarchyHomeVideoRoyaltyEntity.effectiveDateFormatted" ngDefaultControl class=" cust-widget" [isDisabled]="mode=='Edit'" required></datepicker>
+                            <label class="control-label"> Effective Date <span class="k-required"> * </span> </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker name="expirationDate" id="expDatePicker" [(datepickerValue)]="entity.itemHierarchyHomeVideoRoyaltyEntity.expirationDate" (onClear)="onExpirationDateClear()" (onChange)="onExpirationDateChange($event)" [(ngModel)]="entity.itemHierarchyHomeVideoRoyaltyEntity.expirationDateFormatted" ngDefaultControl class=" cust-widget"></datepicker>
+                            <label class="control-label"> Expiration Date </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="autoDataSource.MarketTypeData" [(selectedValue)]="entity.itemHierarchyHomeVideoRoyaltyEntity.selectedMarketType" (onValueChange)="onMarketTypeDataChange($event)" [istoggle]="'true'" [AutoReset]="'true'" class="cust-widget" required></autocompletelist>
+                            <label class="control-label">Format <span class="k-required"> * </span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group control-inline-row">
+                        <label class="control control-radio radio-inline">
+                            Deduct Reserve
+                            <input type="radio" name="resultsupdradio" [(ngModel)]="entity.itemHierarchyHomeVideoRoyaltyEntity.deductReservesIndicator" [value]="true" />
+                            <div class="control-indicator"></div>
+                        </label>
+                        <label class="control control-radio radio-inline">
+                            Do Not Deduct Reserve
+                            <input type="radio" name="resultsupdradio" [(ngModel)]="entity.itemHierarchyHomeVideoRoyaltyEntity.deductReservesIndicator" [value]="false" />
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="clearfix"></div>
+        <div class="row">
+            <div class="col-xs-12">
+                <gridviewcomplex *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModelComplex" [state]="state" [selectAll]="'true'" [(mySelection)]="mySelection" (onMultiSelect)="onMultiselect($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)"></gridviewcomplex>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="kendo-panel-footer text-right" *ngIf="mode== 'Delete'">
+    <deletecancelbuttonpanel (onOkClick)="onClickDelete()" (onCancelClick)="closeChild()"></deletecancelbuttonpanel>
+</div>
+<div class="kendo-panel-footer text-right" *ngIf="mode== 'Add' || mode== 'Edit'">
+    <savecancelbuttonpanel [disableSaveButton]="(!entity.itemHierarchyHomeVideoRoyaltyEntity.stmtItemCode || !entity.itemHierarchyHomeVideoRoyaltyEntity.stmtItemDescription|| !entity.itemHierarchyHomeVideoRoyaltyEntity.effectiveDate || !entity.itemHierarchyHomeVideoRoyaltyEntity.selectedMarketType)" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+</div>
+<kendo-dialog title="Item Deletion - Dependency List" *ngIf="showDependency" (close)="onClickClose()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <setupstmtItemHier-deletiondependency [itemCode]="itemCode" [stmtItemCode]="entity.itemHierarchyHomeVideoRoyaltyEntity.stmtItemCode" [header]="header" [statementId]="entity.statementId" (onclickClose)="onClickClose($event)"></setupstmtItemHier-deletiondependency>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

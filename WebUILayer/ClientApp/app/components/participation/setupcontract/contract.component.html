@@ -1,0 +1,779 @@
+﻿<div class="kendo-panel-body view-panel" [style.height.px]="kpScrollHeight">
+    <div class="fix-panel" *ngIf="mode== 'View'  || mode== 'Delete'">
+        <div class="contract-detail">
+            <h5 class="h5"> <span> Contract Detail </span></h5>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Exhibit Type:</strong>
+                        <p class="vp-value">{{entity.contractEntity.selectedExhibitTypeData}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Contract Type:</strong>
+                        <p class="vp-value">{{entity.contractEntity.selectedContractTypeData}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Breakevens:</strong>
+                        <p class="vp-value">{{entity.contractEntity.numberOfBeakevens}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Like Contract:</strong>
+                        <p class="vp-value">{{entity.contractEntity.selectedlikeContractData}}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Group Type:</strong>
+                        <p class="vp-value">{{entity.contractEntity.selectedGroupTypeData}}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Deal Type:</strong>
+                        <p class="vp-value">{{entity.contractEntity.selectedDealTypeData}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Territory Template :</strong>
+                        <p class="vp-value">{{entity.contractEntity.selectedTerritoryTemplateData}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Abstract Location :</strong>
+                        <p class="vp-value">{{entity.contractEntity.abstractUrl}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Contract Name :</strong>
+                        <p class="vp-value">{{entity.contractEntity.contractName}}</p>
+                    </div>
+                </div>
+            </div>
+            <h5 class="h5"> <span> Contract </span></h5>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Effective Date :</strong>
+                        <p class="vp-value">{{entity.contractEntity.effectiveDate}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Expiration Date :</strong>
+                        <p class="vp-value">{{entity.contractEntity.expirationDate}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6">
+                    <div class="row">
+                        <div class="col-xs-6">
+                            <div class="form-group">
+                                <strong class="vp-title">Status :</strong>
+                                <p class="vp-value">{{entity.contractEntity.selectedStatusData}}</p>
+                            </div>
+                        </div>
+                        <div class="col-xs-6">
+                            <div class="form-group">
+                                <label class="control control-checkbox">
+                                    Execute
+                                    <input type="checkbox" name="execute" [checked]="entity.contractEntity.executedIndicator" disabled>
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 fls-fieldset">
+                    <div class="row">
+                        <div class="col-xs-6">
+                            <div class="form-group-reverse">
+                                <div class="form-group">
+                                    <label class="control control-radio">
+                                        MPM Entry
+                                        <input type="radio" name="mpmview" [(ngModel)]="entity.contractEntity.mpmNumberOption" [value]="1" disabled />
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-6">
+                            <div class="form-group-reverse">
+                                <div class="form-group">
+                                    <p class="vp-value">{{entity.contractEntity.selectedmpmEntry}}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 fls-fieldset">
+                    <div class="row">
+                        <div class="col-xs-6">
+                            <div class="form-group-reverse">
+                                <div class="form-group">
+                                    <label class="control control-radio">
+                                        MPM Contract Group
+                                        <input type="radio" name="mpmview" [(ngModel)]="entity.contractEntity.mpmNumberOption" [value]="2" disabled />
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-6">
+                            <div class="form-group-reverse">
+                                <div class="form-group">
+                                    <p class="vp-value">{{entity.contractEntity.selectedMPMContractGroupData}}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">SAP GL:</strong>
+                        <p class="vp-value">{{entity.contractEntity.selectedSapGlData}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Validated Brief:</strong>
+                        <p class="vp-value">{{entity.contractEntity.selectedValidatedBriefData}}</p>
+                    </div>
+                </div>
+            </div>
+
+            <h5 class="h5"> <span> Statement Preparation </span></h5>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">1st Stmt Date:</strong>
+                        <p class="vp-value">{{entity.contractEntity.dayId}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Init Days Due:</strong>
+                        <p class="vp-value">{{entity.contractEntity.daysBeforePenalty}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Init Frequency:</strong>
+                        <p class="vp-value">{{entity.contractEntity.selectedInitFrequencyData}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Resp Dept:</strong>
+                        <p class="vp-value">{{entity.contractEntity.selectedRespDeptData}}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Preparation Skill:</strong>
+                        <p class="vp-value">{{entity.contractEntity.selectedPreparationSkillData}}</p>
+                    </div>
+                </div>
+            </div>
+
+            <h5 class="h5"> <span> Contract Status</span></h5>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Financial Status:</strong>
+                        <p class="vp-value">{{entity.contractEntity.selectedFinancialStatusData}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <label class="control control-checkbox">
+                            Priority Contract
+                            <input type="checkbox" name="priorityContract" [checked]="entity.contractEntity.priorityIndicator" disabled>
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <label class="control control-checkbox">
+                            In Audit
+                            <input type="checkbox" name="inAudit" [checked]="entity.contractEntity.auditIndicator" disabled>
+                            <div class="control-indicator"></div>
+
+                        </label>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <label class="control control-checkbox">
+                            In Litigation
+                            <input type="checkbox" name="inLitigation" [checked]="entity.contractEntity.litigationIndicator" disabled>
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <h5 class="h5"> <span> Statement Headings </span></h5>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Company :</strong>
+                        <p class="vp-value">{{entity.contractEntity.sname}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Division :</strong>
+                        <p class="vp-value">{{entity.contractEntity.selectedDivisionData}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">Behalf :</strong>
+                        <p class="vp-value">{{entity.contractEntity.selectedBehalfData}}</p>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <strong class="vp-title">PhotoPlay :</strong>
+                        <p class="vp-value">{{entity.contractEntity.photoplay}}</p>
+                    </div>
+                </div>
+            </div>
+            <h5 class="h5"> <span> Deemed Participation </span></h5>
+            <div class="row">
+                <div class="col-xs-6 col-sm-4 col-md-3">
+                    <div class="form-group">
+                        <label class="control control-checkbox">
+                            Deemed Participations
+                            <input type="checkbox" name="RequiredDeemedParticipations" [checked]="entity.contractEntity.deemedParticipationIndicator" disabled>
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+                <fieldset [disabled]="'true'">
+                    <div class="col-xs-6 col-sm-4 col-md-3">
+                        <div class="form-group control-inline-row">
+                            <label class="control control-radio radio-inline">
+                                Producer
+                                <input type="radio" name="deemedParticipation" [(ngModel)]="entity.contractEntity.deemedRoleCode" [value]="1" />
+                                <div class="control-indicator"></div>
+                            </label>
+                            <label class="control control-radio radio-inline">
+                                Director
+                                <input type="radio" name="deemedParticipation" [(ngModel)]="entity.contractEntity.deemedRoleCode" [value]="2" />
+                                <div class="control-indicator"></div>
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+            <div class="row">
+                <fieldset [disabled]="'true'">
+                    <div class="col-xs-6 col-sm-4 col-md-3">
+                        <div class="form-group">
+                            <strong class="vp-title">PreBreak % :</strong>
+                            <p class="vp-value">{{entity.contractEntity.deemedPreBreakPct}}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-sm-4 col-md-3">
+                        <div class="form-group">
+                            <strong class="vp-title">PostBreak % :</strong>
+                            <p class="vp-value">{{entity.contractEntity.deemedPostBreakPct}}</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-sm-4 col-md-3">
+                        <div class="form-group">
+                            <strong class="vp-title">Initial Compensation :</strong>
+                            <p class="vp-value">{{entity.contractEntity.deemedInitialComp}}</p>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+    </div>
+    <div class="ad-ed-panel" *ngIf="mode== 'Add' || mode== 'Edit'">
+        <div class="contract-detail">
+            <h5 class="h5"> <span> Contract Detail </span></h5>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="autoDataSource.exhibitTypeData" (onValueChange)="onExhibitTypeChange($event)" [(selectedValue)]="entity.contractEntity.selectedExhibitTypeData" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                            <label class="control-label">Exhibit Type <span class="k-required"> * </span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="autoDataSource.contractTypeData" (onValueChange)="onContractTypeChange($event)" [(selectedValue)]="entity.contractEntity.selectedContractTypeData" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                            <label class="control-label">Contract Type <span class="k-required"> * </span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <input name="breakevens" type="text" #breakevens="ngModel" [(ngModel)]="entity.contractEntity.numberOfBeakevens" maxlength="3" inputfocus />
+                            <label class="control-label">Breakevens</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="autoDataSource.likeContractData" (onValueChange)="onLikeContractChange($event)" [(selectedValue)]="entity.contractEntity.selectedLikeContractData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label">Like Contract </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="autoDataSource.groupTypeData" (onValueChange)="onGroupTypeChange($event)" [(selectedValue)]="entity.contractEntity.selectedGroupTypeData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label">Group Type</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="autoDataSource.dealTypeData" (onValueChange)="onDealTypeChange($event)" [(selectedValue)]="entity.contractEntity.selectedDealTypeData" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                            <label class="control-label">Deal Type <span class="k-required"> * </span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="autoDataSource.territoryTemplateData" (onValueChange)="onTerritoryTemplateChange($event)" [(selectedValue)]="entity.contractEntity.selectedTerritoryTemplateData" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                            <label class="control-label">Territory Template <span class="k-required"> * </span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <input name="abstractLocation" type="text" #abstractLocation="ngModel" [(ngModel)]="entity.contractEntity.abstractUrl" maxlength="250" inputfocus disabled />
+                            <label class="control-label">Abstract Location</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <input name="contractName" type="text" #contractName="ngModel" [(ngModel)]="entity.contractEntity.contractName" maxlength="250" inputfocus />
+                            <label class="control-label">Contract Name</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h5 class="h5"> <span> Contract </span></h5>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker id="searchEffectiveDate" name="searchEffectiveDate" [(datepickerValue)]="entity.contractEntity.selectedEffectiveDate" (onChange)="onEffectiveDateChange($event)" (onClear)="onClearEffectiveDate($event)" [(ngModel)]="entity.contractEntity.effectiveDate" ngDefaultControl class="cust-datepicker cust-widget" required></datepicker>
+                            <label class="control-label">Effective Date <span class="k-required"> * </span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker id="searchExpirationDate" name="searchExpirationDate" [(datepickerValue)]="entity.contractEntity.selectedExpirationDate" (onChange)="onExpirationDateChange($event)" (onClear)="onClearExpirationDate($event)" [(ngModel)]="entity.contractEntity.expireDate" ngDefaultControl class="cust-datepicker cust-widget"></datepicker>
+                            <label class="control-label">Expiration Date </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6">
+                    <div class="row">
+                        <div class="col-xs-6">
+                            <div class="form-group">
+                                <div class="mask-text">
+                                    <autocompletelist [(AutodataSource)]="autoDataSource.statusData" (onValueChange)="onStatusChange($event)" [(selectedValue)]="entity.contractEntity.selectedStatusData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                    <label class="control-label">Status </label>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-6">
+                            <div class="form-group">
+                                <label class="control control-checkbox">
+                                    Execute
+                                    <input type="checkbox" name="execute" [checked]="entity.contractEntity.executedIndicator" [(ngModel)]="entity.contractEntity.executedIndicator">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 fls-fieldset">
+                    <div class="row">
+                        <div class="col-xs-6">
+                            <div class="form-group-reverse">
+                                <div class="form-group">
+                                    <label class="control control-radio">
+                                        MPM Entry
+                                        <input type="radio" name="mpm" [(ngModel)]="entity.contractEntity.mpmNumberOption" [value]="1" />
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-6">
+                            <div class="form-group">
+                                <div class="mask-text">
+                                    <input name="mPMEntry" type="text" #mPMEntry="ngModel" inputfocus maxlength="250" [(ngModel)]="entity.contractEntity.selectedmpmEntry" />
+                                    <label class="control-label"></label>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 fls-fieldset">
+                    <div class="row">
+                        <div class="col-xs-6">
+                            <div class="form-group-reverse">
+                                <div class="form-group">
+                                    <label class="control control-radio">
+                                        MPM Contract Group
+                                        <input type="radio" name="mpm" [(ngModel)]="entity.contractEntity.mpmNumberOption" [value]="2" />
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-6">
+                            <div class="form-group">
+                                <div class="mask-text">
+                                    <autocompletelist [(AutodataSource)]="autoDataSource.mPMContractGroupData" (onValueChange)="onMPMContractGroupChange($event)" [(selectedValue)]="entity.contractEntity.selectedMPMContractGroupData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                    <i class="bar"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="autoDataSource.sapGlData" (onValueChange)="onSapGlChange($event)" [(selectedValue)]="entity.contractEntity.selectedSapGlData" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                            <label class="control-label">SAP GL <span class="k-required"> * </span> </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="autoDataSource.validatedBriefData" (onValueChange)="onValidatedBriefChange($event)" [(selectedValue)]="entity.contractEntity.selectedValidatedBriefData" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                            <label class="control-label">Validated Brief <span class="k-required"> * </span> </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <h5 class="h5"> <span> Statement Preparation </span></h5>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker id="stmtDate" name="stmtDate" [(datepickerValue)]="entity.contractEntity.selectedStmtDate" (onChange)="onStmtDateChange($event)" (onClear)="onClearStmtDate($event)" [(ngModel)]="entity.contractEntity.dayId" ngDefaultControl class="cust-datepicker cust-widget" required></datepicker>
+                            <label class="control-label">1st Stmt Date <span class="k-required"> * </span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text focused cust-widget">
+                            <kendo-numerictextbox name="initDaysDue" [format]="'#'" [value]="entity.contractEntity.daysBeforePenalty" [autoCorrect]="true" [min]="0" [max]="999" [step]="1" [(ngModel)]="entity.contractEntity.daysBeforePenalty">
+                            </kendo-numerictextbox>
+                            <label class="control-label">Init Days Due</label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist name="initialFrequency" [(AutodataSource)]="autoDataSource.initFrequencyData" (onValueChange)="onInitFrequencyChange($event)" [(selectedValue)]="entity.contractEntity.selectedInitFrequencyData" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                            <label class="control-label">Init Frequency <span class="k-required"> * </span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="autoDataSource.respDeptData" (onValueChange)="onRespDeptChange($event)" [(selectedValue)]="entity.contractEntity.selectedRespDeptData" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                            <label class="control-label">Resp Dept <span class="k-required"> * </span> </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="autoDataSource.preparationSkillData" (onValueChange)="onPreparationSkillChange($event)" [(selectedValue)]="entity.contractEntity.selectedPreparationSkillData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label">Preparation Skill </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <h5 class="h5"> <span> Contract Status</span></h5>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="autoDataSource.financialStatusData" (onValueChange)="onFinancialStatusChange($event)" [(selectedValue)]="entity.contractEntity.selectedFinancialStatusData" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                            <label class="control-label">Financial Status  <span class="k-required"> * </span> </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <label class="control control-checkbox">
+                            Priority Contract
+                            <input type="checkbox" name="priorityContract" [checked]="entity.contractEntity.priorityIndicator" [(ngModel)]="entity.contractEntity.priorityIndicator">
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+
+                    <div class="form-group">
+                        <label class="control control-checkbox">
+                            In Audit
+                            <input type="checkbox" name="inAudit" [checked]="entity.contractEntity.auditIndicator" [(ngModel)]="entity.contractEntity.auditIndicator">
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <label class="control control-checkbox">
+                            In Litigation
+                            <input type="checkbox" name="inLitigation" [checked]="entity.contractEntity.litigationIndicator" [(ngModel)]="entity.contractEntity.litigationIndicator">
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <h5 class="h5"> <span> Statement Headings </span></h5>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text data-clear-button">
+                            <input name="company" type="text" #Company="ngModel" [(ngModel)]="entity.contractEntity.sname" inputfocus required />
+                            <label class="control-label" for="contractgroup"> Company <span class="k-required"> * </span></label>
+                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'Company')">
+                            </span>
+                            <span class="cust-side-btn" (click)="openCompanyFlyoffSearch()" title="Flyoff Search">
+                                <span class="k-icon k-i-find-and-replace"></span>
+                            </span>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="autoDataSource.divisionData" (onValueChange)="onDivisionChange($event)" [(selectedValue)]="entity.contractEntity.selectedDivisionData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label">Division </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text">
+                            <autocompletelist [(AutodataSource)]="autoDataSource.behalfData" (onValueChange)="onBehalfChange($event)" [(selectedValue)]="entity.contractEntity.selectedBehalfData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                            <label class="control-label">Behalf </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="form-group">
+                        <div class="mask-text data-clear-button">
+                            <input name="PhotoPlay" type="text" #PhotoPlay="ngModel" [(ngModel)]="entity.contractEntity.photoplay" inputfocus required />
+                            <label class="control-label" for="PhotoPlay"> PhotoPlay  <span class="k-required"> * </span></label>
+                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'photoplay')">
+                            </span>
+                            <span class="cust-side-btn" (click)="openPhotoPlayFlyoffSearch()" title="Flyoff Search">
+                                <span class="k-icon k-i-find-and-replace"></span>
+                            </span>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <h5 class="h5"> <span> Deemed Participation </span></h5>
+            <div class="row">
+                <div class="col-xs-6 col-sm-4 col-md-3">
+                    <div class="form-group">
+                        <label class="control control-checkbox">
+                            Deemed Participations
+                            <input type="checkbox" (click)="onDeemedParticipationsClick()" name="RequiredDeemedParticipations" [checked]="entity.contractEntity.deemedParticipationIndicator" [(ngModel)]="entity.contractEntity.deemedParticipationIndicator">
+                            <div class="control-indicator"></div>
+                        </label>
+                    </div>
+                </div>
+                <fieldset [disabled]="!entity.contractEntity.deemedParticipationIndicator">
+                    <div class="col-xs-6 col-sm-4 col-md-3">
+                        <div class="form-group control-inline-row">
+                            <label class="control control-radio radio-inline">
+                                Producer
+                                <input type="radio" name="deemedParticipation" [(ngModel)]="entity.contractEntity.deemedRoleCode" (click)="onProducerClick()" [value]="1" />
+                                <div class="control-indicator"></div>
+                            </label>
+                            <label class="control control-radio radio-inline">
+                                Director
+                                <input type="radio" name="deemedParticipation" [(ngModel)]="entity.contractEntity.deemedRoleCode" (click)="onDirectorClick()" [value]="2" />
+                                <div class="control-indicator"></div>
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+            <div class="row">
+                <fieldset [disabled]="!entity.contractEntity.deemedParticipationIndicator">
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                        <div class="form-group">
+                            <div class="mask-text focused cust-widget">
+                                <kendo-numerictextbox name="deemedPreBreakPct" [value]="entity.contractEntity.deemedPreBreakPct" [autoCorrect]="true" [min]="0.01" [max]="100.00" [step]="0.01" [(ngModel)]="entity.contractEntity.deemedPreBreakPct">
+                                </kendo-numerictextbox>
+                                <label class="control-label">PreBreak %</label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                        <div class="form-group">
+                            <div class="mask-text focused cust-widget">
+                                <kendo-numerictextbox name="deemedPostBreakPct" [value]="entity.contractEntity.deemedPostBreakPct" [autoCorrect]="true" [min]="0.01" [max]="100.00" [step]="0.01" [(ngModel)]="entity.contractEntity.deemedPostBreakPct">
+                                </kendo-numerictextbox>
+                                <label class="control-label">PostBreak % <span *ngIf="entity.contractEntity.deemedParticipationIndicator" class="k-required"> * </span></label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                        <div class="form-group">
+                            <div class="mask-text focused cust-widget">
+                                <kendo-numerictextbox name="deemedInitialComp" [value]="entity.contractEntity.deemedInitialComp" [autoCorrect]="true" [min]="0.00" [max]="999999999999.99" [step]="0.01" [(ngModel)]="entity.contractEntity.deemedInitialComp">
+                                </kendo-numerictextbox>
+                                <label class="control-label">Initial Compensation</label>
+                                <i class="bar"></i>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="kendo-panel-footer" *ngIf="mode== 'View'  || mode== 'Delete'">
+    <auditdetail [CreatedBy]="entity.contractEntity.createdby" [CreatedOn]="entity.contractEntity.createdDate" [ModifiedBy]="entity.contractEntity.revisedBy" [ModifiedOn]="entity.contractEntity.revisedDate"></auditdetail>
+    <div class="kendo-panel-footer" *ngIf="mode =='Delete'">
+        <deletecancelbuttonpanel *ngIf="mode== 'Delete'" (onOkClick)="onClickDelete()" (onCancelClick)="closeChild()"></deletecancelbuttonpanel>
+    </div>
+</div>
+<div class="kendo-panel-footer" *ngIf="mode== 'Add' || mode== 'Edit'">
+    <auditdetail *ngIf="mode != 'Add'" [CreatedBy]="entity.contractEntity.createdby" [CreatedOn]="entity.contractEntity.createdDate" [ModifiedBy]="entity.contractEntity.revisedBy" [ModifiedOn]="entity.contractEntity.revisedDate"></auditdetail>
+    <div class="inline-control text-right">
+        <div class="inline-group">
+            <button *ngIf="entity.contractId" (click)="uploadAbstract()" kendoButton [primary]="true">Upload Abstract</button>
+        </div>
+        <div class="inline-group">
+            <savecancelbuttonpanel [disableSaveButton]="checkFormValid()" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+        </div>
+    </div>
+</div>
+
+<kendo-dialog title="{{entity.contractEntity.selectedFlyoffHeader}}" *ngIf="isCompanyOpenSearch" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <stakeholdersearch *ngIf="isCompanyOpenSearch" [RoleCode]="'Company'" (ondblClickStakeholderRow)="ondblClickCompany($event)" (onselStakeholderRow)="onClickCompany($event)"></stakeholdersearch>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="onFlyOffOk()">OK</button>
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+<kendo-dialog title="Upload Abstract" *ngIf="isAbstractUpload" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <div class="cust-kendo-content">
+        <div class="form-group">
+            <strong class="vp-title float-none">
+                Data File: <span class="k-required"> *</span>
+            </strong>
+            <div class="mask-text">
+                <fileupload (onSelectFile)="onFileSelect($event)" (onRemoveFile)="onFileRemove($event)"></fileupload>
+            </div>
+        </div>
+    </div>
+    <div class="cust-kendo-dialog-buttons text-right">
+        <div class="inline-control">
+            <div class="inline-group">
+                <button class="k-button k-primary" (click)="onAbstractUploadOk()">OK</button>
+            </div>
+            <div class="inline-group">
+                <button class="k-button" (click)="closeSearch()">Cancel</button>
+            </div>
+        </div>
+    </div>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

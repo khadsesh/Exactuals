@@ -1,0 +1,393 @@
+﻿<div class="kendo-panel-body view-panel" [style.height.px]="kpHeight">
+    <div class="fix-panel" *ngIf="mode== 'View'|| mode== 'Delete'">
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Guild:</strong>
+                    <p class="vp-value">{{entity?.guildName}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6">
+                <div class="form-group">
+                    <strong class="vp-title"> Contract Effective  : </strong>
+                    <p class="vp-value">{{entity?.rulesContractContractEntity?.effectiveDate + ' - ' + entity?.rulesContractContractEntity?.expirationDate}}</p>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Contract Version Maintenance </span></h5>
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="row">
+                    <div class="fls-fieldset default">
+                        <span class="ff-legend">
+                            <strong class="vp-title float-none"> Contract Group:</strong>
+                        </span>
+                        <div class="clearfix">
+                            <div class="col-xs-12">
+                                <div class="row">
+                                    <div class="col-xs-12 col-md-3">
+                                        <div class="form-group">
+                                            <strong class="vp-title"> (Existing Group) :</strong>
+                                            <p class="vp-value">{{entity?.rulesContractVersionEntity?.selectedVersionNameData}}</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-md-3">
+                                        <div class="form-group">
+                                            <strong class="vp-title">  (For New Group)  :</strong>
+                                            <p class="vp-value">{{entity?.rulesContractVersionEntity?.versionName}}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row dsp-flex">
+                                    <div class="col-xs-12 col-sm-6 col-md-3">
+                                        <div class="form-group">
+                                            <label class="control control-checkbox">
+                                                <input type="checkbox" [checked]="entity.rulesContractVersionEntity.basicGuildIndicator" disabled>
+                                                <span>Basic Guild Agreement</span>
+                                                <div class="control-indicator"></div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-3">
+                                        <div class="form-group">
+                                            <strong class="vp-title">Version:</strong>
+                                            <p class="vp-value">{{entity?.rulesContractVersionEntity?.selectedParentContractVersionData}}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="row">
+                    <div class="fls-fieldset default">
+                        <span class="ff-legend">
+                            <strong class="vp-title float-none"> Contract Dates:</strong>
+                        </span>
+                        <div class="clearfix dsp-flex">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Effective Date :</strong>
+                                    <p class="vp-value">{{entity?.rulesContractVersionEntity?.effectiveDate}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Expiration Date:</strong>
+                                    <p class="vp-value">{{entity?.rulesContractVersionEntity?.expirationDate}}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Air/Release Effective:</strong>
+                                    <p class="vp-value">{{entity?.rulesContractVersionEntity?.airReleaseEffDate }}</p>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title">Air/Release Expiration:</strong>
+                                    <p class="vp-value">{{entity?.rulesContractVersionEntity?.airReleaseExpDate }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="row">
+                    <div class="fls-fieldset default">
+                        <span class="ff-legend">
+                            <strong class="vp-title float-none"> Options:</strong>
+                        </span>
+                        <div class="clearfix">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <strong class="vp-title"> Allocation Options:</strong>
+                                    <p class="vp-value">{{entity?.rulesContractVersionEntity?.selectedAllocationOptionData }}</p>
+                                </div>
+                            </div>
+                            <div class="clearfix"></div>
+                            <div class="col-xs-12">
+                                <div class="inline-control">
+                                    <div class="inline-group">
+                                        <div class="form-group control-inline-row">
+                                            <label class="control radio-inline">
+                                                Pension Ceiling Options :
+                                            </label>
+                                            <label class="control control-radio radio-inline">
+                                                <input type="radio" [(ngModel)]="entity.rulesContractVersionEntity.pensionCeilingRatioIndicator" [value]="'1'" disabled>
+                                                <span> Rules</span>
+                                                <div class="control-indicator"></div>
+                                            </label>
+                                            <label class="control control-radio radio-inline">
+                                                <input type="radio" [(ngModel)]="entity.rulesContractVersionEntity.pensionCeilingRatioIndicator" [value]="'0'" disabled>
+                                                <span>Ratio</span>
+                                                <div class="control-indicator"></div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="inline-group">
+                                        <div class="form-group">
+                                            <p class="vp-value">
+                                                {{entity?.rulesContractVersionEntity?.minCeilingRatio |number:'0.2' }}
+                                                &nbsp;
+                                                <strong>Of</strong>
+                                                &nbsp;
+                                                {{entity?.rulesContractVersionEntity?.selectedPensionCeilingBaseData }}
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="form-group">
+                    <strong class="vp-title">Comments:</strong>
+                    <p class="vp-value">{{entity?.rulesContractVersionEntity?.comment }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="ad-ed-panel" *ngIf="mode== 'Add'|| mode== 'Edit'">
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <strong class="vp-title">Guild:</strong>
+                    <p class="vp-value">{{entity?.guildName}}</p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6">
+                <div class="form-group">
+                    <strong class="vp-title"> Contract Effective  : </strong>
+                    <p class="vp-value">{{entity?.rulesContractContractEntity?.effectiveDate + ' - ' + entity?.rulesContractContractEntity?.expirationDate}}</p>
+                </div>
+            </div>
+        </div>
+        <h5 class="h5"> <span> Contract Version Maintenance </span></h5>
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="row">
+                    <div class="fls-fieldset default">
+                        <span class="ff-legend">
+                            <strong class="vp-title float-none"> Contract Group:</strong>
+                        </span>
+                        <div class="clearfix dsp-flex">
+                            <div class="col-xs-12 or-operator-wrap">
+                                <div class="row">
+                                    <div class="col-xs-12 col-md-3">
+                                        <div class="form-group">
+                                            <div class="mask-text">
+                                                <autocompletelist name="ContractGroupList" [(AutodataSource)]="autoDataSource.contractGroupList" (onValueChange)="onChangeAutoComplete($event,'contractGroupList')" [(selectedValue)]="entity.rulesContractVersionEntity.selectedVersionNameData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                                <label class="control-label"> (Existing Group) </label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                        <span class="or-operator">
+                                            <strong>OR</strong>
+                                        </span>
+                                    </div>
+                                    <div class="col-xs-12 col-md-3">
+                                        <div class="form-group">
+                                            <div class="mask-text">
+                                                <input type="text" name="NewGroup" inputfocus maxlength="40" [(ngModel)]="entity.rulesContractVersionEntity.versionName">
+                                                <label class="control-label"> (For New Group) </label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <label class="control control-checkbox">
+                                        Basic Guild Agreement
+                                        <input type="checkbox" name="BasicGuildIndicator" [checked]="entity.rulesContractVersionEntity.basicGuildIndicator" [(ngModel)]="entity.rulesContractVersionEntity.basicGuildIndicator">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-2">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist name="ContractParentVersionList" [(AutodataSource)]="autoDataSource.contractParentVersionList" (onValueChange)="onChangeAutoComplete($event,'contractParentVersionList')" [(selectedValue)]="entity.rulesContractVersionEntity.selectedParentContractVersionData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label"> Version </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-4" *ngIf="mode=='Add'">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist name="PriorContractGroupList" [(AutodataSource)]="autoDataSource.priorContractGroupList" (onValueChange)="onChangeAutoComplete($event,'priorContractGroupList')" [(selectedValue)]="entity.rulesContractVersionEntity.selectedCopyContractVersionData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label"> Populate from Prior Contract </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="mode=='Add'">
+                                <div class="form-group">
+                                    <label class="control control-checkbox">
+                                        Exclude Minimums from copy
+                                        <input type="checkbox" name="ExcludeMinimum" [checked]="entity.rulesContractVersionEntity.excludeMinimum" [(ngModel)]="entity.rulesContractVersionEntity.excludeMinimum">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="row">
+                    <div class="fls-fieldset default">
+                        <span class="ff-legend">
+                            <strong class="vp-title float-none"> Contract Dates:</strong>
+                        </span>
+                        <div class="clearfix">
+                            <div class="col-xs-12  col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <datepicker id="EffectiveDate" [(datepickerValue)]="entity.rulesContractVersionEntity.effectiveDateSelected" (onChange)="onChangeDatepicker($event,'effectiveDate')" (onClear)="onClearDatepicker($event,'effectiveDate')" [(ngModel)]="entity.rulesContractVersionEntity.effectiveDate" ngDefaultControl name="EffectiveDate" class="cust-widget"></datepicker>
+                                        <label class="control-label">Effective Date <span class="k-required"> * </span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <datepicker id="ExpirationDate" [(datepickerValue)]="entity.rulesContractVersionEntity.expirationDateSelected" (onChange)="onChangeDatepicker($event,'expirationDate')" (onClear)="onClearDatepicker($event,'expirationDate')" [(ngModel)]="entity.rulesContractVersionEntity.expirationDate" ngDefaultControl name="ExpirationDate" class="cust-widget"></datepicker>
+                                        <label class="control-label">Expiration Date <span class="k-required"> * </span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <datepicker id="AirReleaseEffDate" [(datepickerValue)]="entity.rulesContractVersionEntity.airReleaseEffDateSelected" (onChange)="onChangeDatepicker($event,'airReleaseEffDate')" (onClear)="onClearDatepicker($event,'airReleaseEffDate')" [(ngModel)]="entity.rulesContractVersionEntity.airReleaseEffDate" ngDefaultControl name="AirReleaseEffDate" class="cust-widget"></datepicker>
+                                        <label class="control-label">Air/Release Effective </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-text-focus">
+                                        <datepicker id="AirReleaseExpDate" [(datepickerValue)]="entity.rulesContractVersionEntity.airReleaseExpDateSelected" (onChange)="onChangeDatepicker($event,'airReleaseExpDate')" (onClear)="onClearDatepicker($event,'airReleaseExpDate')" [(ngModel)]="entity.rulesContractVersionEntity.airReleaseExpDate" ngDefaultControl name="AirReleaseExpDate" class="cust-widget"></datepicker>
+                                        <label class="control-label">Air/Release Expiration </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="row">
+                    <div class="fls-fieldset default">
+                        <span class="ff-legend">
+                            <strong class="vp-title float-none">Options:</strong>
+                        </span>
+                        <div class="clearfix">
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist name="AllocationOptionList" [(AutodataSource)]="autoDataSource.allocationOptionList" (onValueChange)="onChangeAutoComplete($event,'allocationOptionList')" [(selectedValue)]="entity.rulesContractVersionEntity.selectedAllocationOptionData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                        <label class="control-label"> Allocation Options <span class="k-required"> * </span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12">
+                                <div class="inline-control">
+                                    <div class="inline-group">
+                                        <div class="form-group control-inline-row">
+                                            <label class="control radio-inline">
+                                                Pension Ceiling Options <span class="k-required"> * </span> :
+                                            </label>
+                                            <label class="control control-radio radio-inline">
+                                                Rules
+                                                <input type="radio" [(ngModel)]="entity.rulesContractVersionEntity.pensionCeilingRatioIndicator" [value]="'1'">
+                                                <div class="control-indicator"></div>
+                                            </label>
+                                            <label class="control control-radio radio-inline">
+                                                Ratio
+                                                <input type="radio" [(ngModel)]="entity.rulesContractVersionEntity.pensionCeilingRatioIndicator" [value]="'0'">
+                                                <div class="control-indicator"></div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="inline-group float-none col-sm-12 col-md-4">
+                                        <div class="inline-control">
+                                            <div class="inline-group float-none col-xs-4 ">
+                                                <div class="form-group cust-widget">
+                                                    <div class="mask-text">
+                                                        <kendo-numerictextbox name="MinCeilingRatio" #MinCeilingRatio [format]="'n2'" [value]="entity.rulesContractVersionEntity.minCeilingRatio" [(ngModel)]="entity.rulesContractVersionEntity.minCeilingRatio" [step]="1">
+                                                        </kendo-numerictextbox>
+                                                        <i class="bar"></i>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="inline-group float-none col-xs-2">
+                                                <div class="form-group control-inline-row">
+                                                    <label class="control">
+                                                        Of
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div class="inline-group float-none col-xs-5">
+                                                <div class="form-group">
+                                                    <div class="mask-text">
+                                                        <autocompletelist name="RatioList" [(AutodataSource)]="autoDataSource.ratioList" (onValueChange)="onChangeAutoComplete($event,'ratioList')" [(selectedValue)]="entity.rulesContractVersionEntity.selectedPensionCeilingBaseData" [istoggle]="'true'" class="cust-widget"></autocompletelist>
+                                                        <i class="bar"></i>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12 col-md-9">
+                <div class="form-group">
+                    <div class="mask-text">
+                        <textarea rows="2" id="Comments" [(ngModel)]="entity.rulesContractVersionEntity.comment" name="Comments" maxlength="500" inputfocus></textarea>
+                        <label class="control-label">Comments </label>
+                        <i class="bar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="kendo-panel-footer" *ngIf="mode== 'Delete'">
+    <auditdetail [CreatedBy]="entity.rulesContractVersionEntity.createdby" [CreatedOn]="entity.rulesContractVersionEntity.createdDate" [ModifiedBy]="entity.rulesContractVersionEntity.revisedBy" [ModifiedOn]="entity.rulesContractVersionEntity.revisedDate"></auditdetail>
+    <deletecancelbuttonpanel (onOkClick)="onClickDelete()" (onCancelClick)="closeChild()"></deletecancelbuttonpanel>
+</div>
+<div class="kendo-panel-footer" *ngIf="mode== 'Add' || mode== 'Edit'">
+    <auditdetail *ngIf="mode=='Edit'" [CreatedBy]="entity.rulesContractVersionEntity.createdby" [CreatedOn]="entity.rulesContractVersionEntity.createdDate" [ModifiedBy]="entity.rulesContractVersionEntity.revisedBy" [ModifiedOn]="entity.rulesContractVersionEntity.revisedDate"></auditdetail>
+    <savecancelbuttonpanel [disableSaveButton]="!entity.rulesContractVersionEntity.pensionCeilingRatioIndicator||!entity.rulesContractVersionEntity.effectiveDateSelected || !entity.rulesContractVersionEntity.expirationDateSelected || !entity.rulesContractVersionEntity.allocationOptionCode||disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+</div>
+<loader *ngIf="isLoading"></loader>

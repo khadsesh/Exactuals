@@ -1,0 +1,10 @@
+﻿<div class="date-clear">
+    <kendo-datepicker #datepicker [(value)]="datepickerValue" [disabled]="isDisabled" [min]="minValue" [max]="maxValue" [format]="format" [focusedDate]="focusedDate" [placeholder]="mm/dd/yyyy"
+                      (valueChange)="onValueChange($event)" (blur)="onDatepickerBlur()" (focus)="onDatepickerFocus()" (open)="onDatepickerOpen()" (close)="onDatepickerClose()"></kendo-datepicker>
+    <span *ngIf="!isDisabled" class="k-icon k-clear-value k-i-close" title="clear" (click)="onclear()">
+    </span>
+</div>
+
+
+
+

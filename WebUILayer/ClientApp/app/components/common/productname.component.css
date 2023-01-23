@@ -1,0 +1,49 @@
+﻿
+.prod-title {
+position: relative;
+}
+
+.prod-title .kendo-panel-body {
+line-height: 0px;
+padding: 5px;
+}
+
+.prod-title p {
+margin: 0px;
+line-height: 11px;
+color: rgba(255, 255, 255, 0.58);
+}
+
+.prod-title p:not(:only-child) {
+    margin-bottom: 3px;
+    line-height: 11px !important;
+}
+
+.prod-title p:only-child {
+    margin: 0px;
+}
+
+.prod-title p:last-child {
+    margin: 0px;
+    line-height: 21px;
+}
+
+.prod-title p strong {
+    color: #fff;
+}
+
+.prod-title span {
+display: inline-block;
+padding: 2px;
+background: #fff;
+vertical-align: top;
+line-height: 0px;
+position: absolute;
+top: 50%;
+margin: -14px 0;
+}
+
+.prod-title span + div {
+    display: inline-block;
+    margin-left: 31px;
+}

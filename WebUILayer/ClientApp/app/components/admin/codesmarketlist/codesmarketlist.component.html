@@ -1,0 +1,115 @@
+﻿<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Market List</b>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" (onClickDelete)="onClickDelete()"
+                                 (onClickSearch)="onClickSearch()" (onClickReset)="onClickReset()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="row">
+                            <div class="col-xs-6 col-sm-6 col-md-3 col-lg-2">
+                                <div class="form-group">
+                                    <div class="mask-text ">
+                                        <label class="control control-radio">
+                                            Made For Markets
+                                            <input type="radio" name="market" (click)="onRdMadeForMarketClick()" [value]="1" />
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-sm-6 col-md-3 col-lg-2">
+                                <div class="form-group">
+                                    <div class="mask-text ">
+                                        <label class="control control-radio">
+                                            Release To Markets
+                                            <input type="radio" name="market" (click)="onRdReleaseToMarketClick()" [value]="2" />
+                                            <div class="control-indicator"></div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridview *ngIf="gridData;" [data]="gridData" [config]="config" [columns]="columns" [excelExportData]="GridResult" [state]="state" (onSelectrow)="onSelectrow($event)" (ondblClickrow)="onDoubleClick($event)" (resetFilter)="resetFilter()" tooltipRequired="'true'" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows"></gridview>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b>Market List Detail</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return" (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class="pull-right mode-label"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <div class="fix-panel" *ngIf="!togglePanel.showPanelUpdate && togglePanel.showPanelDetail">
+                        <h5 class="h5"><span>Market List Details</span></h5>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Code:</strong>
+                                <p class="vp-value">{{entity.code}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <strong class="vp-title">Description:</strong>
+                                <p class="vp-value">{{entity.description}}</p>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+                                <label class="control control-checkbox">
+                                    Default Market:
+                                    <input type="checkbox" disabled="disabled" name="marketDefault" [checked]="entity.marketDefault" [(ngModel)]="entity.marketDefault">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ad-ed-panel" *ngIf="togglePanel.showPanelUpdate">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4 example-col">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="CodeTypeCode" type="text" #Code="ngModel" [disabled]="entity.Flag == ActionFlags.Update" [(ngModel)]="entity.code" required inputfocus maxlength="4" />
+                                        <label class="control-label" for="Code"> Code <span class="k-required">*</span> <i class="max-length-controller text-info"> (max length 4) </i> </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4 example-col">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <input name="Description" type="text" #Description="ngModel" [(ngModel)]="entity.description" required inputfocus maxlength="20" />
+                                        <label class="control-label" for="Description"> Description <span class="k-required">*</span> <i class="max-length-controller text-info"> (max length 20) </i> </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4 example-col">
+                                <label class="control control-checkbox">
+                                    Default Market
+                                    <input type="checkbox" name="marketDefault" [checked]="entity.marketDefault" [(ngModel)]="entity.marketDefault">
+                                    <div class="control-indicator"></div>
+                                </label>
+                            </div>
+                        </div>
+                        <auditdetail *ngIf="entity.Flag == ActionFlags.Update;" [CreatedBy]="entity.createdby" [CreatedOn]="entity.createdDate" [ModifiedBy]="entity.revisedBy" [ModifiedOn]="entity.revisedDate"></auditdetail>
+                        <div class="cust-kendo-dialog-buttons">
+                            <div class="text-right">
+                                <savecancelbuttonpanel [disableSaveButton]="!entity.description || (entity.Flag == ActionFlags.Add && !entity.code)" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

@@ -1,0 +1,47 @@
+﻿<div class="cust-kendo-content view-panel">
+    <h5 class="h5"><span>Statement Conversion Dates Detail</span></h5>
+    <div class="row">
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="mask-text">
+                    <datepicker id="periodEndDate" name="periodEndDate" [(datepickerValue)]="entity.stmtConversionDateEntity.selectedPeriodEndDate" (onChange)="onperiodEndDateChange($event)" (onClear)="onperiodEndDateClear($event)" [(ngModel)]="entity.stmtConversionDateEntity.periodEndDate" [isDisabled]="disableFields" ngDefaultControl class="cust-datepicker cust-widget"></datepicker>
+                    <label class="control-label">Statement Period Ending</label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="mask-text focused cust-widget">
+                    <kendo-numerictextbox name="convStmtNbr" [value]="entity.stmtConversionDateEntity.convStmtNbr" [format]="'#'" [min]="-999" [max]="9999" [step]="1" [autoCorrect]="true" [(ngModel)]="entity.stmtConversionDateEntity.convStmtNbr" [disabled]="disableFields">
+                    </kendo-numerictextbox>
+                    <label class="control-label">Statement Number </label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="mask-text">
+                    <datepicker id="conversionDate" name="conversionDate" [(datepickerValue)]="entity.stmtConversionDateEntity.selectedconversionDate" (onChange)="onconversionDateChange($event)" (onClear)="onconversionDateClear($event)" [(ngModel)]="entity.stmtConversionDateEntity.conversionDate"  [isDisabled]="disableFields" ngDefaultControl class="cust-datepicker cust-widget"></datepicker>
+                    <label class="control-label">Converted to Paris on </label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+            <div class="form-group">
+                <div class="mask-text">
+                    <datepicker id="breakevenDate" name="breakevenDate" [(datepickerValue)]="entity.stmtConversionDateEntity.selectedbreakevenDate" (onChange)="onbreakevenDateChange($event)" (onClear)="onbreakevenDateClear($event)" [(ngModel)]="entity.stmtConversionDateEntity.breakevenDate"  [isDisabled]="disableFields" ngDefaultControl class="cust-datepicker cust-widget"></datepicker>
+                    <label class="control-label">Breakeven Date</label>
+                    <i class="bar"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="cust-kendo-dialog-buttons">
+    <savecancelbuttonpanel [disableSaveButton]="entity.stmtConversionDateEntity.processInd == 'YES' || disableFields" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+</div>
+<loader *ngIf="isLoading"></loader>
+

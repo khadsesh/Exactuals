@@ -1,0 +1,9 @@
+﻿<div class="cust-kendo-content minHeight">
+    <section class="top-result-ctrl" #topResultCtrl></section>
+    <div class="row">
+        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" (onClickContextMenu)="onMenuItemClicked($event)" [isContextMenu]="true" [menuItems]="menuItems" [selectOnlyCell]="true" preserveWHiteSpace="true"></gridview>
+        </div>
+    </div>
+</div>
+<loader *ngIf="isLoading"></loader>

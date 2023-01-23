@@ -1,0 +1,35 @@
+﻿<div #naturalSource>
+    <contract-hier-menu [selectedMenuValue]="selectedMenuValue" [isDisabled]="togglePanel?.showPanelUpdate"></contract-hier-menu>
+    <div class="clearfix"></div>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="horizontal" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <b> Contract Hierarchy</b>
+                    <buttonpanel (onClickAdd)="onClickAddNode()" (onClickUpdate)="onClickUpdateNode()" (onClickDelete)="onClickDeleteNode()"
+                                 [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <contract-hier (onNodeSelect)="onTreeNodeSelect($event)" [treeViewHeight]="treeViewHeight"></contract-hier>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+            <div class="kendo-panel kendo-panel-default">
+                <div class="kendo-panel-heading">
+                    <b>{{headerRulesContract}}</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="close();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+                <contract-guildres [mode]=mode [guildStkRoleId]="guildStkRoleId" [calledFrom]="selectedNode.nodeType" *ngIf="selectedNode.nodeType == 'GLD'" (onclickCancel)="close()" (onSaveSuccess)="onclickSaveSuccess($event)" (onDeleteSuccess)="onclickSaveSuccess($event)" [kpHeight]="kpScrollHeight"></contract-guildres>
+                <contract-contractsres [mode]=mode [guildStkRoleId]="guildStkRoleId" [nodeId1]="selectedNode.nodeId1" [calledFrom]="selectedNode.nodeType" *ngIf="selectedNode.nodeType == 'CON' || selectedNode.nodeType == 'CONT'" (onclickCancel)="close()" (onSaveSuccess)="onclickSaveSuccess($event)" (onDeleteSuccess)="onclickSaveSuccess($event)" [kpHeight]="kpScrollHeight"></contract-contractsres>
+                <contract-versionres [mode]=mode [guildStkRoleId]="guildStkRoleId" [nodeId1]="selectedNode.nodeId1" [contractVersionId]="contractVersionId" [versionNameId]="selectedNode.versionNameId" [calledFrom]="selectedNode.nodeType" *ngIf="selectedNode.nodeType == 'CONTGLD' || selectedNode.nodeType == 'CONTNM'|| selectedNode.nodeType == 'CONTVER'" (onclickCancel)="close()" (onSaveSuccess)="onclickSaveSuccess($event)" (onDeleteSuccess)="onclickSaveSuccess($event)" [kpHeight]="kpScrollHeight"></contract-versionres>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

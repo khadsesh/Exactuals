@@ -1,0 +1,198 @@
+﻿<contract-search [isSearchRequired]="'false'" (getNaturalSourceHeight)="getNaturalSourceHeight($event)"></contract-search>
+<div class="split-example" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <div class="row">
+                        <div class="col-xs-4"><b>Home Video Royalty Overrides</b></div>
+                        <div class="col-xs-4">
+                            <multistate-progressbar [listItems]="listItems"> </multistate-progressbar>
+                        </div>
+                    </div>
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" (onClickDelete)="onClickDelete()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body view-panel">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="inline-control form-group">
+                            <div class="inline-group"><button (click)="onClickCancel()" kendoButton class="k-button">Cancel</button></div>
+                            <div class="inline-group"><button (click)="onClickBack()" kendoButton [primary]="true" class="k-button">Back</button></div>
+                            <div class="inline-group"><button (click)="onClickNext()" [disabled]="!localvariables.selectedFormat" kendoButton [primary]="true" class="k-button">Next</button></div>
+                            <div class="inline-group vertical-divider" *ngIf="entity.wizardType == 'TV'">
+                                <i class="k-icon k-i-more-vertical"></i>
+                                <i class="k-icon k-i-more-vertical"></i>
+                            </div>
+                            <div class="inline-group col-xs-12 col-sm-6 col-md-2 col-lg-3 float-none row" *ngIf="entity.wizardType == 'TV'">
+                                <div class="form-group resetMarg">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="obligationTypeData" (onValueChange)="onObligationChange($event)" [selectedValue]="entity.selectedObligation" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                                        <label class="control-label"> Obligation <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <h5 class="h5"> <span> Home Video Royalty Overrides </span></h5>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-4 col-md-2 col-lg-3">
+                                <div class="form-group">
+                                    <div class="mask-text">
+                                        <autocompletelist [(AutodataSource)]="formatTypeData" (onValueChange)="onFormatTypeChange($event)" [selectedValue]="localvariables.selectedFormat" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                                        <label class="control-label"> Format <span class="k-required">*</span></label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-4 col-md-2 col-lg-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox name="sellThru" [format]="'n4'" [min]="0" [max]="100" [autoCorrect]="true" [value]="royaltyRateWizardEntity.sellThru" [(ngModel)]="royaltyRateWizardEntity.sellThru" inputfocus>
+                                        </kendo-numerictextbox>
+                                        <label class="control-label" for="statementDesc"> Sell Thru Percent </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-4 col-md-2 col-lg-3">
+                                <div class="form-group">
+                                    <div class="mask-text cust-widget cust-text-focus">
+                                        <kendo-numerictextbox name="rental" [format]="'n4'" [min]="0" [max]="100" [autoCorrect]="true" [value]="royaltyRateWizardEntity.rental" [(ngModel)]="royaltyRateWizardEntity.rental" inputfocus>
+                                        </kendo-numerictextbox>
+                                        <label class="control-label" for="rental"> Rental Percent </label>
+                                        <i class="bar"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-md-6  col-lg-3">
+                                <div class="form-group  control-inline-row">
+                                    <label class="control control-radio radio-inline">
+                                        Deduct Reserve
+                                        <input type="radio" [(ngModel)]="royaltyRateWizardEntity.deductReservesInd" [value]="true" name="deductReservesInd">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                    <label class="control control-radio radio-inline">
+                                        Do not Deduct Reserve
+                                        <input type="radio" [(ngModel)]="royaltyRateWizardEntity.deductReservesInd" [value]="false" name="deductReservesInd">
+                                        <div class="control-indicator"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <h5 class="h5"> <span> Select Home Video Royalty Items </span></h5>
+                    </section>
+                    <div class="clearfix"></div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <gridviewcomplex *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" [selectAll]="'true'" [(mySelection)]="mySelection" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (onMultiSelect)="onMultiselect($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)"></gridviewcomplex>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+        <split-area [size]="100-panSize">
+            <div class="kendo-panel  kendo-panel-default" *ngIf="togglePanel.showPanelUpdate || togglePanel.showPanelDetail">
+                <div class="kendo-panel-heading" data-panel="data-panel">
+                    <b> Select Home Video Royalty Items</b>
+                    <span data-tooltip-left="Return" class="pull-right p-btn-return " (click)="onReturn();">
+                        <i class="glyphicon glyphicon-share-alt"> </i>
+                    </span>
+                    <span *ngIf="togglePanel.showPanelUpdate" class=" pull-right mode-label"> <small> Mode : </small>  <span class="label label-info">{{mode}}</span> &nbsp;</span>
+                </div>
+                <div class="kendo-panel-body">
+                    <div class="row">
+                        <div class="col-sm-12 view-panel">
+                            <div class="fix-panel" [hidden]="togglePanel.showPanelUpdate">
+                                <div class="row">
+                                    <div class="col-sm-12 view-panel">
+                                        <div class="row">
+                                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                                <strong class="vp-title">Statement Item:</strong>
+                                                <p class="vp-value">{{entity?.contractItemCode}}</p>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                                <strong class="vp-title">GL Item:</strong>
+                                                <p class="vp-value">{{entity?.glItemCode}}</p>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                                <strong class="vp-title">Assign To Category:</strong>
+                                                <p class="vp-value">{{localvariables?.selectedHomeVideoCategoryData}}</p>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="ad-ed-panel" [hidden]="!togglePanel.showPanelUpdate">
+                                <form>
+                                    <div class="form-group">
+                                        <h5 class="h5"><span>Home Video Item Selection</span></h5>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-12 col-md-6 or-operator-wrap">
+                                            <div class="row">
+                                                <div class="col-xs-12 col-sm-6">
+                                                    <div class="form-group">
+                                                        <div class="mask-text  data-clear-button">
+                                                            <input type="text" name="contractItemCode" inputfocus [(ngModel)]="entity.contractItemCode" readonly />
+                                                            <label class="control-label">Statement Item</label>
+                                                            <span *ngIf="this.entity.Flag == this.ActionFlags.Add" class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'contractitem')"></span>
+                                                            <span *ngIf="this.entity.Flag == this.ActionFlags.Add" class="cust-side-btn" (click)="onClickSelectContractItem()" title="Flyoff Search">
+                                                                <span class="k-icon k-i-find-and-replace"></span>
+                                                            </span>
+                                                            <i class="bar"></i>
+                                                        </div>
+                                                    </div>
+                                                    <span class="or-operator">
+                                                        <strong> OR </strong>
+                                                    </span>
+                                                </div>
+                                                <div class="col-xs-12 col-sm-6">
+                                                    <div class="form-group">
+                                                        <div class="mask-text data-clear-button">
+                                                            <input type="text" name="glItemCode" inputfocus [(ngModel)]="entity.glItemCode" readonly />
+                                                            <label class="control-label">GL Item</label>
+                                                            <span *ngIf="this.entity.Flag == this.ActionFlags.Add" class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'glitem')"></span>
+                                                            <span *ngIf="this.entity.Flag == this.ActionFlags.Add" class="cust-side-btn " (click)="onClickSelectGLItem()" title="Flyoff Search">
+                                                                <span class="k-icon k-i-find-and-replace"></span>
+                                                            </span>
+                                                            <i class="bar"></i>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6 col-md-3">
+                                            <div class="form-group">
+                                                <div class="mask-text">
+                                                    <autocompletelist [(AutodataSource)]="categoryTypeData" (onValueChange)="onCategoryTypeChange($event)" [selectedValue]="localvariables.selectedHomeVideoCategoryData" [istoggle]="'true'" class="cust-widget" required></autocompletelist>
+                                                    <label class="control-label"> Assign to Category  <span class="k-required">*</span></label>
+                                                    <i class="bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kendo-panel-footer text-right" [hidden]="!togglePanel.showPanelUpdate">
+                    <savecancelbuttonpanel [disableSaveButton]="!entity.homeVideoCategoryCode || (!entity.contractItemCode && !entity.glItemCode) || disableSaveButton" (onSaveClick)="onClickSave()" (onCancelClick)="closeChild()"></savecancelbuttonpanel>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<kendo-dialog title="Select Item" *ngIf="isOpenSearch" (close)="closeSearch()" class="cust-kendo-dialog edit-dialog lg-dialog" [ngDraggable]="draggable" [handle]="myHandle">
+    <div class="dlg-draggable " #myHandle>
+    </div>
+    <glitemcodesearch [GLIndicator]="glIndicator" [statementId]="glIndicator==1?null:entity.statementId" [GLSearchModuleType]="glIndicator==1?1:2" (onselGLItemRow)="onSelGLItemRow($event)" (ondblClickGLItemRow)="onDblClickGLItemRow($event)"></glitemcodesearch>
+    <div class="cust-kendo-dialog-buttons">
+        <div class="text-right">
+            <button class="k-button k-primary" (click)="onClickFlyoffOk()">OK</button>
+            <button class="k-button" (click)="closeSearch()">Cancel</button>
+        </div>
+    </div>
+</kendo-dialog>
+<loader *ngIf="isLoading"></loader>

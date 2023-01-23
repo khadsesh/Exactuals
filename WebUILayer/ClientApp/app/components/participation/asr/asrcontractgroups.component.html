@@ -1,0 +1,34 @@
+﻿<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+
+                <!-- This is my add / edit panel. -->
+                <div class="kendo-panel-heading">
+                    <buttonpanel (onClickAdd)="onClickAdd()" (onClickUpdate)="onClickUpdate()" (onClickDelete)="onClickDelete()" [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+
+                <!--This is my search and search result panel-->
+                <div class="kendo-panel-body" [hidden]="!togglePanel.ShowPanelResult || blnShowAddPanel">
+                    <!--  section very important for the search criteria -->
+
+                    <div class="clearfix"> </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+
+                            <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onDoubleClickGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows"></gridview>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+
+
+
+<loader *ngIf="isLoading"></loader>
+

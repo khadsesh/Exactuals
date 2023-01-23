@@ -1,0 +1,78 @@
+﻿<kendo-grid #grid [data]="data"
+            [skip]="state.skip"
+            [sort]="state.sort"
+            [filter]="state.filter"
+            [reorderable]="true"
+            [groupable]="isGroupable"
+            [group]="group"
+            [sortable]="config.sortable"
+            [pageable]="config.pageable"
+            [filterable]="config.filterable"
+            [selectable]="config.selectable"
+            [height]="config.height"
+            [resizable]="true"
+            [scrollable]="'virtual'"
+            (dataStateChange)="dataStateChanged($event)"
+            (cellClick)="!calledFrom ? onSelectedrow($event) : onStmtFormatSelectedrow($event)" (dblclick)="!calledFrom ? onSelectedrow($event) : onStmtFormatSelectedrow($event)" (mouseover)="mouseOver($event, grid)" (columnReorder)="onReorder($event)"
+            (mouseout)="show = false"
+            [rowClass]="config.rowCallback"
+            [rowSelected]="isRowSelected" (contextmenu)="config.headerContextMenu? onContextMenu($event): false">
+    <ng-template kendoGridToolbarTemplate>
+        <div [class.toolbarDisable]="(data && data.total==0) || !data" class="tool-wrapper">
+            <span data-tooltip-right="Export To PDF">
+                <span class='prs-pdf' kendoGridPDFCommand></span>
+            </span>
+            <span data-tooltip-right="Export To Excel">
+                <span class="prs-excel" kendoGridExcelCommand></span>
+            </span>
+            <span class="grid-total-record">(Total Records: {{data ? data.total : 0}})</span>
+            <span data-tooltip-left="Toggle column filter" class="pull-right btn-tggl-filter">
+                <walkthrough [id]="'walkt-4'" [positioning]="{align:'left',value:-18}" [helpContent]="helpContent"></walkthrough>
+                <span class="tggle-filtr-btn icon-enble-filter " data-rwfilter-btn="data-rwfilter-btn" (click)="toggleFilter($event)"></span>
+            </span>
+            <span data-tooltip-left="Reset Filter" class="pull-right btn-rst-filter"><span class=" k-icon k-i-filter-clear" (click)="resetFilters()"></span></span>
+        </div>
+    </ng-template>
+    <kendo-grid-column *ngFor="let col of columns"
+                       [field]="col.field"
+                       [title]="col.title"
+                       [width]="col.width"
+                       [reorderable]="col.reorderable=='false' ? false : true"
+                       [filterable]="col.filterable"
+                       [hidden]="col.hidden"
+                       [filter]="col.filter"
+                       [format]="col.format"
+                       [class]="col.alignment"
+                       [headerClass]="'text-center'"
+                       [media]="col.media ? col.media : ''">
+        <ng-template kendoGridCellTemplate *ngIf="col.template" let-dataItem>
+            <itemtemplate-html-component [column]="col.field" [dataItem]="dataItem" (onCheckBoxClicked)="onCheckBoxItemClicked($event)">
+            </itemtemplate-html-component>
+        </ng-template>
+        <ng-template *ngIf="config.dynamicHeader" kendoGridHeaderTemplate let-column let-columnIndex="columnIndex">
+            <div style="cursor: pointer;"
+                 (click)="onHeaderClick(column,columnIndex)" (dblclick)="onHeaderDblClick(column,columnIndex)">{{column.title}}</div>
+        </ng-template>
+    </kendo-grid-column>
+    <kendo-grid-pdf fileName="GridPDFData.pdf" [allPages]="config.allPagespdfExport">
+        <kendo-grid-pdf-margin top="1cm" left="1cm" right="1cm" bottom="1cm"></kendo-grid-pdf-margin>
+    </kendo-grid-pdf>
+    <kendo-grid-excel fileName="GridExcelData.xlsx"></kendo-grid-excel>
+</kendo-grid>
+<kendo-popup [anchor]="popupAnchor" popupClass="content popup table-popover popover-wrapper" [class.hide]="!show">
+    {{popupText}}
+</kendo-popup>
+
+<kendo-popup [anchor]="headerAnchor" [popupClass]="'popup context-menu-wrapper'" *ngIf="showHeaderMenu">
+    <ul class="menu k-list k-reset" (click)="onHeaderClickedContextMenu($event)">
+        <li *ngFor="let item of menuItems" class="menu-item" [class.disabled]="!item.isEnable">
+            <ng-container *ngIf="!menuItemTemplate">
+                {{ item?.displayName }} <strong class="short-cut-key pull-right font" *ngIf="item?.shortCutKey"><i> {{item?.shortCutKey}} </i></strong>
+            </ng-container>
+        </li>
+    </ul>
+</kendo-popup>
+
+<context-menu *ngIf="isContextMenu" [for]="grid" [(showHeaderMenu)]="showHeaderMenu" [menuItems]="menuItems" [screenName]="config.screenName" (onClickContextMenu)="onClickedContextMenu($event)">
+</context-menu>
+
