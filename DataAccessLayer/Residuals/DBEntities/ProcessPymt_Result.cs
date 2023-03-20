@@ -30,6 +30,7 @@
         public int? rearranged_run_nbr { get; set; }
         public string r2m_group { get; set; }
         public string excluded { get; set; }
+        public string invoice_number { get; set; }
         public int version_id { get; set; }
         public string payment_method { get; set; }
         public string Pension_Code { get; set; }

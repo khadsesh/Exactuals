@@ -60,6 +60,7 @@ namespace BusinessModelEntities.ResidualsEntities
         public int? RearrangedRunNumber { get; set; }
         public string R2MGroup { get; set; }
         public string Excluded { get; set; }
+        public string InvoiceNumber { get; set; }
         public int? VersionId { get; set; }
         public string PaymentMethod { get; set; }
         public string PensionCode { get; set; }

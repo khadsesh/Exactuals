@@ -46,6 +46,7 @@ namespace DataAccessLayer.Residuals.Repositories
                         RearrangedRunNumber = a.rearranged_run_nbr,
                         R2MGroup = a.r2m_group,
                         Excluded = a.excluded,
+                        InvoiceNumber = a.invoice_number,
                         VersionId = a.version_id,
                         PaymentMethod = a.payment_method,
                         PensionCode = a.Pension_Code,
