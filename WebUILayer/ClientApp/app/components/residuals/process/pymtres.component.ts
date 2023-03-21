@@ -497,8 +497,7 @@ export class PymtResComponent extends BaseComponent {
     { field: "rearrangedRunNumber", title: "Rearranged", width: 100, filterable: true },
     { field: "r2MGroup", title: "R2M", width: 80, filterable: true },
     { field: "excluded", title: "Excluded", width: 60, filterable: true },
-    { field: "invoicenumber", title: "Invoice Number", width: 120, filterable: true },
-
+    { field: "invoiceNumber", title: "Invoice Number", width: 120, filterable: true },
     { field: "pensionCode", title: "Pension Code", width: 90, filterable: true },
     { field: "occupationCode", title: "Occupation Code", width: 100, filterable: true, format: "{0:d}", filter: 'numeric' },
     { field: "earningsCode", title: "Earnings Code", width: 90, filterable: true },
