@@ -232,7 +232,7 @@ namespace BusinessLayer.Residuals.BLClasses
         public List<ProcessMonitorValidateDriverEnitiy> GetValidateDriverList(ProcessMonitorActionEntity searchContext, ExceptionMessage message)
         {
             productLst = new string[25];
-            productLst = BusinessUtilities.SplitString(searchContext.ProductStr.Substring(0, searchContext.ProductStr.LastIndexOf("|")), 8000, 25, "");
+            productLst = BusinessUtilities.SplitString(searchContext.ProductStr.Substring(0, searchContext.ProductStr.LastIndexOf("|")), 8000, 25, "|");
             productLst = productLst.Select(Item => Item == "" ? null : Item).ToArray();
             List<ProcessMonitorValidateDriverEnitiy> objDriverList = _ProcessMonitorValidateDriverRepo.GetSPData(SetSaveSearchParams('V', searchContext), false, message).EntityList;
             return objDriverList;
