@@ -97,11 +97,15 @@
                                 <p class="vp-value">{{entity.middleName}}</p>
                             </div>
                             <div class="col-xs-6 col-md-3">
+                                <strong class="vp-title">Domain:</strong>
+                                <p class="vp-value">{{entity.domainName}}</p>
+                            </div>                      
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6 col-md-3">
                                 <strong class="vp-title">User Id:</strong>
                                 <p class="vp-value">{{entity.userId}}</p>
                             </div>
-                        </div>
-                        <div class="row">
                             <div class="col-xs-6 col-md-3">
                                 <strong class="vp-title">SSO Id:</strong>
                                 <p class="vp-value">{{entity.ssoId}}</p>
@@ -114,12 +118,12 @@
                                 <strong class="vp-title">Department Name:</strong>
                                 <p class="vp-value">{{localvariables.selectedDepartmentData}}</p>
                             </div>
+                        </div>
+                        <div class="row">
                             <div class="col-xs-6 col-md-3">
                                 <strong class="vp-title">Job Title:</strong>
                                 <p class="vp-value">{{localvariables.selectedJobData}}</p>
                             </div>
-                        </div>
-                        <div class="row">
                             <div class="col-xs-6 col-md-3">
                                 <strong class="vp-title">Approval Limit Amount:</strong>
                                 <p class="vp-value">{{entity.approvalLimitAmount | number : decimalFormatingForPipe}}</p>
@@ -132,12 +136,12 @@
                                 <strong class="vp-title">Email Id:</strong>
                                 <p class="vp-value">{{entity.emailId}}</p>
                             </div>
+                        </div>
+                        <div class="row">
                             <div class="col-xs-6 col-md-3">
                                 <strong class="vp-title">Minimum Hours:</strong>
                                 <p class="vp-value">{{entity.minDailyHours}}</p>
                             </div>
-                        </div>
-                        <div class="row">
                             <div class="col-xs-6 col-md-3">
                                 <strong class="vp-title">Supervisor:</strong>
                                 <p class="vp-value">{{entity.supervisorUserName}}</p>
@@ -150,12 +154,12 @@
                                 <strong class="vp-title">Termination Date:</strong>
                                 <p class="vp-value">{{entity.termDate | date}}</p>
                             </div>
+                        </div>
+                        <div class="row">
                             <div class="col-xs-6 col-md-3">
                                 <strong class="vp-title">Authorized Signee:</strong>
                                 <p class="vp-value">{{entity.authorizedSigneeIndex}}</p>
                             </div>
-                        </div>
-                        <div class="row">
                             <div class="col-xs-6 col-md-3">
                                 <strong class="vp-title">Letter Title 1:</strong>
                                 <p class="vp-value">{{entity.letterTitle1}}</p>
@@ -199,6 +203,17 @@
                                     </div>
                                     <div class="col-xs-6 col-md-3">
                                         <div class="form-group">
+                                            <div class="mask-text ">
+                                                <autocompletelist [(AutodataSource)]="domainData" (onValueChange)="onDomainChange($event)" [selectedValue]="localvariables.selectedDomainData" [istoggle]="'true'" class="cust-widget" ></autocompletelist>
+                                                <label class="control-label"> Domain </label>
+                                                <i class="bar"></i>
+                                            </div>
+                                        </div>
+                                    </div>                                  
+                                </div>
+                                <div class="row">
+                                    <div class="col-xs-6 col-md-3">
+                                        <div class="form-group">
                                             <div class="mask-text">
                                                 <input type="text" name="UserId" #Userid="ngModel" inputfocus [(ngModel)]="entity.userId" required [disabled]="mode == 'Edit'" />
                                                 <label class="control-label" for="UserId"> User Id <span class="k-required">*</span> </label>
@@ -206,8 +221,6 @@
                                             </div>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="row">
                                     <div class="col-xs-6 col-md-3">
                                         <div class="form-group">
                                             <div class="mask-text">
@@ -234,7 +247,9 @@
                                                 <i class="bar"></i>
                                             </div>
                                         </div>
-                                    </div>
+                                    </div>                                  
+                                </div>
+                                <div class="row">
                                     <div class="col-xs-6 col-md-3">
                                         <div class="form-group">
                                             <div class="mask-text focused cust-widget">
@@ -244,8 +259,6 @@
                                             </div>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="row">
                                     <div class="col-xs-6 col-md-3">
                                         <div class="form-group">
                                             <div class="mask-text focused cust-widget">
@@ -273,6 +286,9 @@
                                             </div>
                                         </div>
                                     </div>
+                                    
+                                </div>
+                                <div class="row">
                                     <div class="col-xs-6 col-md-3">
                                         <div class="form-group">
                                             <div class="mask-text">
@@ -282,8 +298,6 @@
                                             </div>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="row">
                                     <div class="col-xs-6 col-md-3">
                                         <div class="form-group">
                                             <div class="mask-text data-clear-button">
@@ -323,6 +337,9 @@
                                         </div>
                                     </div>
 
+                                    
+                                </div>
+                                <div class="row">
                                     <div class="col-xs-6 col-md-3">
                                         <div class="form-group">
                                             <div class="mask-text">
@@ -332,8 +349,6 @@
                                             </div>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="row">
                                     <div class="col-xs-6 col-md-3">
                                         <div class="form-group">
                                             <div class="mask-text">
@@ -351,7 +366,9 @@
                                                 <i class="bar"></i>
                                             </div>
                                         </div>
-                                    </div>
+                                    </div>                                   
+                                </div>
+                                <div class="row">
                                     <div class="col-xs-6 col-md-3">
                                         <div class="form-group">
                                             <label class="control control-checkbox">

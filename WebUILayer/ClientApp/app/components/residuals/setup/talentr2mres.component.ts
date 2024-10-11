@@ -55,7 +55,7 @@ export class TalentR2MResComponent extends BaseComponent {
     private getR2MDetail(mode) {
         this.isLoading = true;
         forkJoin([this.service.SearchDataForDetail({ talentMadeForMarketId: this.entity.talentMadeForMarketId, pageNumber: this.currentPage, actionType: "TalentR2MDetailList" }, this.controllerName),
-        this.autoservice.GetListItemData({ itemValue: this.entity.talentMadeForMarketId }, ApiActionName.GetTalentR2MList)]
+            this.autoservice.GetListItemData({ itemValue: this.entity.talentMadeForMarketId, itemData: '0'}, ApiActionName.GetTalentR2MList)]
         ).subscribe(results => {
             this.r2mList = results[1].json();
             if (results[0].json().message.status) {

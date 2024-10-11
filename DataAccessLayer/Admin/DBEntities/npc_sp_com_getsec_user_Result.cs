@@ -9,5 +9,7 @@ namespace DataAccessLayer.Admin.DBEntities
         public string active { get; set; }
         public string common_cd { get; set; }
         public Nullable<decimal> min_daily_hours { get; set; }
+        public string domain_name { get; set; }
+        public int? domain_cd { get; set; }
     }
 }

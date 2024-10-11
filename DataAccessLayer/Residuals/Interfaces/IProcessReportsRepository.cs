@@ -55,4 +55,14 @@ namespace DataAccessLayer.Residuals.Interfaces
     public interface IProcessReportsTalentAdvanceExtractAUDRepository : IGenericSPRepository<ProcessReportsTalentAdvanceExtractEntity, npc_sp_res_updTV_reports_talent_advance_extract_batch_submit_Result> { }
     public interface IProcessReportsTalentAdvanceExtractListRepository : IGenericSPRepository<ProcessReportsTalentAdvanceExtractEntity, npc_sp_res_getTV_reports_talent_advance_extracts_Result> { }
     #endregion
+
+    #region Process Reports Guild Revenue By WorldArea Extract
+    public interface IProcessReportsGuildRevenueExtractAUDRepository : IGenericSPRepository<ProcessReportsGuildRevenueExtractEntity, npc_sp_res_updTV_reports_guild_revenue_by_worldarea_extract_batch_submit_Result> { }
+    public interface IProcessReportsGuildRevenueExtractListRepository : IGenericSPRepository<ProcessReportsGuildRevenueExtractEntity, npc_sp_res_getTV_reports_guild_revenue_by_worldarea_extracts_Result> { }
+    #endregion
+
+    #region Process Reports SAP Payment Request Extract
+    public interface IProcessReportsSAPPaymentRequestExtractAUDRepository : IGenericSPRepository<ProcessReportsSAPPaymentRequestExtractEntity, npc_sp_res_updTV_reports_sap_payment_request_batch_submit_Result> { }
+    public interface IProcessReportsSAPPaymentRequestExtractListRepository : IGenericSPRepository<ProcessReportsSAPPaymentRequestExtractEntity, npc_sp_res_getTV_reports_sap_payment_request_extracts_Result> { }
+    #endregion
 }

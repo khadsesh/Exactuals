@@ -3,6 +3,7 @@ using DataAccessLayer.Common.Repositories;
 using DataAccessLayer.Participations.DBEntities;
 using DataAccessLayer.Participations.Interfaces;
 using ExceptionHandler;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -22,8 +23,8 @@ namespace DataAccessLayer.Participations.Repositories
                         RequestIdFormat = a.request_id_format,
                         Title = a.title,
                         DayDt = a.day_Dt,
-                        CreatedDt = a.created_Dt,
-                        CreatedBy = a.created_by,
+                        CreatedDate = a.created_Dt,
+                        Createdby = a.created_by,
                         StatusDesc = a.status_Desc,
                         Comments = a.comments,
                         ProcessTime = a.process_time,
@@ -55,6 +56,13 @@ namespace DataAccessLayer.Participations.Repositories
     public class BatchRequestModifyQueueResequenceRepository : GenericSPRepository<BatchRequestModifyQueueEntity, npc_sp_par_upd_batreq_submit_Result>, IBatchRequestModifyQueueResequenceRepository
     {
         public BatchRequestModifyQueueResequenceRepository() : base(ParProcNames.BatchRequestModifyQueueResequencePriority)
+        {
+        }
+    }
+
+    public class BatchRequestModifyQueueDeleteRepository : GenericSPRepository<BatchRequestModifyQueueEntity, npc_sp_par_del_batchreq_Result>, IBatchRequestModifyQueueDeleteRepository
+    {
+        public BatchRequestModifyQueueDeleteRepository() : base(ParProcNames.BatchRequestModifyQueueDelete)
         {
         }
     }

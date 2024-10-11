@@ -308,21 +308,21 @@ export class ReportsObligationDetailExtractResComponent extends BaseComponent {
         return true;
     }
 
-    GridModel = [{ field: "dateFrom", title: "Date From", width: 80, filterable: true, filter: 'date', format: "{0:MM/dd/yyyy}" },
-    { field: "dateTo", title: "Date To", width: 80, filterable: true, filter: 'date', format: "{0:MM/dd/yyyy}" },
-    { field: "periodEnd", title: "Period End", width: 80, filterable: true, filter: 'date', format: "{0:MM/dd/yyyy}" },
-    { field: "reportingDate", title: "Reporting Date", width: 80, filterable: true, filter: 'date', format: "{0:MM/dd/yyyy}" },
-    { field: "guilds", title: "Guilds", width: 150, filterable: true },
+    GridModel = [{ field: "periodEnd", title: "Period End", width: 80, filterable: true, filter: 'date', format: "{0:MM/dd/yyyy}" },
+    { field: "reportingDate", title: "Reporting Date", width: 100, filterable: true, filter: 'date', format: "{0:MM/dd/yyyy}" },
     { field: "reportingGroup", title: "Reporting Groups", width: 150, filterable: true },
-    { field: "calcType", title: "Calc Type", width: 150, filterable: true },
-    { field: "marketGroups", title: "Market Groups", width: 150, filterable: true },
-    { field: "searchProduct", title: "Search Product", width: 250, filterable: true },
-    { field: "statuses", title: "Statuses", width: 350, filterable: true },
-    { field: "analysts", title: "Analysts", width: 350, filterable: true },
-    { field: "filename", title: "Filename", width: 400, filterable: true },
-    { field: "requestId", title: "Request Id", width: 80, filterable: true },
     { field: "requestDate", title: "Request Date", width: 80, filterable: true, filter: 'date', format: "{0:MM/dd/yyyy}" },
-    { field: "versionId", title: "Version", width: 120, filterable: true }];
+    { field: "searchProduct", title: "Search Product", width: 400, filterable: true },
+    { field: "versionId", title: "Version", width: 80, filterable: true },
+    { field: "guilds", title: "Guilds", width: 150, filterable: true },
+    { field: "calcType", title: "Calc Type", width: 120, filterable: true },
+    { field: "marketGroups", title: "Market Groups", width: 180, filterable: true },
+    { field: "requestId", title: "Request Id", width: 80, filterable: true },
+    { field: "analysts", title: "Analysts", width: 120, filterable: true },
+    { field: "statuses", title: "Statuses", width: 200, filterable: true },
+    { field: "dateFrom", title: "Date From", width: 80, filterable: true, filter: 'date', format: "{0:MM/dd/yyyy}" },
+    { field: "dateTo", title: "Date To", width: 80, filterable: true, filter: 'date', format: "{0:MM/dd/yyyy}" },
+    { field: "filename", title: "Filename", width: 650, filterable: true }];
 }
 
 class Entity {

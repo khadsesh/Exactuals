@@ -68,6 +68,8 @@ namespace WebUILayer.CoreDI
             services.AddTransient<IBLRulesTemplatesTerritoryPercentageTemplates, BLRulesTemplatesTerritoryPercentageTemplates>();
             services.AddTransient<IBLProcessReportsPymtsExtractForSAG, BLProcessReportsPymtsExtractForSAG>();
             services.AddTransient<IBLProcessReportsObligationDetailExtract, BLProcessReportsObligationDetailExtract>();
+            services.AddTransient<IBLProcessReportsGuildRevenueExtract, BLProcessReportsGuildRevenueExtract>();
+            services.AddTransient<IBLProcessReportsSAPPaymentRequestExtract, BLProcessReportsSAPPaymentRequestExtract>();
             services.AddTransient<IBLRulesTemplatesTerritoryList, BLRulesTemplatesTerritoryList>();
             services.AddTransient<IBLProcessReportsAuditReports, BLProcessReportsAuditReports>();
             services.AddTransient<IBLProcessReportsEstimatingExtract, BLProcessReportsEstimatingExtract>();
@@ -387,6 +389,10 @@ namespace WebUILayer.CoreDI
             services.AddTransient<IProcessReportsPymtsExtractForSAGListRepository, ProcessReportsPymtsExtractForSAGListRepository>();
             services.AddTransient<IProcessReportsObligationDetailExtractListRepository, ProcessReportsObligationDetailExtractListRepository>();
             services.AddTransient<IProcessReportsObligationDetailExtractAUDRepository, ProcessReportsObligationDetailExtractAUDRepository>();
+            services.AddTransient<IProcessReportsGuildRevenueExtractListRepository, ProcessReportsGuildRevenueExtractListRepository>();
+            services.AddTransient<IProcessReportsGuildRevenueExtractAUDRepository, ProcessReportsGuildRevenueExtractAUDRepository>();
+            services.AddTransient<IProcessReportsSAPPaymentRequestExtractListRepository, ProcessReportsSAPPaymentRequestExtractListRepository>();
+            services.AddTransient<IProcessReportsSAPPaymentRequestExtractAUDRepository, ProcessReportsSAPPaymentRequestExtractAUDRepository>();
             services.AddTransient<IRulesTemplatesTerritoryPercentageListRepository, RulesTemplatesTerritoryPercentageListRepository>();
             services.AddTransient<IRulesTemplatesTerritoryPercentageDetailRepository, RulesTemplatesTerritoryPercentageDetailRepository>();
             services.AddTransient<IRulesTemplatesTerritoryPercentageAUDRepository, RulesTemplatesTerritoryPercentageAUDRepository>();

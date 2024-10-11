@@ -459,6 +459,8 @@ export class PymtResComponent extends BaseComponent {
                 d.checkDate = d.checkDate ? new Date(this.datePipe.transform(d.checkDate, Formats.DateFormat)) : d.checkDate;
                 d.periodEnding = d.periodEnding ? new Date(this.datePipe.transform(d.periodEnding, Formats.DateFormat)) : d.periodEnding;
                 d.reportingDate = d.reportingDate ? new Date(this.datePipe.transform(d.reportingDate, Formats.DateFormat)) : d.reportingDate;
+                d.completionDate = d.completionDate ? new Date(this.datePipe.transform(d.completionDate, Formats.DateFormat)) : d.completionDate;
+                d.clearedDate = d.clearedDate ? new Date(this.datePipe.transform(d.clearedDate, Formats.DateFormat)) : d.clearedDate;
             });
     }  
 
@@ -497,7 +499,8 @@ export class PymtResComponent extends BaseComponent {
     { field: "rearrangedRunNumber", title: "Rearranged", width: 100, filterable: true },
     { field: "r2MGroup", title: "R2M", width: 80, filterable: true },
     { field: "excluded", title: "Excluded", width: 60, filterable: true },
-    { field: "invoiceNumber", title: "Invoice Number", width: 120, filterable: true },
+    { field: "invoiceNumber", title: "Invoice Number", width: 120, filterable: true },   
+
     { field: "pensionCode", title: "Pension Code", width: 90, filterable: true },
     { field: "occupationCode", title: "Occupation Code", width: 100, filterable: true, format: "{0:d}", filter: 'numeric' },
     { field: "earningsCode", title: "Earnings Code", width: 90, filterable: true },
@@ -509,7 +512,10 @@ export class PymtResComponent extends BaseComponent {
     { field: "sapTerritory", title: "SAP Territory", width: 80, filterable: true },
     { field: "sapIntlOrder", title: "SAP Intl Order", width: 90, filterable: true },
     { field: "vendorId", title: "SAP Vendor Id", width: 100, filterable: true },
-    { field: "disbursementType", title: "Disbursement Type", width: 120, filterable: true },
+    { field: "disbursementType", title: "Disbursement Type", width: 120, filterable: true },     
+    { field: "disbMethod", title: "Disbursement Method", width: 120, filterable: true },
+    { field: "completionDate", title: "Completion Date", width: 80, filterable: true, filter: 'date', format: "{0:MM/dd/yyyy}" },
+    { field: "clearedDate", title: "Cleared Date", width: 80, filterable: true, filter: 'date', format: "{0:MM/dd/yyyy}" },    
     { field: "transactionId", title: "Transaction Id", width: 100, filterable: true, format: "{0:d}", filter: 'numeric' },];
 
     CustomGridModel = [{ field: "transactionId", title: "Payment Id", width: 80, filterable: true, format: "{0:d}", filter: 'numeric' },

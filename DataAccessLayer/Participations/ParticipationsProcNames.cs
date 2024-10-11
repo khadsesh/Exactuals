@@ -681,6 +681,7 @@
         public const string BatchRequestModifyQueueUpdate = "npc_sp_par_upd_batreq_submit";
         public const string BatchRequestModifyQueueUpdateUserPriority = "npc_sp_par_upd_batreq_assign_usrpriority";
         public const string BatchRequestModifyQueueResequencePriority = "npc_sp_par_upd_batreq_Resequence";
+        public const string BatchRequestModifyQueueDelete = "npc_sp_par_del_batchreq";
         #endregion
 
         #region Batch Req ListQueue ViewStatus

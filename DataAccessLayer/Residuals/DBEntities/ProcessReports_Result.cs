@@ -179,4 +179,35 @@ namespace DataAccessLayer.Residuals.DBEntities
 
     public class npc_sp_res_updTV_reports_talent_advance_extract_batch_submit_Result { }
     #endregion
+
+    #region Process Reports Guild Revenue By WorldArea Extract
+    public class npc_sp_res_updTV_reports_guild_revenue_by_worldarea_extract_batch_submit_Result { }
+
+    public class npc_sp_res_getTV_reports_guild_revenue_by_worldarea_extracts_Result
+    {
+        public string period_end_from { get; set; }
+        public string period_end_to { get; set; }
+        public string guilds { get; set; }
+        public string rpt_grp { get; set; }
+        public string market_groups { get; set; }
+        public string search_product { get; set; }
+        public string filename { get; set; }
+        public string request_id { get; set; }
+        public DateTime request_date { get; set; }
+    }
+
+    #endregion
+
+    #region Process Reports SAP Payment Request Extract
+    public class npc_sp_res_updTV_reports_sap_payment_request_batch_submit_Result { }
+
+    public class npc_sp_res_getTV_reports_sap_payment_request_extracts_Result
+    {
+        public string period_end { get; set; }        
+        public string filename { get; set; }
+        public string request_id { get; set; }
+        public DateTime request_date { get; set; }
+    }
+
+    #endregion
 }

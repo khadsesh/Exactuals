@@ -423,6 +423,16 @@
         public const string ProcessReportsObligationDetailExtractList = "npc_sp_res_getTV_reports_Obligation_extracts";
         #endregion
 
+        #region Process Reports Guild Revenue By WorldArea Extract
+        public const string ProcessReportsGuildRevenueExtractAUD = "npc_sp_res_updTV_reports_guild_revenue_by_worldarea_extract_batch_submit";
+        public const string ProcessReportsGuildRevenueExtractList = "npc_sp_res_getTV_reports_guild_revenue_by_worldarea_extracts";
+        #endregion
+
+        #region Process Reports SAP Payment Request Extract
+        public const string ProcessReportsSAPPaymentRequestExtractAUD = "npc_sp_res_updTV_reports_sap_payment_request_batch_submit";
+        public const string ProcessReportsSAPPaymentRequestExtractList = "npc_sp_res_getTV_reports_sap_payment_request_extracts";
+        #endregion
+
         #region SAP Market Format Mapping List
         public const string RulesTablesSAPMktFmtMappingList = "npc_sp_res_get_SAP_Market_Format_Mapping_List";
         public const string RulesTablesSAPMktFmtMappingAUD = "npc_sp_res_upd_SAP_Market_Format_Mapping_List";

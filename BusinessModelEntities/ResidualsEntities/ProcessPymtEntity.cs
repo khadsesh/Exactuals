@@ -61,6 +61,9 @@ namespace BusinessModelEntities.ResidualsEntities
         public string R2MGroup { get; set; }
         public string Excluded { get; set; }
         public string InvoiceNumber { get; set; }
+        public string DisbMethod { get; set; }
+        public string CompletionDate { get; set; }
+        public string ClearedDate { get; set; }
         public int? VersionId { get; set; }
         public string PaymentMethod { get; set; }
         public string PensionCode { get; set; }

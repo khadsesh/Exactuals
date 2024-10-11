@@ -91,6 +91,7 @@ namespace BusinessLayer.BLClassess.Admin
                 @letter_title_2 = newEntity.LetterTitle2,
                 @signature_file_nm = newEntity.SignatureFileName,
                 @default_signee_ind = newEntity.DefaultSigneeIndex,
+                @domain_cd = newEntity.DomainId,
                 @PAction = v
             };
             return objparams;

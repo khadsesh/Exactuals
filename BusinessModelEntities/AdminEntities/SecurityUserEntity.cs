@@ -48,5 +48,8 @@ namespace BusinessModelEntities.AdminEntities
         public string ToSystemUserId { get; set; }
         public string FromSystemUserId { get; set; }
         public string CurrentPeriodInd { get; set; }
+
+        public string DomainName { get; set; }
+        public int? DomainId { get; set; }
     }
 }

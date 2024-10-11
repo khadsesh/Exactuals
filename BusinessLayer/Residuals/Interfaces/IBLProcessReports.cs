@@ -87,4 +87,20 @@ namespace BusinessLayer.Residuals.Interfaces
         ProcessReportsTalentAdvanceExtractEntity Update(ProcessReportsTalentAdvanceExtractEntity entity, ExceptionMessage message);
     }
     #endregion
+
+    #region Process Reports Guild Revenue By WorldArea Extract
+    public interface IBLProcessReportsGuildRevenueExtract
+    {
+        List<ProcessReportsGuildRevenueExtractEntity> GetRecordList(ProcessReportsGuildRevenueExtractEntity searchContext, ExceptionMessage message);
+        ProcessReportsGuildRevenueExtractEntity Update(ProcessReportsGuildRevenueExtractEntity entity, ExceptionMessage message);
+    }
+    #endregion
+
+    #region Process Reports SAP Payment Request Extract
+    public interface IBLProcessReportsSAPPaymentRequestExtract
+    {
+        List<ProcessReportsSAPPaymentRequestExtractEntity> GetRecordList(ProcessReportsSAPPaymentRequestExtractEntity searchContext, ExceptionMessage message);
+        ProcessReportsSAPPaymentRequestExtractEntity Update(ProcessReportsSAPPaymentRequestExtractEntity entity, ExceptionMessage message);
+    }
+    #endregion
 }

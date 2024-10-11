@@ -215,8 +215,8 @@ export class BatchRequestModifyQueueComponent extends BaseComponent {
             this.GridResult.forEach((d) => {
                 if (d.dayDt != null)
                     d.dayDt = new Date(this.datePipe.transform(d.dayDt, Formats.DateFormat));
-                if (d.createdDt != null)
-                    d.createdDt = new Date(this.datePipe.transform(d.createdDt, Formats.DateTimeFormat));
+                if (d.createdDate != null)
+                    d.createdDate = new Date(this.datePipe.transform(d.createdDate, Formats.DateTimeFormat));
             });
     }
 
@@ -329,8 +329,8 @@ export class BatchRequestModifyQueueComponent extends BaseComponent {
         { field: 'processMode', title: 'Mode', width: 40, filterable: true },
         { field: 'title', title: 'Contract group or Product', width: 160, filterable: true },
         { field: 'dayDt', title: 'Period', width: 85, filterable: true, filter: "date", format: "{0:MM/dd/yyyy}" },
-        { field: 'createdDt', title: 'Request Date / Time', width: 160, filterable: true, filter: "date", format: "{0:MM/dd/yyyy HH:mm:ss}" },
-        { field: 'createdBy', title: 'User', width: 65, filterable: true },
+        { field: 'createdDate', title: 'Request Date / Time', width: 160, filterable: true, filter: "date", format: "{0:MM/dd/yyyy HH:mm:ss}" },
+        { field: 'createdby', title: 'User', width: 65, filterable: true },
         { field: 'statusDesc', title: 'Processing Status', width: 120, filterable: true }]
 }
 

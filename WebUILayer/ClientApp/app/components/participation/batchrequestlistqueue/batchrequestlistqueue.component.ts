@@ -206,8 +206,8 @@ export class BatchRequestListQueueComponent extends BaseComponent {
             this.GridResult.forEach((d) => {
                 if (d.dayDt != null)
                     d.dayDt = new Date(this.datePipe.transform(d.dayDt, Formats.DateFormat));
-                if (d.createdDt != null)
-                    d.createdDt = new Date(this.datePipe.transform(d.createdDt, Formats.DateTimeFormat));
+                if (d.createdDate != null)
+                    d.createdDate = new Date(this.datePipe.transform(d.createdDate, Formats.DateTimeFormat));
                 d.processTime = this.getDateDifferenceInHHHMMSS(new Date(this.datePipe.transform(d.actualSubmitDate, Formats.DateTimeFormatMS)), new Date(this.datePipe.transform(d.completedDate, Formats.DateTimeFormatMS)));
             });
     }
@@ -220,8 +220,15 @@ export class BatchRequestListQueueComponent extends BaseComponent {
         let routeURL = "";
         switch (mode) {
             case "Delete Batch":
+                /*
                 if ((this.selectedRow.dataItem.createdBy == this.selectedRow.dataItem.currentUser) && (this.selectedRow.dataItem.statusDesc != "IN_PROCESS" || this.selectedRow.dataItem.statusDesc != "COMPLETED_W_ERRORS" || this.selectedRow.dataItem.statusDesc != "COMPLETED"))
                     this.onClickSaveRecord({ Flag: ActionFlags.Update, requestListStr: this.selectedRow.dataItem.requestId, processMode: 0, holdIndicator: 2, residualsCalcIndicator: 0, hVactivityCalcIndicator: 0, childProdIndicator: 0, costReconRptIndicator: 0, drilldownRptIndicator: 0 });
+                else
+                    this.showMessage("The batch cannot be deleted.");
+*/
+                //if (this.selectedRow.dataItem.statusDesc != "IN_PROCESS" && this.selectedRow.dataItem.statusDesc != "COMPLETED_W_ERRORS" && this.selectedRow.dataItem.statusDesc != "COMPLETED")
+                if (this.selectedRow.dataItem.statusDesc != "COMPLETED_W_ERRORS" && this.selectedRow.dataItem.statusDesc != "COMPLETED")
+                    this.onClickDeleteRecord();
                 else
                     this.showMessage("The batch cannot be deleted.");
                 break;
@@ -290,8 +297,8 @@ export class BatchRequestListQueueComponent extends BaseComponent {
         { field: 'processMode', title: 'Mode', width: 40, filterable: true },
         { field: 'title', title: 'Contract group or Product', width: 160, filterable: true },
         { field: 'dayDt', title: 'Period', width: 85, filterable: true, filter: "date", format: "{0:MM/dd/yyyy}" },
-        { field: 'createdDt', title: 'Request Date/Time', width: 160, filterable: true, filter: "date", format: "{0:MM/dd/yyyy  HH:mm:ss}" },
-        { field: 'createdBy', title: 'User', width: 65, filterable: true },
+        { field: 'createdDate', title: 'Request Date/Time', width: 160, filterable: true, filter: "date", format: "{0:MM/dd/yyyy  HH:mm:ss}" },
+        { field: 'createdby', title: 'User', width: 65, filterable: true },
         { field: 'statusDesc', title: 'Processing Status', width: 120, filterable: true },
         { field: 'processTime', title: 'Process Time', width: 120, filterable: true }]
 }

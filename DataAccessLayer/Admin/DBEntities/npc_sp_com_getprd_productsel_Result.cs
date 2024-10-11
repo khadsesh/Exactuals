@@ -78,6 +78,7 @@ namespace DataAccessLayer.Admin.DBEntities
         public string MPMNumber { get; set; }
         public string talent { get; set; }
         public Boolean? revenue_allocation_ind { get; set; }
+        public string eidr_number { get; set; }
 
         #region  Series Prop
         public string type { get; set; }        

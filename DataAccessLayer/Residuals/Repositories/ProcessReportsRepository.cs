@@ -319,4 +319,67 @@ namespace DataAccessLayer.Residuals.Repositories
         }
     }
     #endregion
+
+    #region Process Reports Guild Revenue By WorldArea Extract
+    public class ProcessReportsGuildRevenueExtractAUDRepository : GenericSPRepository<ProcessReportsGuildRevenueExtractEntity, npc_sp_res_updTV_reports_guild_revenue_by_worldarea_extract_batch_submit_Result>, IProcessReportsGuildRevenueExtractAUDRepository
+    {
+        public ProcessReportsGuildRevenueExtractAUDRepository() : base(ResProcNames.ProcessReportsGuildRevenueExtractAUD)
+        {
+        }
+    }
+
+    public class ProcessReportsGuildRevenueExtractListRepository : GenericSPRepository<ProcessReportsGuildRevenueExtractEntity, npc_sp_res_getTV_reports_guild_revenue_by_worldarea_extracts_Result>, IProcessReportsGuildRevenueExtractListRepository
+    {
+        public ProcessReportsGuildRevenueExtractListRepository() : base(ResProcNames.ProcessReportsGuildRevenueExtractList)
+        {
+        }
+
+        protected override List<ProcessReportsGuildRevenueExtractEntity> SetEntityResult(ExceptionMessage message, IEnumerable<npc_sp_res_getTV_reports_guild_revenue_by_worldarea_extracts_Result> spResult)
+        {
+            return (from a in spResult
+                    select new ProcessReportsGuildRevenueExtractEntity
+                    {
+                        PeriodEndFrom = a.period_end_from,
+                        PeriodEndTo = a.period_end_to,
+                        Guilds = a.guilds,
+                        ReportingGroup = a.rpt_grp,
+                        MarketGroups = a.market_groups,
+                        SearchProduct = a.search_product,
+                        Filename = a.filename,
+                        RequestId = a.request_id,
+                        RequestDate = a.request_date != null ? a.request_date.ToString("MM/dd/yyyy") : null,
+                    }).ToList();
+        }
+    }
+
+    #endregion
+
+    #region Process Reports SAP Payment Request Extract
+    public class ProcessReportsSAPPaymentRequestExtractAUDRepository : GenericSPRepository<ProcessReportsSAPPaymentRequestExtractEntity, npc_sp_res_updTV_reports_sap_payment_request_batch_submit_Result>, IProcessReportsSAPPaymentRequestExtractAUDRepository
+    {
+        public ProcessReportsSAPPaymentRequestExtractAUDRepository() : base(ResProcNames.ProcessReportsSAPPaymentRequestExtractAUD)
+        {
+        }
+    }
+
+    public class ProcessReportsSAPPaymentRequestExtractListRepository : GenericSPRepository<ProcessReportsSAPPaymentRequestExtractEntity, npc_sp_res_getTV_reports_sap_payment_request_extracts_Result>, IProcessReportsSAPPaymentRequestExtractListRepository
+    {
+        public ProcessReportsSAPPaymentRequestExtractListRepository() : base(ResProcNames.ProcessReportsSAPPaymentRequestExtractList)
+        {
+        }
+
+        protected override List<ProcessReportsSAPPaymentRequestExtractEntity> SetEntityResult(ExceptionMessage message, IEnumerable<npc_sp_res_getTV_reports_sap_payment_request_extracts_Result> spResult)
+        {
+            return (from a in spResult
+                    select new ProcessReportsSAPPaymentRequestExtractEntity
+                    {
+                        PeriodEnd = a.period_end,                        
+                        Filename = a.filename,
+                        RequestId = a.request_id,
+                        RequestDate = a.request_date != null ? a.request_date.ToString("MM/dd/yyyy") : null,
+                    }).ToList();
+        }
+    }
+
+    #endregion
 }

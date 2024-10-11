@@ -286,6 +286,8 @@ export abstract class ControllerURLMapperComponent {
             , { itemURL: "/participation/asr-exceptions", itemController: "AutomatedStmtReviewException", winTagId: "ASR", winTagDesc: "Exceptions", screenNotInUse: false }         
             , { itemURL: "/participation/asr-exclusions", itemController: "AutomatedStmtReviewContractGroupExclusion", winTagId: "ASR", winTagDesc: "Exclusions", screenNotInUse: false }
             , { itemURL: "/participation/asr-list-queue", itemController: "AutomatedStmtReviewListQueue", winTagId: "ASR", winTagDesc: "List Queue", screenNotInUse: false }
+            , { itemURL: "/residuals/process/reports-guild-revenue-by-worldarea-extract", itemController: "ProcessReportsGuildRevenueExtract", winTagId: "NPRS5093", winTagDesc: "GUILD REVENUE BY WORLDAREA EXTRACT ", screenNotInUse: false }
+            , { itemURL: "/residuals/process/reports-sap-payment-request-extract", itemController: "ProcessReportsSAPPaymentRequestExtract", winTagId: "NPRS5094", winTagDesc: "SAP PAYMENT REQUEST EXTRACT", screenNotInUse: false }
 
 
 
@@ -344,5 +346,7 @@ export abstract class ControllerURLMapperComponent {
         globalSettings.routeWinIdMapping.push({ routeLink: '/residuals/rules/minimums-initial-compensation-by-job-category', winid: 0, winidencrypted: null, buttonpanelaccess: null, pageName: "Initial Compensation By Job Category" });
         globalSettings.routeWinIdMapping.push({ routeLink: '/residuals/rules/tables-platform-maintenance', winid: 0, winidencrypted: null, buttonpanelaccess: null, pageName: "Tables Platform Maintenanace" });
         globalSettings.routeWinIdMapping.push({ routeLink: '/residuals/rules/tables-platform-subscriber-maintenance', winid: 0, winidencrypted: null, buttonpanelaccess: null, pageName: "Tables Platform Subscriber Maintenanace" });
+        globalSettings.routeWinIdMapping.push({ routeLink: '/residuals/process/reports-guild-revenue-by-worldarea-extract', winid: 0, winidencrypted: null, buttonpanelaccess: null, pageName: "Guild Revenue By WorldArea Extract" });
+        globalSettings.routeWinIdMapping.push({ routeLink: '/residuals/process/reports-sap-payment-request-extract', winid: 0, winidencrypted: null, buttonpanelaccess: null, pageName: "SAP Payment Request Extract" });
     }
 }

@@ -392,4 +392,60 @@ namespace BusinessLayer.Residuals.BLClasses
         }
     }
     #endregion
+
+    #region Process Reports Guild Revenue By WorldArea Extract
+    public class BLProcessReportsGuildRevenueExtract : IBLProcessReportsGuildRevenueExtract
+    {
+        private readonly IProcessReportsGuildRevenueExtractListRepository _ProcessReportsGuildRevenueExtractListRepo;
+        private readonly IProcessReportsGuildRevenueExtractAUDRepository _ProcessReportsGuildRevenueExtractAUDRepo;
+
+        public BLProcessReportsGuildRevenueExtract(IProcessReportsGuildRevenueExtractAUDRepository ProcessReportsGuildRevenueExtractAUDRepo, IProcessReportsGuildRevenueExtractListRepository ProcessReportsGuildRevenueExtractListRepo)
+        {
+            _ProcessReportsGuildRevenueExtractListRepo = ProcessReportsGuildRevenueExtractListRepo;
+            _ProcessReportsGuildRevenueExtractAUDRepo = ProcessReportsGuildRevenueExtractAUDRepo;
+        }
+
+        public List<ProcessReportsGuildRevenueExtractEntity> GetRecordList(ProcessReportsGuildRevenueExtractEntity searchContext, ExceptionMessage message)
+        {
+            return _ProcessReportsGuildRevenueExtractListRepo.GetSPData(new { }, true, message).EntityList;
+        }
+
+
+        public ProcessReportsGuildRevenueExtractEntity Update(ProcessReportsGuildRevenueExtractEntity updateEntity, ExceptionMessage message)
+        {
+            ProcessReportsGuildRevenueExtractEntity ModelData = _ProcessReportsGuildRevenueExtractAUDRepo.SaveUpdateDeleteSPData(new { @procmode = updateEntity.ProcessMode, @pdate_to = updateEntity.PeriodEndTo.ToDatabaseValue(), @rpt_param = updateEntity.ReportParam.ToDatabaseValue() }, false, message).Entity;
+            if (message.Status)
+                message.LastUserMessage = "Your Request has been batched and you will be notified by e-mail when it is completed.";
+            return ModelData;
+        }
+    }
+    #endregion
+
+    #region Process Reports SAP Payment Request Extract
+    public class BLProcessReportsSAPPaymentRequestExtract : IBLProcessReportsSAPPaymentRequestExtract
+    {
+        private readonly IProcessReportsSAPPaymentRequestExtractListRepository _ProcessReportsSAPPaymentRequestExtractListRepo;
+        private readonly IProcessReportsSAPPaymentRequestExtractAUDRepository _ProcessReportsSAPPaymentRequestExtractAUDRepo;
+
+        public BLProcessReportsSAPPaymentRequestExtract(IProcessReportsSAPPaymentRequestExtractAUDRepository ProcessReportsSAPPaymentRequestExtractAUDRepo, IProcessReportsSAPPaymentRequestExtractListRepository ProcessReportsSAPPaymentRequestExtractListRepo)
+        {
+            _ProcessReportsSAPPaymentRequestExtractListRepo = ProcessReportsSAPPaymentRequestExtractListRepo;
+            _ProcessReportsSAPPaymentRequestExtractAUDRepo = ProcessReportsSAPPaymentRequestExtractAUDRepo;
+        }
+
+        public List<ProcessReportsSAPPaymentRequestExtractEntity> GetRecordList(ProcessReportsSAPPaymentRequestExtractEntity searchContext, ExceptionMessage message)
+        {
+            return _ProcessReportsSAPPaymentRequestExtractListRepo.GetSPData(new { }, true, message).EntityList;
+        }
+
+
+        public ProcessReportsSAPPaymentRequestExtractEntity Update(ProcessReportsSAPPaymentRequestExtractEntity updateEntity, ExceptionMessage message)
+        {
+            ProcessReportsSAPPaymentRequestExtractEntity ModelData = _ProcessReportsSAPPaymentRequestExtractAUDRepo.SaveUpdateDeleteSPData(new { @procmode = updateEntity.ProcessMode, @pdate_to = updateEntity.PeriodEnd.ToDatabaseValue(), @rpt_param = updateEntity.ReportParam.ToDatabaseValue() }, false, message).Entity;
+            if (message.Status)
+                message.LastUserMessage = "Your Request has been batched and you will be notified by e-mail when it is completed.";
+            return ModelData;
+        }
+    }
+    #endregion
 }

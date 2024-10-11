@@ -234,4 +234,34 @@ namespace BusinessModelEntities.ResidualsEntities
         public string ReportParam { get; set; }
     }
     #endregion
+
+    #region Process Reports Guild Revenue By WorldArea Extract
+    public class ProcessReportsGuildRevenueExtractEntity : BaseEntity
+    {
+        public string PeriodEndFrom { get; set; }
+        public string PeriodEndTo { get; set; }
+        public string Guilds { get; set; }
+        public string MarketGroups { get; set; }
+        public string SearchProduct { get; set; }
+        public string ReportingGroup { get; set; }
+        public string Filename { get; set; }
+        public string RequestId { get; set; }
+        public string RequestDate { get; set; }
+        public int? ProcessMode { get; set; }
+        public string ReportParam { get; set; }
+    }
+    #endregion
+
+    #region Process Reports SAP Payment Request Extract
+    public class ProcessReportsSAPPaymentRequestExtractEntity : BaseEntity
+    {
+        public string PeriodEnd { get; set; }        
+        public string Filename { get; set; }
+        public string RequestId { get; set; }
+        public string RequestDate { get; set; }
+        public int? ProcessMode { get; set; }
+        public string ReportParam { get; set; }
+    }
+    #endregion
+
 }

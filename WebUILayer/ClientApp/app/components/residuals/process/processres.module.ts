@@ -36,11 +36,13 @@ import { MonitorActionsComponent } from './monitoractions.component';
 import { PymtRereleaseComponent } from './pymtrereleaseres.component';
 import { MonitorOfflineResComponent } from './monitorofflineres.component';
 import { InitiateAddResComponent } from './initiateaddres.component';
+import { ReportsGuildRevenueExtractResComponent } from './reportsguildrevenuebyworldareaextract.component';
+import { ReportsSAPPaymentRequestExtractResComponent } from './reportssappaymentrequestextract.component';
 
 @NgModule({
     declarations: [ProcessResComponent, InitiateResComponent, MonitorResComponent, PymtResComponent, PymtAdjustmentResComponent, HVAllocationResComponent, ReportsResComponent, PayTVResComponent, PayTVSubscriberResComponent
         , BatchDetailResComponent, BatchReqRevenueBasedResComponent, BatchReqAuditReportsResComponent, BatchReqUsageBasedResComponent, ReportsPensionExtractResComponent, ReportsMenuResComponent, ReportsForecastingExtractResComponent, ReportsPymtsExtractResComponent, ReportsEPParisPaymentExtractResComponent, ReportsResidualsStatusResComponent
-        , ReportsPymtsExtractForSAGResComponent, ReportsObligationDetailExtractResComponent, ReportsAuditReportsResComponent, ReportsEstimatingExtractResComponent, ReportsReBillExtractResComponent, AdvancesEarnedComponent, ReportsTalentAdvanceExtractResComponent, MonitorActionsComponent, PymtRereleaseComponent, MonitorOfflineResComponent, InitiateAddResComponent
+        , ReportsPymtsExtractForSAGResComponent, ReportsObligationDetailExtractResComponent, ReportsAuditReportsResComponent, ReportsEstimatingExtractResComponent, ReportsReBillExtractResComponent, AdvancesEarnedComponent, ReportsTalentAdvanceExtractResComponent, MonitorActionsComponent, PymtRereleaseComponent, MonitorOfflineResComponent, InitiateAddResComponent, ReportsGuildRevenueExtractResComponent, ReportsSAPPaymentRequestExtractResComponent
     ],
     imports: [
         FormsModule, CommonModule, AngularSplitModule, AngularDraggableModule, ParisDirectiveModule,
@@ -69,13 +71,15 @@ import { InitiateAddResComponent } from './initiateaddres.component';
         { path: 'advances-earned', component: AdvancesEarnedComponent },
         { path: 'reports-talent-advance-extract', component: ReportsTalentAdvanceExtractResComponent },
         { path: 'monitor-offline', component: MonitorOfflineResComponent },
-        { path: 'initiate-add', component: InitiateAddResComponent }
+        { path: 'initiate-add', component: InitiateAddResComponent },
+        { path: 'reports-guild-revenue-by-worldarea-extract', component: ReportsGuildRevenueExtractResComponent },
+        { path: 'reports-sap-payment-request-extract', component: ReportsSAPPaymentRequestExtractResComponent }
         ])
 
     ],
     exports: [ProcessResComponent, InitiateResComponent, MonitorResComponent, PymtResComponent, PymtAdjustmentResComponent, HVAllocationResComponent, ReportsResComponent, PayTVResComponent, PayTVSubscriberResComponent
         , BatchDetailResComponent, BatchReqRevenueBasedResComponent, BatchReqAuditReportsResComponent, BatchReqUsageBasedResComponent, ReportsPensionExtractResComponent, ReportsForecastingExtractResComponent, ReportsPymtsExtractResComponent, ReportsEPParisPaymentExtractResComponent, ReportsResidualsStatusResComponent
-        , ReportsPymtsExtractForSAGResComponent, ReportsObligationDetailExtractResComponent, ReportsAuditReportsResComponent, ReportsEstimatingExtractResComponent, ReportsReBillExtractResComponent, AdvancesEarnedComponent, ReportsTalentAdvanceExtractResComponent, MonitorActionsComponent, PymtRereleaseComponent, MonitorOfflineResComponent, InitiateAddResComponent]
+        , ReportsPymtsExtractForSAGResComponent, ReportsObligationDetailExtractResComponent, ReportsAuditReportsResComponent, ReportsEstimatingExtractResComponent, ReportsReBillExtractResComponent, AdvancesEarnedComponent, ReportsTalentAdvanceExtractResComponent, MonitorActionsComponent, PymtRereleaseComponent, MonitorOfflineResComponent, InitiateAddResComponent, ReportsGuildRevenueExtractResComponent, ReportsSAPPaymentRequestExtractResComponent]
 })
 
 export class ProcessResModule { }

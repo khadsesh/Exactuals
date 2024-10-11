@@ -806,6 +806,7 @@ class Entity {
     partEpisodeCount: number;
     seriesType: string;
     productTypeData: string;
+    eidrNumber: string;
 }
 
 class searchContext {

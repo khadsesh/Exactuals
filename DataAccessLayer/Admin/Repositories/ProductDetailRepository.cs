@@ -119,7 +119,8 @@ namespace DataAccessLayer.Admin.Repositories
                                         ParticipationObligation = a.par_obligation,
                                         FreeWindowOverrideCode = a.free_win_override_cd,
                                         Currency = a.currency,
-                                        Talent = a.talent
+                                        Talent = a.talent,
+                                        EidrNumber = a.eidr_number.ToString()
                                     }).ToList();
             return objProductDetailList;
         }
@@ -175,6 +176,7 @@ namespace DataAccessLayer.Admin.Repositories
                                         ShowTypeCd = a.show_type_cd,
                                         FormatedPhotoBeginDate = a.photo_begin_dt,
                                         TVIndicator = a.tv_ind.ToString(),
+                                        EidrNumber = a.eidr_number.ToString()
                                     }).ToList();
             return objProductDetailList;
         }

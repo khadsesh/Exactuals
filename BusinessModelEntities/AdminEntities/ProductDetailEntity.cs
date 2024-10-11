@@ -90,6 +90,7 @@ namespace BusinessModelEntities.AdminEntities
         public string GuildStatus { get; set; }
         public string EpisodePicNumber { get; set; }
         public Nullable<DateTime> PhotoBeginDate { get; set; }
+        public string EidrNumber { get; set; }
         #region  Series Prop        
         public string SeriesTitle { get; set; }
         public string SeasonTitle { get; set; }

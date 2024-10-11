@@ -255,7 +255,8 @@ namespace DataAccessLayer.Common.Repositories
                             try
                             {
 
-                                sb.AppendLine("@" + par.ParameterName.ToString().Trim() + " = '" + par.Value.ToString().Trim() + "'");
+                                sb.AppendLine("@" + Convert.ToString(par.ParameterName).Trim() + " = '" + Convert.ToString(par.Value).Trim() + "'");
+
 
                             }
                             catch (Exception ex)

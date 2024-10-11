@@ -516,6 +516,7 @@ namespace WebUILayer.CoreDI
             services.AddTransient<IBatchRequestModifyQueueListRepository, BatchRequestModifyQueueListRepository>();
             services.AddTransient<IBatchRequestModifyQueueUpdateRepository, BatchRequestModifyQueueUpdateRepository>();
             services.AddTransient<IBatchRequestModifyQueueUpdateUserPriorityRepository, BatchRequestModifyQueueUpdateUserPriorityRepository>();
+            services.AddTransient<IBatchRequestModifyQueueDeleteRepository, BatchRequestModifyQueueDeleteRepository>();
             services.AddTransient<IBatchReqListQueueViewStatusRepository, BatchReqListQueueViewStatusRepository>();
             services.AddTransient<IBatchReqListQueueViewLogRepository, BatchReqListQueueViewLogRepository>();
             services.AddTransient<IBatchRequestsRequestAddRepository, BatchRequestsRequestAddRepository>();

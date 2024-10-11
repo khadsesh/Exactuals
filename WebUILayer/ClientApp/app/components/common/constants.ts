@@ -92,6 +92,7 @@ export const SystemCodeConstants = {
     PARTICIPATION_SECTION_CODE: "1225",
     APPLYPCTTO: "APPLY_PCT_TO",
     FREEWINDOWTYPE: "FREE_WINDOW_TYPE",
+    DOMAIN_TYPE_CODE: "3226"
 }
 
 export const TerritaryTypeConstants = {

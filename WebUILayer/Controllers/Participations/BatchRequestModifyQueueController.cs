@@ -1,7 +1,10 @@
-﻿using BusinessLayer.Participations.Interfaces;
+﻿using BusinessLayer.Common;
+using BusinessLayer.Participations.Interfaces;
+using BusinessModelEntities.HelperClasses;
 using BusinessModelEntities.ParticipationsEntities;
 using ExceptionHandler;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Collections.Generic;
 using WebUILayer.Controllers.Common;
@@ -36,5 +39,12 @@ namespace WebUILayer.Controllers.Participations
             SetUserIdentity(message);
             return _BLLogicClass.Update(updatedEntity, message);
         }
+
+        protected override void InternalDeleteDetailsById(BatchRequestModifyQueueEntity deleteEntity, ExceptionMessage message)
+        {
+            SetUserIdentity(message);
+            _BLLogicClass.Delete(deleteEntity, message);
+        }
+
     }
 }

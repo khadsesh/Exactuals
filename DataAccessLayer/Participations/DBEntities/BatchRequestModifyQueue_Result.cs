@@ -7,11 +7,11 @@ namespace DataAccessLayer.Participations.DBEntities
         public string request_id_format { get; set; }
         public string title { get; set; }
         public string day_Dt { get; set; }
-        public DateTime created_Dt { get; set; }
+        public string created_Dt { get; set; }
         public string created_by { get; set; }
         public string status_Desc { get; set; }
         public string comments { get; set; }
-        public int? process_time { get; set; }
+        public string process_time { get; set; }
         public int? request_id { get; set; }
         public int? request_priority { get; set; }
         public bool hold_ind { get; set; }
@@ -22,5 +22,7 @@ namespace DataAccessLayer.Participations.DBEntities
     }
 
     public class npc_sp_par_upd_batreq_assign_usrpriority_Result { }
-    public class npc_sp_par_upd_batreq_Resequence_Result {}
+    public class npc_sp_par_upd_batreq_Resequence_Result { }
+
+    public class npc_sp_par_del_batchreq_Result { }
 }

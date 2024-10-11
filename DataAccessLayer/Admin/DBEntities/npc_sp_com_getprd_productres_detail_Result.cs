@@ -42,6 +42,7 @@ namespace DataAccessLayer.Admin.DBEntities
         public int tv_ind { get; set; }
         public string full_title { get; set; }
         public string mpm_number { get; set; }
+        public string eidr_number { get; set; }
 
     }
 }

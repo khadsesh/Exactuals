@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System;
 using static BusinessLayer.Common.BusinessUtilities;
+using DataAccessLayer.Participations.Repositories;
 
 namespace BusinessLayer.Participations.BLClasses
 {
@@ -15,13 +16,15 @@ namespace BusinessLayer.Participations.BLClasses
         private readonly IBatchRequestModifyQueueUpdateRepository _BatchRequestModifyQueueUpdateRepo;
         private readonly IBatchRequestModifyQueueUpdateUserPriorityRepository _BatchRequestModifyQueueUpdateUserPriorityRepo;
         private readonly IBatchRequestModifyQueueResequenceRepository _BatchRequestModifyQueueResequenceRepo;
+        private readonly IBatchRequestModifyQueueDeleteRepository _BatchRequestModifyQueueDeleteRepo;
 
-        public BLBatchRequestModifyQueue(IBatchRequestModifyQueueListRepository BatchRequestModifyQueueListRepo, IBatchRequestModifyQueueUpdateRepository BatchRequestModifyQueueUpdateRepo, IBatchRequestModifyQueueUpdateUserPriorityRepository BatchRequestModifyQueueUpdateUserPriorityRepo, IBatchRequestModifyQueueResequenceRepository BatchRequestModifyQueueResequenceRepo)
+        public BLBatchRequestModifyQueue(IBatchRequestModifyQueueListRepository BatchRequestModifyQueueListRepo, IBatchRequestModifyQueueUpdateRepository BatchRequestModifyQueueUpdateRepo, IBatchRequestModifyQueueUpdateUserPriorityRepository BatchRequestModifyQueueUpdateUserPriorityRepo, IBatchRequestModifyQueueResequenceRepository BatchRequestModifyQueueResequenceRepo, IBatchRequestModifyQueueDeleteRepository BatchRequestModifyQueueDeleteRepo)
         {
             _BatchRequestModifyQueueListRepo = BatchRequestModifyQueueListRepo;
             _BatchRequestModifyQueueUpdateRepo = BatchRequestModifyQueueUpdateRepo;
             _BatchRequestModifyQueueUpdateUserPriorityRepo = BatchRequestModifyQueueUpdateUserPriorityRepo;
             _BatchRequestModifyQueueResequenceRepo = BatchRequestModifyQueueResequenceRepo;
+            _BatchRequestModifyQueueDeleteRepo = BatchRequestModifyQueueDeleteRepo;
         }
 
         public List<BatchRequestModifyQueueEntity> GetRecordList(BatchRequestModifyQueueEntity searchContext, ExceptionMessage message)
@@ -40,9 +43,13 @@ namespace BusinessLayer.Participations.BLClasses
                 @processmode = searchContext.ProcessMode
             }, message).EntityList;
             modelData.ForEach(d => { d.currentUser = searchContext.currentUser; });
-            return ((searchContext.RequestDateId == null && searchContext.DisplayAll != (int)BatchReqListQueueMode.Modify) ? modelData.Where(d => d.CreatedDt >= DateTime.Now.AddMonths(-1)).ToList() : modelData);
+            return ((searchContext.RequestDateId == null && searchContext.DisplayAll != (int)BatchReqListQueueMode.Modify) ? modelData.Where(d => DateTime.Parse(d.CreatedDate) >= DateTime.Now.AddMonths(-1)).ToList() : modelData);
         }
+        public BatchRequestModifyQueueEntity Delete(BatchRequestModifyQueueEntity deleteEntity, ExceptionMessage message)
+        {
+            return _BatchRequestModifyQueueDeleteRepo.SaveUpdateDeleteSPData(new { @request_id = deleteEntity.RequestId }, message).Entity;
 
+        }
         public BatchRequestModifyQueueEntity Update(BatchRequestModifyQueueEntity updateEntity, ExceptionMessage message)
         {
             if (updateEntity.Mode == "UserPriority")

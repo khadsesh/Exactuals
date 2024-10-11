@@ -387,6 +387,7 @@ namespace DataAccessLayer.Residuals.Repositories
                                         RssProdNo = a.rss_prod_no,
                                         MadeFor = a.mfm_desc,
                                         NewMediaProduction = a.new_media_production,
+                                        EidrNumber = a.eidr_number.ToString()
                                     }).ToList();
             return objProductDetailList;
         }

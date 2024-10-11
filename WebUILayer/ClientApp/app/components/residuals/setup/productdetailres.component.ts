@@ -72,10 +72,12 @@ export class ProductDetailResComponent extends BaseComponent {
                         productModel.seriesTitle = results[0].json().entity.seriesTitle;
                         productModel.seasonTitle = results[0].json().entity.seasonTitle;
                         productModel.episodeTitle = results[0].json().entity.episodeTitle;
+                        productModel.eidrNumber = results[0].json().entity.eidrNumber;
                         localStorage.setItem("selectedProduct", JSON.stringify({
                             "productId": productModel.productId, "productTitle": productModel.productTitle, "mpmNumber": productModel.mpmNumber, "type": productModel.type,
                             "productType": productModel.productType, "seriesTitle": productModel.seriesTitle, "seasonTitle": productModel.seasonTitle, "productSearchType": (results[1].json().entity.setupTalentProductTypeEntity.productType == "SERIES" || results[1].json().entity.setupTalentProductTypeEntity.productType == "SEASON" || results[1].json().entity.setupTalentProductTypeEntity.productType == "EPISODE") ? 1 : 2,
-                            "tvIndicator": productModel.tvIndicator, "principalPhotography": productModel.principalPhotography, "madeForDescription": productModel.madeForDescription, "episodeTitle": productModel.episodeTitle
+                            "tvIndicator": productModel.tvIndicator, "principalPhotography": productModel.principalPhotography, "madeForDescription": productModel.madeForDescription, "episodeTitle": productModel.episodeTitle,
+                            "eidrNumber": productModel.eidrNumber
                         }));
                         this.getDetail();
                     }
@@ -308,10 +310,11 @@ export class ProductDetailResComponent extends BaseComponent {
                 this.searchModel.seriesTitle = results[0].json().entity.seriesTitle;
                 this.searchModel.seasonTitle = results[0].json().entity.seasonTitle;
                 this.searchModel.episodeTitle = results[0].json().entity.episodeTitle;
+                this.searchModel.eidrNumber = results[0].json().entity.eidrNumber;
                 localStorage.setItem("selectedProduct", JSON.stringify({
                     "productId": this.searchModel.productId, "productTitle": this.searchModel.productTitle, "mpmNumber": this.searchModel.mpmNumber, "type": this.searchModel.type,
                     "productType": this.searchModel.productType, "seriesTitle": this.searchModel.seriesTitle, "seasonTitle": this.searchModel.seasonTitle, "productSearchType": (results[1].json().entity.setupTalentProductTypeEntity.productType == "SERIES" || results[1].json().entity.setupTalentProductTypeEntity.productType == "SEASON" || results[1].json().entity.setupTalentProductTypeEntity.productType == "EPISODE") ? 1 : 2,
-                    "tvIndicator": this.searchModel.tvIndicator, "principalPhotography": this.searchModel.principalPhotography, "madeForDescription": this.searchModel.madeForDescription, "episodeTitle": this.searchModel.episodeTitle, "previousProductId": this.searchModel.previousProductId
+                    "tvIndicator": this.searchModel.tvIndicator, "principalPhotography": this.searchModel.principalPhotography, "madeForDescription": this.searchModel.madeForDescription, "episodeTitle": this.searchModel.episodeTitle, "previousProductId": this.searchModel.previousProductId, "eidrNumber": this.searchModel.eidrNumber
                 }));
                 this.ProductSearch.updateSelectedProduct();
                 this.getDetail();

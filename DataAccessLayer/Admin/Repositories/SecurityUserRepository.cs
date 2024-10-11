@@ -23,7 +23,9 @@ namespace DataAccessLayer.Admin.Repositories
                                        UserName = a.fullname,
                                        UserId = a.system_userid,
                                        Active = a.active,
-                                       Department = a.common_cd
+                                       Department = a.common_cd,
+                                       DomainId=a.domain_cd,
+                                       DomainName=a.domain_name
                                    }).ToList();
             return objSecuirtyUserList;
         }
@@ -68,8 +70,9 @@ namespace DataAccessLayer.Admin.Repositories
                                        Createdby = a.created_by,
                                        CreatedDate = a.created_dt,
                                        RevisedBy = a.revised_by,
-                                       RevisedDate = a.revised_dt
-                                       
+                                       RevisedDate = a.revised_dt,
+                                       DomainName=a.domain_name,
+                                       DomainId=a.domain_id
                                    }).ToList();
             return objSecuirtyUserList;
         }

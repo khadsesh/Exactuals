@@ -31,6 +31,10 @@
         public string r2m_group { get; set; }
         public string excluded { get; set; }
         public string invoice_number { get; set; }
+        public string disb_method { get; set; }
+        public string completion_dt { get; set; }
+        public string cleared_dt { get; set; }
+
         public int version_id { get; set; }
         public string payment_method { get; set; }
         public string Pension_Code { get; set; }

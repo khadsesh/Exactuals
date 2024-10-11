@@ -32,5 +32,7 @@ namespace DataAccessLayer.Admin.DBEntities
         public string letter_title_2 { get; set; }
         public string signature_file_nm { get; set; }
         public Nullable<bool> default_signee_ind { get; set; }
+        public string domain_name { get; set; }
+        public int? domain_id { get; set; }
     }
 }

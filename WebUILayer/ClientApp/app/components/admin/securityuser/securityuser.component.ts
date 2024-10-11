@@ -66,6 +66,12 @@ export class SecurityUserComponent extends BaseComponent {
 
     private showGrid: boolean = false;
     private allowButtonPanel: boolean = false;
+
+    public domainData: Array<ItemData>;
+    private domain: string;
+    private domainId: number;
+    //private selectedDomainData: string;
+
     @ViewChild(SupervisorSearchComponent) supervisorSearchComponent
 
     constructor(public service: ParisDBService, public AutoService: AutocompleteService, public aservice: AuthenticationService, public _router: Router, private zone: NgZone, private _message: DialogService, private route: ActivatedRoute, public toastr: ToastsManager, vcr: ViewContainerRef, public toastrOptions: ToastOptions, private globalSettings: GlobalSettings) {
@@ -80,6 +86,7 @@ export class SecurityUserComponent extends BaseComponent {
         this.reassignFromTypeData = new Array<ItemData>();
         this.GridResult = new Array<Entity>();
         this.config.rowCallback = this.changeGridRowColor;
+        this.localvariables.selectedDomainData = "";
     }
 
     ngOnInit() {
@@ -108,6 +115,7 @@ export class SecurityUserComponent extends BaseComponent {
         this.getApplicationTypeList();
         this.getDepartmentTypeList();
         this.getJobTypeList();
+        this.getDomainTypeList();       
     }
 
     private getDepartmentTypeList(): void {
@@ -159,6 +167,18 @@ export class SecurityUserComponent extends BaseComponent {
             this.jobTypeData = result.json();
         }, errData => { });
     }
+
+    private getDomainTypeList(): void {
+        this.AutoService.GetListItemData({ itemValue: 0, itemData: "DOMAIN_TYPE" }, ApiActionName.GetSystemCodeList).subscribe(result => {
+            this.domainData = result.json();
+        }, errData => { });
+    }
+
+    private setDefaultValues() {
+        this.localvariables.selectedDomainData = this.getItemData(this.domainData, this.entity.DomainId, null);
+        this.domainId = this.entity.DomainId;
+    }
+
 
     private onSelectClickflyoffSearchUser(e) {
         this.localvariables.selectedFlyoffUserId = e.dataItem.userId;
@@ -246,6 +266,7 @@ export class SecurityUserComponent extends BaseComponent {
             this.localvariables.selectedJobData = this.jobTypeData.length > 0 ? this.jobTypeData.filter(data => data.itemValue == this.entity.jobTitleCode)[0].itemData : '';
             this.jobTitleCodeId = this.entity.jobTitleCode;
             this.terminationDate = this.entity.termDate == null ? null : new Date(this.entity.termDate);
+            this.localvariables.selectedDomainData = this.domainData.length > 0 ? this.domainData.filter(data => data.itemValue == this.entity.domainId)[0].itemData : '';
             this.setGridScrollPosition();
         },
             errData => { this.isLoading = false; });
@@ -259,6 +280,7 @@ export class SecurityUserComponent extends BaseComponent {
         this.entity.ApplicationId = this.globalSettings.adminSecuritySelectedAppId;
         this.entity.RoleId = this.globalSettings.adminSecuritySelectedRoleId;
         this.entity.SessionId = true;
+        this.entity.DomainId = this.domainId;
         this.service.InsertUpdateData(this.entity, this.controllerName).subscribe(result => {
             this.isLoading = false;
             this.message = result.json();
@@ -399,6 +421,7 @@ export class SecurityUserComponent extends BaseComponent {
             this.disableAllButtons();
             this.selectedRow = null;
             this.highlightedRows = [];
+            this.setDefaultValues();
         }
         else {
             this.showMessage(UserMessages.SecurityUserAddMandatorySelect);
@@ -415,6 +438,7 @@ export class SecurityUserComponent extends BaseComponent {
             this.ChangePanSizeToMin();
             this.disableAllButtons();
             this.setGridScrollPosition();
+            this.getDomainTypeList();
         }
         else {
             this.showMessage(UserMessages.OnEditNoRecordSelectedError);
@@ -510,6 +534,19 @@ export class SecurityUserComponent extends BaseComponent {
         else {
             this.jobTitleCodeId = null;
             this.localvariables.selectedJobData = null;
+        }
+    }
+
+    private onDomainChange(value) {
+        if (value) {
+            this.domainId = value;
+            this.domain = this.domainData.find(data => data.itemValue == value).itemData;
+            this.localvariables.selectedDomainData = this.domain;
+        }
+        else {
+            this.domainId = null;
+            this.domain = null;
+            this.localvariables.selectedDomainData = null;
         }
     }
 
@@ -690,6 +727,8 @@ export class Entity {
     ToSystemUserId: string;
     FromSystemUserId: string;
     CurrentPeriodInd: string;
+    DomainName: string;
+    DomainId: number = parseInt(SystemCodeConstants.DOMAIN_TYPE_CODE);
 }
 
 const securityUserGridModel = [{
@@ -698,19 +737,24 @@ const securityUserGridModel = [{
     width: 320,
     filterable: true
 }, {
+    field: 'domainName',
+    title: 'Domain',
+    width: 150,
+    filterable: true
+}, {
     field: 'userId',
     title: 'User Id',
-    width: 200,
+    width: 150,
     filterable: true
 }, {
     field: 'active',
     title: 'Active',
-    width: 200,
+    width: 150,
     filterable: true
 }, {
     field: 'department',
     title: 'Department',
-    width: 200,
+    width: 150,
     filterable: true
 }];
 
@@ -728,6 +772,7 @@ export class LocalVariables {
     reassignFromSelectedData: string;
     reassignToSelectedData: string;
     selectedJobData: string;
+    selectedDomainData: string;
 }
 
 class UserAssignData {

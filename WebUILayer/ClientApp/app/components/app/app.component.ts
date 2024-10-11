@@ -1,3 +1,4 @@
+
 import { Component, ViewEncapsulation, NgZone, AfterViewInit, isDevMode, Inject, ViewContainerRef, Renderer2, ElementRef, ViewChild, HostListener } from '@angular/core';
 import { GlobalSettings, DefaultScreen, UserSelection } from '../../config/global-settings';
 import { Router, NavigationStart, NavigationCancel, NavigationEnd, NavigationError } from '@angular/router';
@@ -5,6 +6,9 @@ import { ToastsManager, ToastOptions } from 'ng2-toastr/ng2-toastr';
 import { UserMessages, environmentSettings, ApplicationId } from '../common/constants';
 import * as $ from 'jquery';
 import { AuthenticationService, NgGridService, ParisDBService, NotificationService, AutocompleteService, FlyOffSearchService, GlobalProdSearch } from "../../../providers/providers.component";
+//import { environment } from '../../environments/environments.json';
+const data = require("../../environments/environments.json");
+
 
 @Component({
     selector: 'app',
@@ -122,19 +126,23 @@ export class AppComponent {
     }
 
     setEnvVariable(originUrl) {
-        if (originUrl.includes('paris-upgrade')) {
+        
+        //var envVar = environment.environments.envType; 
+        var envVar = data.environments.envType;
+
+        if (envVar == 'PROD') {
             this.Env = 'Production (PARIS-Upgrade)';
             this.EnvAbr = 'Prod';
-        }
-        else if (originUrl.includes('paris-qa')) {
+        } 
+        else if (envVar == 'QA') {
             this.Env = 'Non Production (QA)';
             this.EnvAbr = 'NP';
         }
-        else if (originUrl.includes('paris-uat')) {
+		else if (envVar == 'UAT') {
             this.Env = 'Non Production (UAT)';
             this.EnvAbr = 'NP';
         }
-        else if (originUrl.includes('parisstg')) {
+        else if (envVar == 'STAGING') {
             this.Env = 'Non Production (Staging)';
             this.EnvAbr = 'NP';
         }
@@ -142,6 +150,29 @@ export class AppComponent {
             this.Env = 'Non Production';
             this.EnvAbr = 'NP';
         }
+
+        /* Commented because the environment file now handles this reasoning.
+        //if (originUrl.includes('paris-upgrade')) {
+        //    this.Env = 'Production (PARIS-Upgrade)';
+        //    this.EnvAbr = 'Prod';
+        //}
+        //else if (originUrl.includes('paris-qa')) {
+        //    this.Env = 'Non Production (QA)';
+        //    this.EnvAbr = 'NP';
+        //}
+        //else if (originUrl.includes('paris-uat')) {
+        //    this.Env = 'Non Production (UAT)';
+        //    this.EnvAbr = 'NP';
+        //}
+        //else if (originUrl.includes('parisstg')) {
+        //    this.Env = 'Non Production (Staging)';
+        //    this.EnvAbr = 'NP';
+        //}
+        //else {
+        //    this.Env = 'Non Production';
+        //    this.EnvAbr = 'NP';
+        //}
+        */
     }
 
     handleSideBarToggle(value) {

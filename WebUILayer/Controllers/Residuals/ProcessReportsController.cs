@@ -292,4 +292,60 @@ namespace WebUILayer.Controllers.Residuals
         }
     }
     #endregion
+    
+    #region Process Reports Guild Revenue By WorldArea Extract 
+    public class ProcessReportsGuildRevenueExtractController : PageController<ProcessReportsGuildRevenueExtractEntity>
+    {
+        private readonly IBLProcessReportsGuildRevenueExtract _BLLogicClass;
+        public ProcessReportsGuildRevenueExtractController(IBLProcessReportsGuildRevenueExtract bLProcessReportsGuildRevenueExtract)
+        {
+            _BLLogicClass = bLProcessReportsGuildRevenueExtract;
+        }
+
+        protected override ProcessReportsGuildRevenueExtractEntity GetRecordDetail(ProcessReportsGuildRevenueExtractEntity searchModel, ExceptionMessage message)
+        {
+            throw new System.NotImplementedException();
+        }
+
+        protected override List<ProcessReportsGuildRevenueExtractEntity> GridSearch(ProcessReportsGuildRevenueExtractEntity searchContext, ExceptionMessage message)
+        {
+            SetUserIdentity(message);
+            return _BLLogicClass.GetRecordList(searchContext, message);
+        }
+
+        protected override ProcessReportsGuildRevenueExtractEntity InternalUpdateExistingDetails(ProcessReportsGuildRevenueExtractEntity updatedEntity, ExceptionMessage message)
+        {
+            SetUserIdentity(message);
+            return _BLLogicClass.Update(updatedEntity, message);
+        }
+    }
+    #endregion
+
+    #region Process Reports SAP Payment Request Extract 
+    public class ProcessReportsSAPPaymentRequestExtractController : PageController<ProcessReportsSAPPaymentRequestExtractEntity>
+    {
+        private readonly IBLProcessReportsSAPPaymentRequestExtract _BLLogicClass;
+        public ProcessReportsSAPPaymentRequestExtractController(IBLProcessReportsSAPPaymentRequestExtract bLProcessReportsSAPPaymentRequestExtract)
+        {
+            _BLLogicClass = bLProcessReportsSAPPaymentRequestExtract;
+        }
+
+        protected override ProcessReportsSAPPaymentRequestExtractEntity GetRecordDetail(ProcessReportsSAPPaymentRequestExtractEntity searchModel, ExceptionMessage message)
+        {
+            throw new System.NotImplementedException();
+        }
+
+        protected override List<ProcessReportsSAPPaymentRequestExtractEntity> GridSearch(ProcessReportsSAPPaymentRequestExtractEntity searchContext, ExceptionMessage message)
+        {
+            SetUserIdentity(message);
+            return _BLLogicClass.GetRecordList(searchContext, message);
+        }
+
+        protected override ProcessReportsSAPPaymentRequestExtractEntity InternalUpdateExistingDetails(ProcessReportsSAPPaymentRequestExtractEntity updatedEntity, ExceptionMessage message)
+        {
+            SetUserIdentity(message);
+            return _BLLogicClass.Update(updatedEntity, message);
+        }
+    }
+    #endregion
 }
