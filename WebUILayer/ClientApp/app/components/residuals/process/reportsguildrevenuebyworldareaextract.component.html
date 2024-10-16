@@ -1,0 +1,112 @@
+﻿<div #naturalSource>
+    <reports-menu [selectedMenuValue]="selectedMenuValue">
+        <ng-container cp-extra-control>
+            <h6 class="ns-legend-wrapper">
+                <span class="ns-lw-text"> Report Request Criteria </span>
+                <span class="ns-lw-line"> <i> </i> </span>
+            </h6>
+            <div class="inline-control min-width text-center all-top">
+                <div class="inline-group">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <multiselect [(dataSource)]="autoDataSource.reportGroupList" [(selectedValues)]="entity.selectedReportGroup" id="reportGroup" class="cust-widget" (OnValueChange)="onChangeMultiselect($event,'reportGroup')"></multiselect>
+                            <label class="control-label">Reporting Group <span class="k-required"> *</span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="inline-group">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker name="periodEndFrom" id="periodEndFrom" [(datepickerValue)]="entity.periodEndFrom" (onClear)="onClearDate('periodEndFrom')" (onChange)="onChangeDate($event,'periodEndFrom')" [(ngModel)]="entity.periodEndFromFormatted" ngDefaultControl class=" cust-widget"></datepicker>
+                            <label class="control-label">Period End From <span class="k-required"> *</span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="inline-group">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <datepicker name="periodEndTo" id="periodEndTo" [(datepickerValue)]="entity.periodEndTo" (onClear)="onClearDate('periodEndTo')" (onChange)="onChangeDate($event,'periodEndTo')" [(ngModel)]="entity.periodEndToFormatted" ngDefaultControl class=" cust-widget"></datepicker>
+                            <label class="control-label">Period End To <span class="k-required"> *</span></label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="inline-group">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <multiselect [(dataSource)]="autoDataSource.guildList" [(selectedValues)]="entity.selectedGuild" class="cust-widget" (OnValueChange)="onChangeMultiselect($event,'guild')"></multiselect>
+                            <label class="control-label">Guild </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="inline-group">
+                    <div class="form-group">
+                        <div class="mask-text cust-text-focus">
+                            <multiselect [(dataSource)]="autoDataSource.r2mGroupList" [(selectedValues)]="entity.selectedR2MGroup" class="cust-widget" (OnValueChange)="onChangeMultiselect($event,'r2MGroup')"></multiselect>
+                            <label class="control-label">R2M Group </label>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>                
+
+                <div class="inline-group col-xs-6 col-md-4 pad0 float-none">
+                    <div class="form-group">
+                        <div class="mask-text data-clear-button">
+                            <input type="text" name="product" inputfocus [(ngModel)]="entity.productTitle" readonly />
+                            <label class="control-label" for="product"> Product </label>
+                            <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'product')">
+                            </span>
+                            <span class="cust-side-btn" (click)="openFlyoffSearch('product')" title="Flyoff Search">
+                                <span class="k-icon k-i-find-and-replace"></span>
+                            </span>
+                            <i class="bar"></i>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="inline-group">
+                    <div class="form-group">
+                        <button class="k-button k-primary ns-btn lt-control" (click)="onClickSubmit()">Submit</button>
+                        <button class="k-button ns-btn btn-srch-reset rt-control" (click)="onClickClear()">Clear</button>
+                        <div class="clearfix"> </div>
+                    </div>
+                </div>
+                <div class="clearfix"></div>
+            </div>
+        </ng-container>
+    </reports-menu>
+</div>
+<div class="split-widget" [style.height.px]="splitHeight">
+    <split direction="vertical" [gutterSize]="spliterSepratorSize" (dragEnd)="onDrag($event)">
+        <split-area [size]="panSize" #spliAreaHeight>
+            <div class="kendo-panel kendo-panel-default" [class.disable-uppanel]="togglePanel.showPanelUpdate">
+                <div class="kendo-panel-heading">
+                    <b>Generated Reports</b>
+                    <buttonpanel [PanelAccess]="buttonPanelAccess"></buttonpanel>
+                </div>
+                <div class="kendo-panel-body">
+                    <section class="top-result-ctrl" #topResultCtrl>
+                        <div class="inline-control form-group">
+                            <div class="inline-group"><button (click)="onClickRetrieve()" [primary]="true" kendoButton>Retrieve</button></div>
+                            <div class="inline-group"> <button (click)="onClickView()" [primary]="true" kendoButton [disabled]="!gridData?.total>0">View</button></div>
+                        </div>
+                    </section>
+                    <div class="clearfix"> </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <div class="fix-panel">
+                                <gridview *ngIf="gridData" [data]="gridData" [config]="config" [columns]="GridModel" [state]="state" (onSelectrow)="onSelectGridRow($event)" (ondblClickrow)="onSelectGridRow($event)" (resetFilter)="resetFilter()" (dataStateChange)="dataStateChange($event)" [(highlightedRow)]="highlightedRows" tooltipRequired="'true'"></gridview>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </split-area>
+    </split>
+</div>
+<loader *ngIf="isLoading"></loader>

@@ -514,8 +514,8 @@ export class PymtResComponent extends BaseComponent {
     { field: "vendorId", title: "SAP Vendor Id", width: 100, filterable: true },
     { field: "disbursementType", title: "Disbursement Type", width: 120, filterable: true },     
     { field: "disbMethod", title: "Disbursement Method", width: 120, filterable: true },
-    { field: "completionDate", title: "Completion Date", width: 80, filterable: true, filter: 'date', format: "{0:MM/dd/yyyy}" },
-    { field: "clearedDate", title: "Cleared Date", width: 80, filterable: true, filter: 'date', format: "{0:MM/dd/yyyy}" },    
+    { field: "completionDate", title: "Disbursement Completed Date", width: 80, filterable: true, filter: 'date', format: "{0:MM/dd/yyyy}" },
+    { field: "clearedDate", title: "Disbursement Cleared Date", width: 80, filterable: true, filter: 'date', format: "{0:MM/dd/yyyy}" },    
     { field: "transactionId", title: "Transaction Id", width: 100, filterable: true, format: "{0:d}", filter: 'numeric' },];
 
     CustomGridModel = [{ field: "transactionId", title: "Payment Id", width: 80, filterable: true, format: "{0:d}", filter: 'numeric' },
