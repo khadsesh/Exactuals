@@ -62,7 +62,7 @@
                             <div class="form-group">
                                 <div class="mask-text">
                                     <input type="text" name="oldObligationNumber" inputfocus maxlength="10" [(ngModel)]="searchModel.episodeNumber" />
-                                    <label class="control-label">Product</label>
+                                    <label class="control-label">Product </label>
                                     <i class="bar"></i>
                                 </div>
                             </div>
@@ -71,7 +71,7 @@
                             <div class="form-group">
                                 <div class="mask-text data-clear-button">
                                     <input type="text" name="product" inputfocus [(ngModel)]="searchModel.productTitle" readonly />
-                                    <label class="control-label" for="product">Product</label>
+                                    <label class="control-label" for="product">Product <span class="k-required"> * </span></label>
                                     <span class="k-icon k-clear-value k-i-close" title="clear" (click)="clearFlyOffSearch($event,'product')">
                                     </span>
                                     <span class="cust-side-btn" (click)="openFlyoffSearch('product')" title="Flyoff Search">
@@ -94,7 +94,7 @@
                 </div>
                 <div class="inline-group">
                     <div class="form-group">
-                        <searchresetbuttonpanel (onSearchClick)="onClickSearch()" (onResetClick)="onClickReset()"></searchresetbuttonpanel>
+                        <searchresetbuttonpanel  [AllowSearch]="!searchModel.productTitle || this.disableSaveButton" (onSearchClick)="onClickSearch()" (onResetClick)="onClickReset()"></searchresetbuttonpanel>
                     </div>
                 </div>
                 <div class="inline-group">
