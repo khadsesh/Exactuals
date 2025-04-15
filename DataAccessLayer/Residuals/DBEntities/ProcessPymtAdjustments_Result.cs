@@ -29,6 +29,7 @@
         public string released_dt { get; set; }
         public string created_dt { get; set; }
         public string revised_dt { get; set; }
+        public string ext_case_no { get; set; }
     }
 
     public class npc_sp_res_getTV_pymtadjdetail_Result
@@ -55,6 +56,7 @@
         public string r2m_cd { get; set; }
         public string reporting_date { get; set; }
         public bool pay_pension_ind { get; set; }
+        public string ext_case_no { get; set; }
     }
 
     public class npc_sp_res_getTV_r2mgroupVerified_Result

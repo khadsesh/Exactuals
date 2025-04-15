@@ -31,6 +31,7 @@ namespace BusinessModelEntities.ResidualsEntities
         public string R2MGroupCode { get; set; }
         public string ReportingGroup { get; set; }
         public string ReleasedDate { get; set; }
+        public string ExtCaseNo { get; set; }
     }
 
     public class ProcessPymtAdjustmentsEntity : BaseEntity
@@ -93,5 +94,6 @@ namespace BusinessModelEntities.ResidualsEntities
         public string ReportDateFormatted { get; set; }
         public string DefaultPeriodEndDateFormatted { get; set; }
         public string MinRowsString { get; set; }
+        public string ExtCaseNo { get; set; }
     }
 }

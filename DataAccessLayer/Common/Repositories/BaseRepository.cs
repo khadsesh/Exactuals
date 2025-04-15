@@ -597,7 +597,7 @@ namespace DataAccessLayer.Common.Repositories
             if (Boolean.Parse(GetAppSettingValue(GenerateToken)))
             {
                 int returnedToken;
-                if (LogonUser(message.UserIdentity.UserId, message.UserIdentity.Domain, EncryptDecrypt.DecryptStringAES(message.UserIdentity.UserPassword, Keys.DefaultEncryptionKey, Keys.DefaultEncryptionIV), 8, 0, out returnedToken))
+                if (LogonUser(message.UserIdentity.UserId, null, EncryptDecrypt.DecryptStringAES(message.UserIdentity.UserPassword, Keys.DefaultEncryptionKey, Keys.DefaultEncryptionIV), 8, 0, out returnedToken))
                 {
                     ParisAuthToken = new IntPtr(returnedToken);
                 }

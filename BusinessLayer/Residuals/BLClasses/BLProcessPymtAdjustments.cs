@@ -118,6 +118,7 @@ namespace BusinessLayer.Residuals.BLClasses
                 @pth_mode = 0,
                 @pno_tax_ind = entity.ProcessPymtAdjustmentsDetailEntity.NoTaxInd == true ? 1 : 0,
                 @preporting_date = entity.ProcessPymtAdjustmentsDetailEntity.ReportDateFormatted.ToDatabaseValue(),
+                @pext_case_no = entity.ProcessPymtAdjustmentsDetailEntity.ExtCaseNo,
                 @paction = action
             };
         }

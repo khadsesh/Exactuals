@@ -25,6 +25,7 @@ namespace DataAccessLayer.Residuals.Repositories
                         SeriesTitle = a.ser_title,
                         SeaTitle = a.sea_title,
                         PicNbr = a.picnbr,
+                        ExtCaseNo = a.ext_case_no,
                         ProductTitle = a.product_title,
                         Type = a.type,
                         ReasonDescription = a.reason_desc,
