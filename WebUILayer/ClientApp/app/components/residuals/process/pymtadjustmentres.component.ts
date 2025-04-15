@@ -241,6 +241,14 @@ export class PymtAdjustmentResComponent extends BaseComponent {
             this.entity.processPymtAdjustmentsDetailEntity.disableNoTax = true;
             this.entity.processPymtAdjustmentsDetailEntity.NoTaxInd = false;
         }
+        if (this.entity.processPymtAdjustmentsDetailEntity.selectedReasonDetail == "Claim" || this.entity.processPymtAdjustmentsDetailEntity.selectedReasonDetail == "Audit Settlement") {
+            this.entity.processPymtAdjustmentsDetailEntity.disableExtCaseNoInd = false;
+        }
+        else {
+            this.entity.processPymtAdjustmentsDetailEntity.disableExtCaseNoInd = true;
+            this.entity.processPymtAdjustmentsDetailEntity.extCaseNo = null;
+        }
+
     }
 
     public onChangeContractDetail(value) {
@@ -338,18 +346,23 @@ export class PymtAdjustmentResComponent extends BaseComponent {
     }
 
     public disableSave(): boolean {
+        let extCaseNoHasVal: boolean = true;
+        if (!this.entity.processPymtAdjustmentsDetailEntity.extCaseNo && !this.entity.processPymtAdjustmentsDetailEntity.disableExtCaseNoInd) {
+            extCaseNoHasVal = false
+        }
         if (this.entity.processPymtAdjustmentsDetailEntity.allInCast == true) {
-            if (!this.entity.processPymtAdjustmentsDetailEntity.selectedReasonDetail || !this.entity.processPymtAdjustmentsDetailEntity.contractVersionId || (this.mode == 'Add' && (!this.entity.processPymtAdjustmentsDetailEntity.episodeNumber && !this.entity.processPymtAdjustmentsDetailEntity.productTitleDetail)))
+            if (!extCaseNoHasVal || !this.entity.processPymtAdjustmentsDetailEntity.selectedReasonDetail || !this.entity.processPymtAdjustmentsDetailEntity.contractVersionId || (this.mode == 'Add' && (!this.entity.processPymtAdjustmentsDetailEntity.episodeNumber && !this.entity.processPymtAdjustmentsDetailEntity.productTitleDetail)))
                 return true;
             else
                 return false;
         }
         else {
-            if (!this.entity.processPymtAdjustmentsDetailEntity.selectedReasonDetail || !this.entity.processPymtAdjustmentsDetailEntity.contractVersionId || !this.entity.processPymtAdjustmentsDetailEntity.talentMfmId || !this.entity.processPymtAdjustmentsDetailEntity.payeeId || (this.mode == 'Add' && (!this.entity.processPymtAdjustmentsDetailEntity.episodeNumber && !this.entity.processPymtAdjustmentsDetailEntity.productTitleDetail)))
+            if (!extCaseNoHasVal || !this.entity.processPymtAdjustmentsDetailEntity.selectedReasonDetail || !this.entity.processPymtAdjustmentsDetailEntity.contractVersionId || !this.entity.processPymtAdjustmentsDetailEntity.talentMfmId || !this.entity.processPymtAdjustmentsDetailEntity.payeeId || (this.mode == 'Add' && (!this.entity.processPymtAdjustmentsDetailEntity.episodeNumber && !this.entity.processPymtAdjustmentsDetailEntity.productTitleDetail)))
                 return true;
             else
                 return false;
         }
+
     }
 
     public onClickSave() {
@@ -647,6 +660,13 @@ export class PymtAdjustmentResComponent extends BaseComponent {
         this.entity.processPymtAdjustmentsDetailEntity.disableNoTax = true;
         this.entity.processPymtAdjustmentsDetailEntity.noTaxInd = false;
         this.entity.processPymtAdjustmentsDetailEntity.disableAllInCast = true;
+        if (this.entity.processPymtAdjustmentsDetailEntity.selectedReasonDetail == "Claim" || this.entity.processPymtAdjustmentsDetailEntity.selectedReasonDetail == "Audit Settlement") {
+            this.entity.processPymtAdjustmentsDetailEntity.disableExtCaseNoInd = false;
+        }
+        else {
+            this.entity.processPymtAdjustmentsDetailEntity.disableExtCaseNoInd = true;
+            this.entity.processPymtAdjustmentsDetailEntity.extCaseNo = null;
+        }
         this.isLoading = false;
     }
 
@@ -924,6 +944,7 @@ export class PymtAdjustmentResComponent extends BaseComponent {
     { field: 'reportingGroup', title: 'Reporting Group', width: 150, filterable: true },
     { field: 'releasedDate', title: 'Released', width: 150, filterable: true },
     { field: 'createdDate', title: 'Created', width: 90, filterable: true, filter: "date", format: "{0:MM/dd/yyyy}" },
+    { field: 'extCaseNo', title: 'Ext Case No', width: 150, filterable: true },
     { field: 'revisedDate', title: 'Revised', width: 90, filterable: true, filter: "date", format: "{0:MM/dd/yyyy}" }];
 }
 
@@ -947,6 +968,7 @@ class ProcessPymtAdjustmentsDetailEntity {
     hiddenProductNumber: string = "";
     episodeNumber: string = "";
     applyTowardsPensionInd: Boolean = false;
+    disableExtCaseNoInd: Boolean = true;
 }
 
 class AutoDataSource {

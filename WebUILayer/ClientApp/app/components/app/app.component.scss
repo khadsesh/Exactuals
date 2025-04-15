@@ -31,6 +31,7 @@
             .k-item.k-state-focused {
                 background: rgba($secondoryColor,.3) !important;
             }
+
             .k-item.k-state-focused.k-state-selected {
                 color: #fff !important;
                 background: $accent !important;
@@ -154,6 +155,13 @@
             border-color: $accent;
         }
     }
+
+    input[type="text"]:disabled {
+        background: #e6e6e6;
+        opacity: 0.6;
+        height: 4px;
+    }
+
 
     .control {
         input[type="checkbox"] {
